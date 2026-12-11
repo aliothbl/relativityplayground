@@ -2,21 +2,21 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-11 11:33
-**Where I am:** activated on feat/web-scaffold; no code yet
-**Next step:** phase 1 — scaffold web/ with npm (Astro 7.x, TS strict, React, Tailwind, Paraglide at web/src/i18n/en.json)
+**Last updated:** 2026-12-11 12:39
+**Where I am:** phases 1–5 done; criteria 1,2,3,5 verified [x]; waiting on the user for criterion 4 (Cloudflare Pages deploy)
+**Next step:** user connects Cloudflare Pages (settings in web/README.md); then check criterion 4 with --evidence, features docs, completion, close, merge PR
 **Last decision:** —
-**Current blocker:** none
+**Current blocker:** criterion 4 is manual evidence + outward action (Cloudflare account)
 **On resume, read:** this SPEC main.md; docs/CONSTITUTION.md (P-3, P-5, P-6)
 
 ### Phases
 | # | Description | Status | Updated |
 |---|---|---|---|
-| 1 | Astro+TS+React+Tailwind skeleton in web/, npm | pending | 2026-12-11 11:33 |
-| 2 | Paraglide i18n (web/src/i18n/en.json), /en/ routing, root redirect, Intl helper | pending | 2026-12-11 11:33 |
-| 3 | Layout + light/dark theme (persisted, no flash), 360px | pending | 2026-12-11 11:33 |
-| 4 | ESLint no-literal-string, astro check, Vitest, Playwright smoke | pending | 2026-12-11 11:33 |
-| 5 | web CI job + Cloudflare Pages config; manifest commands incl. web | pending | 2026-12-11 11:33 |
+| 1 | Astro+TS+React+Tailwind skeleton in web/, npm | done | 2026-12-11 12:39 |
+| 2 | Paraglide i18n (web/src/i18n/en.json), /en/ routing, root redirect, Intl helper | done | 2026-12-11 12:39 |
+| 3 | Layout + light/dark theme (persisted, no flash), 360px | done | 2026-12-11 12:39 |
+| 4 | ESLint no-literal-string, astro check, Vitest, Playwright smoke | done | 2026-12-11 12:39 |
+| 5 | web CI job + Cloudflare Pages config; manifest commands incl. web | done | 2026-12-11 12:39 |
 | 6 | Verify; STOP for manual criterion 4 (Cloudflare deploy = outward action) | pending | 2026-12-11 11:33 |
 
 ### Confirmed facts / Likely inferences / Open questions
@@ -39,3 +39,14 @@
 <!-- types: activation discovery decision attempt blocker unblock refactor note completion | new entry: specctl log -->
 
 ## 2026-12-11 11:33 — [activation] SPEC activated (branch feat/web-scaffold, base main)
+
+## 2026-12-11 12:39 — [note] verify: 4/4 criteria passed (commit `64bf1ed`)
+
+- PASS: Type check and build pass | verify: `cd web && npm ci && np…
+- PASS: Lint passes, including the no-literal-string rule | verify:…
+- PASS: Smoke: `/` redirects to `/en/`, page renders at 360×740 wit…
+- PASS: Manifest `commands` (test, typecheck, lint, dev, e2e) are f…
+
+## 2026-12-11 12:39 — [blocker] Criterion 4 needs the user's Cloudflare account (Pages Git integration)
+
+⎿ commit 64bf1ed+dirty · 2 files changed, 20 insertions(+), 13 deletions(-)

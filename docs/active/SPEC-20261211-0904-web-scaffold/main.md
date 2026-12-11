@@ -61,8 +61,8 @@ Static output (no SSR adapter). Package manager: npm (confirm at activation). Th
 
 ## Acceptance criteria
 
-- [ ] Type check and build pass | verify: `cd web && npm ci && npm run check && npm run build`
-- [ ] Lint passes, including the no-literal-string rule | verify: `cd web && npm run lint`
-- [ ] Smoke: `/` redirects to `/en/`, page renders at 360×740 without horizontal scroll, theme toggle switches and persists across reload | verify: `cd web && npx playwright test smoke`
+- [x] Type check and build pass (2026-12-11 12:39, commit `64bf1ed`, verify: exit 0) | verify: `cd web && npm ci && npm run check && npm run build`
+- [x] Lint passes, including the no-literal-string rule (2026-12-11 12:39, commit `64bf1ed`, verify: exit 0) | verify: `cd web && npm run lint`
+- [x] Smoke: `/` redirects to `/en/`, page renders at 360×740 without horizontal scroll, theme toggle switches and persists across reload (2026-12-11 12:39, commit `64bf1ed`, verify: exit 0) | verify: `cd web && npx playwright test smoke`
 - [ ] A push to `main` deploys to Cloudflare Pages and a PR gets a preview URL | evidence: manual @aliothbl
-- [ ] Manifest `commands` (test, typecheck, lint, dev, e2e) are filled and each runs at the repo root | verify: `node -e "const c=require('./docs/.spec-system.json').commands;for(const k of ['test','typecheck','lint','dev','e2e'])if(!c[k])throw k"`
+- [x] Manifest `commands` (test, typecheck, lint, dev, e2e) are filled and each runs at the repo root (2026-12-11 12:39, commit `64bf1ed`, verify: exit 0) | verify: `node -e "const c=require('./docs/.spec-system.json').commands;for(const k of ['test','typecheck','lint','dev','e2e'])if(!c[k])throw k"`
