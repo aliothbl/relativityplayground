@@ -2,10 +2,10 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-11 15:33
-**Where I am:** techspec + tasks done; implementing task 1.0
-**Next step:** sdd-run-task 1.0 (scenario core)
-**Last decision:** pipeline techspec+tasks, autonomous (user, 2026-12-11)
+**Last updated:** 2026-12-11 15:41
+**Where I am:** task 1.0 done (cafeb44, review cycle 2 approved w/ obs); task 2.0 implemented (b47eeba), review cycle 1 running
+**Next step:** log 2.0 verdict → mark done → sdd-run-task 3.0 (MUST use positionToGapSnapped + isValidDistance(v, unit); add no-new-history e2e)
+**Last decision:** M-3 low-speed precision → new SPEC SPEC-20261211-1530-lib-precision-low-speed (user, 2026-12-11; PR #5)
 **Current blocker:** none
 **On resume, read:** main.md; docs/features/web/physics.md, web/shell.md, web/i18n.md; docs/product-spec.md § Phase 1
 
@@ -14,7 +14,7 @@
 |---|---|---|---|
 | 1 | techspec.md | done | 2026-12-11 15:16 |
 | 2 | tasks.md + NN_task.md | done | 2026-12-11 15:16 |
-| 3 | Implement tasks 1.0–6.0 (sdd-run-task + review) | pending | 2026-12-11 15:06 |
+| 3 | Implement tasks 1.0–6.0 (sdd-run-task + review) | in progress (1.0 done, 2.0 in review) | 2026-12-11 15:34 |
 | 4 | Verify, features, close, PR | pending | 2026-12-11 15:06 |
 
 ### Confirmed facts / Likely inferences / Open questions
@@ -67,3 +67,13 @@ C-1 crafted custom distance (1e300 ly) overflows to Infinity → tripTimes throw
 
 C-1 and H-1 fixed (fd3b1c2). Low observations carried forward: L-1 URL gap below slider minimum (thumb at min, results at URL speed) — acceptable, documented; L-2 compact-notation boundary test; L-3 cap readability; L-4 the slider (task 3.0) MUST use positionToGapSnapped and the custom-distance input MUST reuse isValidDistance(v, unit).
 ⎿ commit fd3b1c2+dirty · 1 file changed, 45 insertions(+), 96 deletions(-)
+
+## 2026-12-11 15:41 — [note] task 02 review cycle 1: APPROVED WITH OBSERVATIONS
+
+No Critical/High. Medium fixed before marking done:
+- M-1 formatPercent rounded β < 1e-6 to "0%" (car stop, slider min) → below 1% use 3 significant digits ("0.0000454%"); unit + e2e (car-speed link) tests.
+- M-2 no-new-history check moved 2.0 → 3.0 is now subtask 3.5 + required e2e in 03_task.md (still delivered in this SPEC — not a deferral).
+- M-3 reload test compares all four readouts before/after reload and waits for data-loaded; first test also asserts traveler time.
+Low (optional, not done): pre-hydration default flash (aria-busy) → revisit in 6.0 a11y pass; replaceState drops foreign query params (acceptable, URL is the scenario); labels.ts untested (covered by e2e); "·" title separator literal; shell.md still lists DEC-…-islands-get-props as active → fix at feature update (phase 4).
+Checks: lint 0, astro check 0 errors, vitest 304/304, playwright 9/9.
+⎿ commit cafeb44+dirty · 5 files changed, 35 insertions(+), 7 deletions(-)

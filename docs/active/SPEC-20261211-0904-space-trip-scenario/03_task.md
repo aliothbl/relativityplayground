@@ -22,6 +22,8 @@ AC-2 (slider reaches 99.9999%, γ shown), AC-4 inputs (ages default 20).
 - [ ] 3.2 SpeedSlider.tsx (Radix Slider 0–1000 via scale.ts, live % readout, stop buttons)
 - [ ] 3.3 TripModeToggle.tsx + age inputs (round trip only)
 - [ ] 3.4 Playwright test tagged near-c (max position → 99.9999%, γ equals the vector value)
+- [ ] 3.5 Playwright url-state: changing an input updates the URL WITHOUT adding a history entry (moved from 2.0 — needs an input; see 02_task_review.md M-2)
+- [ ] 3.6 Slider MUST use positionToGapSnapped; custom distance MUST reuse isValidDistance(v, unit) (01_task_review.md L-4)
 
 ## Implementation Details
 
@@ -36,6 +38,7 @@ See techspec.md § Component Overview, § Data Models (scale, stops).
 
 - [ ] Unit — scale covered in 1.0
 - [ ] E2E near-c — required
+- [ ] E2E url-state no-new-history — required (3.5)
 
 <critical>ALWAYS CREATE AND RUN THE TASK TESTS BEFORE CONSIDERING IT DONE</critical>
 
