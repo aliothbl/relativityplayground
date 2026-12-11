@@ -1,4 +1,10 @@
+import { readFileSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
+
+type VectorCase = { fn: string; input: { gap?: number }; expected: { gamma?: number } };
+const vectors = JSON.parse(readFileSync(new URL("../../python/test-vectors.json", import.meta.url), "utf8")) as {
+  cases: VectorCase[];
+};
 
 /** Islands are inert until hydrated; the scenario also marks when it has read the URL. */
 async function open(page: Page, query = "") {
@@ -41,6 +47,62 @@ test.describe("space trip", () => {
   test("url-state: a car-speed link shows a non-zero speed", async ({ page }) => {
     await open(page, "?v=1&d=moon&g=0.9999995459");
     await expect(page.getByTestId("summary-speed")).not.toHaveText("0% of light speed");
+  });
+
+  test("near-c: the slider reaches 99.9999% and γ matches the vector value", async ({ page }) => {
+    await open(page);
+    const thumb = page.getByTestId("speed-thumb");
+    await thumb.focus();
+    await page.keyboard.press("End");
+    await expect(page.getByTestId("speed-readout")).toHaveText("99.9999% of light speed");
+    expect(new URL(page.url()).searchParams.get("g")).toBe("0.000001");
+    const expected = vectors.cases.find((c) => c.fn === "lorentz_factor" && c.input.gap === 1e-6)?.expected.gamma;
+    expect(expected).toBeDefined();
+    const shown = Number((await page.getByTestId("result-gamma").textContent())?.replaceAll(",", ""));
+    expect(Math.abs(shown - (expected ?? 0)) / (expected ?? 1)).toBeLessThan(1e-6);
+    // Keyboard steps move the speed down again; Home is the slowest end.
+    await page.keyboard.press("Home");
+    await expect(page.getByTestId("speed-readout")).toHaveText("0.00001% of light speed");
+  });
+
+  test("url-state: changing inputs rewrites the URL without adding history entries", async ({ page }) => {
+    await open(page);
+    const before = await page.evaluate(() => history.length);
+    await page.getByTestId("stop-ninety-nine").click();
+    await expect(page.getByTestId("speed-readout")).toHaveText("99% of light speed");
+    await page.getByTestId("dest-moon").click();
+    await page.getByTestId("trip-round").click();
+    await page.getByTestId("age-traveler").fill("8");
+    await expect.poll(() => new URL(page.url()).searchParams.toString()).toBe("v=1&d=moon&g=0.01&rt=1&ta=8&wa=20");
+    expect(await page.evaluate(() => history.length)).toBe(before);
+  });
+
+  test("url-state: a custom distance typed in survives a reload; invalid input is flagged, not applied", async ({
+    page,
+  }) => {
+    await open(page);
+    await page.getByTestId("dest-custom").click();
+    await page.getByTestId("custom-distance").fill("12");
+    await page.getByTestId("custom-unit").selectOption("km");
+    await expect(page.getByTestId("summary-destination")).toHaveText("12 km");
+    await page.getByTestId("custom-distance").fill("-3");
+    await expect(page.getByTestId("custom-distance")).toHaveAttribute("aria-invalid", "true");
+    await expect(page.getByRole("alert")).toBeVisible();
+    await expect(page.getByTestId("summary-destination")).toHaveText("12 km");
+    await page.getByTestId("custom-distance").fill("12");
+    await page.reload();
+    await expect(page.getByTestId("space-trip")).toHaveAttribute("data-loaded", "true");
+    await expect(page.getByTestId("dest-custom")).toHaveAttribute("data-state", "on");
+    await expect(page.getByTestId("custom-distance")).toHaveValue("12");
+    await expect(page.getByTestId("custom-unit")).toHaveValue("km");
+  });
+
+  test("url-state: a round-trip URL restores the trip mode and ages in the inputs", async ({ page }) => {
+    await open(page, "?v=1&d=proxima&g=0.01&rt=1&ta=8&wa=35");
+    await expect(page.getByTestId("trip-round")).toHaveAttribute("data-state", "on");
+    await expect(page.getByTestId("age-traveler")).toHaveValue("8");
+    await expect(page.getByTestId("age-twin")).toHaveValue("35");
+    await expect(page.getByTestId("stop-ninety-nine")).toHaveAttribute("aria-pressed", "true");
   });
 
   test("home links to the Space Trip", async ({ page }) => {
