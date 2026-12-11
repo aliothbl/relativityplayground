@@ -2,36 +2,48 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-11 16:50
-**Where I am:** 1.0, 2.0 done; 3.0 fixes 08a0b25 in review cycle 2; 4.0 implemented in worktree /tmp/claude-1001/s/191943324118/scratchpad/wt4 (branch wip/task4, 8cd7adc; tests green)
-**Next step:** 3.0 verdict → mark done → fast-forward/cherry-pick wip/task4 onto feat branch (squash into one task commit) → review 4.0 cycle 1
-**Last decision:** M-3 low-speed precision → new SPEC SPEC-20261211-1530-lib-precision-low-speed (user, 2026-12-11; PR #5)
+**Last updated:** 2026-12-11 16:59
+**Where I am:** tasks 1.0–5.0 done; 6.0 (f3e728d) in review cycle 1; feature docs written (7bf67ea); close --dry: only [completion] missing
+**Next step:** 6.0 verdict → mark done → log [completion] → specctl close (runs the 6 verifies + suite) → PR → merge after CI
+**Last decision:** AC-1 traveler time stays in days ("221 days" = 0.604 y) (user, 2026-12-11 16:52)
 **Current blocker:** none
-**On resume, read:** main.md; docs/features/web/physics.md, web/shell.md, web/i18n.md; docs/product-spec.md § Phase 1
+**On resume, read:** main.md; docs/features/web/scenarios.md; tasks.md; 06_task_review.md
 
 ### Phases
 | # | Description | Status | Updated |
 |---|---|---|---|
 | 1 | techspec.md | done | 2026-12-11 15:16 |
 | 2 | tasks.md + NN_task.md | done | 2026-12-11 15:16 |
-| 3 | Implement tasks 1.0–6.0 (sdd-run-task + review) | in progress (1.0, 2.0 done) | 2026-12-11 15:34 |
-| 4 | Verify, features, close, PR | pending | 2026-12-11 15:06 |
+| 3 | Implement tasks 1.0–6.0 (sdd-run-task + review) | 1.0–5.0 done, 6.0 in review | 2026-12-11 16:56 |
+| 4 | Verify, features, close, PR | features done; close pending | 2026-12-11 16:56 |
 
 ### Confirmed facts / Likely inferences / Open questions
 <!-- anti-hallucination by structure: separate what is KNOWN (verified in code/tests) from what is a GUESS (inferred) from what is OPEN. Never treat an inference as a fact. -->
-- fact:
-- inference:
-- question:
+- fact: all six AC tags pass locally (proxima 1, near-c 3, url-state 8, twin 1, a11y 2, reduced-motion 1); vitest 328/328; lint 0; astro check 0 errors.
+- fact: axe in this setup is not vacuous (flags an injected low-contrast paragraph as serious).
+- fact: branch preview https://feat-space-trip-scenario-relativityplayground.alioth-latour.workers.dev/en/space-trip/ builds on every push.
+- inference: "Docs gate on PR" stays red until close (docs/active/ must be empty on main) — same as previous SPECs.
+- question: none open.
 
 ### Key user answers
+- Pipeline techspec + tasks, mode autonomous (15:06).
+- Low-speed precision (review M-3 of 1.0, M-2 of 4.0) → new SPEC SPEC-20261211-1530-lib-precision-low-speed, "SPEC nuevo, después" (PR #5).
+- 6ebcda5 / 2380fe5 without Spec trailer: "déjalo anotado en el diario, sin force push" (16:44).
+- AC-1 in days: "déjalo en días, está bien así" (16:52).
 
 ### Failed attempts
+- Position-based directional snapping (still stuck at fractional stop positions) → gap-based.
+- Directional snapping on drags (thumb flicker) → key steps only.
+- `git merge --squash` of worktree branches got auto-committed/pushed with the default message → cherry-pick + own commit in one command.
 
 ### Files touched
+web/src/scenarios/space-trip/*, web/src/components/space-trip/*, web/src/pages/[locale]/space-trip/index.astro, web/src/pages/[locale]/index.astro, web/src/lib/format.ts, web/src/i18n/en.json, web/tests/space-trip.spec.ts, web/package.json (motion, @axe-core/playwright), web/README.md, docs/features/web/{scenarios,shell}.md
 
 ### Where I stopped
+Waiting for the task 6.0 review verdict; then completion + close.
 
 ### Sessions (max 5 lines + 1 aggregate)
+- 2026-12-11 15:06–16:56: techspec, tasks, tasks 1.0–6.0 with 8 review cycles (all approved; fixes in place).
 
 ## LOG (append-only — NEVER edit old entries)
 <!-- types: activation discovery decision attempt blocker unblock refactor note completion | new entry: specctl log -->
@@ -129,3 +141,36 @@ M-1 double tap / unmount while Motion loads could start untracked animations →
 Low done: reduced-motion path clears running; aria-busy moved from the button to the clocks container; e2e waits poll instead of fixed sleeps; "traveling" spelling; Intl formatters cached (clocks format each frame).
 Fix commit dc85a0c. Checks: lint 0, check 0 errors, vitest 328/328, playwright 25/25 (incl. a11y from task 6.0, f3e728d).
 ⎿ commit dc85a0c
+
+## 2026-12-11 16:54 — [decision] AC-1 display: traveler time stays in days
+
+The page shows the AC-1 traveler time (Proxima, 99%, one way) as "221 days" (= 0.604 y); the e2e checks data-seconds ≈ 0.60 y and the visible text. User (2026-12-11 16:52): "déjalo en días, está bien así" — accepted as meeting AC-1 ("traveler ≈ 0.60 y"); no format change.
+⎿ commit 7bf67ea
+
+## 2026-12-11 16:56 — [note] task 06 review cycle 1: APPROVED
+
+No Critical/High/Medium. All six AC verify greps green (proxima 1, near-c 3, url-state 8, twin 1, a11y 2, reduced-motion 1). Reviewer also checked the true worst case (1e11 ly, slowest speed, round trip, ages 150) at 360 px: no overflow.
+Lows done in 46ee368: dark run asserts html[data-theme]; scans wait for the error alert and for data-progress=1 after Launch; worst-case URL added as a fourth scanned state (and the near-c state renamed). Playwright 25/25, lint 0, check 0 errors.
+⎿ commit 46ee368+dirty · 1 file changed, 27 insertions(+), 10 deletions(-)
+
+## 2026-12-11 16:57 — [completion] Space Trip scenario delivered at /<locale>/space-trip/
+
+Delivered (tasks 1.0–6.0, each reviewed by sdd-task-reviewer, all approved):
+- Pure scenario core (presets, two-segment log slider scale with direction-aware stop snapping, URL codec v=1 with per-field fallback, durations via Intl, computeTrip from web/src/physics).
+- Page + island with URL sync (replaceState), home link; inputs: destinations + custom ly/km, slider to 99.9999% with exact stops, one way / round trip with whole-year ages.
+- Results card (Earth, traveler, difference, γ, birthdays or clock lag; twin ages with four-bucket avatars).
+- Launch: clocks + ship animated with lazily loaded Motion; reduced motion / failed load / double tap land on the end state; results always visible (decision 16:37).
+- a11y: axe zero serious/critical in light and dark, no horizontal scroll at 360×740 incl. worst-case widths.
+All six AC verify commands pass locally; vitest 328/328, playwright 25/25, lint 0, astro check 0 errors.
+Out of scope / tracked elsewhere: low-speed precision of the difference → SPEC-20261211-1530-lib-precision-low-speed (user decision). Explanations + tour → SPEC-20261211-0904-space-trip-explain-tour.
+Known: 6ebcda5 and 2380fe5 lack the Spec trailer (user: keep, no force push).
+⎿ commit 46ee368+dirty · 3 files changed, 39 insertions(+), 16 deletions(-)
+
+## 2026-12-11 16:59 — [note] verify: 6/6 criteria passed (commit `46ee368`)
+
+- PASS: Proxima, 4.24 ly, 99%, one way shows Earth ≈ 4.28 y and tra…
+- PASS: The slider reaches 99.9999% and the shown γ matches the vec…
+- PASS: Loading a scenario URL restores every input and the same re…
+- PASS: Twin mode shows both ages (default 20) and aged avatars aft…
+- PASS: At 360×740 there is no horizontal scroll and axe finds no s…
+- PASS: With reduced motion the results appear without the animatio…

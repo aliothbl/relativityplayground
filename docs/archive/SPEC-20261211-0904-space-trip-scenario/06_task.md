@@ -18,9 +18,9 @@ AC-5 (360 px, axe), all ACs re-verified.
 
 ## Subtasks
 
-- [ ] 6.1 Install @axe-core/playwright; Playwright test tagged a11y
-- [ ] 6.2 Fix any violations and overflow at 360 px
-- [ ] 6.3 Run lint, check, unit and full e2e; update web/README.md if needed
+- [x] 6.1 Install @axe-core/playwright; Playwright test tagged a11y (2026-12-11 16:56, commit `46ee368`)
+- [x] 6.2 Fix any violations and overflow at 360 px (2026-12-11 16:56, commit `46ee368`)
+- [x] 6.3 Run lint, check, unit and full e2e; update web/README.md if needed (2026-12-11 16:56, commit `46ee368`)
 
 ## Implementation Details
 
@@ -34,8 +34,8 @@ See techspec.md § E2E Tests.
 
 ## Task Tests
 
-- [ ] Unit — full suite
-- [ ] E2E — full space-trip suite + smoke
+- [x] Unit — full suite (2026-12-11 16:56, commit `46ee368`)
+- [x] E2E — full space-trip suite + smoke (2026-12-11 16:56, commit `46ee368`)
 
 <critical>ALWAYS CREATE AND RUN THE TASK TESTS BEFORE CONSIDERING IT DONE</critical>
 

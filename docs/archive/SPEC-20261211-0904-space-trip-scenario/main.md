@@ -1,13 +1,13 @@
 # SPEC-20261211-0904: space trip scenario
 
-**Status:** active
+**Status:** done
 **Size:** L
 **Owner:** @aliothbl
 **Created:** 2026-12-11 09:04
 **Activated:** 2026-12-11 15:06
-**Completed:** —
+**Completed:** 2026-12-11 16:59
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `46ee368`
 **Keywords:** space-trip, time-dilation, slider, destinations, clocks, animation, results-card, twin-mode, url-state
 **Features:** web/scenarios
 **Branch:** feat/space-trip-scenario
@@ -64,9 +64,9 @@ One React island owning scenario state; a pure `encode/decode` pair maps state �
 
 ## Acceptance criteria
 
-- [ ] Proxima, 4.24 ly, 99%, one way shows Earth ≈ 4.28 y and traveler ≈ 0.60 y | verify: `cd web && npx playwright test space-trip --grep proxima`
-- [ ] The slider reaches 99.9999% and the shown γ matches the vector value | verify: `cd web && npx playwright test space-trip --grep near-c`
-- [ ] Loading a scenario URL restores every input and the same results | verify: `cd web && npx playwright test space-trip --grep url-state`
-- [ ] Twin mode shows both ages (default 20) and aged avatars after a round trip | verify: `cd web && npx playwright test space-trip --grep twin`
-- [ ] At 360×740 there is no horizontal scroll and axe finds no serious or critical violation | verify: `cd web && npx playwright test space-trip --grep a11y`
-- [ ] With reduced motion the results appear without the animation | verify: `cd web && npx playwright test space-trip --grep reduced-motion`
+- [x] Proxima, 4.24 ly, 99%, one way shows Earth ≈ 4.28 y and traveler ≈ 0.60 y (2026-12-11 16:58, commit `46ee368`, verify: exit 0) | verify: `cd web && npx playwright test space-trip --grep proxima`
+- [x] The slider reaches 99.9999% and the shown γ matches the vector value (2026-12-11 16:59, commit `46ee368`, verify: exit 0) | verify: `cd web && npx playwright test space-trip --grep near-c`
+- [x] Loading a scenario URL restores every input and the same results (2026-12-11 16:59, commit `46ee368`, verify: exit 0) | verify: `cd web && npx playwright test space-trip --grep url-state`
+- [x] Twin mode shows both ages (default 20) and aged avatars after a round trip (2026-12-11 16:59, commit `46ee368`, verify: exit 0) | verify: `cd web && npx playwright test space-trip --grep twin`
+- [x] At 360×740 there is no horizontal scroll and axe finds no serious or critical violation (2026-12-11 16:59, commit `46ee368`, verify: exit 0) | verify: `cd web && npx playwright test space-trip --grep a11y`
+- [x] With reduced motion the results appear without the animation (2026-12-11 16:59, commit `46ee368`, verify: exit 0) | verify: `cd web && npx playwright test space-trip --grep reduced-motion`

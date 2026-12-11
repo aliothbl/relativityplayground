@@ -9,4 +9,4 @@
 - [x] 3.0 Inputs: destination, speed slider with stops, trip mode and ages (2026-12-11 16:20, commit `2370676`)
 - [x] 4.0 Results card, relatable comparison and twin ages (2026-12-11 16:40, commit `4b62a17`)
 - [x] 5.0 Launch animation with Earth and Traveler clocks (2026-12-11 16:50, commit `dc85a0c`)
-- [ ] 6.0 Accessibility and 360 px pass, full scenario suite
+- [x] 6.0 Accessibility and 360 px pass, full scenario suite (2026-12-11 16:56, commit `46ee368`)
