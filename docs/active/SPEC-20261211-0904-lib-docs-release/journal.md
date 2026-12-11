@@ -2,11 +2,11 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-11 17:40
-**Where I am:** start — nothing done yet
-**Next step:** <first concrete step>
+**Last updated:** 2026-12-11 17:50
+**Where I am:** everything implemented and pushed (5eef354); criteria 1–2 verified; 3 waits for PyPI release; 4 waits for repo public
+**Next step:** user registers pending publishers (PyPI + TestPyPI) and gives the go → push tag v0.1.0 → verify criterion 3
 **Last decision:** —
-**Current blocker:** none
+**Current blocker:** user-side PyPI setup + go-ahead for the tag (outward-facing)
 **On resume, read:** this SPEC's main.md
 
 ### Phases
@@ -53,3 +53,14 @@ User (2026-12-11 17:12): "Vou alterar para publico assim que esteja pronto o pro
 - PASS: Docs build in strict mode | verify: `cd python && uv run mk…
 - PASS: Twin paradox notebook executes without error | verify: `cd …
 - FAIL: Version 0.1.0 installs from PyPI in a clean venv and the RE…
+
+## 2026-12-11 17:41 — [blocker] Waiting on the user: PyPI/TestPyPI pending publishers, then the v0.1.0 tag
+
+Done and pushed (5eef354): MkDocs site (strict build PASS, criterion 1 ✓), twin paradox notebook (executes, criterion 2 ✓), READMEs with badges, MIT LICENSE (root + python/), version 0.1.0 (pyproject, __init__, test vectors), docs.yml (build always; Pages deploy only when the repo is public), release.yml (tag v* → tests → build → TestPyPI → PyPI, trusted publishing, environments testpypi/pypi, tag must equal v<version>).
+Criterion 3 FAIL as expected (0.1.0 not on PyPI). Needs, from the user (outward-facing, loop gate):
+1. pypi.org → Account → Publishing → add pending publisher: project relativity-playground, owner aliothbl, repository relativityplayground, workflow release.yml, environment pypi.
+2. test.pypi.org → same, environment testpypi.
+3. Go-ahead for me to push tag v0.1.0 (on this branch's HEAD) — that publishes.
+Criterion 4 (docs live on Pages, manual) waits for the repo going public ("assim que esteja pronto o projeto") — at close this goes to the user under R.6.2.
+Loop stopped here.
+⎿ commit 5eef354
