@@ -1,13 +1,13 @@
 # SPEC-20261211-0904: web scaffold
 
-**Status:** active
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-11 09:04
 **Activated:** 2026-12-11 11:33
-**Completed:** —
+**Completed:** 2026-12-11 13:41
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `6c5b203`
 **Keywords:** astro, typescript, react, tailwind, radix, paraglide, i18n, theme, vitest, playwright, cloudflare-pages, ci
 **Features:** web/shell, web/i18n, infra
 **Branch:** feat/web-scaffold
