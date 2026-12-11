@@ -27,6 +27,6 @@ npm run build    # static output in dist/
 | Root directory (path) | `web` |
 | Build command | `npm run build` |
 | Deploy command | `npx wrangler deploy` |
-| Non-production branch deploy command | `npx wrangler versions upload` (preview URL per PR) |
+| Preview command (Enable Preview builds: on) | `npx wrangler preview` (preview URL per PR) |
 
 Check locally: `npm run build && npx wrangler deploy --dry-run`.
