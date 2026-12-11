@@ -343,6 +343,9 @@ describe("analogy (rubber sheet)", () => {
   });
 
   it("is symmetric around a single object (mirror and rotation)", () => {
+    const rotated = (t: number) =>
+      potential(0.2 + 0.3 * Math.cos(t), -0.1 + 0.3 * Math.sin(t), [{ weight: 1, x: 0.2, y: -0.1 }]);
+    for (const t of [0.3, 1.1, 2.5, 4]) expect(rotated(t)).toBeCloseTo(rotated(0), 12);
     const o = [{ weight: 1 as const, x: 0.2, y: -0.1 }];
     const at = (dx: number, dy: number) => potential(0.2 + dx, -0.1 + dy, o);
     expect(at(0.3, 0)).toBeCloseTo(at(-0.3, 0), 12);
@@ -355,13 +358,18 @@ describe("analogy (rubber sheet)", () => {
   it("superposes: wells add up", () => {
     const a = { weight: 1 as const, x: -0.3, y: 0 };
     const b = { weight: 3 as const, x: 0.4, y: 0.2 };
-    for (const [x, y] of [[0, 0], [0.5, -0.5], [-0.9, 0.9]] as const) {
+    for (const [x, y] of [
+      [0, 0],
+      [0.5, -0.5],
+      [-0.9, 0.9],
+    ] as const) {
       expect(potential(x, y, [a, b])).toBeCloseTo(potential(x, y, [a]) + potential(x, y, [b]), 12);
     }
     // Between two wells the sheet is deeper than either alone would make it (overlap).
     const both = analogyFrame([a, b]);
     const solo = analogyFrame([b]);
     expect(sheetDepth(0.05, 0.1, [a, b], both)).toBeGreaterThan(sheetDepth(0.05, 0.1, [b], solo));
+    expect(sheetDepth(0.05, 0.1, [a, b], both)).toBeGreaterThan(sheetDepth(0.05, 0.1, [a], analogyFrame([a])));
   });
 
   it("puts the flattest point at 0 and never goes deeper than 1", () => {
@@ -375,6 +383,15 @@ describe("analogy (rubber sheet)", () => {
     }
     expect(analogyFrame(one).scale).toBe(K);
     expect(analogyFrame(stacked).scale).toBeLessThan(K);
+  });
+
+  it("never goes deeper than 1 between the frame's samples (close stacks, odd resolutions)", () => {
+    const close = [
+      { weight: 3 as const, x: 0.01, y: 0 },
+      { weight: 3 as const, x: -0.02, y: 0.01 },
+      { weight: 3 as const, x: 0, y: -0.015 },
+    ];
+    for (const segments of [63, 100]) expect(Math.max(...buildSheet(close, segments).depth)).toBeLessThanOrEqual(1);
   });
 
   it("builds the sheet in buildMesh's layout and reuses its arrays", () => {
@@ -402,10 +419,18 @@ describe("analogy (rubber sheet)", () => {
     expect(moved[1]).toMatchObject({ x: LIMIT, y: -0.12 });
     expect(moved[0]).toBe(objects[0]);
     expect(setWeight(objects, 0, 1)[0]!.weight).toBe(1);
+    expect(moveObject(objects, 0, Number.NaN, 0.2)[0]).toMatchObject({ x: objects[0]!.x, y: 0.2 });
+    expect(Object.is(moveObject(objects, 0, -0.001, 0)[0]!.x, 0)).toBe(true);
   });
 
   it("URL form round-trips and rejects anything unreadable", () => {
     expect(decodeAnalogy(encodeAnalogy(DEFAULT_ANALOGY))).toEqual(DEFAULT_ANALOGY);
+    expect(decodeAnalogy("2,0.123,-0.456")).toEqual([{ weight: 2, x: 0.12, y: -0.46 }]);
+    // A link made before the Analogy view existed opens the Real view with the default objects.
+    expect(decodeState(new URLSearchParams("v=1&o=neutron-star&p=0.3&pa=1"))).toMatchObject({
+      view: "real",
+      analogy: DEFAULT_ANALOGY,
+    });
     for (const bad of ["", "4,0,0", "1,0", "1,0,1.5", "1,0,0;1,0,0;1,0,0;1,0,0", "1,x,0", "1,,0", null]) {
       expect(decodeAnalogy(bad)).toBeUndefined();
     }

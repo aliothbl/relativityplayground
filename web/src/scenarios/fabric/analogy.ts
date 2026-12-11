@@ -38,7 +38,7 @@ const SPOTS: ReadonlyArray<readonly [number, number]> = [
 ];
 
 export const isWeight = (w: number): w is Weight => w === 1 || w === 2 || w === 3;
-const round2 = (v: number): number => Math.round(v * 100) / 100;
+const round2 = (v: number): number => Math.round(v * 100) / 100 + 0; // + 0: no -0 (URL-exact)
 const clamp = (v: number): number => Math.min(LIMIT, Math.max(-LIMIT, v));
 
 /** Σ wᵢ / √(rᵢ² + ε²) at (x, y). */
@@ -75,9 +75,9 @@ export function analogyFrame(objects: readonly AnalogyObject[]): Frame {
   return { base: lo, scale: deepest > 1 ? 1 / (hi - lo) : K };
 }
 
-/** Depth below the flattest point (0 … 1) at (x, y). */
+/** Depth below the flattest point (0 … 1) at (x, y); clamped because the frame is sampled. */
 export const depthAt = (x: number, y: number, objects: readonly AnalogyObject[], frame: Frame): number =>
-  Math.max(0, (potential(x, y, objects) - frame.base) * frame.scale);
+  Math.min(1, Math.max(0, (potential(x, y, objects) - frame.base) * frame.scale));
 
 export interface Sheet {
   /** xyz per vertex, same layout as view.ts buildMesh: x, −depth, y. */
@@ -120,8 +120,13 @@ export function removeObject(objects: readonly AnalogyObject[], i: number): Anal
   return objects.filter((_, k) => k !== i);
 }
 
+/** Moves object `i`, clamped to the plane; a non-finite coordinate keeps the old one. */
 export function moveObject(objects: readonly AnalogyObject[], i: number, x: number, y: number): AnalogyObject[] {
-  return objects.map((o, k) => (k === i ? { ...o, x: round2(clamp(x)), y: round2(clamp(y)) } : o));
+  return objects.map((o, k) =>
+    k === i
+      ? { ...o, x: Number.isFinite(x) ? round2(clamp(x)) : o.x, y: Number.isFinite(y) ? round2(clamp(y)) : o.y }
+      : o,
+  );
 }
 
 export function setWeight(objects: readonly AnalogyObject[], i: number, weight: Weight): AnalogyObject[] {

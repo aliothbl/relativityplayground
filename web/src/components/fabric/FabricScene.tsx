@@ -8,11 +8,19 @@
  * GL buffer is never freed by three). Geometries are disposed when replaced or unmounted.
  */
 import { OrbitControls, PerformanceMonitor } from "@react-three/drei";
-import { Canvas, type ThreeEvent, useFrame } from "@react-three/fiber";
+import { Canvas, type ThreeEvent, useFrame, useThree } from "@react-three/fiber";
 import { type MutableRefObject, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { Body } from "../../physics";
 import { schwarzschildRadius } from "../../physics";
+import {
+  type AnalogyObject,
+  type Sheet,
+  analogyFrame,
+  buildSheet,
+  depthAt as sheetDepth,
+  moveObject,
+} from "../../scenarios/fabric/analogy";
 import { rampPosition, rampRgbInto } from "../../scenarios/fabric/color";
 import { type Mesh, buildMesh, depthAt } from "../../scenarios/fabric/view";
 
@@ -43,6 +51,10 @@ export interface SceneProps {
   probe: { r: number; angle: number };
   onProbe: (r: number, angle: number) => void;
   label: string;
+  /** "analogy" draws the rubber sheet with draggable objects instead of the real shape. */
+  mode: "real" | "analogy";
+  analogy: readonly AnalogyObject[];
+  onAnalogy: (objects: AnalogyObject[]) => void;
 }
 
 /** Bend-in progress 0 → 1 shared by the well and the markers on it. */
@@ -144,10 +156,14 @@ function Well({
       buf.set(next);
       return buf;
     };
-    target.current = { surface: keep(target.current?.surface, s.positions), wire: keep(target.current?.wire, w.positions) };
+    target.current = {
+      surface: keep(target.current?.surface, s.positions),
+      wire: keep(target.current?.wire, w.positions),
+    };
     if (bend.current < 1) {
       const e = eased(bend.current);
-      for (const arr of [s.positions, w.positions]) for (let i = 1; i < arr.length; i += 3) arr[i] = (arr[i] as number) * e;
+      for (const arr of [s.positions, w.positions])
+        for (let i = 1; i < arr.length; i += 3) arr[i] = (arr[i] as number) * e;
     }
     writeAttribute(surface, "position", s.positions);
     writeAttribute(wire, "position", w.positions);
@@ -212,7 +228,19 @@ function Well({
 }
 
 /** A marker at depth `y` on the well; it rides the bend-in instead of floating below the sheet. */
-function OnWell({ y, bend, x = 0, z = 0, children }: { y: number; bend: Bend; x?: number; z?: number; children: ReactNode }) {
+function OnWell({
+  y,
+  bend,
+  x = 0,
+  z = 0,
+  children,
+}: {
+  y: number;
+  bend: Bend;
+  x?: number;
+  z?: number;
+  children: ReactNode;
+}) {
   const group = useRef<THREE.Group>(null);
   useFrame(() => {
     if (group.current) group.current.position.y = y * eased(bend.current);
@@ -257,7 +285,15 @@ function Ring({
   );
 }
 
-function Probe({ body, extent, exaggeration, probe, bend }: Pick<SceneProps, "body" | "extent" | "exaggeration" | "probe"> & { bend: Bend }) {
+function Probe({
+  body,
+  extent,
+  exaggeration,
+  probe,
+  bend,
+}: Pick<SceneProps, "body" | "extent" | "exaggeration" | "probe"> & {
+  bend: Bend;
+}) {
   return (
     <OnWell
       y={wellY(probe.r * extent, body, extent, exaggeration)}
@@ -277,6 +313,163 @@ function Probe({ body, extent, exaggeration, probe, bend }: Pick<SceneProps, "bo
   );
 }
 
+/** Neutral rubber color by depth: flat light slate → deep dark slate (no clock-rate meaning). */
+function sheetColorsInto(sheet: Sheet, out: Float32Array): Float32Array {
+  for (let i = 0; i < sheet.depth.length; i++) {
+    const t = Math.min(1, sheet.depth[i] as number);
+    out[3 * i] = 0.8 + (0.12 - 0.8) * t;
+    out[3 * i + 1] = 0.84 + (0.16 - 0.84) * t;
+    out[3 * i + 2] = 0.88 + (0.32 - 0.88) * t;
+  }
+  return out;
+}
+
+/** The Analogy rubber sheet: same buffer discipline as Well (in-place uploads, disposal). */
+function AnalogySheet({
+  objects,
+  segments,
+  onDrawn,
+}: {
+  objects: readonly AnalogyObject[];
+  segments: number;
+  onDrawn: () => void;
+}) {
+  const surface = useMemo(() => {
+    const g = new THREE.BufferGeometry();
+    g.setIndex(gridTriangles(segments));
+    return g;
+  }, [segments]);
+  const wire = useMemo(() => {
+    const g = new THREE.BufferGeometry();
+    g.setIndex(gridLines(WIRE_SEGMENTS));
+    return g;
+  }, []);
+  useEffect(() => () => surface.dispose(), [surface]);
+  useEffect(() => () => wire.dispose(), [wire]);
+  const cache = useRef<{
+    surface?: Sheet;
+    wire?: Sheet;
+    colors?: Float32Array;
+  }>({});
+  const drawn = useRef(false);
+
+  useEffect(() => {
+    const s = buildSheet(objects, segments, cache.current.surface);
+    const w = buildSheet(objects, WIRE_SEGMENTS, cache.current.wire);
+    const prev = cache.current.colors;
+    const colors = prev && prev.length === s.depth.length * 3 ? prev : new Float32Array(s.depth.length * 3);
+    cache.current = { surface: s, wire: w, colors };
+    writeAttribute(surface, "position", s.positions);
+    writeAttribute(surface, "color", sheetColorsInto(s, colors));
+    writeAttribute(wire, "position", w.positions);
+    surface.computeVertexNormals();
+    surface.computeBoundingSphere();
+    wire.computeBoundingSphere();
+  }, [objects, segments, surface, wire]);
+
+  useFrame(() => {
+    if (!drawn.current && surface.getAttribute("position")) {
+      drawn.current = true;
+      onDrawn();
+    }
+  });
+
+  return (
+    <group>
+      <mesh geometry={surface}>
+        <meshStandardMaterial vertexColors side={THREE.DoubleSide} roughness={0.9} metalness={0} />
+      </mesh>
+      <lineSegments geometry={wire} position={[0, 0.002, 0]}>
+        <lineBasicMaterial color="#0f172a" transparent opacity={0.3} />
+      </lineSegments>
+    </group>
+  );
+}
+
+const ballRadius3d = (weight: number): number => 0.045 + 0.02 * weight;
+
+/** The analogy's objects as balls resting in their wells; drag one to move it across the sheet. */
+function Balls({
+  objects,
+  onChange,
+  dragging,
+  setDragging,
+  handles,
+  labels,
+}: {
+  objects: readonly AnalogyObject[];
+  onChange: (objects: AnalogyObject[]) => void;
+  dragging: number | null;
+  setDragging: (i: number | null) => void;
+  handles: MutableRefObject<HTMLDivElement | null>;
+  /** DOM number labels over the canvas (one per object), positioned here every frame. */
+  labels: MutableRefObject<Array<HTMLSpanElement | null>>;
+}) {
+  const frame = analogyFrame(objects);
+  const { camera, size } = useThree();
+  const plane = useMemo(() => new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), []);
+  const hit = useMemo(() => new THREE.Vector3(), []);
+  const screen = useMemo(() => new THREE.Vector3(), []);
+  // World position: plane (x, y) → three (x, height, z = y); `h` is the sheet's height under the ball.
+  const placed = objects.map((o) => ({
+    ...o,
+    r: ballRadius3d(o.weight),
+    h: -sheetDepth(o.x, o.y, objects, frame),
+  }));
+
+  // Screen positions (CSS px in the canvas): the balls' tops for tests, and the number labels above them.
+  useFrame(() => {
+    const toScreen = (x: number, y: number, z: number): [number, number] => {
+      screen.set(x, y, z).project(camera);
+      return [((screen.x + 1) / 2) * size.width, ((1 - screen.y) / 2) * size.height];
+    };
+    const text = placed
+      .map((b) =>
+        toScreen(b.x, b.h + b.r, b.y)
+          .map(Math.round)
+          .join(","),
+      )
+      .join(";");
+    const el = handles.current;
+    if (el && el.dataset["handles"] !== text) el.dataset["handles"] = text;
+    placed.forEach((b, i) => {
+      const label = labels.current[i];
+      if (!label) return;
+      const [x, y] = toScreen(b.x, b.h + 2 * b.r + 0.05, b.y);
+      label.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%)`;
+    });
+  });
+
+  return (
+    <group>
+      {placed.map((b, i) => (
+        <mesh
+          key={i}
+          position={[b.x, b.h + b.r, b.y]}
+          onPointerDown={(e) => {
+            e.stopPropagation();
+            (e.target as Element).setPointerCapture(e.pointerId);
+            setDragging(i);
+          }}
+          onPointerMove={(e) => {
+            if (dragging !== i) return;
+            e.stopPropagation();
+            plane.constant = -b.h; // the sheet's level under the ball
+            if (e.ray.intersectPlane(plane, hit)) onChange(moveObject(objects, i, hit.x, hit.z));
+          }}
+          onPointerUp={(e) => {
+            (e.target as Element).releasePointerCapture(e.pointerId);
+            setDragging(null);
+          }}
+        >
+          <sphereGeometry args={[b.r, 32, 16]} />
+          <meshStandardMaterial color="#4f46e5" emissive="#4f46e5" emissiveIntensity={0.25} roughness={0.4} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
 export default function FabricScene(props: SceneProps) {
   const [level, setLevel] = useState(0);
   const changes = useRef(0);
@@ -293,52 +486,100 @@ export default function FabricScene(props: SceneProps) {
   const quality = QUALITY[Math.min(level, LOWEST)] ?? QUALITY[0];
   const deviceDpr = Math.min(2, typeof window === "undefined" ? 1 : window.devicePixelRatio || 1);
   const dpr = Math.max(1, deviceDpr * quality.dpr);
+  const [dragging, setDragging] = useState<number | null>(null);
+  const root = useRef<HTMLDivElement | null>(null);
+  const labels = useRef<Array<HTMLSpanElement | null>>([]);
   const { body, extent, exaggeration } = props;
+  const analogy = props.mode === "analogy";
   return (
     <div
+      ref={root}
       role="img"
       aria-label={props.label}
-      className="aspect-square w-full touch-none sm:aspect-[4/3]"
       data-testid="scene"
       data-resolution={quality.segments}
       data-dpr={dpr}
       data-ready={ready}
-      data-horizon={horizon}
+      data-horizon={horizon && !analogy}
+      data-mode={props.mode}
+      className="relative aspect-square w-full touch-none sm:aspect-[4/3]"
     >
       <Canvas camera={{ position: [0, 1.55, 2.35], fov: 45, near: 0.01, far: 20 }} dpr={dpr}>
-        <PerformanceMonitor
-          onDecline={() => step(1)}
-          onIncline={() => step(-1)}
-        />
+        <PerformanceMonitor onDecline={() => step(1)} onIncline={() => step(-1)} />
         <ambientLight intensity={0.9} />
         <directionalLight position={[1, 3, 2]} intensity={1.4} />
-        <Well
-          body={body}
-          extent={extent}
-          exaggeration={exaggeration}
-          range={props.range}
-          segments={quality.segments}
-          bend={bend}
-          onProbe={props.onProbe}
-          onDrawn={() => setReady(true)}
-        />
-        {body.radius == null ? (
-          <Ring
-            key="horizon"
-            r={schwarzschildRadius(body.mass)}
-            color="#ef4444"
-            body={body}
-            extent={extent}
-            exaggeration={exaggeration}
-            bend={bend}
-            onMount={setHorizon}
-          />
+        {analogy ? (
+          <>
+            <AnalogySheet objects={props.analogy} segments={quality.segments} onDrawn={() => setReady(true)} />
+            <Balls
+              objects={props.analogy}
+              onChange={props.onAnalogy}
+              dragging={dragging}
+              setDragging={setDragging}
+              handles={root}
+              labels={labels}
+            />
+          </>
         ) : (
-          <Ring key="surface" r={body.radius} color="#f8fafc" body={body} extent={extent} exaggeration={exaggeration} bend={bend} />
+          <>
+            <Well
+              body={body}
+              extent={extent}
+              exaggeration={exaggeration}
+              range={props.range}
+              segments={quality.segments}
+              bend={bend}
+              onProbe={props.onProbe}
+              onDrawn={() => setReady(true)}
+            />
+            {body.radius == null ? (
+              <Ring
+                key="horizon"
+                r={schwarzschildRadius(body.mass)}
+                color="#ef4444"
+                body={body}
+                extent={extent}
+                exaggeration={exaggeration}
+                bend={bend}
+                onMount={setHorizon}
+              />
+            ) : (
+              <Ring
+                key="surface"
+                r={body.radius}
+                color="#f8fafc"
+                body={body}
+                extent={extent}
+                exaggeration={exaggeration}
+                bend={bend}
+              />
+            )}
+            <Probe body={body} extent={extent} exaggeration={exaggeration} probe={props.probe} bend={bend} />
+          </>
         )}
-        <Probe body={body} extent={extent} exaggeration={exaggeration} probe={props.probe} bend={bend} />
-        <OrbitControls enablePan={false} minDistance={0.8} maxDistance={5} maxPolarAngle={Math.PI * 0.49} />
+        <OrbitControls
+          enabled={dragging === null}
+          enablePan={false}
+          minDistance={0.8}
+          maxDistance={5}
+          maxPolarAngle={Math.PI * 0.49}
+        />
       </Canvas>
+      {/* The same numbers as in the object list, so each ball can be found there. */}
+      {analogy &&
+        props.analogy.map((_, i) => (
+          <span
+            key={i}
+            ref={(el) => {
+              labels.current[i] = el;
+            }}
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 left-0 rounded-full bg-white/90 px-1.5 text-xs font-bold text-slate-900"
+            data-testid={`scene-label-${i}`}
+          >
+            {i + 1}
+          </span>
+        ))}
     </div>
   );
 }
