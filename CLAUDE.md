@@ -45,9 +45,11 @@ Labels `test/typecheck/lint/dev/e2e` are mirrored in `docs/.spec-system.json` �
 <!-- project:start -->
 ## Project
 
-(describe the project in 1-2 sentences)
+Relativity Playground is a free, mobile-first website (relativityplayground.com) where anyone can play with Einstein's relativity, plus the open-source Python library `relativity-playground` that is its reference physics engine. Product spec: `docs/product-spec.md` (4 phases; work tracked in program `docs/programs/relativity-playground.md`).
 
-**Stack:** —
+**Stack:** Website: Astro + TypeScript, React islands, Tailwind, Radix UI, Paraglide JS, Motion, KaTeX, Vitest, Playwright, @vite-pwa/astro, Satori; Cloudflare static hosting. Library: Python 3.11+, uv, pytest + Hypothesis, Ruff, mypy, MkDocs Material. One repo: `python/` and `web/`, MIT.
+
+**Commands:** none yet — fill `commands` in `docs/.spec-system.json` as the scaffolds land.
 <!-- project:end -->
 
 ---

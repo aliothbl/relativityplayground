@@ -1,0 +1,62 @@
+# SPEC-20261211-0904: lib docs release
+
+**Status:** draft
+**Size:** M
+**Owner:** @aliothbl
+**Created:** 2026-12-11 09:04
+**Activated:** —
+**Completed:** —
+**Paused at:** —
+**Final commit:** —
+**Keywords:** pypi, mkdocs, github-pages, notebook, colab, readme, release, trusted-publishing
+**Features:** lib
+**Branch:** —
+**Program:** relativity-playground
+**Workspace:** —
+**Origin:** product spec `docs/product-spec.md` § Phase 1 (2026-12-11)
+**Summary:** Release library v0.1: MkDocs Material docs on GitHub Pages, the twin paradox notebook (opens in Colab), README with badges, and PyPI publishing via trusted publishing.
+
+## Goal
+
+Make `pip install relativity-playground` work and give the library the docs and examples that make it a credible portfolio piece.
+
+## Scope
+
+**IN:**
+- MkDocs Material site: quickstart, API reference (mkdocstrings), physics notes (assumptions: constant speed, instant acceleration, Julian year); deployed to GitHub Pages from CI
+- `python/notebooks/twin_paradox.ipynb`, runs top to bottom, "Open in Colab" badge
+- README: what it is, install, example, badges (tests, PyPI version, docs); `LICENSE` (MIT)
+- Release workflow on tag `v*`: build with uv, publish via PyPI trusted publishing; TestPyPI dry run first; version 0.1.0
+
+**OUT:**
+- Animated GIF of the website in the README (needs the live site → phase1-launch)
+- GPS and black-hole notebooks (v0.2, Phase 2)
+
+## Invariants
+
+- NEVER a PyPI token in the repo or docs; ALWAYS trusted publishing (R.15)
+
+## Implementation
+
+Docs live in `python/docs/` with `mkdocs.yml`; the notebook imports the installed package (no path hacks), so it doubles as an install test.
+
+### Data model
+
+| Entity | Fields / change |
+|---|---|
+| — | no data change |
+
+## Risks
+
+- The PyPI name gets taken before release (it was free on 2026-12-11) — mitigation: release 0.1.0 as soon as lib-special-v01 closes.
+
+## Success signals
+
+- A stranger can install the package and reproduce the Proxima example from the README in under five minutes.
+
+## Acceptance criteria
+
+- [ ] Docs build in strict mode | verify: `cd python && uv run mkdocs build --strict`
+- [ ] Twin paradox notebook executes without error | verify: `cd python && uv run jupyter nbconvert --to notebook --execute notebooks/twin_paradox.ipynb --stdout > /dev/null`
+- [ ] Version 0.1.0 installs from PyPI in a clean venv and the README example runs | verify: `python3 -m venv .scratch/pypi-venv && .scratch/pypi-venv/bin/pip install relativity-playground==0.1.0 && .scratch/pypi-venv/bin/python -c "import relativity_playground"`
+- [ ] Docs site is live on GitHub Pages and linked from README and PyPI | evidence: manual @aliothbl
