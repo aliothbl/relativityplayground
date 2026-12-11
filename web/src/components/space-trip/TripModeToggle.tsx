@@ -87,7 +87,6 @@ export default function TripModeToggle({
         onValueChange={(v) => {
           if (v) onRoundTrip(v === "round");
         }}
-        aria-label={m.trip_mode_label({}, o)}
         className="flex gap-2"
         data-testid="trip-mode"
       >

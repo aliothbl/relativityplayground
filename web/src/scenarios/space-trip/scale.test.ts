@@ -55,3 +55,33 @@ describe("stop snapping (review H-1)", () => {
     expect(gaps).toEqual([0.5, 0.1, 0.01, 1e-4]);
   });
 });
+
+describe("direction-aware snapping (review 3.0 H-1)", () => {
+  const step = (gap: number, delta: number) =>
+    positionToGapSnapped(Math.round(gapToPosition(gap)) + delta, SPEED_STOPS, gap);
+
+  it("one step away from every stop leaves the stop, in both directions", () => {
+    for (const s of SPEED_STOPS) {
+      expect(step(s.gap, +1)).toBeLessThan(s.gap);
+      expect(step(s.gap, -1)).toBeGreaterThan(s.gap);
+    }
+  });
+  it("stepping repeatedly from 50% keeps moving instead of sticking", () => {
+    let gap = 0.5;
+    const seen = new Set<number>([gap]);
+    for (let i = 0; i < 20; i++) {
+      gap = step(gap, +1);
+      seen.add(gap);
+    }
+    expect(seen.size).toBeGreaterThan(15);
+  });
+  it("still snaps onto a stop that lies ahead", () => {
+    const ninety = gapToPosition(0.1);
+    const before = positionToGap(Math.floor(ninety) - 3);
+    expect(positionToGapSnapped(Math.floor(ninety), SPEED_STOPS, before)).toBe(0.1);
+  });
+  it("never snaps back onto the stop being left", () => {
+    expect(positionToGapSnapped(Math.round(gapToPosition(0.1)) - 1, SPEED_STOPS, 0.1)).not.toBe(0.1);
+  });
+});
+

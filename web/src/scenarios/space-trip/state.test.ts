@@ -32,6 +32,10 @@ describe("URL state codec", () => {
     expect(s.ages).toEqual({ traveler: 20, twin: 30 });
   });
 
+  it("accepts whole-year ages only", () => {
+    expect(decodeState(new URLSearchParams("v=1&rt=1&ta=8.5&wa=151")).ages).toEqual({ traveler: 20, twin: 20 });
+  });
+
   it.each(["v=1&d=custom&dist=-3&unit=ly", "v=1&d=custom&dist=5&unit=parsec", "v=1&d=custom&dist=abc&unit=km"])(
     "rejects a bad custom distance: %s",
     (qs) => expect(decodeState(new URLSearchParams(qs)).destination).toEqual(DEFAULT_STATE.destination),

@@ -2,7 +2,7 @@ import { ToggleGroup } from "radix-ui";
 import { useId, useState } from "react";
 import type { Locale } from "../../lib/locales";
 import { m } from "../../paraglide/messages.js";
-import { destinationName } from "../../scenarios/space-trip/labels";
+import { destinationName, maxDistanceText } from "../../scenarios/space-trip/labels";
 import { DESTINATION_IDS, isDestinationId } from "../../scenarios/space-trip/presets";
 import { type Destination, type DistanceUnit, isValidDistance } from "../../scenarios/space-trip/state";
 
@@ -40,7 +40,10 @@ export default function DestinationPicker({
       setText(String(value.value));
       setInvalid(false);
     }
-    if (value.kind === "custom") setUnit(value.unit);
+    if (value.kind === "custom") {
+      setUnit(value.unit);
+      setLastCustom(value); // re-selecting Custom later restores this distance (review 3.0 M-1)
+    }
   }
 
   function selectGroup(next: string) {
@@ -74,7 +77,6 @@ export default function DestinationPicker({
         type="single"
         value={value.kind === "preset" ? value.id : CUSTOM}
         onValueChange={selectGroup}
-        aria-label={m.destination_group_label({}, o)}
         className="flex flex-wrap gap-2"
         data-testid="destination-picker"
       >
@@ -123,7 +125,7 @@ export default function DestinationPicker({
           </select>
           {invalid && (
             <p id={`${id}-err`} role="alert" className="col-span-2 text-sm text-red-700 dark:text-red-400">
-              {m.custom_distance_invalid({}, o)}
+              {m.custom_distance_invalid({ max: maxDistanceText(locale) }, o)}
             </p>
           )}
         </div>

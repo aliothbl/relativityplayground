@@ -35,10 +35,20 @@ export function gapToPosition(gap: number): number {
 /** Slider positions within this distance of a labelled stop snap to the stop's exact gap. */
 export const SNAP_RADIUS = 6;
 
-/** Position → gap, snapping to the nearest labelled stop when close enough (exact 50%, 90%, 99%…). */
-export function positionToGapSnapped(position: number, stops: ReadonlyArray<{ gap: number }>): number {
+/**
+ * Position → gap, snapping to the nearest labelled stop when close enough (exact 50%, 90%, 99%…).
+ * With `fromGap` (the current speed) only stops strictly beyond it in the direction of the move
+ * snap, so a one-step keyboard move away from a stop is never pulled back onto it (review 3.0 H-1).
+ */
+export function positionToGapSnapped(
+  position: number,
+  stops: ReadonlyArray<{ gap: number }>,
+  fromGap?: number,
+): number {
+  const faster = fromGap === undefined ? undefined : position > gapToPosition(fromGap);
   let best: { gap: number; dist: number } | undefined;
   for (const s of stops) {
+    if (fromGap !== undefined && (faster ? s.gap >= fromGap : s.gap <= fromGap)) continue;
     const dist = Math.abs(gapToPosition(s.gap) - position);
     if (dist <= SNAP_RADIUS && (!best || dist < best.dist)) best = { gap: s.gap, dist };
   }

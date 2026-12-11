@@ -3,7 +3,7 @@ import { m } from "../../paraglide/messages.js";
 import type { Locale } from "../../lib/locales";
 import { formatNumber } from "../../lib/format";
 import type { DestinationId } from "./presets";
-import type { Destination } from "./state";
+import { type Destination, MAX_DISTANCE_LY } from "./state";
 
 export function destinationName(id: DestinationId, locale: Locale): string {
   const o = { locale };
@@ -28,4 +28,9 @@ export function destinationLabel(d: Destination, locale: Locale): string {
   if (d.kind === "preset") return destinationName(d.id, locale);
   const value = formatNumber(d.value, locale);
   return d.unit === "ly" ? m.distance_ly({ value }, { locale }) : m.distance_km({ value }, { locale });
+}
+
+/** The largest accepted custom distance in words ("100 billion"), for the validation message. */
+export function maxDistanceText(locale: Locale): string {
+  return formatNumber(MAX_DISTANCE_LY, locale, { notation: "compact", compactDisplay: "long" });
 }

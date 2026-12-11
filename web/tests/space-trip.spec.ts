@@ -65,6 +65,24 @@ test.describe("space trip", () => {
     await expect(page.getByTestId("speed-readout")).toHaveText("0.00001% of light speed");
   });
 
+  test("near-c: arrow keys move the slider away from a stop in both directions", async ({ page }) => {
+    await open(page); // default speed 50% is a labelled stop
+    const thumb = page.getByTestId("speed-thumb");
+    const readout = page.getByTestId("speed-readout");
+    await thumb.focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(readout).not.toHaveText("50% of light speed");
+    await page.keyboard.press("ArrowLeft");
+    await page.keyboard.press("ArrowLeft");
+    await expect(readout).not.toHaveText("50% of light speed");
+    const slower = Number(await thumb.getAttribute("aria-valuenow"));
+    expect(slower).toBeLessThan(500);
+    await page.getByTestId("stop-ninety-nine").click();
+    await thumb.focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(readout).not.toHaveText("99% of light speed");
+  });
+
   test("url-state: changing inputs rewrites the URL without adding history entries", async ({ page }) => {
     await open(page);
     const before = await page.evaluate(() => history.length);
@@ -94,6 +112,14 @@ test.describe("space trip", () => {
     await expect(page.getByTestId("space-trip")).toHaveAttribute("data-loaded", "true");
     await expect(page.getByTestId("dest-custom")).toHaveAttribute("data-state", "on");
     await expect(page.getByTestId("custom-distance")).toHaveValue("12");
+    await expect(page.getByTestId("custom-unit")).toHaveValue("km");
+  });
+
+  test("url-state: re-selecting Custom brings back the shared link's distance", async ({ page }) => {
+    await open(page, "?v=1&d=custom&dist=12&unit=km&g=0.5");
+    await page.getByTestId("dest-moon").click();
+    await page.getByTestId("dest-custom").click();
+    await expect(page.getByTestId("summary-destination")).toHaveText("12 km");
     await expect(page.getByTestId("custom-unit")).toHaveValue("km");
   });
 

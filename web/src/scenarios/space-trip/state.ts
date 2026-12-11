@@ -36,9 +36,11 @@ const finite = (s: string | null): number | undefined => {
 };
 
 export const isValidGap = (g: number): boolean => Number.isFinite(g) && g >= GAP_MIN && g <= GAP_UPPER;
-export const isValidAge = (a: number): boolean => Number.isFinite(a) && a >= 0 && a <= MAX_AGE;
+/** Whole years only, as people state their age (review 3.0 L-5). */
+export const isValidAge = (a: number): boolean => Number.isInteger(a) && a >= 0 && a <= MAX_AGE;
 /** Largest accepted distance: 1e11 light-years (beyond the observable universe), so every trip stays finite. */
-export const MAX_DISTANCE_M = lightYearsToMeters(1e11);
+export const MAX_DISTANCE_LY = 1e11;
+export const MAX_DISTANCE_M = lightYearsToMeters(MAX_DISTANCE_LY);
 export const isValidDistance = (v: number, unit: DistanceUnit): boolean => {
   if (!(Number.isFinite(v) && v > 0)) return false;
   const meters = unit === "ly" ? lightYearsToMeters(v) : kilometersToMeters(v);

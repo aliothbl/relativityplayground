@@ -28,7 +28,7 @@ export default function SpeedSlider({
   return (
     <fieldset className="space-y-3">
       <legend className="font-medium">{m.summary_speed({}, o)}</legend>
-      <p aria-live="polite" className="text-lg font-semibold tabular-nums" data-testid="speed-readout">
+      <p className="text-lg font-semibold tabular-nums" data-testid="speed-readout">
         {readout}
       </p>
       <Slider.Root
@@ -37,7 +37,7 @@ export default function SpeedSlider({
         step={1}
         value={[position]}
         onValueChange={([p]) => {
-          if (p !== undefined) onChange(positionToGapSnapped(p, SPEED_STOPS));
+          if (p !== undefined) onChange(positionToGapSnapped(p, SPEED_STOPS, gap));
         }}
         className="relative flex h-8 touch-none select-none items-center"
         data-testid="speed-slider"
