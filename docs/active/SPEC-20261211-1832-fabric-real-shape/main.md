@@ -1,19 +1,21 @@
 # SPEC-20261211-1832: fabric real shape
 
-**Status:** draft
+**Status:** active
 **Size:** L
 **Owner:** @aliothbl
 **Created:** 2026-12-11 18:32
-**Activated:** —
+**Activated:** 2026-12-11 19:46
 **Completed:** —
 **Paused at:** —
 **Final commit:** —
 **Keywords:** spacetime-fabric, 3d, three, react-three-fiber, flamm, probe, compress, buchdahl, time-color, svg-fallback, url-state
 **Features:** web/scenarios
-**Branch:** —
+**Branch:** feat/fabric-real-shape
 **Program:** spacetime-fabric
 **Workspace:** —
 **Origin:** `docs/spacetime-fabric-spec.md` (user, 2026-12-11 18:30)
+**TechSpec:** techspec.md (2026-12-11 19:58)
+**Tasks:** tasks.md (2026-12-11 19:58)
 **Summary:** Milestone 1 of Spacetime Fabric: a rotatable 3D grid of the real (Flamm) shape around one object, presets, compress slider to black hole, time-as-color, probe, 2D SVG fallback, "Why?" caveat and URL state.
 
 ## Goal
@@ -23,7 +25,7 @@ Ship the famous "bent spacetime" picture honestly: the true curved geometry arou
 ## Scope
 
 **IN:**
-- Page `/<locale>/spacetime-fabric/` (placement is an open question — default: own scenario page, linked from home), lazy-loaded 3D island (three + @react-three/fiber + @react-three/drei), ~128×128 PlaneGeometry with heights/vertex colors recomputed on change.
+- Page `/<locale>/spacetime-fabric/` (own scenario page — user 2026-12-11 19:46; unlinked + noindex until fabric-analogy-view ships), lazy-loaded 3D island (three + @react-three/fiber + @react-three/drei), ~128×128 PlaneGeometry with heights/vertex colors recomputed on change.
 - Presets: Earth, Sun, white dwarf, neutron star, 10 M☉ black hole; custom mass (Earth/Sun masses) and radius (km).
 - Grid-bend animation, rotate (drag) and zoom (pinch/scroll).
 - Compress slider (mass fixed, radius shrinks); below 9/8 r_s (Buchdahl) the object collapses to a black hole with the event horizon marked.

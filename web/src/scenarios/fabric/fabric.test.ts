@@ -1,0 +1,296 @@
+import { describe, expect, it } from "vitest";
+import {
+  EARTH_MASS,
+  EARTH_RADIUS,
+  SUN_MASS,
+  buchdahlRadius,
+  clockRate,
+  escapeSpeed,
+  flammHeight,
+  schwarzschildRadius,
+  secondsLostPerYear,
+} from "../../physics";
+import { rampCss, rampGradient, rampPosition, rampRgb } from "./color";
+import { formatDistance, formatFactor, formatRate, formatSpeed } from "./labels";
+import { PRESETS, PRESET_IDS } from "./presets";
+import { probeValues } from "./probe";
+import {
+  DEFAULT_STATE,
+  type FabricState,
+  decodeState,
+  encodeState,
+  isValidMass,
+  objectMass,
+  objectRadiusKm,
+  stateForPreset,
+} from "./state";
+import {
+  autoExaggeration,
+  bodyOf,
+  buildMesh,
+  colorRange,
+  collapsePosition,
+  crossSection,
+  depthAt,
+  effectiveExaggeration,
+  isCollapsed,
+  maxExaggeration,
+  positionFromRadius,
+  radiusFromPosition,
+  viewExtent,
+} from "./view";
+
+const roundTrip = (s: FabricState) => decodeState(encodeState(s));
+
+describe("presets", () => {
+  it("has the five objects of the source spec with valid bodies", () => {
+    expect(PRESET_IDS).toEqual(["earth", "sun", "white-dwarf", "neutron-star", "black-hole"]);
+    for (const id of PRESET_IDS) {
+      const body = bodyOf(stateForPreset(id));
+      expect(body.mass).toBe(PRESETS[id].mass);
+      expect(body.radius === null).toBe(id === "black-hole");
+    }
+    expect(PRESETS.earth).toEqual({ mass: EARTH_MASS, radiusKm: EARTH_RADIUS / 1000 });
+  });
+});
+
+describe("URL state", () => {
+  it("round-trips presets, compression, custom objects, exaggeration and probe", () => {
+    const states: FabricState[] = [
+      DEFAULT_STATE,
+      stateForPreset("black-hole"),
+      { ...stateForPreset("sun"), radiusKm: 12.5, exaggeration: 3, probe: { r: 0.25, angle: 1 } },
+      { ...stateForPreset("neutron-star"), radiusKm: null },
+      {
+        object: { kind: "custom", mass: 2.5, massUnit: "sun", radiusKm: 30 },
+        radiusKm: 20,
+        exaggeration: null,
+        probe: { r: 0.9, angle: -2 },
+      },
+      {
+        object: { kind: "custom", mass: 4e6, massUnit: "sun", radiusKm: null },
+        radiusKm: null,
+        exaggeration: 0,
+        probe: { r: 0, angle: 0 },
+      },
+    ];
+    for (const s of states) expect(roundTrip(s)).toEqual(s);
+  });
+
+  it("keeps preset URLs short", () => {
+    expect(encodeState(DEFAULT_STATE).toString()).toBe("v=1&o=earth&p=0.5&pa=0.7853981633974483");
+  });
+
+  it("falls back per field on bad input", () => {
+    const s = decodeState(new URLSearchParams("v=1&o=pluto&rk=-3&x=99&p=7&pa=nan"));
+    expect(s).toEqual(DEFAULT_STATE);
+    const grow = decodeState(new URLSearchParams("v=1&o=sun&rk=1e9"));
+    expect(grow.radiusKm).toBe(PRESETS.sun.radiusKm); // compressing only shrinks
+    const badCustom = decodeState(new URLSearchParams("v=1&o=custom&m=1&mu=earth&r0=0"));
+    expect(badCustom.object).toEqual(DEFAULT_STATE.object);
+    expect(decodeState(new URLSearchParams("v=2&o=sun"))).toEqual(DEFAULT_STATE);
+    // A broken custom object falls back to Earth at Earth's own radius, not the stray rk.
+    expect(decodeState(new URLSearchParams("v=1&o=custom&m=x&rk=12")).radiusKm).toBe(PRESETS.earth.radiusKm);
+  });
+
+  it("bounds custom masses", () => {
+    expect(isValidMass(1, "earth")).toBe(true);
+    expect(isValidMass(1e-10, "earth")).toBe(false);
+    expect(isValidMass(1e12, "sun")).toBe(false);
+    expect(objectMass({ kind: "custom", mass: 2, massUnit: "sun", radiusKm: 1 })).toBe(2 * SUN_MASS);
+    expect(objectRadiusKm({ kind: "preset", id: "black-hole" })).toBeNull();
+  });
+});
+
+describe("collapse and framing", () => {
+  it("collapses at and below 9/8 r_s, never draws a static star inside it", () => {
+    const sun = stateForPreset("sun");
+    const limitKm = buchdahlRadius(SUN_MASS) / 1000;
+    expect(bodyOf({ ...sun, radiusKm: limitKm * 1.0001 }).radius).not.toBeNull();
+    expect(bodyOf({ ...sun, radiusKm: limitKm }).radius).toBeNull();
+    expect(isCollapsed({ ...sun, radiusKm: limitKm })).toBe(true);
+    expect(isCollapsed(stateForPreset("black-hole"))).toBe(false);
+  });
+
+  it("frames 4 × max(R, 9/8 r_s), continuous through the collapse", () => {
+    const sun = stateForPreset("sun");
+    const limitKm = buchdahlRadius(SUN_MASS) / 1000;
+    const before = viewExtent(bodyOf({ ...sun, radiusKm: limitKm * (1 + 1e-12) }));
+    const after = viewExtent(bodyOf({ ...sun, radiusKm: limitKm }));
+    expect(after / before).toBeCloseTo(1, 9);
+    expect(viewExtent(bodyOf(DEFAULT_STATE))).toBe(4 * EARTH_RADIUS);
+  });
+
+  it("maps the compress slider log-linearly from the object's radius to r_s", () => {
+    const top = PRESETS.sun.radiusKm!;
+    const rsKm = schwarzschildRadius(SUN_MASS) / 1000;
+    expect(radiusFromPosition(0, top, SUN_MASS)).toBeCloseTo(top, 6);
+    expect(radiusFromPosition(1, top, SUN_MASS)).toBeCloseTo(rsKm, 9);
+    expect(positionFromRadius(radiusFromPosition(0.3, top, SUN_MASS), top, SUN_MASS)).toBeCloseTo(0.3, 12);
+    expect(positionFromRadius(null, top, SUN_MASS)).toBe(1);
+    const c = collapsePosition(top, SUN_MASS);
+    expect(c).toBeGreaterThan(0.95);
+    expect(c).toBeLessThan(1);
+  });
+});
+
+describe("every slider position", () => {
+  it("never throws and never draws a well deeper than the view is wide", () => {
+    const objects: FabricState[] = [
+      ...PRESET_IDS.map((id) => stateForPreset(id)),
+      { ...stateForPreset("earth"), object: { kind: "custom", mass: 1e-4, massUnit: "earth", radiusKm: 1e9 } },
+      { ...stateForPreset("earth"), object: { kind: "custom", mass: 1e9, massUnit: "sun", radiusKm: 1 } },
+    ];
+    for (const base of objects) {
+      const top = objectRadiusKm(base.object);
+      const mass = objectMass(base.object);
+      for (let i = 0; i <= 200; i++) {
+        const radiusKm = top === null ? null : radiusFromPosition(i / 200, top, mass);
+        for (const exaggeration of [null, 12]) {
+          const s = { ...base, radiusKm, exaggeration };
+          const b = bodyOf(s);
+          const ext = viewExtent(b);
+          const k = effectiveExaggeration(s, b, ext);
+          expect(depthAt(0, b, ext) * 10 ** k).toBeLessThanOrEqual(ext);
+          for (const f of [0, 0.3, 1]) expect(Number.isFinite(probeValues(f, b, ext).rate)).toBe(true);
+        }
+      }
+    }
+  });
+
+  it("treats a body without a radius key as a black hole", () => {
+    const b = { mass: 10 * SUN_MASS };
+    expect(probeValues(0, b, viewExtent(b)).rate).toBe(0);
+  });
+});
+
+describe("exaggeration", () => {
+  it("shows Earth exaggerated (× 10,000) and compact objects at true scale", () => {
+    const earth = bodyOf(DEFAULT_STATE);
+    expect(autoExaggeration(earth, viewExtent(earth))).toBe(4);
+    for (const id of ["neutron-star", "black-hole"] as const) {
+      const b = bodyOf(stateForPreset(id));
+      expect(autoExaggeration(b, viewExtent(b))).toBe(0);
+    }
+  });
+
+  it("caps the factor so the well never gets deeper than the view is wide", () => {
+    const s = { ...DEFAULT_STATE, exaggeration: 12 };
+    const b = bodyOf(s);
+    const ext = viewExtent(b);
+    const k = effectiveExaggeration(s, b, ext);
+    expect(k).toBe(maxExaggeration(b, ext));
+    expect(depthAt(0, b, ext) * 10 ** k).toBeLessThanOrEqual(ext);
+  });
+});
+
+describe("mesh and cross-section", () => {
+  it("uses the physics heights and clock deficits at every vertex", () => {
+    const b = bodyOf(stateForPreset("neutron-star"));
+    const ext = viewExtent(b);
+    const mesh = buildMesh(b, ext, 0, 16);
+    expect(mesh.positions.length).toBe(17 * 17 * 3);
+    const centre = 8 * 17 + 8;
+    expect(mesh.positions[3 * centre + 1]).toBeCloseTo(-(flammHeight(ext, b) - flammHeight(0, b)) / ext, 6);
+    expect(mesh.logDeficit[centre]).toBeCloseTo(Math.log10(1 - clockRate(0, b)), 12);
+    expect(mesh.max).toBe(mesh.logDeficit[centre]);
+  });
+
+  it("shares one color range between the mesh, the SVG and the legend", () => {
+    const b = bodyOf(DEFAULT_STATE);
+    const ext = viewExtent(b);
+    const mesh = buildMesh(b, ext, 4, 16);
+    const range = colorRange(b, ext);
+    expect(range.max).toBeCloseTo(mesh.max, 12);
+    expect(range.min).toBeCloseTo(mesh.min, 12);
+  });
+
+  it("clamps a black hole's interior to the horizon and flags it", () => {
+    const b = bodyOf(stateForPreset("black-hole"));
+    const mesh = buildMesh(b, viewExtent(b), 0, 16);
+    const centre = 8 * 17 + 8;
+    expect(mesh.inHorizon[centre]).toBe(1);
+    expect(mesh.inHorizon[0]).toBe(0);
+    expect(mesh.logDeficit[centre]).toBe(0); // deficit 1 at the horizon
+  });
+
+  it("reuses its arrays when the resolution is unchanged", () => {
+    const b = bodyOf(DEFAULT_STATE);
+    const first = buildMesh(b, viewExtent(b), 4, 16);
+    const again = buildMesh(b, viewExtent(b), 3, 16, first);
+    expect(again.positions).toBe(first.positions);
+    expect(buildMesh(b, viewExtent(b), 3, 8, first).positions).not.toBe(first.positions);
+  });
+
+  it("builds a 128×128 mesh quickly enough for slider drags", () => {
+    const b = bodyOf(DEFAULT_STATE);
+    const ext = viewExtent(b);
+    buildMesh(b, ext, 4, 128);
+    let best = Infinity;
+    for (let i = 0; i < 5; i++) {
+      const t0 = performance.now();
+      buildMesh(b, ext, 4, 128);
+      best = Math.min(best, performance.now() - t0);
+    }
+    expect(best).toBeLessThan(50);
+  });
+
+  it("draws a symmetric cross-section with the rim at 0", () => {
+    const b = bodyOf(stateForPreset("sun"));
+    const pts = crossSection(b, viewExtent(b), 2, 41);
+    expect(pts[0]![1]).toBeCloseTo(0, 12);
+    expect(pts[40]![1]).toBeCloseTo(0, 12);
+    expect(pts[20]![1]).toBeLessThan(pts[10]![1]);
+    expect(pts[5]![1]).toBeCloseTo(pts[35]![1], 12);
+  });
+});
+
+describe("probe", () => {
+  it("reads the physics module at the probe distance", () => {
+    const b = bodyOf(DEFAULT_STATE);
+    const ext = viewExtent(b);
+    const v = probeValues(0.25, b, ext); // exactly at the surface (extent = 4R)
+    expect(v.r).toBe(EARTH_RADIUS);
+    expect(v.rate).toBe(clockRate(EARTH_RADIUS, b));
+    expect(v.lostPerYearS).toBe(secondsLostPerYear(EARTH_RADIUS, b));
+    expect(v.escape).toBe(escapeSpeed(EARTH_RADIUS, { mass: EARTH_MASS }));
+    expect(v.horizon).toBeNull();
+    expect(probeValues(0.1, b, ext)).toMatchObject({ inside: true, escape: null });
+  });
+
+  it("measures the distance to a black hole's horizon and clamps at it", () => {
+    const b = bodyOf(stateForPreset("black-hole"));
+    const ext = viewExtent(b);
+    const rs = schwarzschildRadius(b.mass);
+    expect(probeValues(0, b, ext)).toMatchObject({ r: rs, rate: 0, horizon: 0 });
+    expect(probeValues(1, b, ext).horizon).toBeCloseTo(ext - rs, 6);
+  });
+});
+
+describe("color ramp", () => {
+  it("runs yellow (fast) to purple (slow) and normalizes per scene", () => {
+    expect(rampPosition(-10, -10, -9)).toBe(0);
+    expect(rampPosition(-9, -10, -9)).toBe(1);
+    expect(rampPosition(-5, -5, -5)).toBe(0.5);
+    expect(rampCss(0)).toBe("rgb(253 231 37)");
+    expect(rampCss(1)).toBe("rgb(68 1 84)");
+    const lum = (t: number) => rampRgb(t).reduce((a, c) => a + c, 0);
+    for (let t = 0; t < 1; t += 0.1) expect(lum(t)).toBeGreaterThan(lum(t + 0.1));
+    expect(rampGradient()).toMatch(/^linear-gradient/);
+  });
+});
+
+describe("labels", () => {
+  it("formats distances, rates, speeds and factors via Intl", () => {
+    expect(formatDistance(500, "en")).toBe("500 meters");
+    expect(formatDistance(0.00887, "en")).toBe("8.87 millimeters");
+    expect(formatDistance(6_378_100, "en")).toBe("6,378 kilometers");
+    expect(formatDistance(2.78e9, "en")).toBe("2.78 million kilometers");
+    expect(formatRate(0.9999999993, 7e-10, "en")).toBe("0.9999999993");
+    expect(formatRate(0.8096, 0.1904, "en")).toBe("0.8096");
+    expect(formatSpeed(11_186, "en")).toEqual({ kind: "kms", value: "11.2 kilometers per second" });
+    expect(formatSpeed(0.6 * 299_792_458, "en")).toEqual({ kind: "c", value: "60%" });
+    expect(formatFactor(4, "en")).toBe("10,000");
+    expect(formatFactor(10, "en")).toBe("10 billion");
+  });
+});
