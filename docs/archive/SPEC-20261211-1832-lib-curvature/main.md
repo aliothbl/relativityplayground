@@ -1,13 +1,13 @@
 # SPEC-20261211-1832: lib curvature
 
-**Status:** active
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-11 18:32
 **Activated:** 2026-12-11 19:27
-**Completed:** —
+**Completed:** 2026-12-11 19:34
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `9a44b31`
 **Keywords:** curvature, schwarzschild, flamm, buchdahl, clock-rate, escape-speed, light-bending, test-vectors, notebook
 **Features:** lib
 **Branch:** feat/lib-curvature
