@@ -2,6 +2,17 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import {
+  type Body,
+  buchdahlRadius,
+  clockRate,
+  escapeSpeed,
+  flammHeight,
+  flammSlope,
+  lightBending,
+  schwarzschildRadius,
+  secondsLostPerYear,
+} from "./curvature";
 import { dilatedTime, lorentzFactor, type Speed, tripTimes, twinAges } from "./special";
 
 type Input = Record<string, number | boolean | string | undefined>;
@@ -27,6 +38,11 @@ function speedOf(input: Input): Speed {
     : { gap: input["gap"] as number };
 }
 
+/** Curvature inputs: a missing `radius` is a black hole. */
+function bodyOf(input: Input): Body {
+  return { mass: input["mass"] as number, radius: (input["radius"] as number | undefined) ?? null };
+}
+
 const RUNNERS: Record<string, (i: Input) => Record<string, number>> = {
   lorentz_factor: (i) => ({ gamma: lorentzFactor(speedOf(i)) }),
   dilated_time: (i) => ({ time: dilatedTime(i["proper_time"] as number, speedOf(i)) }),
@@ -43,22 +59,15 @@ const RUNNERS: Record<string, (i: Input) => Record<string, number>> = {
     });
     return { traveler: a.traveler, stay_at_home: a.stayAtHome };
   },
+  schwarzschild_radius: (i) => ({ r_s: schwarzschildRadius(i["mass"] as number) }),
+  buchdahl_radius: (i) => ({ radius: buchdahlRadius(i["mass"] as number) }),
+  flamm_height: (i) => ({ z: flammHeight(i["r"] as number, bodyOf(i)) }),
+  flamm_slope: (i) => ({ slope: flammSlope(i["r"] as number, bodyOf(i)) }),
+  clock_rate: (i) => ({ rate: clockRate(i["r"] as number, bodyOf(i)) }),
+  seconds_lost_per_year: (i) => ({ seconds: secondsLostPerYear(i["r"] as number, bodyOf(i)) }),
+  escape_speed: (i) => ({ speed: escapeSpeed(i["r"] as number, { mass: i["mass"] as number }) }),
+  light_bending: (i) => ({ angle: lightBending(i["b"] as number, { mass: i["mass"] as number }) }),
 };
-
-/**
- * Library functions whose TypeScript mirror is not built yet. Listing them is explicit and
- * temporary: SPEC-20261211-1832-web-curvature-mirror adds runners and empties this set.
- */
-const PENDING_MIRROR = new Set([
-  "schwarzschild_radius",
-  "buchdahl_radius",
-  "flamm_height",
-  "flamm_slope",
-  "clock_rate",
-  "seconds_lost_per_year",
-  "escape_speed",
-  "light_bending",
-]);
 
 function relErr(actual: number, expected: number): number {
   if (actual === expected) return 0;
@@ -69,15 +78,10 @@ describe("test vectors", () => {
   it("uses the known schema and has enough cases", () => {
     expect(doc.schema).toBe("relativity-playground/test-vectors@1");
     expect(doc.cases.length).toBeGreaterThanOrEqual(200);
-    const fns = new Set(doc.cases.map((c) => c.fn));
-    const pending = [...PENDING_MIRROR];
-    expect(pending.filter((fn) => fn in RUNNERS), "pending functions that already have a runner").toEqual([]);
-    expect(pending.filter((fn) => !fns.has(fn)), "pending functions not in the vectors").toEqual([]);
-    expect(fns).toEqual(new Set([...Object.keys(RUNNERS), ...pending]));
+    expect(new Set(doc.cases.map((c) => c.fn))).toEqual(new Set(Object.keys(RUNNERS)));
   });
 
-  const mirrored = doc.cases.filter((c) => !PENDING_MIRROR.has(c.fn));
-  it.each(mirrored.map((c) => [c.id, c.fn, c] as const))("case %i %s", (_id, fn, c) => {
+  it.each(doc.cases.map((c) => [c.id, c.fn, c] as const))("case %i %s", (_id, fn, c) => {
     const run = RUNNERS[fn];
     if (!run) throw new Error(`no TypeScript mirror for ${fn}`);
     const actual = run(c.input);
