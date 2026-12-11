@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-11 16:45
+**Last updated:** 2026-12-11 16:50
 **Where I am:** 1.0, 2.0 done; 3.0 fixes 08a0b25 in review cycle 2; 4.0 implemented in worktree /tmp/claude-1001/s/191943324118/scratchpad/wt4 (branch wip/task4, 8cd7adc; tests green)
 **Next step:** 3.0 verdict → mark done → fast-forward/cherry-pick wip/task4 onto feat branch (squash into one task commit) → review 4.0 cycle 1
 **Last decision:** M-3 low-speed precision → new SPEC SPEC-20261211-1530-lib-precision-low-speed (user, 2026-12-11; PR #5)
@@ -120,3 +120,12 @@ Both commits belong to this SPEC: 6ebcda5 = task 4.0 (results card, twin ages), 
 User decision (2026-12-11 16:44): "déjalo anotado en el diario, sin force push" — history stays as is.
 Prevention: no more `git merge --squash`; worktree work is brought in with commits created in the same command (cherry-pick + amend message, or explicit commit).
 ⎿ commit 2380fe5
+
+## 2026-12-11 16:50 — [note] task 05 review cycle 1: APPROVED WITH OBSERVATIONS
+
+Reviewer accepted the logged decision (results always visible; Launch presentation only) — no AC broken; Motion chunk lazy, not preloaded (P-6).
+H-1 unhandled failure of import("motion") left the clocks at 0 and busy → try/catch shows the end state (as reduced motion); e2e blocks lazy chunks after hydration and asserts the end state.
+M-1 double tap / unmount while Motion loads could start untracked animations → run-token ref (latest Launch only, bumped on unmount); e2e double tap ends at progress 1, not busy.
+Low done: reduced-motion path clears running; aria-busy moved from the button to the clocks container; e2e waits poll instead of fixed sleeps; "traveling" spelling; Intl formatters cached (clocks format each frame).
+Fix commit dc85a0c. Checks: lint 0, check 0 errors, vitest 328/328, playwright 25/25 (incl. a11y from task 6.0, f3e728d).
+⎿ commit dc85a0c

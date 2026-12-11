@@ -18,10 +18,10 @@ AC-6 (reduced motion), main.md scope (Launch animation).
 
 ## Subtasks
 
-- [ ] 5.1 Install motion; LaunchView.tsx with ship track
-- [ ] 5.2 Clock.tsx (SVG dial + digital readout, capped sweep for huge values)
-- [ ] 5.3 Reveal results at animation end; immediate under prefers-reduced-motion
-- [ ] 5.4 Playwright test tagged reduced-motion
+- [x] 5.1 Install motion; LaunchView.tsx with ship track (2026-12-11 16:50, commit `dc85a0c`)
+- [x] 5.2 Clock.tsx (SVG dial + digital readout, capped sweep for huge values) (2026-12-11 16:50, commit `dc85a0c`)
+- [x] 5.3 Reveal results at animation end; immediate under prefers-reduced-motion (2026-12-11 16:50, commit `dc85a0c`)
+- [x] 5.4 Playwright test tagged reduced-motion (2026-12-11 16:50, commit `dc85a0c`)
 
 ## Implementation Details
 
@@ -34,8 +34,8 @@ See techspec.md § Key Decisions (results eager, Launch presentation only), § K
 
 ## Task Tests
 
-- [ ] Unit — n/a (presentation)
-- [ ] E2E reduced-motion — required
+- [x] Unit — n/a (presentation) (2026-12-11 16:50, commit `dc85a0c`)
+- [x] E2E reduced-motion — required (2026-12-11 16:50, commit `dc85a0c`)
 
 <critical>ALWAYS CREATE AND RUN THE TASK TESTS BEFORE CONSIDERING IT DONE</critical>
 
