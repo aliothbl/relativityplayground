@@ -22,7 +22,7 @@
 
 ## Active architectural decisions
 - DEC-20261211-1338-theme-attr [active] (SPEC-20261211-0904-web-scaffold) — theme is a `data-theme` attribute set by an inline script before paint (no flash), choice in localStorage only (P-5).
-- DEC-20261211-1338-islands-get-props [active] (SPEC-20261211-0904-web-scaffold) — islands receive translated strings as props from Astro; they never import messages themselves (keeps islands small and locale-agnostic).
+- DEC-20261211-1338-islands-get-props [active, narrowed] (SPEC-20261211-0904-web-scaffold) — simple islands (e.g. ThemeToggle) receive translated strings as props from Astro. Superseded for rich islands by DEC-20261211-1510-islands-import-messages (docs/features/web/scenarios.md): those import Paraglide `m` and take `locale` as a prop.
 
 ## Alternatives considered and rejected
 - SPEC-20261211-0904-web-scaffold | i18n auto-redirect (`redirectToDefaultLocale: true`) — rejected at 2026-12-11 13:38. It conflicts with the required root index page; own `src/pages/index.astro` + `_redirects` instead.
