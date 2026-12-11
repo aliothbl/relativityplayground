@@ -83,6 +83,27 @@ test.describe("space trip", () => {
     await expect(readout).not.toHaveText("99% of light speed");
   });
 
+  test("near-c: dragging slowly through the 90% stop never jumps back and lands exactly on it", async ({ page }) => {
+    await open(page);
+    const box = await page.getByTestId("speed-slider").boundingBox();
+    if (!box) throw new Error("slider not laid out");
+    const thumb = page.getByTestId("speed-thumb");
+    const y = box.y + box.height / 2;
+    const xAt = (pos: number) => box.x + (box.width * pos) / 1000;
+    await page.mouse.move(xAt(500), y);
+    await page.mouse.down();
+    let last = 0;
+    for (let pos = 540; pos <= 575; pos += 1) {
+      await page.mouse.move(xAt(pos), y);
+      const now = Number(await thumb.getAttribute("aria-valuenow"));
+      expect(now).toBeGreaterThanOrEqual(last);
+      last = now;
+    }
+    await page.mouse.move(xAt(560), y);
+    await page.mouse.up();
+    await expect(page.getByTestId("speed-readout")).toHaveText("90% of light speed");
+  });
+
   test("url-state: changing inputs rewrites the URL without adding history entries", async ({ page }) => {
     await open(page);
     const before = await page.evaluate(() => history.length);

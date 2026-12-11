@@ -1,4 +1,5 @@
 import { Slider } from "radix-ui";
+import { useRef } from "react";
 import { formatPercent } from "../../lib/format";
 import type { Locale } from "../../lib/locales";
 import { m } from "../../paraglide/messages.js";
@@ -22,6 +23,9 @@ export default function SpeedSlider({
   locale: Locale;
 }) {
   const o = { locale };
+  // Direction-aware snapping is for key steps only: a drag reports the pointer's absolute
+  // position, so it snaps plainly (review 3.0 M-2: otherwise the thumb flickers at a stop).
+  const viaKeys = useRef(false);
   const position = Math.round(gapToPosition(gap));
   const readout = m.speed_value({ percent: formatPercent(1 - gap, locale) }, o);
 
@@ -37,7 +41,13 @@ export default function SpeedSlider({
         step={1}
         value={[position]}
         onValueChange={([p]) => {
-          if (p !== undefined) onChange(positionToGapSnapped(p, SPEED_STOPS, gap));
+          if (p !== undefined) onChange(positionToGapSnapped(p, SPEED_STOPS, viaKeys.current ? gap : undefined));
+        }}
+        onKeyDown={() => {
+          viaKeys.current = true;
+        }}
+        onPointerDown={() => {
+          viaKeys.current = false;
         }}
         className="relative flex h-8 touch-none select-none items-center"
         data-testid="speed-slider"

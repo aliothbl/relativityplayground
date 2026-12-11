@@ -84,4 +84,3 @@ describe("direction-aware snapping (review 3.0 H-1)", () => {
     expect(positionToGapSnapped(Math.round(gapToPosition(0.1)) - 1, SPEED_STOPS, 0.1)).not.toBe(0.1);
   });
 });
-
