@@ -1,6 +1,6 @@
 [project]
 name = "relativity-playground"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Exact special and general relativity formulas behind relativityplayground.com"
 readme = "README.md"
 license = "MIT"
@@ -26,6 +26,7 @@ dev = [
 ]
 docs = [
     "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
     "mkdocs-material>=9.8.2",
     "mkdocstrings[python]>=1.0.8",
     "nbconvert>=7.18.0",

@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-11 17:13
+**Last updated:** 2026-12-11 17:40
 **Where I am:** start — nothing done yet
 **Next step:** <first concrete step>
 **Last decision:** —
@@ -47,3 +47,9 @@ Criteria 3 (install from PyPI) and 4 (docs live, manual evidence) can only be me
 
 User (2026-12-11 17:12): "Vou alterar para publico assim que esteja pronto o projeto". So Pages cannot deploy yet: docs.yml always builds strict, and deploys only when the repository is public (github.event.repository.private == false). Criterion 4 (docs live, manual) — and the README/Colab badges — depend on that; at close the gap must go to the user (R.6.2), never deferred by me.
 ⎿ commit 93bfa81+dirty · 4 files changed, 1619 insertions(+), 65 deletions(-)
+
+## 2026-12-11 17:40 — [note] verify: 2/3 criteria passed (commit `97f7453`)
+
+- PASS: Docs build in strict mode | verify: `cd python && uv run mk…
+- PASS: Twin paradox notebook executes without error | verify: `cd …
+- FAIL: Version 0.1.0 installs from PyPI in a clean venv and the RE…

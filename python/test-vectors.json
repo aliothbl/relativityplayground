@@ -1,6 +1,6 @@
 {
  "schema": "relativity-playground/test-vectors@1",
- "library_version": "0.1.0.dev0",
+ "library_version": "0.1.0",
  "units": {
   "time": "s",
   "distance": "m",

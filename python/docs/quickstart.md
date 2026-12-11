@@ -8,9 +8,9 @@ All functions work in SI units (metres, seconds). Convert at the edges with the 
 from relativity_playground import trip_times, constants as k
 
 t = trip_times(k.light_years_to_meters(4.24), beta=0.99)
-k.seconds_to_years(t.earth)     # 4.2828... years pass on Earth
+k.seconds_to_years(t.earth)  # 4.2828... years pass on Earth
 k.seconds_to_years(t.traveler)  # 0.6042... years pass on board
-t.gamma                         # 7.0888...: each traveler second is about 7 Earth seconds
+t.gamma  # 7.0888...: each traveler second is about 7 Earth seconds
 ```
 
 Speeds are keyword-only, given as a fraction of light speed: `beta = v / c`.
@@ -23,8 +23,8 @@ One twin flies to Proxima Centauri and back at 99% of light speed; the other sta
 from relativity_playground import twin_ages, constants as k
 
 ages = twin_ages(k.light_years_to_meters(4.24), beta=0.99)
-ages.traveler       # 21.2...
-ages.stay_at_home   # 28.56...
+ages.traveler  # 21.2...
+ages.stay_at_home  # 28.56...
 ```
 
 Starting ages default to 20; pass `traveler_age=` and `stay_at_home_age=` to change them.
@@ -36,7 +36,7 @@ At 99.9999% of light speed, `beta = 0.999999` already loses digits in floating p
 ```python
 from relativity_playground import lorentz_factor
 
-lorentz_factor(gap=1e-6)   # 707.1069579633091 (exact to the last digit)
+lorentz_factor(gap=1e-6)  # 707.1069579633091 (exact to the last digit)
 lorentz_factor(gap=1e-12)  # 707106.78...
 ```
 
