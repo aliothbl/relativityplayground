@@ -18,7 +18,21 @@ def test_vectors_have_enough_unique_cases() -> None:
     assert doc["schema"] == vectors.SCHEMA
     assert len(cases) >= 200
     assert [c["id"] for c in cases] == list(range(1, len(cases) + 1))
-    assert {c["fn"] for c in cases} == {"lorentz_factor", "trip_times", "twin_ages", "dilated_time"}
+    special = {"lorentz_factor", "trip_times", "twin_ages", "dilated_time"}
+    curvature = {
+        "schwarzschild_radius",
+        "buchdahl_radius",
+        "flamm_height",
+        "flamm_slope",
+        "clock_rate",
+        "seconds_lost_per_year",
+        "escape_speed",
+        "light_bending",
+    }
+    assert {c["fn"] for c in cases} == special | curvature
+    # The source spec's reference bodies are all present (docs/spacetime-fabric-spec.md).
+    bodies = {c["input"].get("body") for c in cases}
+    assert {"earth", "sun", "neutron-star", "stellar-black-hole"} <= bodies
 
 
 def test_check_mode_detects_stale_file(tmp_path: Path) -> None:

@@ -30,3 +30,4 @@
 ## Gotchas
 - SPEC-20261211-0904-web-physics-mirror | Python snake_case vector fields map to camelCase TS options (round_trip → roundTrip, stay_at_home_age → stayAtHomeAge) in vectors.test.ts RUNNERS (2026-12-11 13:59) — a new library function needs a runner there or the schema test fails.
 - SPEC-20261211-1530-lib-precision-low-speed | `earth − traveler` cancels when γ ≈ 1 (2026-12-11 19:06) — compute the difference as `earth·β²/(1+√(1−β²))`, same as Python.
+- SPEC-20261211-1832-lib-curvature | test-vectors.json now holds curvature cases without a TS mirror (2026-12-11 19:42) — `vectors.test.ts` lists them in `PENDING_MIRROR` (asserted disjoint from RUNNERS and present in the file); SPEC-20261211-1832-web-curvature-mirror adds runners and empties it.

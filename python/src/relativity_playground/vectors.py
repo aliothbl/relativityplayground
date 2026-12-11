@@ -20,7 +20,25 @@ from pathlib import Path
 from typing import Any
 
 from . import __version__
-from .constants import KILOMETER, LIGHT_YEAR
+from .constants import (
+    ASTRONOMICAL_UNIT,
+    EARTH_MASS,
+    EARTH_RADIUS,
+    KILOMETER,
+    LIGHT_YEAR,
+    SUN_MASS,
+    SUN_RADIUS,
+)
+from .curvature import (
+    buchdahl_radius,
+    clock_rate,
+    escape_speed,
+    flamm_height,
+    flamm_slope,
+    light_bending,
+    schwarzschild_radius,
+    seconds_lost_per_year,
+)
 from .special import dilated_time, lorentz_factor, trip_times, twin_ages
 
 SCHEMA = "relativity-playground/test-vectors@1"
@@ -77,6 +95,33 @@ TRIP_GAPS: tuple[str, ...] = ("0.5", "0.1", "0.01", "1e-4", "1e-6")
 # Low speeds included on purpose: the difference must stay exact there (no cancellation).
 TRIP_BETAS: tuple[str, ...] = ("1e-9", "1e-7", "4.54e-7", "1e-5", "0.001", "0.5", "0.9", "0.99")
 PROPER_TIMES: tuple[str, ...] = ("2.2e-6", "1", "86400")
+
+# Curvature: bodies as (label, mass kg, radius m or None for a black hole).
+_NEUTRON_MASS = 1.4 * SUN_MASS
+BODIES: tuple[tuple[str, float, float | None], ...] = (
+    ("earth", EARTH_MASS, EARTH_RADIUS),
+    ("sun", SUN_MASS, SUN_RADIUS),
+    ("neutron-star", _NEUTRON_MASS, 12e3),
+    # Just outside Buchdahl's limit: the most compact static body the compress slider allows.
+    ("near-buchdahl", SUN_MASS, 1.2 * schwarzschild_radius(SUN_MASS)),
+)
+MASSES: tuple[tuple[str, float], ...] = (
+    ("earth", EARTH_MASS),
+    ("sun", SUN_MASS),
+    ("neutron-star", _NEUTRON_MASS),
+    ("stellar-black-hole", 10 * SUN_MASS),
+    ("sagittarius-a", 4.3e6 * SUN_MASS),
+)
+# r as a fraction of the body's radius: centre, inside, surface, outside.
+R_FRACTIONS: tuple[str, ...] = ("0", "0.25", "0.5", "0.9", "0.999", "1", "1.001", "2", "10", "100")
+# r as a multiple of r_s around a black hole (no slope at 1: it is infinite).
+RS_MULTIPLES: tuple[str, ...] = ("1", "1.001", "1.5", "3", "10", "1000")
+BENDING_B: tuple[tuple[str, float, float], ...] = (
+    ("sun", SUN_MASS, SUN_RADIUS),
+    ("sun", SUN_MASS, 2 * SUN_RADIUS),
+    ("sun", SUN_MASS, ASTRONOMICAL_UNIT),
+    ("earth", EARTH_MASS, EARTH_RADIUS),
+)
 
 
 def _speed(kind: str, value: str) -> dict[str, float]:
@@ -148,13 +193,83 @@ def _cases() -> Iterator[dict[str, Any]]:
             }
 
 
+def _curvature_cases() -> Iterator[dict[str, Any]]:
+    for label, mass in MASSES:
+        yield {
+            "fn": "schwarzschild_radius",
+            "input": {"body": label, "mass": mass},
+            "expected": {"r_s": schwarzschild_radius(mass)},
+        }
+        yield {
+            "fn": "buchdahl_radius",
+            "input": {"body": label, "mass": mass},
+            "expected": {"radius": buchdahl_radius(mass)},
+        }
+
+    def point(label: str, r: float, mass: float, radius: float | None) -> Iterator[dict[str, Any]]:
+        body: dict[str, Any] = {"body": label, "r": r, "mass": mass}
+        if radius is not None:
+            body["radius"] = radius
+        yield {
+            "fn": "flamm_height",
+            "input": body,
+            "expected": {"z": flamm_height(r, mass=mass, radius=radius)},
+        }
+        slope = flamm_slope(r, mass=mass, radius=radius)
+        if slope != float("inf"):  # JSON has no infinity
+            yield {"fn": "flamm_slope", "input": body, "expected": {"slope": slope}}
+        yield {
+            "fn": "clock_rate",
+            "input": body,
+            "expected": {"rate": clock_rate(r, mass=mass, radius=radius)},
+        }
+        yield {
+            "fn": "seconds_lost_per_year",
+            "input": body,
+            "expected": {"seconds": seconds_lost_per_year(r, mass=mass, radius=radius)},
+        }
+
+    for label, mass, radius in BODIES:
+        assert radius is not None
+        for f in R_FRACTIONS:
+            yield from point(label, float(f) * radius, mass, radius)
+        yield {
+            "fn": "escape_speed",
+            "input": {"body": label, "r": radius, "mass": mass},
+            "expected": {"speed": escape_speed(radius, mass=mass)},
+        }
+    hole = 10 * SUN_MASS
+    for x in RS_MULTIPLES:
+        r = float(x) * schwarzschild_radius(hole)
+        yield from point("stellar-black-hole", r, hole, None)
+        yield {
+            "fn": "escape_speed",
+            "input": {"body": "stellar-black-hole", "r": r, "mass": hole},
+            "expected": {"speed": escape_speed(r, mass=hole)},
+        }
+    for label, mass, b in BENDING_B:
+        yield {
+            "fn": "light_bending",
+            "input": {"body": label, "b": b, "mass": mass},
+            "expected": {"angle": light_bending(b, mass=mass)},
+        }
+
+
 def build() -> dict[str, Any]:
     """Return the full vector document."""
-    cases = [{"id": i, **c} for i, c in enumerate(_cases(), start=1)]
+    all_cases = [*_cases(), *_curvature_cases()]
+    cases = [{"id": i, **c} for i, c in enumerate(all_cases, start=1)]
     return {
         "schema": SCHEMA,
         "library_version": __version__,
-        "units": {"time": "s", "distance": "m", "age": "julian_year"},
+        "units": {
+            "time": "s",
+            "distance": "m",
+            "age": "julian_year",
+            "mass": "kg",
+            "speed": "m/s",
+            "angle": "rad",
+        },
         "tolerance": {"relative": 1e-9},
         "cases": cases,
     }
