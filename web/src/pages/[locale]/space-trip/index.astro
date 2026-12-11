@@ -1,0 +1,23 @@
+---
+import SpaceTrip from "../../../components/space-trip/SpaceTrip";
+import Base from "../../../layouts/Base.astro";
+import { LOCALES, type Locale } from "../../../lib/locales";
+import { m } from "../../../paraglide/messages.js";
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const opts = { locale };
+---
+
+<Base
+  locale={locale}
+  title={`${m.space_trip_title({}, opts)} · ${m.site_name({}, opts)}`}
+  description={m.space_trip_description({}, opts)}
+>
+  <h1 class="text-2xl font-bold">{m.space_trip_title({}, opts)}</h1>
+  <p class="mt-2">{m.space_trip_intro({}, opts)}</p>
+  <SpaceTrip client:load locale={locale} />
+</Base>

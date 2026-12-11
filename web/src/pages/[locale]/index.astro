@@ -14,4 +14,9 @@ const opts = { locale };
 <Base locale={locale}>
   <h1 class="text-2xl font-bold text-balance">{m.home_heading({}, opts)}</h1>
   <p class="mt-4">{m.home_intro({}, opts)}</p>
+  <a
+    href={`/${locale}/space-trip/`}
+    class="mt-6 inline-block rounded-lg bg-accent px-4 py-2 font-semibold text-white"
+    >{m.home_cta({}, opts)}</a
+  >
 </Base>
