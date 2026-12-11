@@ -10,6 +10,23 @@ import {
   schwarzschildRadius,
   secondsLostPerYear,
 } from "../../physics";
+import {
+  DEFAULT_ANALOGY,
+  K,
+  LIMIT,
+  MAX_OBJECTS,
+  SOFTENING,
+  addObject,
+  analogyFrame,
+  buildSheet,
+  decodeAnalogy,
+  depthAt as sheetDepth,
+  encodeAnalogy,
+  moveObject,
+  potential,
+  removeObject,
+  setWeight,
+} from "./analogy";
 import { rampCss, rampGradient, rampPosition, rampRgb, rampRgbInto } from "./color";
 import { formatDistance, formatFactor, formatRate, formatSpeed } from "./labels";
 import { PRESETS, PRESET_IDS } from "./presets";
@@ -66,12 +83,25 @@ describe("URL state", () => {
         radiusKm: 20,
         exaggeration: null,
         probe: { r: 0.9, angle: -2 },
+        view: "real",
+        analogy: DEFAULT_ANALOGY,
       },
       {
         object: { kind: "custom", mass: 4e6, massUnit: "sun", radiusKm: null },
         radiusKm: null,
         exaggeration: 0,
         probe: { r: 0, angle: 0 },
+        view: "analogy",
+        analogy: [{ weight: 2, x: 0.9, y: -0.9 }],
+      },
+      { ...stateForPreset("sun"), view: "analogy" },
+      {
+        ...DEFAULT_STATE,
+        analogy: [
+          { weight: 1, x: 0, y: 0 },
+          { weight: 3, x: -0.12, y: 0.5 },
+          { weight: 2, x: 0.33, y: -0.07 },
+        ],
       },
     ];
     for (const s of states) expect(roundTrip(s)).toEqual(s);
@@ -301,5 +331,90 @@ describe("labels", () => {
     expect(formatSpeed(0.6 * 299_792_458, "en")).toEqual({ kind: "c", value: "60%" });
     expect(formatFactor(4, "en")).toBe("10,000");
     expect(formatFactor(10, "en")).toBe("10 billion");
+  });
+});
+
+describe("analogy (rubber sheet)", () => {
+  const one = [{ weight: 2 as const, x: 0, y: 0 }];
+
+  it("softening keeps the centre finite: w/ε there", () => {
+    expect(potential(0, 0, one)).toBeCloseTo(2 / SOFTENING, 12);
+    expect(Number.isFinite(potential(0.3, -0.2, [{ weight: 3, x: 0.3, y: -0.2 }]))).toBe(true);
+  });
+
+  it("is symmetric around a single object (mirror and rotation)", () => {
+    const o = [{ weight: 1 as const, x: 0.2, y: -0.1 }];
+    const at = (dx: number, dy: number) => potential(0.2 + dx, -0.1 + dy, o);
+    expect(at(0.3, 0)).toBeCloseTo(at(-0.3, 0), 12);
+    expect(at(0.3, 0)).toBeCloseTo(at(0, 0.3), 12);
+    expect(at(0.21, 0.21)).toBeCloseTo(at(-0.21, -0.21), 12);
+    // Further away is shallower.
+    expect(at(0.1, 0)).toBeGreaterThan(at(0.5, 0));
+  });
+
+  it("superposes: wells add up", () => {
+    const a = { weight: 1 as const, x: -0.3, y: 0 };
+    const b = { weight: 3 as const, x: 0.4, y: 0.2 };
+    for (const [x, y] of [[0, 0], [0.5, -0.5], [-0.9, 0.9]] as const) {
+      expect(potential(x, y, [a, b])).toBeCloseTo(potential(x, y, [a]) + potential(x, y, [b]), 12);
+    }
+    // Between two wells the sheet is deeper than either alone would make it (overlap).
+    const both = analogyFrame([a, b]);
+    const solo = analogyFrame([b]);
+    expect(sheetDepth(0.05, 0.1, [a, b], both)).toBeGreaterThan(sheetDepth(0.05, 0.1, [b], solo));
+  });
+
+  it("puts the flattest point at 0 and never goes deeper than 1", () => {
+    const stacked = [1, 2, 3].map(() => ({ weight: 3 as const, x: 0, y: 0 }));
+    for (const objects of [one, DEFAULT_ANALOGY, stacked]) {
+      const sheet = buildSheet(objects, 32);
+      const depths = [...sheet.depth];
+      expect(Math.min(...depths)).toBeCloseTo(0, 6);
+      expect(Math.max(...depths)).toBeLessThanOrEqual(1 + 1e-6);
+      expect(Math.max(...depths)).toBeGreaterThan(0.1);
+    }
+    expect(analogyFrame(one).scale).toBe(K);
+    expect(analogyFrame(stacked).scale).toBeLessThan(K);
+  });
+
+  it("builds the sheet in buildMesh's layout and reuses its arrays", () => {
+    const a = buildSheet(DEFAULT_ANALOGY, 16);
+    expect(a.positions.length).toBe(17 * 17 * 3);
+    expect([a.positions[0], a.positions[2]]).toEqual([-1, -1]);
+    expect(a.positions[a.positions.length - 3]).toBe(1);
+    const b = buildSheet(one, 16, a);
+    expect(b.positions).toBe(a.positions);
+    expect(b.depth).toBe(a.depth);
+    expect(buildSheet(one, 8, a).depth).not.toBe(a.depth);
+  });
+
+  it("adds up to 3 objects at free spots, removes but keeps one, clamps moves", () => {
+    let objects = [...DEFAULT_ANALOGY];
+    objects = addObject(objects);
+    expect(objects).toHaveLength(3);
+    const third = objects[2]!;
+    for (const o of DEFAULT_ANALOGY) expect(Math.hypot(o.x - third.x, o.y - third.y)).toBeGreaterThan(0.3);
+    expect(addObject(objects)).toHaveLength(MAX_OBJECTS);
+    objects = removeObject(objects, 0);
+    expect(objects).toHaveLength(2);
+    expect(removeObject(removeObject(objects, 0), 0)).toHaveLength(1);
+    const moved = moveObject(objects, 1, 3, -0.123456);
+    expect(moved[1]).toMatchObject({ x: LIMIT, y: -0.12 });
+    expect(moved[0]).toBe(objects[0]);
+    expect(setWeight(objects, 0, 1)[0]!.weight).toBe(1);
+  });
+
+  it("URL form round-trips and rejects anything unreadable", () => {
+    expect(decodeAnalogy(encodeAnalogy(DEFAULT_ANALOGY))).toEqual(DEFAULT_ANALOGY);
+    for (const bad of ["", "4,0,0", "1,0", "1,0,1.5", "1,0,0;1,0,0;1,0,0;1,0,0", "1,x,0", "1,,0", null]) {
+      expect(decodeAnalogy(bad)).toBeUndefined();
+    }
+    const q = encodeState({ ...DEFAULT_STATE, view: "analogy" });
+    expect(q.get("view")).toBe("analogy");
+    expect(q.has("a")).toBe(false); // default objects keep the URL short
+    expect(decodeState(new URLSearchParams("v=1&o=sun&view=nope&a=9,9,9"))).toMatchObject({
+      view: "real",
+      analogy: DEFAULT_ANALOGY,
+    });
   });
 });

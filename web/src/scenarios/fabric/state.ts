@@ -3,9 +3,11 @@
  * per field; an unknown version falls back to the default scene.
  */
 import { EARTH_MASS, SUN_MASS } from "../../physics";
+import { type AnalogyObject, DEFAULT_ANALOGY, decodeAnalogy, encodeAnalogy } from "./analogy";
 import { PRESETS, type PresetId, isPresetId } from "./presets";
 
 export type MassUnit = "earth" | "sun";
+export type FabricView = "real" | "analogy";
 export type FabricObject =
   | { kind: "preset"; id: PresetId }
   /** `mass` in Earth or Sun masses; `radiusKm` null = black hole. */
@@ -19,6 +21,10 @@ export interface FabricState {
   exaggeration: number | null;
   /** Probe position: distance as a fraction of the view's extent (0–1) and angle (rad). */
   probe: { r: number; angle: number };
+  /** Real shape (one object, exact) or the labelled rubber-sheet analogy (up to 3 objects). */
+  view: FabricView;
+  /** The analogy's objects (1–3); kept while the Real view is shown. */
+  analogy: readonly AnalogyObject[];
 }
 
 export const STATE_VERSION = "1";
@@ -32,7 +38,14 @@ export const MAX_RADIUS_KM = 1e9;
 export const DEFAULT_PROBE = Object.freeze({ r: 0.5, angle: Math.PI / 4 });
 
 export function stateForPreset(id: PresetId): FabricState {
-  return { object: { kind: "preset", id }, radiusKm: PRESETS[id].radiusKm, exaggeration: null, probe: { ...DEFAULT_PROBE } };
+  return {
+    object: { kind: "preset", id },
+    radiusKm: PRESETS[id].radiusKm,
+    exaggeration: null,
+    probe: { ...DEFAULT_PROBE },
+    view: "real",
+    analogy: DEFAULT_ANALOGY,
+  };
 }
 
 const base = stateForPreset("earth");
@@ -82,6 +95,10 @@ export function encodeState(s: FabricState): URLSearchParams {
   if (s.exaggeration !== null) q.set("x", String(s.exaggeration));
   q.set("p", String(s.probe.r));
   q.set("pa", String(s.probe.angle));
+  // Additive to v=1: links made before the Analogy view still decode (view = real).
+  if (s.view === "analogy") q.set("view", "analogy");
+  const a = encodeAnalogy(s.analogy);
+  if (a !== encodeAnalogy(DEFAULT_ANALOGY)) q.set("a", a);
   return q;
 }
 
@@ -130,5 +147,7 @@ export function decodeState(q: URLSearchParams): FabricState {
       r: p !== undefined && p >= 0 && p <= 1 ? p : DEFAULT_PROBE.r,
       angle: pa !== undefined && Math.abs(pa) <= 2 * Math.PI ? pa : DEFAULT_PROBE.angle,
     },
+    view: q.get("view") === "analogy" ? "analogy" : "real",
+    analogy: decodeAnalogy(q.get("a")) ?? DEFAULT_ANALOGY,
   };
 }

@@ -1,18 +1,20 @@
 # SPEC-20261211-1832: fabric analogy view
 
-**Status:** draft
+**Status:** active
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-11 18:32
-**Activated:** —
+**Activated:** 2026-12-11 21:10
 **Completed:** —
 **Paused at:** —
 **Final commit:** —
 **Keywords:** spacetime-fabric, analogy, rubber-sheet, newtonian-potential, multiple-objects, compare
 **Features:** web/scenarios
-**Branch:** —
+**Branch:** feat/fabric-analogy-view
 **Program:** spacetime-fabric
-**Workspace:** —
+**Workspace:** inline
+**TechSpec:** techspec.md
+**Tasks:** tasks.md
 **Origin:** `docs/spacetime-fabric-spec.md` (user, 2026-12-11 18:30)
 **Summary:** Milestone 2 of Spacetime Fabric: the labelled rubber-sheet Analogy view with up to 3 draggable objects and a toggle to compare with the Real shape.
 
