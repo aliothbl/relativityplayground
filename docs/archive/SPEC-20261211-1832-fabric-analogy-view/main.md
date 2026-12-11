@@ -1,13 +1,13 @@
 # SPEC-20261211-1832: fabric analogy view
 
-**Status:** active
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-11 18:32
 **Activated:** 2026-12-11 21:10
-**Completed:** —
+**Completed:** 2026-12-11 22:09
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `c4aadbf`
 **Keywords:** spacetime-fabric, analogy, rubber-sheet, newtonian-potential, multiple-objects, compare
 **Features:** web/scenarios
 **Branch:** feat/fabric-analogy-view
@@ -59,8 +59,8 @@ Potential function lives in `web/src/scenarios/fabric/` (presentation, not physi
 
 ## Acceptance criteria
 
-- [ ] Up to 3 objects can be placed and dragged; wells overlap | verify: `cd web && npx playwright test fabric --grep analogy`
-- [ ] The toggle switches views and the URL restores the chosen view | verify: `cd web && npx playwright test fabric --grep view-toggle`
+- [x] Up to 3 objects can be placed and dragged; wells overlap (2026-12-11 22:09, commit `c4aadbf`, verify: exit 0) | verify: `cd web && npx playwright test fabric --grep analogy`
+- [x] The toggle switches views and the URL restores the chosen view (2026-12-11 22:09, commit `c4aadbf`, verify: exit 0) | verify: `cd web && npx playwright test fabric --grep view-toggle`
 - [ ] 5 testers can explain in their own words why the rubber sheet is only an analogy | evidence: manual @aliothbl [accepted-incomplete: "Aceita incompleto, testo depois do merge" 2026-12-11 21:55]
 
 ## Open questions (user decisions, from the source spec)

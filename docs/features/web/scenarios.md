@@ -18,6 +18,7 @@
 - SPEC-20261211-1715-space-trip-ship-turnaround | 2026-12-11 | `8848088` | Ship turns at the destination on round trips
 - SPEC-20261211-0904-space-trip-explain-tour | 2026-12-11 | `1674682` | Why? drawer, 5-step tour, fun facts
 - SPEC-20261211-1832-fabric-real-shape | 2026-12-11 | `3b1c915` | Spacetime Fabric: real Schwarzschild shape, collapse, probe, lazy 3D + SVG fallback (unlisted until the Analogy view)
+- SPEC-20261211-1832-fabric-analogy-view | 2026-12-11 | `c4aadbf` | Spacetime Fabric Analogy view (rubber sheet, ≤ 3 draggable objects, compare toggle) and public launch
 ### Planned (future/)
 
 ## Current state

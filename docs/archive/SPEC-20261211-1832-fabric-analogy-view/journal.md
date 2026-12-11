@@ -2,9 +2,9 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-11 22:08
-**Where I am:** tasks 1.0 (84ee3da/e2d7050) and 2.0 (e2d7050/734ec00) done, both reviews APPROVED WITH OBSERVATIONS + fixes; task 3.0 (9033012) implemented, review cycle 1 running
-**Next step:** apply 3.0 review → tick 3.0 → features doc touch-ups (URL throttle, announcements) → [completion] → close → PR → merge after CI
+**Last updated:** 2026-12-11 22:09
+**Where I am:** all 3 tasks done and reviewed (APPROVED WITH OBSERVATIONS, fixes applied); closing
+**Next step:** close → PR → merge after CI; user runs AC-3 testers after the merge
 **Last decision:** AC-3 accepted incomplete by the user (21:55)
 **Current blocker:** none
 **On resume, read:** this SPEC's main.md, techspec.md, LOG decisions
@@ -14,7 +14,7 @@
 |---|---|---|---|
 | 1 | Task 1.0 analogy core | done | 2026-12-11 21:43 |
 | 2 | Task 2.0 analogy UI + e2e | done | 2026-12-11 22:04 |
-| 3 | Task 3.0 launch | review | 2026-12-11 22:05 |
+| 3 | Task 3.0 launch | done | 2026-12-11 22:08 |
 
 ### Confirmed facts / Likely inferences / Open questions
 - fact: 673 unit, check 0, lint clean, e2e 68/68 at 734ec00.
@@ -31,7 +31,7 @@
 web/src/scenarios/fabric/{analogy,state,labels}.ts, fabric.test.ts, web/src/components/fabric/{ViewToggle,AnalogyControls,AnalogyMap,FabricScene,SpacetimeFabric,FabricWhy}.tsx, web/src/i18n/en.json, web/src/pages/[locale]/index.astro, web/src/pages/[locale]/spacetime-fabric/index.astro, web/tests/fabric-analogy.spec.ts, web/tests/fabric.spec.ts, docs/features/web/scenarios.md
 
 ### Where I stopped
-Waiting for the task 3.0 reviewer.
+Closing the SPEC.
 
 ### Sessions (max 5 lines + 1 aggregate)
 - 2026-12-11 21:09–22:05 — activation, techspec, tasks 1.0–3.0, two reviews applied.
@@ -73,3 +73,18 @@ Commit 734ec00. H1 badge moved to a caption above the scene (elementFromPoint te
 ## 2026-12-11 22:08 — [note] task 03 review cycle 1: APPROVED WITH OBSERVATIONS
 
 ⎿ commit 734ec00+dirty · 5 files changed, 40 insertions(+), 20 deletions(-)
+
+## 2026-12-11 22:08 — [decision] Task 3.0 review fixes
+
+Commit c4aadbf. M1 feature doc no longer lists the removed noindex test; M2 doc describes the badge as a caption above the scene and the one-object hint under the toggle. Lows: URL-throttle gotcha added; test renamed "release:" (no clash with Space Trip's launch tests); why test also checks the space-vs-time point; page description mentions the rubber-sheet comparison. fabric e2e 13/13.
+⎿ commit c4aadbf
+
+## 2026-12-11 22:08 — [completion] Spacetime Fabric Analogy view delivered and page launched
+
+Delivered the Analogy view: Real shape / Analogy toggle; rubber sheet z = −K Σ wᵢ/√(rᵢ²+ε²) with up to 3 objects (weights 1/2/3), add/remove, drag in SVG (top-down map) and 3D (numbered balls), arrow-key moves with screen-reader announcements; persistent "Analogy: a picture, not real geometry" caption (invariant); view and objects in the URL (v=1 additive, old links open the Real view). Launch: home page links Spacetime Fabric, page indexable, Why? drawer gains "The Analogy view". AC-1/AC-2 by e2e verify; AC-3 (5 testers) [accepted-incomplete] by the user, to be run after the merge. Feature doc docs/features/web/scenarios.md updated.
+⎿ commit c4aadbf+dirty · 4 files changed, 16 insertions(+), 10 deletions(-)
+
+## 2026-12-11 22:09 — [note] verify: 2/2 criteria passed (commit `c4aadbf`)
+
+- PASS: Up to 3 objects can be placed and dragged; wells overlap | …
+- PASS: The toggle switches views and the URL restores the chosen v…
