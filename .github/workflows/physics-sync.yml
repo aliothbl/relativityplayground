@@ -1,0 +1,32 @@
+name: physics-sync
+
+# P-2: the Python library is the reference; the TypeScript mirror must match its vectors.
+on:
+  push:
+    branches: [main]
+    paths: ["python/**", "web/src/physics/**", ".github/workflows/physics-sync.yml"]
+  pull_request:
+    paths: ["python/**", "web/src/physics/**", ".github/workflows/physics-sync.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  vectors:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Vectors are current
+        working-directory: python
+        run: uv sync --locked && uv run python -m relativity_playground.vectors --check
+      - name: TypeScript mirror matches the vectors
+        working-directory: web
+        run: npm ci && npx vitest run src/physics

@@ -1,16 +1,16 @@
 # SPEC-20261211-0904: web physics mirror
 
-**Status:** draft
+**Status:** active
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-11 09:04
-**Activated:** —
+**Activated:** 2026-12-11 13:51
 **Completed:** —
 **Paused at:** —
 **Final commit:** —
 **Keywords:** typescript, physics, constants, lorentz-factor, test-vectors, vitest, ci
 **Features:** web/physics
-**Branch:** —
+**Branch:** feat/web-physics-mirror
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** product spec `docs/product-spec.md` § Phase 1 (2026-12-11)
