@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SPEED_STOPS } from "./presets";
-import { GAP_MIN, POSITION_MAX, gapToPosition, positionToGap } from "./scale";
+import { GAP_MIN, POSITION_MAX, SNAP_RADIUS, gapToPosition, positionToGap, positionToGapSnapped } from "./scale";
 
 describe("slider scale", () => {
   it("is monotonic: higher position, smaller gap", () => {
@@ -36,5 +36,22 @@ describe("slider scale", () => {
   it("clamps out-of-range positions", () => {
     expect(positionToGap(-5)).toBe(positionToGap(0));
     expect(positionToGap(5000)).toBe(GAP_MIN);
+  });
+});
+
+describe("stop snapping (review H-1)", () => {
+  it("each stop's gap round-trips exactly through its slider position", () => {
+    for (const s of SPEED_STOPS) {
+      expect(positionToGapSnapped(gapToPosition(s.gap), SPEED_STOPS)).toBe(s.gap);
+    }
+  });
+  it("snaps within the radius and not beyond it", () => {
+    const half = gapToPosition(0.5);
+    expect(positionToGapSnapped(half + SNAP_RADIUS - 1, SPEED_STOPS)).toBe(0.5);
+    expect(positionToGapSnapped(half + SNAP_RADIUS + 1, SPEED_STOPS)).not.toBe(0.5);
+  });
+  it("reaches the four labelled percentages exactly", () => {
+    const gaps = [0.5, 0.1, 0.01, 1e-4].map((g) => positionToGapSnapped(Math.round(gapToPosition(g)), SPEED_STOPS));
+    expect(gaps).toEqual([0.5, 0.1, 0.01, 1e-4]);
   });
 });

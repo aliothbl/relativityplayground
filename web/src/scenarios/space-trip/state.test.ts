@@ -46,3 +46,17 @@ describe("URL state codec", () => {
     expect(decodeState(new URLSearchParams("d=moon"))).toEqual(DEFAULT_STATE);
   });
 });
+
+describe("distance limits (review C-1)", () => {
+  it.each(["dist=1e300&unit=ly", "dist=1e292&unit=ly", "dist=1e12&unit=ly", "dist=1e30&unit=km"])(
+    "rejects an overflowing custom distance: %s",
+    (qs) => expect(decodeState(new URLSearchParams(`v=1&d=custom&${qs}`)).destination).toEqual(DEFAULT_STATE.destination),
+  );
+  it("accepts the cap itself", () => {
+    expect(decodeState(new URLSearchParams("v=1&d=custom&dist=1e11&unit=ly")).destination).toEqual({
+      kind: "custom",
+      value: 1e11,
+      unit: "ly",
+    });
+  });
+});

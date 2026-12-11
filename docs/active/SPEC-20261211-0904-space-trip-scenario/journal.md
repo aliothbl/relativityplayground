@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-11 15:16
+**Last updated:** 2026-12-11 15:28
 **Where I am:** techspec + tasks done; implementing task 1.0
 **Next step:** sdd-run-task 1.0 (scenario core)
 **Last decision:** pipeline techspec+tasks, autonomous (user, 2026-12-11)
@@ -57,3 +57,8 @@ User answers (2026-12-11): pipeline "techspec + tasks (Recommended)" — no sepa
 
 1.0 scenario core (pure modules + unit) · 2.0 page/island/messages/URL sync (e2e url-state) · 3.0 inputs (e2e near-c) · 4.0 results + twin (e2e proxima, twin) · 5.0 Launch animation + clocks (e2e reduced-motion) · 6.0 a11y/360 px pass (e2e a11y). AC-n = main.md acceptance criterion n (no prd.md). Mode autonomous: proceeding to sdd-run-task without approval stop.
 ⎿ commit 6cbb59b+dirty · 2 files changed, 13 insertions(+), 1 deletion(-)
+
+## 2026-12-11 15:28 — [note] task 01 review cycle 1: CHANGES REQUESTED
+
+C-1 crafted custom distance (1e300 ly) overflows to Infinity → tripTimes throws; H-1 stop snapping missing in scale.ts. Medium: unused GAP_MAX, duration boundary tests. M-3 (user decision): "behind" difference loses up to 1.7% precision at everyday speeds — root cause in web/src/physics (and the Python reference), cancellation in earth − traveler.
+⎿ commit b47eeba

@@ -1,5 +1,6 @@
 /** Scenario state and its URL codec (P-4), techspec § Data Models. Invalid fields fall back to defaults. */
 import { type DestinationId, isDestinationId } from "./presets";
+import { kilometersToMeters, lightYearsToMeters } from "../../physics";
 import { GAP_MIN } from "./scale";
 
 export type DistanceUnit = "ly" | "km";
@@ -36,7 +37,13 @@ const finite = (s: string | null): number | undefined => {
 
 export const isValidGap = (g: number): boolean => Number.isFinite(g) && g >= GAP_MIN && g <= GAP_UPPER;
 export const isValidAge = (a: number): boolean => Number.isFinite(a) && a >= 0 && a <= MAX_AGE;
-export const isValidDistance = (v: number): boolean => Number.isFinite(v) && v > 0;
+/** Largest accepted distance: 1e11 light-years (beyond the observable universe), so every trip stays finite. */
+export const MAX_DISTANCE_M = lightYearsToMeters(1e11);
+export const isValidDistance = (v: number, unit: DistanceUnit): boolean => {
+  if (!(Number.isFinite(v) && v > 0)) return false;
+  const meters = unit === "ly" ? lightYearsToMeters(v) : kilometersToMeters(v);
+  return meters <= MAX_DISTANCE_M;
+};
 
 export function encodeState(s: ScenarioState): URLSearchParams {
   const q = new URLSearchParams({ v: STATE_VERSION });
@@ -62,7 +69,7 @@ function decodeDestination(q: URLSearchParams): Destination {
   if (d === "custom") {
     const value = finite(q.get("dist"));
     const unit = q.get("unit");
-    if (value !== undefined && isValidDistance(value) && (unit === "ly" || unit === "km")) {
+    if (value !== undefined && (unit === "ly" || unit === "km") && isValidDistance(value, unit)) {
       return { kind: "custom", value, unit };
     }
   }

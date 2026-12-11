@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { JULIAN_YEAR, tripTimes, lightYearsToMeters } from "../../physics";
 import { computeTrip, destinationMeters } from "./compute";
-import { DEFAULT_STATE } from "./state";
+import { DEFAULT_STATE, decodeState } from "./state";
 
 const years = (s: number) => s / JULIAN_YEAR;
 
@@ -40,5 +40,19 @@ describe("computeTrip", () => {
   it("converts custom distances", () => {
     expect(destinationMeters({ kind: "custom", value: 1000, unit: "km" })).toBe(1e6);
     expect(destinationMeters({ kind: "custom", value: 4.24, unit: "ly" })).toBe(lightYearsToMeters(4.24));
+  });
+});
+
+describe("decoded URLs never break the calculation (review C-1)", () => {
+  it.each([
+    "v=1&d=custom&dist=1e300&unit=ly&rt=1",
+    "v=1&d=custom&dist=1e11&unit=ly&g=0.999999999&rt=1&ta=150&wa=150",
+    "v=1&d=custom&dist=1e-300&unit=km&g=0.000001",
+    "v=1&g=-1&d=moon",
+  ])("%s → finite results", (qs) => {
+    const r = computeTrip(decodeState(new URLSearchParams(qs)));
+    for (const v of [r.earthS, r.travelerS, r.differenceS, r.gamma, r.ages?.traveler ?? 0, r.ages?.twin ?? 0]) {
+      expect(Number.isFinite(v)).toBe(true);
+    }
   });
 });

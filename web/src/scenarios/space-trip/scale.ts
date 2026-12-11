@@ -9,7 +9,6 @@ const LOG_BETA_MIN = -7; // β = 1e-7 ≈ 108 km/h: a trip needs a speed above z
 const LOG_HALF = Math.log10(0.5);
 const LOG_GAP_MIN = -6; // 99.9999% of c, the slider maximum
 export const GAP_MIN = 1e-6;
-export const GAP_MAX = 1 - 1e-7;
 
 export function positionToGap(position: number): number {
   const p = Math.min(Math.max(position, 0), POSITION_MAX);
@@ -31,4 +30,17 @@ export function gapToPosition(gap: number): number {
   }
   const p = MID + ((Math.log10(gap) - LOG_HALF) / (LOG_GAP_MIN - LOG_HALF)) * MID;
   return Math.min(Math.max(p, MID), POSITION_MAX);
+}
+
+/** Slider positions within this distance of a labelled stop snap to the stop's exact gap. */
+export const SNAP_RADIUS = 6;
+
+/** Position → gap, snapping to the nearest labelled stop when close enough (exact 50%, 90%, 99%…). */
+export function positionToGapSnapped(position: number, stops: ReadonlyArray<{ gap: number }>): number {
+  let best: { gap: number; dist: number } | undefined;
+  for (const s of stops) {
+    const dist = Math.abs(gapToPosition(s.gap) - position);
+    if (dist <= SNAP_RADIUS && (!best || dist < best.dist)) best = { gap: s.gap, dist };
+  }
+  return best ? best.gap : positionToGap(position);
 }

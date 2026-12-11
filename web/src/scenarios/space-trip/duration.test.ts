@@ -26,3 +26,14 @@ describe("formatDuration (en)", () => {
     expect(formatDuration(1.3, "en")).toBe("1.3 seconds");
   });
 });
+
+describe("unit boundaries (review)", () => {
+  it.each([
+    [1e-3, "millisecond"],
+    [1, "second"],
+    [60, "minute"],
+    [3600, "hour"],
+    [86400, "day"],
+    [JULIAN_YEAR, "year"],
+  ])("exactly %d s switches to %s", (s, unit) => expect(pickUnit(s).unit).toBe(unit));
+});
