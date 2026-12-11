@@ -74,7 +74,8 @@ GAPS: tuple[str, ...] = (
 DISTANCES_LY: tuple[str, ...] = ("4.24", "1", "8.6", "26000", "2537000")
 DISTANCES_KM: tuple[str, ...] = ("384400", "54600000", "149597870.7")
 TRIP_GAPS: tuple[str, ...] = ("0.5", "0.1", "0.01", "1e-4", "1e-6")
-TRIP_BETAS: tuple[str, ...] = ("0.001", "0.5", "0.9", "0.99")
+# Low speeds included on purpose: the difference must stay exact there (no cancellation).
+TRIP_BETAS: tuple[str, ...] = ("1e-9", "1e-7", "4.54e-7", "1e-5", "0.001", "0.5", "0.9", "0.99")
 PROPER_TIMES: tuple[str, ...] = ("2.2e-6", "1", "86400")
 
 

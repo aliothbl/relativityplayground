@@ -31,6 +31,13 @@ export function speedGap(speed: Speed): number {
   return gap as number;
 }
 
+/** Validated [beta, gap], keeping the caller's own value exact (1 − (1 − beta) loses digits). */
+function betaAndGap(speed: Speed): [number, number] {
+  const g = speedGap(speed);
+  const { beta } = speed as { beta?: number };
+  return [beta ?? 1 - g, g];
+}
+
 function oneMinusBetaSquared(gap: number): number {
   return gap * (2 - gap);
 }
@@ -53,7 +60,7 @@ export interface TripTimes {
   earth: number;
   /** Time elapsed on board, s. */
   traveler: number;
-  /** earth − traveler, s. */
+  /** earth − traveler, s, computed without cancellation. */
   difference: number;
   gamma: number;
 }
@@ -67,13 +74,18 @@ export function tripTimes(
   if (!(Number.isFinite(distance) && distance >= 0)) {
     throw new PhysicsInputError(`distance must be finite and >= 0, got ${distance}`);
   }
-  const g = speedGap(speed);
+  const [b, g] = betaAndGap(speed);
   if (g >= 1) throw new PhysicsInputError("speed must be above zero for a trip");
-  const oneMinusB2 = oneMinusBetaSquared(g);
+  const root = Math.sqrt(oneMinusBetaSquared(g));
   const path = roundTrip ? 2 * distance : distance;
-  const earth = path / ((1 - g) * SPEED_OF_LIGHT);
-  const traveler = earth * Math.sqrt(oneMinusB2);
-  return { earth, traveler, difference: earth - traveler, gamma: 1 / Math.sqrt(oneMinusB2) };
+  const earth = path / (b * SPEED_OF_LIGHT);
+  return {
+    earth,
+    traveler: earth * root,
+    // earth·(1 − √(1 − b²)) without cancellation: b² / (1 + √(1 − b²)).
+    difference: (earth * (b * b)) / (1 + root),
+    gamma: 1 / root,
+  };
 }
 
 export interface TwinAges {
