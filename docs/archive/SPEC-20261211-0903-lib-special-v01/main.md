@@ -1,13 +1,13 @@
 # SPEC-20261211-0903: lib special v01
 
-**Status:** active
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-11 09:03
 **Activated:** 2026-12-11 10:03
-**Completed:** —
+**Completed:** 2026-12-11 11:33
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `61dda61`
 **Keywords:** python, special-relativity, lorentz-factor, trip-time, twin-paradox, test-vectors, hypothesis
 **Features:** lib
 **Branch:** feat/lib-special-v01
