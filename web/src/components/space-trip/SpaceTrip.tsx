@@ -6,6 +6,7 @@ import { computeTrip } from "../../scenarios/space-trip/compute";
 import { destinationLabel } from "../../scenarios/space-trip/labels";
 import { DEFAULT_STATE, type ScenarioState, decodeState, encodeState } from "../../scenarios/space-trip/state";
 import DestinationPicker from "./DestinationPicker";
+import LaunchView from "./LaunchView";
 import ResultsCard from "./ResultsCard";
 import SpeedSlider from "./SpeedSlider";
 import TripModeToggle from "./TripModeToggle";
@@ -44,6 +45,7 @@ export default function SpaceTrip({ locale }: { locale: Locale }) {
         onAges={(ages) => update({ ages })}
         locale={locale}
       />
+      <LaunchView result={result} roundTrip={state.roundTrip} destination={destination} locale={locale} />
       <ResultsCard
         result={result}
         destination={destination}

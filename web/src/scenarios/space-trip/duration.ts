@@ -9,6 +9,7 @@ type Unit = "microsecond" | "millisecond" | "second" | "minute" | "hour" | "day"
 
 export function pickUnit(seconds: number): { unit: Unit; value: number } {
   const s = Math.abs(seconds);
+  if (s === 0) return { unit: "second", value: 0 }; // a clock at rest reads "0 seconds"
   if (s < 1e-3) return { unit: "microsecond", value: seconds * 1e6 };
   if (s < 1) return { unit: "millisecond", value: seconds * 1e3 };
   if (s < 60) return { unit: "second", value: seconds };

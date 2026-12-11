@@ -37,3 +37,9 @@ describe("unit boundaries (review)", () => {
     [JULIAN_YEAR, "year"],
   ])("exactly %d s switches to %s", (s, unit) => expect(pickUnit(s).unit).toBe(unit));
 });
+
+describe("zero", () => {
+  it("reads 0 seconds, not 0 microseconds", () => {
+    expect(formatDuration(0, "en")).toBe("0 seconds");
+  });
+});
