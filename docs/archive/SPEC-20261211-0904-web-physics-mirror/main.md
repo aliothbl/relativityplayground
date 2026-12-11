@@ -1,16 +1,16 @@
 # SPEC-20261211-0904: web physics mirror
 
-**Status:** draft
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-11 09:04
-**Activated:** —
-**Completed:** —
+**Activated:** 2026-12-11 13:51
+**Completed:** 2026-12-11 13:59
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `6302a34`
 **Keywords:** typescript, physics, constants, lorentz-factor, test-vectors, vitest, ci
 **Features:** web/physics
-**Branch:** —
+**Branch:** feat/web-physics-mirror
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** product spec `docs/product-spec.md` § Phase 1 (2026-12-11)
@@ -56,6 +56,6 @@ Plain TypeScript with `Math`, no dependency. Function names map 1:1 to the Pytho
 
 ## Acceptance criteria
 
-- [ ] All test vectors pass within 1e-9 relative | verify: `cd web && npx vitest run src/physics`
-- [ ] Vectors are current and the TS suite passes against them | verify: `cd python && uv run python -m relativity_playground.vectors --check && cd ../web && npx vitest run src/physics`
-- [ ] The physics module imports nothing from UI or framework packages | verify: `! grep -rnE "from ['\"](react|astro|@radix-ui|motion)" web/src/physics`
+- [x] All test vectors pass within 1e-9 relative (2026-12-11 13:58, commit `2415623`, verify: exit 0) | verify: `cd web && npx vitest run src/physics`
+- [x] Vectors are current and the TS suite passes against them (2026-12-11 13:58, commit `2415623`, verify: exit 0) | verify: `cd python && uv run python -m relativity_playground.vectors --check && cd ../web && npx vitest run src/physics`
+- [x] The physics module imports nothing from UI or framework packages (2026-12-11 13:58, commit `2415623`, verify: exit 0) | verify: `! grep -rnE "from ['\"](react|astro|@radix-ui|motion)" web/src/physics`
