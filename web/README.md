@@ -16,14 +16,17 @@ npm run build    # static output in dist/
 - **Routes** are `/<locale>/…` (`src/pages/[locale]/`); `/` redirects to `/en/` (`public/_redirects` gives a real 301 on Cloudflare).
 - **Theme**: `data-theme` on `<html>`, set before paint from `localStorage.theme` or the system preference.
 
-## Deploy (Cloudflare Pages, Git integration)
+## Deploy (Cloudflare Workers static assets, Git integration)
 
-| Setting | Value |
+`wrangler.jsonc` serves `dist/` as static assets (no Worker code); `public/_redirects` gives `/` → `/en/` a real 301. Node version comes from `.node-version`.
+
+| Setting (Workers Builds) | Value |
 |---|---|
+| Project name | `relativityplayground` (must match `name` in wrangler.jsonc) |
 | Production branch | `main` |
-| Root directory | `web` |
+| Root directory (path) | `web` |
 | Build command | `npm run build` |
-| Build output | `dist` |
-| Env | `NODE_VERSION=22` |
+| Deploy command | `npx wrangler deploy` |
+| Non-production branch deploy command | `npx wrangler versions upload` (preview URL per PR) |
 
-PRs get preview deployments automatically.
+Check locally: `npm run build && npx wrangler deploy --dry-run`.
