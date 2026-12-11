@@ -1,0 +1,11 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "site_name": "Relativity Playground",
+  "site_description": "Play with Einstein's relativity and see, in numbers and pictures, how time and space bend.",
+  "skip_to_content": "Skip to content",
+  "theme_toggle_label": "Dark theme",
+  "home_heading": "How fast would you need to go to skip a birthday?",
+  "home_intro": "Pick a destination and a speed, and watch two clocks drift apart. Space Trip is coming soon.",
+  "footer_license": "Free, no ads, no tracking. Code under the MIT license.",
+  "redirect_notice": "Redirecting to the English version…"
+}

@@ -1,0 +1,50 @@
+---
+import "../styles/global.css";
+import ThemeToggle from "../components/ThemeToggle";
+import type { Locale } from "../lib/locales";
+import { m } from "../paraglide/messages.js";
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+}
+
+const { locale } = Astro.props;
+const opts = { locale };
+const title = Astro.props.title ?? m.site_name({}, opts);
+const description = Astro.props.description ?? m.site_description({}, opts);
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem("theme");
+        const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-dvh flex-col bg-paper text-ink dark:bg-ink dark:text-paper">
+    <a href="#main" class="sr-only focus:not-sr-only">{m.skip_to_content({}, opts)}</a>
+    <header class="flex items-center justify-between gap-4 px-4 py-3">
+      <a href={`/${locale}/`} class="font-semibold">{m.site_name({}, opts)}</a>
+      <ThemeToggle client:load label={m.theme_toggle_label({}, opts)} />
+    </header>
+    <main id="main" class="mx-auto w-full max-w-3xl flex-1 px-4 py-6">
+      <slot />
+    </main>
+    <footer class="px-4 py-6 text-sm opacity-80">
+      <slot name="footer" />
+      <p>{m.footer_license({}, opts)}</p>
+    </footer>
+  </body>
+</html>
