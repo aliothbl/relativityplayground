@@ -15,6 +15,8 @@
 **Workspace:** —
 **Origin:** product spec `docs/product-spec.md` § Phase 1 (2026-12-11)
 **Summary:** The Space Trip scenario: destination presets or custom distance, speed slider to 99.9999% of c with labelled stops, one-way or round trip, Launch animation with Earth and Traveler clocks, results card, twin mode and full state in the URL.
+**TechSpec:** techspec.md (2026-12-11 15:10)
+**Tasks:** tasks.md (2026-12-11 15:16)
 
 ## Goal
 

@@ -2,9 +2,9 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-11 15:06
-**Where I am:** activated; pipeline techspec + tasks, autonomous
-**Next step:** /sdd-create-techspec into this SPEC folder (workspace inline)
+**Last updated:** 2026-12-11 15:16
+**Where I am:** techspec + tasks done; implementing task 1.0
+**Next step:** sdd-run-task 1.0 (scenario core)
 **Last decision:** pipeline techspec+tasks, autonomous (user, 2026-12-11)
 **Current blocker:** none
 **On resume, read:** main.md; docs/features/web/physics.md, web/shell.md, web/i18n.md; docs/product-spec.md § Phase 1
@@ -12,9 +12,9 @@
 ### Phases
 | # | Description | Status | Updated |
 |---|---|---|---|
-| 1 | techspec.md | pending | 2026-12-11 15:06 |
-| 2 | tasks.md + NN_task.md | pending | 2026-12-11 15:06 |
-| 3 | Implement tasks (sdd-run-task + review) | pending | 2026-12-11 15:06 |
+| 1 | techspec.md | done | 2026-12-11 15:16 |
+| 2 | tasks.md + NN_task.md | done | 2026-12-11 15:16 |
+| 3 | Implement tasks 1.0–6.0 (sdd-run-task + review) | pending | 2026-12-11 15:06 |
 | 4 | Verify, features, close, PR | pending | 2026-12-11 15:06 |
 
 ### Confirmed facts / Likely inferences / Open questions
@@ -42,3 +42,18 @@
 
 User answers (2026-12-11): pipeline "techspec + tasks (Recommended)" — no separate PRD, main.md + docs/product-spec.md are the product source; mode "Autónomo (Recommended)" — run techspec → tasks → sdd-run-task per task (with sdd-task-reviewer) without stopping between phases, within the loop gates. lib-docs-release: "Sí, después del space-trip (Recommended)".
 ⎿ commit 588acb2+dirty · 2 files changed, 2 insertions(+), 71 deletions(-)
+
+## 2026-12-11 15:10 — [decision] TechSpec: gap-only state, two-segment log slider, page /<locale>/space-trip/
+
+- State stores only gap (1 − β); URL v=1 codec (d, dist, unit, g, rt, ta, wa), invalid fields fall back to defaults; history.replaceState (no history flood).
+- Slider: 1000 positions, log β (1e-7…0.5) for 0–500, log gap (0.5…1e-6) for 500–1000; stops are buttons with exact gaps. Position 0 = β 1e-7 (assumption: spec "0%" = slowest; a trip needs speed > 0).
+- Results computed eagerly from web/src/physics; Launch is presentation only (reduced motion shows results at once).
+- Rich islands import Paraglide `m` with a locale prop — supersedes DEC-20261211-1338-islands-get-props for islands needing parametrised strings (functions can't cross the island prop boundary).
+- Presets: Moon 384,400 km, Mars 225e6 km (average), Sun 1 au, Proxima 4.24 ly, Galactic Center 26,000 ly, Andromeda 2,537,000 ly. Stops: car 490 km/h, Parker 192 km/s, 50/90/99/99.99%.
+- New deps: motion, @axe-core/playwright (dev).
+⎿ commit 6cbb59b+dirty · 1 file changed, 1 insertion(+)
+
+## 2026-12-11 15:16 — [note] Task breakdown: 6 tasks (01–06_task.md)
+
+1.0 scenario core (pure modules + unit) · 2.0 page/island/messages/URL sync (e2e url-state) · 3.0 inputs (e2e near-c) · 4.0 results + twin (e2e proxima, twin) · 5.0 Launch animation + clocks (e2e reduced-motion) · 6.0 a11y/360 px pass (e2e a11y). AC-n = main.md acceptance criterion n (no prd.md). Mode autonomous: proceeding to sdd-run-task without approval stop.
+⎿ commit 6cbb59b+dirty · 2 files changed, 13 insertions(+), 1 deletion(-)
