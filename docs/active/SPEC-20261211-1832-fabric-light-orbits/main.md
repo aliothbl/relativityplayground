@@ -1,18 +1,20 @@
 # SPEC-20261211-1832: fabric light orbits
 
-**Status:** draft
+**Status:** active
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-11 18:32
-**Activated:** —
+**Activated:** 2026-12-11 22:32
 **Completed:** —
 **Paused at:** —
 **Final commit:** —
 **Keywords:** spacetime-fabric, light-bending, orbits, marble, geodesics, stretch
 **Features:** web/scenarios
-**Branch:** —
+**Branch:** feat/fabric-light-orbits
 **Program:** spacetime-fabric
-**Workspace:** —
+**Workspace:** inline
+**TechSpec:** techspec.md
+**Tasks:** tasks.md
 **Origin:** `docs/spacetime-fabric-spec.md` (user, 2026-12-11 18:30)
 **Summary:** Milestone 3 (stretch) of Spacetime Fabric: launch a light ray or a marble past the object and watch it bend or orbit, with the bending angle shown.
 
