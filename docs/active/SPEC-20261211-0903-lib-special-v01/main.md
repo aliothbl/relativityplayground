@@ -1,16 +1,16 @@
 # SPEC-20261211-0903: lib special v01
 
-**Status:** draft
+**Status:** active
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-11 09:03
-**Activated:** —
+**Activated:** 2026-12-11 10:03
 **Completed:** —
 **Paused at:** —
 **Final commit:** —
 **Keywords:** python, special-relativity, lorentz-factor, trip-time, twin-paradox, test-vectors, hypothesis
 **Features:** lib
-**Branch:** —
+**Branch:** feat/lib-special-v01
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** product spec `docs/product-spec.md` § Phase 1 (2026-12-11)

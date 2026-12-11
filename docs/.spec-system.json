@@ -7,9 +7,9 @@
   "team": "solo",
   "product": null,
   "commands": {
-    "test": "",
-    "typecheck": "",
-    "lint": "",
+    "test": "cd python && uv run pytest -q",
+    "typecheck": "cd python && uv run mypy src tests",
+    "lint": "cd python && uv run ruff check . && uv run ruff format --check .",
     "dev": "",
     "e2e": ""
   },
