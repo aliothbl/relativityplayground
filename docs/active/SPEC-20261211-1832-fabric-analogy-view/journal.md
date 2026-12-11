@@ -2,33 +2,39 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-11 21:43
-**Where I am:** start — nothing done yet
-**Next step:** <first concrete step>
-**Last decision:** —
+**Last updated:** 2026-12-11 22:08
+**Where I am:** tasks 1.0 (84ee3da/e2d7050) and 2.0 (e2d7050/734ec00) done, both reviews APPROVED WITH OBSERVATIONS + fixes; task 3.0 (9033012) implemented, review cycle 1 running
+**Next step:** apply 3.0 review → tick 3.0 → features doc touch-ups (URL throttle, announcements) → [completion] → close → PR → merge after CI
+**Last decision:** AC-3 accepted incomplete by the user (21:55)
 **Current blocker:** none
-**On resume, read:** this SPEC's main.md
+**On resume, read:** this SPEC's main.md, techspec.md, LOG decisions
 
 ### Phases
 | # | Description | Status | Updated |
 |---|---|---|---|
-| 1 | <phase> | pending | 2026-12-11 21:10 |
+| 1 | Task 1.0 analogy core | done | 2026-12-11 21:43 |
+| 2 | Task 2.0 analogy UI + e2e | done | 2026-12-11 22:04 |
+| 3 | Task 3.0 launch | review | 2026-12-11 22:05 |
 
 ### Confirmed facts / Likely inferences / Open questions
-<!-- anti-hallucination by structure: separate what is KNOWN (verified in code/tests) from what is a GUESS (inferred) from what is OPEN. Never treat an inference as a fact. -->
-- fact:
-- inference:
-- question:
+- fact: 673 unit, check 0, lint clean, e2e 68/68 at 734ec00.
+- fact: AC-3 (5 testers) is [accepted-incomplete] — the user tests after the merge.
 
 ### Key user answers
+- "Aceita incompleto, testo depois do merge" (2026-12-11 21:55).
 
 ### Failed attempts
+- drei Html labels: first portal stayed empty → own DOM labels positioned in useFrame.
+- Camera check via a ball's screen position: balls move as wells merge → data-anchor (plane centre).
 
 ### Files touched
+web/src/scenarios/fabric/{analogy,state,labels}.ts, fabric.test.ts, web/src/components/fabric/{ViewToggle,AnalogyControls,AnalogyMap,FabricScene,SpacetimeFabric,FabricWhy}.tsx, web/src/i18n/en.json, web/src/pages/[locale]/index.astro, web/src/pages/[locale]/spacetime-fabric/index.astro, web/tests/fabric-analogy.spec.ts, web/tests/fabric.spec.ts, docs/features/web/scenarios.md
 
 ### Where I stopped
+Waiting for the task 3.0 reviewer.
 
 ### Sessions (max 5 lines + 1 aggregate)
+- 2026-12-11 21:09–22:05 — activation, techspec, tasks 1.0–3.0, two reviews applied.
 
 ## LOG (append-only — NEVER edit old entries)
 <!-- types: activation discovery decision attempt blocker unblock refactor note completion | new entry: specctl log -->
@@ -49,3 +55,21 @@ Design: analogy.ts (Σ w/√(r²+ε²), ε 0.25, fixed k, relative weights 1/2/3
 
 Commit e2d7050. Task 1.0 review (APPROVED WITH OBSERVATIONS): M1 depthAt clamped to ≤ 1 (frame is sampled; test at 63/100 segments), L1 round2 no -0, L2 moveObject keeps the old coordinate on NaN, L3 SVG map stretches shading (1/max(0.35, deepest)), L4 tests: true rotation, overlap vs both objects, 2-decimal decode, pre-analogy link. Task 2.0: ViewToggle, AnalogyControls, AnalogyMap (SVG top-down, crispEdges cells), FabricScene mode "analogy" (AnalogySheet with the same buffer discipline, Balls dragged on the plane under the ball with OrbitControls disabled while dragging, data-handles for tests, own DOM number labels — drei Html left the first label empty), badge outside the renderers. Prettier must run with --print-width 120 (repo has no prettier config; default 80 reflows files). e2e: fabric-analogy 7/7 + fabric-3d + fabric green (28).
 ⎿ commit e2d7050+dirty · 1 file changed, 5 insertions(+), 1 deletion(-)
+
+## 2026-12-11 21:55 — [decision] AC-3 (5 testers) accepted incomplete by the user
+
+User, 2026-12-11 21:55: "Aceita incompleto, testo depois do merge". Criterion 3 (5 testers explain why the rubber sheet is only an analogy) is manual evidence by @aliothbl; it will be run after the merge on the public, linked page. Marked [accepted-incomplete] on the criterion; listed in docs/DEFERRED.md by index.
+⎿ commit 9033012+dirty · 1 file changed, 1 insertion(+), 1 deletion(-)
+
+## 2026-12-11 21:58 — [note] task 02 review cycle 1: APPROVED WITH OBSERVATIONS
+
+⎿ commit 9033012+dirty · 2 files changed, 7 insertions(+), 2 deletions(-)
+
+## 2026-12-11 22:04 — [decision] Task 2.0 review fixes
+
+Commit 734ec00. H1 badge moved to a caption above the scene (elementFromPoint test at the top edge). M1 URL sync throttled (first write immediate, then at most every 400 ms with a trailing write; tests poll the URL). M2 aria-live announcement after arrow-key moves ("Object 2 is 63% from the left …", uses the formerly unused message slot — L2). M3 e2e analogy GPU memory (keyboard moves + 4 view switches, live buffers < before + 8). M4 onPointerCancel/onLostPointerCapture end a 3D drag. L1 flatView rename. L3 data-anchor (plane centre on screen) must not move while a ball is dragged (ball positions themselves shift as wells merge). L4 ready re-armed on mode change. L5 ballRadius shared in analogy.ts. L6 the one-object explanation moved under the toggle, visible in both views. Suite: 673 unit, check 0, lint clean, e2e 68/68.
+⎿ commit 734ec00+dirty · 2 files changed, 11 insertions(+), 2 deletions(-)
+
+## 2026-12-11 22:08 — [note] task 03 review cycle 1: APPROVED WITH OBSERVATIONS
+
+⎿ commit 734ec00+dirty · 5 files changed, 40 insertions(+), 20 deletions(-)

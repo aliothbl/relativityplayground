@@ -211,7 +211,7 @@ test.describe("fabric", () => {
     });
   }
 
-  test("launch: the home page links the Spacetime Fabric and the page is indexable", async ({ page }) => {
+  test("release: the home page links the Spacetime Fabric and the page is indexable", async ({ page }) => {
     await page.goto("/en/");
     await page.getByTestId("home-fabric-link").click();
     await expect(page).toHaveURL(/\/en\/spacetime-fabric\/$/);
@@ -225,6 +225,7 @@ test.describe("fabric", () => {
     const drawer = page.getByTestId("fabric-why-drawer");
     await expect(drawer).toContainText("Where the rubber sheet misleads");
     await expect(drawer).toContainText("gravity to explain gravity");
+    await expect(drawer).toContainText("time running slower closer to the ground");
     await expect(drawer).toContainText("The Analogy view");
   });
 });

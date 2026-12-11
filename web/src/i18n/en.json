@@ -105,7 +105,7 @@
   "fact_source_iss": "Source: Time dilation (Wikipedia)",
   "fact_source_muons": "Source: Time dilation of moving particles (Wikipedia)",
   "fabric_title": "Spacetime Fabric",
-  "fabric_description": "See the real shape of space around the Earth, the Sun, a neutron star or a black hole, with time running slower near each one.",
+  "fabric_description": "See the real shape of space around the Earth, the Sun, a neutron star or a black hole, with time running slower near each one, and compare it with the familiar rubber-sheet picture.",
   "fabric_intro": "Mass curves space and slows time. Pick an object, squeeze it, and probe how fast clocks tick around it.",
   "fabric_object_label": "Object",
   "fabric_obj_earth": "Earth",

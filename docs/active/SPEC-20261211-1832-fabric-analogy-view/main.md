@@ -61,7 +61,7 @@ Potential function lives in `web/src/scenarios/fabric/` (presentation, not physi
 
 - [ ] Up to 3 objects can be placed and dragged; wells overlap | verify: `cd web && npx playwright test fabric --grep analogy`
 - [ ] The toggle switches views and the URL restores the chosen view | verify: `cd web && npx playwright test fabric --grep view-toggle`
-- [ ] 5 testers can explain in their own words why the rubber sheet is only an analogy | evidence: manual @aliothbl
+- [ ] 5 testers can explain in their own words why the rubber sheet is only an analogy | evidence: manual @aliothbl [accepted-incomplete: "Aceita incompleto, testo depois do merge" 2026-12-11 21:55]
 
 ## Open questions (user decisions, from the source spec)
 

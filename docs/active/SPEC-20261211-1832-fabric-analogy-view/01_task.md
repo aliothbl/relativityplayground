@@ -3,8 +3,8 @@
 **Covers:** AC-1 and AC-2 (logic). Design: techspec § Architecture.
 
 ## Subtasks
-- [ ] 1.1 `analogy.ts`: potential, depthGrid (reuse arrays), add/remove/move/setWeight
-- [ ] 1.2 `state.ts`: view + analogy objects, URL `view` / `a`, fallbacks
+- [x] 1.1 `analogy.ts`: potential, depthGrid (reuse arrays), add/remove/move/setWeight (2026-12-11 21:43, commit `e2d7050`)
+- [x] 1.2 `state.ts`: view + analogy objects, URL `view` / `a`, fallbacks (2026-12-11 21:43, commit `e2d7050`)
 
 ## Tests
-- [ ] 1.3 Vitest: symmetry, softening, superposition, depth cap, ops limits, URL round trip
+- [x] 1.3 Vitest: symmetry, softening, superposition, depth cap, ops limits, URL round trip (2026-12-11 21:43, commit `e2d7050`)
