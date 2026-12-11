@@ -36,6 +36,6 @@ One React island (`SpaceTrip.tsx`, `client:load`, gets `locale` as a prop) owns 
 
 ## Gotchas
 - SPEC-20261211-0904-space-trip-scenario | Snapping on every slider change made arrow keys stick at stops; applying the direction rule to drags made the thumb flicker (2026-12-11 16:20) — directional snapping only after a key press (ref set onKeyDown, cleared onPointerDown).
-- SPEC-20261211-0904-space-trip-scenario | The Difference row is off in the last digit at everyday speeds (earth − traveler cancellation in `src/physics`) (2026-12-11 16:40) — fix tracked in SPEC-20261211-1530-lib-precision-low-speed.
+- SPEC-20261211-0904-space-trip-scenario | The Difference row is off in the last digit at everyday speeds (earth − traveler cancellation in `src/physics`) (2026-12-11 16:40) — fixed by SPEC-20261211-1530-lib-precision-low-speed (stable difference formula, 2026-12-11 19:06).
 - SPEC-20261211-0904-space-trip-scenario | ESLint i18next/no-literal-string flags Intl option strings inside JSX (2026-12-11 16:08) — build formatters in `.ts` helpers (`labels.ts`).
 - SPEC-20261211-0904-space-trip-scenario | A fresh git worktree compiles Paraglide with zero messages (2026-12-11 16:16) — copy `web/project.inlang/{cache,.gitignore}` from the main checkout.

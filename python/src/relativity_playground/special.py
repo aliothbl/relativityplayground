@@ -43,6 +43,16 @@ def speed_gap(*, beta: float | None = None, gap: float | None = None) -> float:
     return gap
 
 
+def _beta_and_gap(beta: float | None, gap: float | None) -> tuple[float, float]:
+    """Validated (beta, gap) keeping the caller's own value exact.
+
+    Converting a small beta to gap and back (1 - (1 - beta)) loses digits, so the given
+    beta is kept as is and only the other one is derived.
+    """
+    g = speed_gap(beta=beta, gap=gap)
+    return (beta if beta is not None else 1.0 - g), g
+
+
 def _one_minus_beta_squared(gap: float) -> float:
     # (1 - beta)(1 + beta) with beta = 1 - gap; never 1 - beta**2 (P-7).
     return gap * (2.0 - gap)
@@ -76,7 +86,7 @@ class TripTimes:
     traveler: float
     """Time elapsed on board, s."""
     difference: float
-    """earth - traveler, s."""
+    """earth - traveler, s, computed without cancellation (exact at everyday speeds too)."""
     gamma: float
 
 
@@ -94,18 +104,19 @@ def trip_times(
     """
     if not (math.isfinite(distance) and distance >= 0.0):
         raise ValueError(f"distance must be finite and >= 0, got {distance!r}")
-    g = speed_gap(beta=beta, gap=gap)
+    b, g = _beta_and_gap(beta, gap)
     if g >= 1.0:
         raise ValueError("speed must be above zero for a trip")
     one_minus_b2 = _one_minus_beta_squared(g)
+    root = math.sqrt(one_minus_b2)
     path = 2.0 * distance if round_trip else distance
-    earth = path / ((1.0 - g) * SPEED_OF_LIGHT)
-    traveler = earth * math.sqrt(one_minus_b2)
+    earth = path / (b * SPEED_OF_LIGHT)
     return TripTimes(
         earth=earth,
-        traveler=traveler,
-        difference=earth - traveler,
-        gamma=1.0 / math.sqrt(one_minus_b2),
+        traveler=earth * root,
+        # earth * (1 - sqrt(1 - b^2)) without cancellation: b^2 / (1 + sqrt(1 - b^2)).
+        difference=earth * (b * b) / (1.0 + root),
+        gamma=1.0 / root,
     )
 
 
