@@ -1,13 +1,13 @@
 # SPEC-20261211-0904: space trip explain tour
 
-**Status:** active
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-11 09:04
 **Activated:** 2026-12-11 19:10
-**Completed:** —
+**Completed:** 2026-12-11 19:24
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `1674682`
 **Keywords:** why-drawer, explanation, katex, light-clock, guided-tour, fun-facts, onboarding
 **Features:** web/scenarios
 **Branch:** feat/space-trip-explain-tour

@@ -12,6 +12,7 @@
 ### Completed
 - SPEC-20261211-0904-space-trip-scenario | 2026-12-11 | `431c58a` | Space Trip scenario (Phase 1)
 - SPEC-20261211-1715-space-trip-ship-turnaround | 2026-12-11 | `8848088` | Ship turns at the destination on round trips
+- SPEC-20261211-0904-space-trip-explain-tour | 2026-12-11 | `1674682` | Why? drawer, 5-step tour, fun facts
 ### Planned (future/)
 
 ## Current state
