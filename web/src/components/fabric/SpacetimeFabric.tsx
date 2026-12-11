@@ -37,7 +37,10 @@ function canUse3d(): boolean {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
   try {
     const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") ?? c.getContext("webgl"));
+    const gl = c.getContext("webgl2") ?? c.getContext("webgl");
+    // Browsers cap live WebGL contexts: release the probe one now instead of waiting for GC.
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    return !!gl;
   } catch {
     return false;
   }
@@ -64,7 +67,9 @@ export default function SpacetimeFabric({ locale }: { locale: Locale }) {
     window.history.replaceState(null, "", url);
   }, [state, loaded]);
 
-  const body = useMemo(() => bodyOf(state), [state]);
+  // Keyed on the object and its radius only: probe and exaggeration changes must not rebuild the mesh.
+  const { object, radiusKm } = state;
+  const body = useMemo(() => bodyOf({ ...DEFAULT_STATE, object, radiusKm }), [object, radiusKm]);
   const extent = useMemo(() => viewExtent(body), [body]);
   const range = useMemo(() => colorRange(body, extent), [body, extent]);
   const exaggeration = effectiveExaggeration(state, body, extent);
@@ -110,8 +115,11 @@ export default function SpacetimeFabric({ locale }: { locale: Locale }) {
     >
       <div className="space-y-3">
         {renderer === "3d" ? (
-          <SceneBoundary fallback={crossSection}>
-            <Suspense fallback={crossSection}>
+          <SceneBoundary fallback={crossSection} onError={() => setRenderer("svg")}>
+            {/* The fallback holds the scene's box so the controls do not jump when 3D arrives. */}
+            <Suspense
+              fallback={<div className="flex aspect-square w-full items-center sm:aspect-[4/3]">{crossSection}</div>}
+            >
               <FabricScene
                 body={body}
                 extent={extent}

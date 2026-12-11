@@ -31,6 +31,18 @@ export function rampRgb(t: number): [number, number, number] {
   return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
 }
 
+/** rampRgb written into `out` at `offset` (no allocation: the 3D mesh colors ~17k vertices per update). */
+export function rampRgbInto(t: number, out: Float32Array, offset: number): void {
+  const x = Math.min(1, Math.max(0, t)) * (VIRIDIS.length - 1);
+  const i = Math.min(VIRIDIS.length - 2, Math.floor(x));
+  const f = x - i;
+  const a = VIRIDIS[i]!;
+  const b = VIRIDIS[i + 1]!;
+  out[offset] = a[0] + (b[0] - a[0]) * f;
+  out[offset + 1] = a[1] + (b[1] - a[1]) * f;
+  out[offset + 2] = a[2] + (b[2] - a[2]) * f;
+}
+
 export function rampCss(t: number): string {
   const [r, g, b] = rampRgb(t).map((c) => Math.round(c * 255));
   return `rgb(${r} ${g} ${b})`;

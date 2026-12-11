@@ -10,7 +10,7 @@ import {
   schwarzschildRadius,
   secondsLostPerYear,
 } from "../../physics";
-import { rampCss, rampGradient, rampPosition, rampRgb } from "./color";
+import { rampCss, rampGradient, rampPosition, rampRgb, rampRgbInto } from "./color";
 import { formatDistance, formatFactor, formatRate, formatSpeed } from "./labels";
 import { PRESETS, PRESET_IDS } from "./presets";
 import { probeValues } from "./probe";
@@ -277,6 +277,15 @@ describe("color ramp", () => {
     const lum = (t: number) => rampRgb(t).reduce((a, c) => a + c, 0);
     for (let t = 0; t < 1; t += 0.1) expect(lum(t)).toBeGreaterThan(lum(t + 0.1));
     expect(rampGradient()).toMatch(/^linear-gradient/);
+  });
+
+  it("rampRgbInto writes the same color in place", () => {
+    const out = new Float32Array(6);
+    for (const t of [-1, 0, 0.37, 0.5, 1, 2]) {
+      rampRgbInto(t, out, 3);
+      expect([...out.subarray(3)]).toEqual(rampRgb(t).map((c) => Math.fround(c)));
+    }
+    expect([...out.subarray(0, 3)]).toEqual([0, 0, 0]);
   });
 });
 

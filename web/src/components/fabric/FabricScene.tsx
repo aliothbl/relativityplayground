@@ -2,18 +2,32 @@
  * The 3D fabric (techspec § Component Overview): loaded with React.lazy only on this page and only
  * when WebGL is available and reduced motion is off (P-6). Heights and colors come from
  * scenarios/fabric/view (buildMesh → web/src/physics); this file only draws them.
+ *
+ * GPU memory: the typed arrays from buildMesh are reused between updates, so each attribute is
+ * created once per geometry and later updates only flag `needsUpdate` (a replaced BufferAttribute's
+ * GL buffer is never freed by three). Geometries are disposed when replaced or unmounted.
  */
-import { AdaptiveDpr, OrbitControls, PerformanceMonitor } from "@react-three/drei";
+import { OrbitControls, PerformanceMonitor } from "@react-three/drei";
 import { Canvas, type ThreeEvent, useFrame } from "@react-three/fiber";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { type MutableRefObject, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { Body } from "../../physics";
 import { schwarzschildRadius } from "../../physics";
-import { rampPosition, rampRgb } from "../../scenarios/fabric/color";
+import { rampPosition, rampRgbInto } from "../../scenarios/fabric/color";
 import { type Mesh, buildMesh, depthAt } from "../../scenarios/fabric/view";
 
-/** Mesh resolutions, highest first; PerformanceMonitor steps down when frames drop. */
-export const RESOLUTIONS = [128, 64, 32] as const;
+/**
+ * Quality steps, best first: mesh segments and a scale on the device pixel ratio (fill rate is
+ * usually the phone's bottleneck). PerformanceMonitor moves down on slow frames and back up on
+ * fast ones, at most a few times (flipflops), then settles.
+ */
+export const QUALITY = [
+  { segments: 128, dpr: 1 },
+  { segments: 128, dpr: 0.75 },
+  { segments: 64, dpr: 0.75 },
+  { segments: 64, dpr: 0.5 },
+  { segments: 32, dpr: 0.5 },
+] as const;
 const WIRE_SEGMENTS = 32;
 const BEND_SECONDS = 0.8;
 
@@ -25,11 +39,14 @@ export interface SceneProps {
   probe: { r: number; angle: number };
   onProbe: (r: number, angle: number) => void;
   label: string;
-  onReady?: () => void;
 }
 
+/** Bend-in progress 0 → 1 shared by the well and the markers on it. */
+type Bend = MutableRefObject<number>;
+const eased = (b: number): number => 1 - (1 - b) ** 3;
+
 /** Triangle indices for a (segments + 1)² vertex grid. */
-function gridIndex(segments: number): THREE.BufferAttribute {
+function gridTriangles(segments: number): THREE.BufferAttribute {
   const n = segments + 1;
   const index = new Uint32Array(segments * segments * 6);
   let k = 0;
@@ -46,70 +63,118 @@ function gridIndex(segments: number): THREE.BufferAttribute {
   return new THREE.BufferAttribute(index, 1);
 }
 
-function colorsFor(mesh: Mesh, range: { min: number; max: number }, out: Float32Array): Float32Array {
+/** Line indices for the square fabric grid: horizontal and vertical edges, no diagonals. */
+function gridLines(segments: number): THREE.BufferAttribute {
+  const n = segments + 1;
+  const index = new Uint32Array(segments * n * 4);
+  let k = 0;
+  for (let j = 0; j < n; j++) {
+    for (let i = 0; i < segments; i++) {
+      index[k++] = j * n + i;
+      index[k++] = j * n + i + 1;
+      index[k++] = i * n + j;
+      index[k++] = (i + 1) * n + j;
+    }
+  }
+  return new THREE.BufferAttribute(index, 1);
+}
+
+/** Point `name` at `array`: a new attribute only the first time, afterwards an in-place upload. */
+function writeAttribute(g: THREE.BufferGeometry, name: string, array: Float32Array): void {
+  const prev = g.getAttribute(name) as THREE.BufferAttribute | undefined;
+  if (prev?.array === array) {
+    prev.needsUpdate = true;
+    return;
+  }
+  g.setAttribute(name, new THREE.BufferAttribute(array, 3));
+}
+
+function colorsInto(mesh: Mesh, range: { min: number; max: number }, out: Float32Array): Float32Array {
   for (let i = 0; i < mesh.logDeficit.length; i++) {
-    const [r, g, b] = mesh.inHorizon[i] ? [0, 0, 0] : rampRgb(rampPosition(mesh.logDeficit[i] as number, range.min, range.max));
-    out[3 * i] = r;
-    out[3 * i + 1] = g;
-    out[3 * i + 2] = b;
+    if (mesh.inHorizon[i]) out.fill(0, 3 * i, 3 * i + 3);
+    else rampRgbInto(rampPosition(mesh.logDeficit[i] as number, range.min, range.max), out, 3 * i);
   }
   return out;
 }
 
-/** The well surface (vertex colors) and a coarser wire grid on top; bends in on object change. */
+/** The well surface (vertex colors) and the square wire grid on top; bends in on object change. */
 function Well({
   body,
   extent,
   exaggeration,
   range,
   segments,
+  bend,
   onProbe,
-}: Omit<SceneProps, "probe" | "label" | "onReady"> & { segments: number }) {
+  onDrawn,
+}: Pick<SceneProps, "body" | "extent" | "exaggeration" | "range" | "onProbe"> & {
+  segments: number;
+  bend: Bend;
+  onDrawn: () => void;
+}) {
   const surface = useMemo(() => {
     const g = new THREE.BufferGeometry();
-    g.setIndex(gridIndex(segments));
+    g.setIndex(gridTriangles(segments));
     return g;
   }, [segments]);
   const wire = useMemo(() => {
     const g = new THREE.BufferGeometry();
-    g.setIndex(gridIndex(WIRE_SEGMENTS));
+    g.setIndex(gridLines(WIRE_SEGMENTS));
     return g;
   }, []);
-  const cache = useRef<{ surface?: Mesh; wire?: Mesh }>({});
-  const target = useRef<{ surface: Float32Array; wire: Float32Array } | null>(null);
-  const bend = useRef(1);
+  useEffect(() => () => surface.dispose(), [surface]);
+  useEffect(() => () => wire.dispose(), [wire]);
 
+  const cache = useRef<{ surface?: Mesh; wire?: Mesh; colors?: Float32Array }>({});
+  const target = useRef<{ surface: Float32Array; wire: Float32Array } | null>(null);
+  const drawn = useRef(false);
+
+  // Positions: depend on the exaggeration; colors (below) do not.
   useEffect(() => {
     const s = buildMesh(body, extent, exaggeration, segments, cache.current.surface);
     const w = buildMesh(body, extent, exaggeration, WIRE_SEGMENTS, cache.current.wire);
-    cache.current = { surface: s, wire: w };
-    // Keep the bent-in shape as the animation's target, reusing the buffers between rebuilds.
+    cache.current = { ...cache.current, surface: s, wire: w };
+    // Keep the final shape as the bend-in target, reusing the buffers between rebuilds.
     const keep = (prev: Float32Array | undefined, next: Float32Array) => {
       const buf = prev && prev.length === next.length ? prev : new Float32Array(next.length);
       buf.set(next);
       return buf;
     };
     target.current = { surface: keep(target.current?.surface, s.positions), wire: keep(target.current?.wire, w.positions) };
-    surface.setAttribute("position", new THREE.BufferAttribute(s.positions, 3));
-    const colors = surface.getAttribute("color") as THREE.BufferAttribute | undefined;
-    const buffer = colors && colors.count === s.logDeficit.length ? (colors.array as Float32Array) : new Float32Array(s.logDeficit.length * 3);
-    surface.setAttribute("color", new THREE.BufferAttribute(colorsFor(s, range, buffer), 3));
-    wire.setAttribute("position", new THREE.BufferAttribute(w.positions, 3));
+    if (bend.current < 1) {
+      const e = eased(bend.current);
+      for (const arr of [s.positions, w.positions]) for (let i = 1; i < arr.length; i += 3) arr[i] = (arr[i] as number) * e;
+    }
+    writeAttribute(surface, "position", s.positions);
+    writeAttribute(wire, "position", w.positions);
     surface.computeVertexNormals();
     surface.computeBoundingSphere();
     wire.computeBoundingSphere();
-  }, [body, extent, exaggeration, segments, range, surface, wire]);
+  }, [body, extent, exaggeration, segments, surface, wire, bend]);
+
+  useEffect(() => {
+    const s = cache.current.surface;
+    if (!s) return;
+    const prev = cache.current.colors;
+    const out = prev && prev.length === s.logDeficit.length * 3 ? prev : new Float32Array(s.logDeficit.length * 3);
+    cache.current.colors = out;
+    writeAttribute(surface, "color", colorsInto(s, range, out));
+  }, [body, extent, segments, range, surface]);
 
   // A new object (not a slider tweak of the same one) bends the grid in from flat.
   useEffect(() => {
     bend.current = 0;
-  }, [body.mass]);
+  }, [body.mass, bend]);
 
   useFrame((_, delta) => {
+    if (!drawn.current && surface.getAttribute("position") && surface.getAttribute("color")) {
+      drawn.current = true;
+      onDrawn();
+    }
     const t = target.current;
     if (!t || bend.current >= 1) return;
     bend.current = Math.min(1, bend.current + delta / BEND_SECONDS);
-    const ease = 1 - (1 - bend.current) ** 3;
+    const ease = eased(bend.current);
     for (const [geometry, from] of [
       [surface, t.surface],
       [wire, t.wire],
@@ -120,6 +185,7 @@ function Well({
       for (let i = 1; i < arr.length; i += 3) arr[i] = (from[i] as number) * ease;
       pos.needsUpdate = true;
     }
+    surface.computeVertexNormals();
   });
 
   function probeAt(e: ThreeEvent<MouseEvent>) {
@@ -134,30 +200,67 @@ function Well({
       <mesh geometry={surface} onClick={probeAt}>
         <meshStandardMaterial vertexColors side={THREE.DoubleSide} roughness={0.85} metalness={0} />
       </mesh>
-      <mesh geometry={wire} position={[0, 0.002, 0]}>
-        <meshBasicMaterial wireframe color="#0f172a" transparent opacity={0.25} />
-      </mesh>
+      <lineSegments geometry={wire} position={[0, 0.002, 0]}>
+        <lineBasicMaterial color="#0f172a" transparent opacity={0.3} />
+      </lineSegments>
     </group>
   );
 }
 
-function Horizon({ body, extent, exaggeration }: Pick<SceneProps, "body" | "extent" | "exaggeration">) {
-  const rs = schwarzschildRadius(body.mass) / extent;
-  const y = (-depthAt(0, body, extent) * 10 ** exaggeration) / extent;
+/** A marker at depth `y` on the well; it rides the bend-in instead of floating below the sheet. */
+function OnWell({ y, bend, x = 0, z = 0, children }: { y: number; bend: Bend; x?: number; z?: number; children: ReactNode }) {
+  const group = useRef<THREE.Group>(null);
+  useFrame(() => {
+    if (group.current) group.current.position.y = y * eased(bend.current);
+  });
   return (
-    <mesh position={[0, y + 0.004, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-      <ringGeometry args={[rs * 0.97, rs * 1.03, 96]} />
-      <meshBasicMaterial color="#ef4444" side={THREE.DoubleSide} />
-    </mesh>
+    <group ref={group} position={[x, y * eased(bend.current), z]}>
+      {children}
+    </group>
   );
 }
 
-function Probe({ body, extent, exaggeration, probe }: Pick<SceneProps, "body" | "extent" | "exaggeration" | "probe">) {
-  const y = (-depthAt(probe.r * extent, body, extent) * 10 ** exaggeration) / extent;
-  const x = probe.r * Math.cos(probe.angle);
-  const z = probe.r * Math.sin(probe.angle);
+const wellY = (r: number, body: Body, extent: number, exaggeration: number): number =>
+  (-depthAt(r, body, extent) * 10 ** exaggeration) / extent;
+
+/** A ring at radius `r` (meters) on the well: the event horizon, or a star's surface. */
+function Ring({
+  r,
+  color,
+  body,
+  extent,
+  exaggeration,
+  bend,
+  onMount,
+}: Pick<SceneProps, "body" | "extent" | "exaggeration"> & {
+  r: number;
+  color: string;
+  bend: Bend;
+  onMount?: (on: boolean) => void;
+}) {
+  useEffect(() => {
+    onMount?.(true);
+    return () => onMount?.(false);
+  }, [onMount]);
+  const x = r / extent;
   return (
-    <group position={[x, y, z]}>
+    <OnWell y={wellY(r, body, extent, exaggeration) + 0.004} bend={bend}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[x - 0.007, x + 0.007, 96]} />
+        <meshBasicMaterial color={color} side={THREE.DoubleSide} />
+      </mesh>
+    </OnWell>
+  );
+}
+
+function Probe({ body, extent, exaggeration, probe, bend }: Pick<SceneProps, "body" | "extent" | "exaggeration" | "probe"> & { bend: Bend }) {
+  return (
+    <OnWell
+      y={wellY(probe.r * extent, body, extent, exaggeration)}
+      x={probe.r * Math.cos(probe.angle)}
+      z={probe.r * Math.sin(probe.angle)}
+      bend={bend}
+    >
       <mesh position={[0, 0.03, 0]}>
         <sphereGeometry args={[0.03, 24, 16]} />
         <meshStandardMaterial color="#4f46e5" emissive="#4f46e5" emissiveIntensity={0.4} />
@@ -166,48 +269,63 @@ function Probe({ body, extent, exaggeration, probe }: Pick<SceneProps, "body" | 
         <cylinderGeometry args={[0.004, 0.004, 0.34, 8]} />
         <meshBasicMaterial color="#4f46e5" />
       </mesh>
-    </group>
+    </OnWell>
   );
 }
 
 export default function FabricScene(props: SceneProps) {
   const [level, setLevel] = useState(0);
   const [ready, setReady] = useState(false);
-  const segments = RESOLUTIONS[level] ?? 32;
+  const [horizon, setHorizon] = useState(false);
+  const bend = useRef(1);
+  const quality = QUALITY[level] ?? QUALITY[4];
+  const deviceDpr = Math.min(2, typeof window === "undefined" ? 1 : window.devicePixelRatio || 1);
+  const dpr = Math.max(1, deviceDpr * quality.dpr);
+  const { body, extent, exaggeration } = props;
   return (
     <div
       role="img"
       aria-label={props.label}
       className="aspect-square w-full touch-none sm:aspect-[4/3]"
       data-testid="scene"
-      data-resolution={segments}
+      data-resolution={quality.segments}
+      data-dpr={dpr}
       data-ready={ready}
-      data-horizon={(props.body.radius ?? null) === null}
+      data-horizon={horizon}
     >
-      <Canvas
-        camera={{ position: [0, 1.55, 2.35], fov: 45, near: 0.01, far: 20 }}
-        onCreated={() => {
-          setReady(true);
-          props.onReady?.();
-        }}
-        dpr={[1, 2]}
-      >
-        <PerformanceMonitor onDecline={() => setLevel((l) => Math.min(RESOLUTIONS.length - 1, l + 1))} />
-        <AdaptiveDpr pixelated />
+      <Canvas camera={{ position: [0, 1.55, 2.35], fov: 45, near: 0.01, far: 20 }} dpr={dpr}>
+        <PerformanceMonitor
+          flipflops={4}
+          onDecline={() => setLevel((l) => Math.min(QUALITY.length - 1, l + 1))}
+          onIncline={() => setLevel((l) => Math.max(0, l - 1))}
+        />
         <ambientLight intensity={0.9} />
         <directionalLight position={[1, 3, 2]} intensity={1.4} />
         <Well
-          body={props.body}
-          extent={props.extent}
-          exaggeration={props.exaggeration}
+          body={body}
+          extent={extent}
+          exaggeration={exaggeration}
           range={props.range}
-          segments={segments}
+          segments={quality.segments}
+          bend={bend}
           onProbe={props.onProbe}
+          onDrawn={() => setReady(true)}
         />
-        {(props.body.radius ?? null) === null && (
-          <Horizon body={props.body} extent={props.extent} exaggeration={props.exaggeration} />
+        {body.radius == null ? (
+          <Ring
+            key="horizon"
+            r={schwarzschildRadius(body.mass)}
+            color="#ef4444"
+            body={body}
+            extent={extent}
+            exaggeration={exaggeration}
+            bend={bend}
+            onMount={setHorizon}
+          />
+        ) : (
+          <Ring key="surface" r={body.radius} color="#f8fafc" body={body} extent={extent} exaggeration={exaggeration} bend={bend} />
         )}
-        <Probe body={props.body} extent={props.extent} exaggeration={props.exaggeration} probe={props.probe} />
+        <Probe body={body} extent={extent} exaggeration={exaggeration} probe={props.probe} bend={bend} />
         <OrbitControls enablePan={false} minDistance={0.8} maxDistance={5} maxPolarAngle={Math.PI * 0.49} />
       </Canvas>
     </div>
