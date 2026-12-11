@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "../../lib/locales";
 import { m } from "../../paraglide/messages.js";
 import { schwarzschildRadius } from "../../physics";
@@ -33,6 +33,8 @@ import ProbePanel from "./ProbePanel";
 import SceneBoundary from "./SceneBoundary";
 import ViewToggle from "./ViewToggle";
 
+const URL_THROTTLE_MS = 400;
+
 // The 3D code is its own chunk, fetched only when this page decides to draw in 3D (P-6, AC-6).
 const FabricScene = lazy(() => import("./FabricScene"));
 
@@ -64,12 +66,41 @@ export default function SpacetimeFabric({ locale }: { locale: Locale }) {
     if (canUse3d()) setRenderer("3d");
   }, []);
 
+  // URL sync, throttled: a drag changes the state on every pointer move, and browsers limit how
+  // often history.replaceState may run (Safari throws past ~100 calls in 30 s).
+  const latest = useRef(state);
+  latest.current = state;
+  const urlTimer = useRef<number | null>(null);
+  const urlDirty = useRef(false);
   useEffect(() => {
     if (!loaded) return;
-    const url = new URL(window.location.href);
-    url.search = encodeState(state).toString();
-    window.history.replaceState(null, "", url);
+    const write = () => {
+      const url = new URL(window.location.href);
+      url.search = encodeState(latest.current).toString();
+      window.history.replaceState(null, "", url);
+    };
+    if (urlTimer.current !== null) {
+      urlDirty.current = true;
+      return;
+    }
+    write();
+    const tick = () => {
+      if (urlDirty.current) {
+        urlDirty.current = false;
+        write();
+        urlTimer.current = window.setTimeout(tick, URL_THROTTLE_MS);
+      } else {
+        urlTimer.current = null;
+      }
+    };
+    urlTimer.current = window.setTimeout(tick, URL_THROTTLE_MS);
   }, [state, loaded]);
+  useEffect(
+    () => () => {
+      if (urlTimer.current !== null) window.clearTimeout(urlTimer.current);
+    },
+    [],
+  );
 
   // Keyed on the object and its radius only: probe and exaggeration changes must not rebuild the mesh.
   const { object, radiusKm } = state;
@@ -96,7 +127,8 @@ export default function SpacetimeFabric({ locale }: { locale: Locale }) {
   const analogy = state.view === "analogy";
   const setAnalogy = (objects: AnalogyObject[]) => setState((s) => ({ ...s, analogy: objects }));
   const count = String(state.analogy.length);
-  const flat = analogy ? (
+  // The flat renderer: first paint and fallback (SVG cross-section, or the Analogy map from above).
+  const flatView = analogy ? (
     <AnalogyMap objects={state.analogy} onChange={setAnalogy} locale={locale} />
   ) : (
     <FabricCrossSection
@@ -110,7 +142,6 @@ export default function SpacetimeFabric({ locale }: { locale: Locale }) {
       locale={locale}
     />
   );
-  const crossSection = flat;
 
   const selectObject = (object: FabricObject) =>
     setState((s) => ({
@@ -129,23 +160,29 @@ export default function SpacetimeFabric({ locale }: { locale: Locale }) {
       data-view={state.view}
       className="mt-6 space-y-6"
     >
-      <ViewToggle value={state.view} onChange={(view) => setState((s) => ({ ...s, view }))} locale={locale} />
+      <div className="space-y-2">
+        <ViewToggle value={state.view} onChange={(view) => setState((s) => ({ ...s, view }))} locale={locale} />
+        <p className="text-sm" data-testid="view-hint">
+          {m.fabric_analogy_one_object({}, o)}
+        </p>
+      </div>
       <div className="space-y-3">
-        <div className="relative">
-          {analogy && (
-            // Invariant: the Analogy view is always labelled as a picture, never as real geometry.
-            <p
-              className="absolute top-2 left-2 z-10 rounded-full bg-amber-100 px-3 py-1 text-sm font-semibold text-amber-950"
-              data-testid="analogy-badge"
-            >
-              {m.fabric_analogy_badge({}, o)}
-            </p>
-          )}
+        {analogy && (
+          // Invariant: the Analogy view is always labelled as a picture, never as real geometry. A caption
+          // above the scene, not on it, so it never hides a ball.
+          <p
+            className="inline-block rounded-full bg-amber-100 px-3 py-1 text-sm font-semibold text-amber-950"
+            data-testid="analogy-badge"
+          >
+            {m.fabric_analogy_badge({}, o)}
+          </p>
+        )}
+        <div>
           {renderer === "3d" ? (
-            <SceneBoundary fallback={crossSection} onError={() => setRenderer("svg")}>
+            <SceneBoundary fallback={flatView} onError={() => setRenderer("svg")}>
               {/* The fallback holds the scene's box so the controls do not jump when 3D arrives. */}
               <Suspense
-                fallback={<div className="flex aspect-square w-full items-center sm:aspect-[4/3]">{crossSection}</div>}
+                fallback={<div className="flex aspect-square w-full items-center sm:aspect-[4/3]">{flatView}</div>}
               >
                 <FabricScene
                   body={body}
@@ -164,7 +201,7 @@ export default function SpacetimeFabric({ locale }: { locale: Locale }) {
               </Suspense>
             </SceneBoundary>
           ) : (
-            crossSection
+            flatView
           )}
         </div>
         {!analogy && <Legend min={range.min} max={range.max} blackHole={blackHole} locale={locale} />}

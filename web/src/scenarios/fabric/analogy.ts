@@ -37,6 +37,9 @@ const SPOTS: ReadonlyArray<readonly [number, number]> = [
   [0, 0.55],
 ];
 
+/** Ball radius in plane units, the same in the SVG map and the 3D scene. */
+export const ballRadius = (weight: Weight): number => 0.045 + 0.02 * weight;
+
 export const isWeight = (w: number): w is Weight => w === 1 || w === 2 || w === 3;
 const round2 = (v: number): number => Math.round(v * 100) / 100 + 0; // + 0: no -0 (URL-exact)
 const clamp = (v: number): number => Math.min(LIMIT, Math.max(-LIMIT, v));

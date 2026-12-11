@@ -168,7 +168,7 @@
   "fabric_analogy_summary": "The familiar rubber sheet, with {count} objects. It is a picture to compare with, not the real shape of space: depth and size are not to scale.",
   "fabric_analogy_one_object": "The real shape is shown for one object: exact geometry is only known in simple form for a single, non-spinning mass.",
   "fabric_analogy_objects": "Objects on the sheet",
-  "fabric_analogy_object": "Object {number}",
+  "fabric_analogy_position": "Object {number} is {left} from the left and {top} from the top.",
   "fabric_analogy_weight": "Weight of object {number}",
   "fabric_weight_1": "Light",
   "fabric_weight_2": "Medium",

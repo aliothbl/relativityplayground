@@ -1,6 +1,8 @@
 import { ToggleGroup } from "radix-ui";
+import { useState } from "react";
 import type { Locale } from "../../lib/locales";
 import { m } from "../../paraglide/messages.js";
+import { formatPercentAcross } from "../../scenarios/fabric/labels";
 import {
   type AnalogyObject,
   MAX_OBJECTS,
@@ -23,6 +25,9 @@ const ARROWS: Record<string, [number, number]> = {
   ArrowDown: [0, STEP],
 };
 
+/** Plane coordinate −1 … 1 as a percentage across the sheet. */
+const positionText = (v: number, locale: Locale): string => formatPercentAcross((v + 1) / 2, locale);
+
 const weightName = (w: Weight, o: { locale: Locale }): string =>
   w === 1 ? m.fabric_weight_1({}, o) : w === 2 ? m.fabric_weight_2({}, o) : m.fabric_weight_3({}, o);
 
@@ -37,6 +42,8 @@ export default function AnalogyControls({
   locale: Locale;
 }) {
   const o = { locale };
+  // Where a keyboard move left the object, for screen readers (the map itself is one image).
+  const [announce, setAnnounce] = useState("");
   return (
     <fieldset className="space-y-3" data-testid="analogy-controls">
       <legend className="font-medium">{m.fabric_analogy_objects({}, o)}</legend>
@@ -55,7 +62,15 @@ export default function AnalogyControls({
                   const d = ARROWS[e.key];
                   if (!d) return;
                   e.preventDefault();
-                  onChange(moveObject(objects, i, obj.x + d[0], obj.y + d[1]));
+                  const next = moveObject(objects, i, obj.x + d[0], obj.y + d[1]);
+                  onChange(next);
+                  const at = next[i] ?? obj;
+                  setAnnounce(
+                    m.fabric_analogy_position(
+                      { number, left: positionText(at.x, locale), top: positionText(at.y, locale) },
+                      o,
+                    ),
+                  );
                 }}
               >
                 {number}
@@ -90,6 +105,9 @@ export default function AnalogyControls({
           );
         })}
       </ul>
+      <p className="sr-only" aria-live="polite" data-testid="analogy-announce">
+        {announce}
+      </p>
       <button
         type="button"
         className={button}
@@ -99,7 +117,6 @@ export default function AnalogyControls({
       >
         {m.fabric_analogy_add({}, o)}
       </button>
-      <p className="text-sm">{m.fabric_analogy_one_object({}, o)}</p>
     </fieldset>
   );
 }

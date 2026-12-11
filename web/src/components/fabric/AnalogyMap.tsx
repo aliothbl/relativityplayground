@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import type { Locale } from "../../lib/locales";
 import { m } from "../../paraglide/messages.js";
-import { type AnalogyObject, buildSheet, moveObject } from "../../scenarios/fabric/analogy";
+import { type AnalogyObject, ballRadius, buildSheet, moveObject } from "../../scenarios/fabric/analogy";
 
 const CELLS = 32;
 
@@ -11,8 +11,6 @@ function shade(d: number): string {
   const mix = (a: number, b: number) => Math.round(a + (b - a) * t);
   return `rgb(${mix(203, 30)} ${mix(213, 41)} ${mix(225, 82)})`;
 }
-
-export const ballRadius = (weight: number): number => 0.045 + 0.02 * weight;
 
 /**
  * 2D Analogy (no WebGL, reduced motion, or while the 3D chunk loads): the sheet seen from above,

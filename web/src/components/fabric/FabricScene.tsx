@@ -17,6 +17,7 @@ import {
   type AnalogyObject,
   type Sheet,
   analogyFrame,
+  ballRadius,
   buildSheet,
   depthAt as sheetDepth,
   moveObject,
@@ -386,8 +387,6 @@ function AnalogySheet({
   );
 }
 
-const ballRadius3d = (weight: number): number => 0.045 + 0.02 * weight;
-
 /** The analogy's objects as balls resting in their wells; drag one to move it across the sheet. */
 function Balls({
   objects,
@@ -413,7 +412,7 @@ function Balls({
   // World position: plane (x, y) → three (x, height, z = y); `h` is the sheet's height under the ball.
   const placed = objects.map((o) => ({
     ...o,
-    r: ballRadius3d(o.weight),
+    r: ballRadius(o.weight),
     h: -sheetDepth(o.x, o.y, objects, frame),
   }));
 
@@ -432,6 +431,9 @@ function Balls({
       .join(";");
     const el = handles.current;
     if (el && el.dataset["handles"] !== text) el.dataset["handles"] = text;
+    // A fixed world point (the plane's centre): it moves on screen only if the camera moves.
+    const anchor = toScreen(0, 0, 0).map(Math.round).join(",");
+    if (el && el.dataset["anchor"] !== anchor) el.dataset["anchor"] = anchor;
     placed.forEach((b, i) => {
       const label = labels.current[i];
       if (!label) return;
@@ -461,6 +463,10 @@ function Balls({
             (e.target as Element).releasePointerCapture(e.pointerId);
             setDragging(null);
           }}
+          // A cancelled touch (e.g. a second finger starting a pinch) must end the drag, or the
+          // camera would stay locked.
+          onPointerCancel={() => setDragging(null)}
+          onLostPointerCapture={() => setDragging(null)}
         >
           <sphereGeometry args={[b.r, 32, 16]} />
           <meshStandardMaterial color="#4f46e5" emissive="#4f46e5" emissiveIntensity={0.25} roughness={0.4} />
@@ -491,6 +497,11 @@ export default function FabricScene(props: SceneProps) {
   const labels = useRef<Array<HTMLSpanElement | null>>([]);
   const { body, extent, exaggeration } = props;
   const analogy = props.mode === "analogy";
+  // "Ready" means this mode has drawn: re-armed when the view switches (the new sheet reports back).
+  useEffect(() => {
+    setReady(false);
+    setDragging(null);
+  }, [props.mode]);
   return (
     <div
       ref={root}
