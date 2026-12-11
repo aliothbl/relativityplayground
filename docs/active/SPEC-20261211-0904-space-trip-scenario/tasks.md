@@ -5,7 +5,7 @@
 ## Tasks
 
 - [x] 1.0 Scenario core: presets, slider scale, URL state, durations, results (2026-12-11 15:33, commit `fd3b1c2`)
-- [ ] 2.0 Page, island skeleton, messages and URL sync
+- [x] 2.0 Page, island skeleton, messages and URL sync (2026-12-11 15:41, commit `4669303`)
 - [ ] 3.0 Inputs: destination, speed slider with stops, trip mode and ages
 - [ ] 4.0 Results card, relatable comparison and twin ages
 - [ ] 5.0 Launch animation with Earth and Traveler clocks

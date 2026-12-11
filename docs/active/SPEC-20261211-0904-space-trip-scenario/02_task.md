@@ -18,10 +18,10 @@ AC-3 (URL state). P-3 (no literal strings), P-4.
 
 ## Subtasks
 
-- [ ] 2.1 Add scenario messages to web/src/i18n/en.json; update home_intro and add the home link
-- [ ] 2.2 web/src/pages/[locale]/space-trip/index.astro with Base layout and <SpaceTrip client:load locale>
-- [ ] 2.3 SpaceTrip.tsx: state from decodeState(location.search), history.replaceState(encodeState) on change
-- [ ] 2.4 Playwright test tagged url-state (load a URL → inputs and results restored)
+- [x] 2.1 Add scenario messages to web/src/i18n/en.json; update home_intro and add the home link (2026-12-11 15:41, commit `4669303`)
+- [x] 2.2 web/src/pages/[locale]/space-trip/index.astro with Base layout and <SpaceTrip client:load locale> (2026-12-11 15:41, commit `4669303`)
+- [x] 2.3 SpaceTrip.tsx: state from decodeState(location.search), history.replaceState(encodeState) on change (2026-12-11 15:41, commit `4669303`)
+- [x] 2.4 Playwright test tagged url-state (load a URL → inputs and results restored) (2026-12-11 15:41, commit `4669303`)
 
 ## Implementation Details
 
@@ -35,9 +35,9 @@ See techspec.md § Component Overview, § Key Decisions (islands import Paraglid
 
 ## Task Tests
 
-- [ ] Unit tests — state codec already covered in 1.0
-- [ ] Integration — island with codec via E2E
-- [ ] E2E url-state — required
+- [x] Unit tests — state codec already covered in 1.0 (2026-12-11 15:41, commit `4669303`)
+- [x] Integration — island with codec via E2E (2026-12-11 15:41, commit `4669303`)
+- [x] E2E url-state — required (2026-12-11 15:41, commit `4669303`)
 
 <critical>ALWAYS CREATE AND RUN THE TASK TESTS BEFORE CONSIDERING IT DONE</critical>
 

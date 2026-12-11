@@ -3,8 +3,8 @@
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
 **Last updated:** 2026-12-11 15:41
-**Where I am:** task 1.0 done (cafeb44, review cycle 2 approved w/ obs); task 2.0 implemented (b47eeba), review cycle 1 running
-**Next step:** log 2.0 verdict → mark done → sdd-run-task 3.0 (MUST use positionToGapSnapped + isValidDistance(v, unit); add no-new-history e2e)
+**Where I am:** task 1.0 done (cafeb44, review cycle 2 approved w/ obs); task 2.0 done (4669303, review cycle 1 approved w/ obs, Mediums fixed)
+**Next step:** sdd-run-task 3.0 (MUST use positionToGapSnapped + isValidDistance(v, unit); add no-new-history e2e)
 **Last decision:** M-3 low-speed precision → new SPEC SPEC-20261211-1530-lib-precision-low-speed (user, 2026-12-11; PR #5)
 **Current blocker:** none
 **On resume, read:** main.md; docs/features/web/physics.md, web/shell.md, web/i18n.md; docs/product-spec.md § Phase 1
@@ -14,7 +14,7 @@
 |---|---|---|---|
 | 1 | techspec.md | done | 2026-12-11 15:16 |
 | 2 | tasks.md + NN_task.md | done | 2026-12-11 15:16 |
-| 3 | Implement tasks 1.0–6.0 (sdd-run-task + review) | in progress (1.0 done, 2.0 in review) | 2026-12-11 15:34 |
+| 3 | Implement tasks 1.0–6.0 (sdd-run-task + review) | in progress (1.0, 2.0 done) | 2026-12-11 15:34 |
 | 4 | Verify, features, close, PR | pending | 2026-12-11 15:06 |
 
 ### Confirmed facts / Likely inferences / Open questions
