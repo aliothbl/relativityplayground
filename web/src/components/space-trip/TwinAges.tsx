@@ -23,7 +23,7 @@ export default function TwinAges({ ages, locale }: { ages: { traveler: number; t
             label={m.avatar_label({ who: m.twin_you({}, o), age: traveler }, o)}
             testId="avatar-traveler"
           />
-          <figcaption>{m.twin_you({}, o)}</figcaption>
+          <figcaption aria-hidden="true">{m.twin_you({}, o)}</figcaption>
         </figure>
         <figure className="flex flex-col items-center gap-1 text-center text-sm">
           <Avatar
@@ -31,7 +31,7 @@ export default function TwinAges({ ages, locale }: { ages: { traveler: number; t
             label={m.avatar_label({ who: m.twin_sibling({}, o), age: twin }, o)}
             testId="avatar-twin"
           />
-          <figcaption>{m.twin_sibling({}, o)}</figcaption>
+          <figcaption aria-hidden="true">{m.twin_sibling({}, o)}</figcaption>
         </figure>
       </div>
     </section>

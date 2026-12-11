@@ -32,9 +32,16 @@ export function computeTrip(s: ScenarioState): TripResult {
   const distanceM = destinationMeters(s.destination);
   const speed = { gap: s.gap };
   const t = tripTimes(distanceM, speed, { roundTrip: s.roundTrip });
-  const years = t.difference / JULIAN_YEAR;
+  const ages = s.roundTrip
+    ? twinAges(distanceM, speed, { travelerAge: s.ages.traveler, stayAtHomeAge: s.ages.twin })
+    : undefined;
+  // Round trips count birthdays from the whole-year ages shown beside it, so "You are 21, your
+  // twin is 28" always comes with 7 skipped birthdays (review 4.0 M-1); one way uses the difference.
+  const count = ages
+    ? Math.floor(ages.stayAtHome) - Math.floor(ages.traveler)
+    : Math.floor(t.difference / JULIAN_YEAR);
   const comparison: Comparison =
-    years >= 1 ? { kind: "birthdays", count: Math.floor(years) } : { kind: "behind", seconds: t.difference };
+    count >= 1 ? { kind: "birthdays", count } : { kind: "behind", seconds: t.difference };
   const result: TripResult = {
     distanceM,
     earthS: t.earth,
@@ -43,9 +50,6 @@ export function computeTrip(s: ScenarioState): TripResult {
     gamma: lorentzFactor(speed),
     comparison,
   };
-  if (s.roundTrip) {
-    const a = twinAges(distanceM, speed, { travelerAge: s.ages.traveler, stayAtHomeAge: s.ages.twin });
-    result.ages = { traveler: a.traveler, twin: a.stayAtHome };
-  }
+  if (ages) result.ages = { traveler: ages.traveler, twin: ages.stayAtHome };
   return result;
 }

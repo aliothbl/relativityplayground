@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
+import { JULIAN_YEAR } from "../src/physics/constants";
 
 type VectorCase = { fn: string; input: { gap?: number }; expected: { gamma?: number } };
 const vectors = JSON.parse(readFileSync(new URL("../../python/test-vectors.json", import.meta.url), "utf8")) as {
@@ -158,16 +159,17 @@ test.describe("space trip", () => {
     await page.getByTestId("stop-ninety-nine").click();
     await expect(page.getByTestId("summary-speed")).toHaveText("99% of light speed");
     await expect(page.getByTestId("result-earth")).toHaveText("4.28 years");
-    const years = async (id: string) => Number(await page.getByTestId(id).getAttribute("data-seconds")) / 31_557_600;
+    const years = async (id: string) => Number(await page.getByTestId(id).getAttribute("data-seconds")) / JULIAN_YEAR;
     expect(await years("result-earth")).toBeCloseTo(4.28, 2);
     expect(await years("result-traveler")).toBeCloseTo(0.6, 2);
     await expect(page.getByTestId("result-traveler")).toHaveText("221 days");
     await expect(page.getByTestId("result-gamma")).toHaveText("7.088812");
+    await expect(page.getByTestId("result-difference")).toHaveText("3.68 years");
     await expect(page.getByTestId("comparison")).toHaveText("That's 3 birthdays you skipped.");
     await expect(page.getByTestId("twin-ages")).toHaveCount(0);
   });
 
-  test("proxima: a slow trip says how far the clock is behind instead of birthdays", async ({ page }) => {
+  test("results: a slow trip says how far the clock is behind instead of birthdays", async ({ page }) => {
     await open(page, "?v=1&d=moon&g=0.999");
     await expect(page.getByTestId("comparison")).toContainText("behind the clocks on Earth");
   });
@@ -181,7 +183,7 @@ test.describe("space trip", () => {
     await expect(page.getByTestId("twin-summary")).toHaveText("You are 21, your twin is 28.");
     await expect(page.getByTestId("avatar-traveler")).toHaveAttribute("data-bucket", "young");
     await expect(page.getByTestId("avatar-twin")).toHaveAttribute("data-bucket", "young");
-    await expect(page.getByRole("img", { name: "You (traveler), 21 years old" })).toBeVisible();
+    await expect(page.getByRole("img", { name: "You (traveler), age 21" })).toBeVisible();
     // Near light speed from age 10: the traveler stays a child while the twin grows up.
     await page.getByTestId("age-traveler").fill("10");
     await page.getByTestId("age-twin").fill("10");

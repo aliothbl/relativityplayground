@@ -41,6 +41,6 @@ export function maxDistanceText(locale: Locale): string {
 export function comparisonText(c: Comparison, locale: Locale): string {
   const o = { locale };
   if (c.kind === "behind") return m.comparison_behind({ duration: formatDuration(c.seconds, locale) }, o);
-  if (new Intl.PluralRules(locale).select(c.count) === "one") return m.comparison_birthday_one({}, o);
+  if (new Intl.PluralRules(locale).select(c.count) === "one") return m.comparison_birthday_one({ count: formatNumber(c.count, locale) }, o);
   return m.comparison_birthdays({ count: formatNumber(c.count, locale) }, o);
 }

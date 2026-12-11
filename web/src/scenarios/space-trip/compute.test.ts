@@ -27,9 +27,22 @@ describe("computeTrip", () => {
     expect(r.ages?.traveler.toFixed(1)).toBe("21.2");
   });
 
-  it("counts skipped birthdays when the gap is a year or more", () => {
-    const r = computeTrip({ ...DEFAULT_STATE, gap: 0.01, roundTrip: true });
+  it("counts skipped birthdays when the gap is a year or more (one way: from the difference)", () => {
+    const r = computeTrip({ ...DEFAULT_STATE, gap: 0.01 });
     expect(r.comparison).toEqual({ kind: "birthdays", count: Math.floor(years(r.differenceS)) });
+  });
+
+  it("round trips count birthdays from the whole-year ages shown (review 4.0 M-1)", () => {
+    const r = computeTrip({
+      ...DEFAULT_STATE,
+      destination: { kind: "custom", value: 4.0095, unit: "ly" },
+      gap: 0.01,
+      roundTrip: true,
+    });
+    const shown = { traveler: Math.floor(r.ages?.traveler ?? 0), twin: Math.floor(r.ages?.twin ?? 0) };
+    expect(shown).toEqual({ traveler: 21, twin: 28 });
+    expect(Math.floor(years(r.differenceS))).toBe(6); // what the old rule said
+    expect(r.comparison).toEqual({ kind: "birthdays", count: 7 });
   });
 
   it("reports a small lag when the difference is under a year", () => {

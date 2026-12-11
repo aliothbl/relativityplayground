@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-11 16:20
+**Last updated:** 2026-12-11 16:37
 **Where I am:** 1.0, 2.0 done; 3.0 fixes 08a0b25 in review cycle 2; 4.0 implemented in worktree /tmp/claude-1001/s/191943324118/scratchpad/wt4 (branch wip/task4, 8cd7adc; tests green)
 **Next step:** 3.0 verdict → mark done → fast-forward/cherry-pick wip/task4 onto feat branch (squash into one task commit) → review 4.0 cycle 1
 **Last decision:** M-3 low-speed precision → new SPEC SPEC-20261211-1530-lib-precision-low-speed (user, 2026-12-11; PR #5)
@@ -97,3 +97,9 @@ Dev server for the user on http://127.0.0.1:4400 (main checkout).
 
 H-1, M-1, L-1/4/5/6 confirmed fixed. New M-2 (drag through a stop flickered: direction rule applied to absolute pointer positions) fixed in 2370676: direction-aware snapping only after a key press (ref set onKeyDown, cleared onPointerDown); e2e drags slowly through 90% asserting aria-valuenow never decreases and release lands exactly on 90%. L-7 trailing blank line fixed. L-2 settled in task 4.0 (summary moved into the results card). Checks: lint 0, check 0 errors, vitest 309/309, playwright 16/16.
 ⎿ commit 2370676
+
+## 2026-12-11 16:37 — [decision] Launch is presentation only; results stay visible (deviates from techspec 'revealed when it ends')
+
+Task 5.0 (worktree branch wip/task5, 282437b): the results card is always visible and updates live; Launch only animates the two clocks (0 → final over 3 s, Earth hand 3 turns, traveler 3/γ) and the ship (out, or out and back). Why: a shared URL must show its results without pressing Launch (P-4, AC-3), and hiding numbers behind a timer would couple correctness to presentation — the techspec's own rejected alternative. AC-6 still holds: under reduced motion Launch jumps straight to the end state.
+Motion is imported dynamically on the first launch (separate 78 KB chunk, P-6). Pure helpers in scenarios/space-trip/launch.ts (+ unit). formatDuration(0) now reads "0 seconds". Checks in worktree: unit 327/327, e2e 21/21 (reduced-motion, launch mid-flight + live inputs), lint 0, check 0 errors.
+⎿ commit 6ebcda5
