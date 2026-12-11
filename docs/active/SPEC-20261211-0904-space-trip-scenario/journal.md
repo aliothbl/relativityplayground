@@ -2,9 +2,9 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-11 15:41
-**Where I am:** task 1.0 done (cafeb44, review cycle 2 approved w/ obs); task 2.0 done (4669303, review cycle 1 approved w/ obs, Mediums fixed)
-**Next step:** sdd-run-task 3.0 (MUST use positionToGapSnapped + isValidDistance(v, unit); add no-new-history e2e)
+**Last updated:** 2026-12-11 16:16
+**Where I am:** 1.0, 2.0 done; 3.0 fixes 08a0b25 in review cycle 2; 4.0 implemented in worktree /tmp/claude-1001/s/191943324118/scratchpad/wt4 (branch wip/task4, 8cd7adc; tests green)
+**Next step:** 3.0 verdict → mark done → fast-forward/cherry-pick wip/task4 onto feat branch (squash into one task commit) → review 4.0 cycle 1
 **Last decision:** M-3 low-speed precision → new SPEC SPEC-20261211-1530-lib-precision-low-speed (user, 2026-12-11; PR #5)
 **Current blocker:** none
 **On resume, read:** main.md; docs/features/web/physics.md, web/shell.md, web/i18n.md; docs/product-spec.md § Phase 1
@@ -77,3 +77,18 @@ No Critical/High. Medium fixed before marking done:
 Low (optional, not done): pre-hydration default flash (aria-busy) → revisit in 6.0 a11y pass; replaceState drops foreign query params (acceptable, URL is the scenario); labels.ts untested (covered by e2e); "·" title separator literal; shell.md still lists DEC-…-islands-get-props as active → fix at feature update (phase 4).
 Checks: lint 0, astro check 0 errors, vitest 304/304, playwright 9/9.
 ⎿ commit cafeb44+dirty · 5 files changed, 35 insertions(+), 7 deletions(-)
+
+## 2026-12-11 16:11 — [note] task 03 review cycle 1: CHANGES REQUESTED
+
+H-1 slider arrow keys stuck at stops (±1 position re-snapped to the same stop). Fixed: positionToGapSnapped(position, stops, fromGap) only snaps to stops strictly beyond the current gap in the move direction — compares gaps, not positions (the reviewer's position-based sketch would still stick: stop at 561.3 vs rounded thumb 561). Unit tests (every stop ±1 leaves it; 20 steps from 50% move) + e2e arrow-key test.
+M-1 re-selecting Custom restored 10 ly instead of the URL's distance → lastCustom synced from props; e2e.
+Low done: L-1 (no aria-live on readout; thumb has aria-valuetext), L-4 (dropped duplicate group aria-labels), L-5 (isValidAge requires integers; unit test), L-6 ({max} via Intl from MAX_DISTANCE_LY). Not done: L-2 duplicate speed display → decided in task 4.0; L-3 unit select while text invalid (visible as invalid; acceptable).
+Checks: lint 0, check 0 errors, vitest 309/309, playwright 15/15.
+⎿ commit 08a0b25
+
+## 2026-12-11 16:16 — [attempt] task 04 implemented in a worktree while 3.0 is in review
+
+Worktree /tmp/claude-1001/s/191943324118/scratchpad/wt4 (branch wip/task4, rebased on 08a0b25) so the reviewer's checks on the main checkout are not disturbed. ResultsCard (destination, speed, Earth, traveler, difference, γ, comparison), TwinAges + Avatar (4 buckets, data-bucket), ageBucket in scenarios/space-trip/ages.ts, comparisonText + plural rules in labels.ts; trip summary moved into the card (settles 3.0 review L-2: slider readout = control value, card = trip context). Unit 322/322, e2e 18/18 (proxima, twin, behind), lint 0, check 0 errors.
+Gotcha: a fresh worktree compiles Paraglide with no messages until project.inlang/cache is copied from the main checkout (plugins load from CDN cache).
+Dev server for the user on http://127.0.0.1:4400 (main checkout).
+⎿ commit 08a0b25+dirty · 1 file changed, 11 insertions(+), 3 deletions(-)
