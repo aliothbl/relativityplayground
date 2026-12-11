@@ -1,16 +1,16 @@
 # SPEC-20261211-0903: lib special v01
 
-**Status:** draft
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-11 09:03
-**Activated:** —
-**Completed:** —
+**Activated:** 2026-12-11 10:03
+**Completed:** 2026-12-11 11:33
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `61dda61`
 **Keywords:** python, special-relativity, lorentz-factor, trip-time, twin-paradox, test-vectors, hypothesis
 **Features:** lib
-**Branch:** —
+**Branch:** feat/lib-special-v01
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** product spec `docs/product-spec.md` § Phase 1 (2026-12-11)
@@ -64,9 +64,9 @@ Pure functions over floats. Each speed-taking function accepts either `beta` or 
 
 ## Acceptance criteria
 
-- [ ] Reference cases pass: γ(99%) ≈ 7.089; Proxima 4.24 ly at 50% → Earth 8.48 y, traveler 7.34 y; at 99% → 4.28 y / 0.60 y; muon at 99.8% → γ ≈ 15.8, ≈35 µs | verify: `cd python && uv run pytest -q tests/test_reference_cases.py`
-- [ ] Hypothesis properties pass (γ ≥ 1, traveler ≤ Earth, γ monotonic) | verify: `cd python && uv run pytest -q tests/test_properties.py`
-- [ ] γ at gap 1e-6 and 1e-9 matches mpmath (50 digits) within 1e-12 relative | verify: `cd python && uv run pytest -q -k near_c`
-- [ ] `test-vectors.json` has ≥200 cases and regenerating it produces no diff | verify: `cd python && uv run python -m relativity_playground.vectors --check`
-- [ ] Ruff and mypy strict are clean | verify: `cd python && uv run ruff check . && uv run mypy src`
-- [ ] No required runtime dependency | verify: `cd python && uv run python -c "import tomllib;d=tomllib.load(open('pyproject.toml','rb'));assert not d['project'].get('dependencies')"`
+- [x] Reference cases pass: γ(99%) ≈ 7.089; Proxima 4.24 ly at 50% → Earth 8.48 y, traveler 7.34 y; at 99% → 4.28 y / 0.60 y; muon at 99.8% → γ ≈ 15.8, ≈35 µs (2026-12-11 11:29, commit `e5095c0`, verify: exit 0) | verify: `cd python && uv run pytest -q tests/test_reference_cases.py`
+- [x] Hypothesis properties pass (γ ≥ 1, traveler ≤ Earth, γ monotonic) (2026-12-11 11:29, commit `e5095c0`, verify: exit 0) | verify: `cd python && uv run pytest -q tests/test_properties.py`
+- [x] γ at gap 1e-6 and 1e-9 matches mpmath (50 digits) within 1e-12 relative (2026-12-11 11:29, commit `e5095c0`, verify: exit 0) | verify: `cd python && uv run pytest -q -k near_c`
+- [x] `test-vectors.json` has ≥200 cases and regenerating it produces no diff (2026-12-11 11:29, commit `e5095c0`, verify: exit 0) | verify: `cd python && uv run python -m relativity_playground.vectors --check`
+- [x] Ruff and mypy strict are clean (2026-12-11 11:29, commit `e5095c0`, verify: exit 0) | verify: `cd python && uv run ruff check . && uv run mypy src`
+- [x] No required runtime dependency (2026-12-11 11:29, commit `e5095c0`, verify: exit 0) | verify: `cd python && uv run python -c "import tomllib;d=tomllib.load(open('pyproject.toml','rb'));assert not d['project'].get('dependencies')"`
