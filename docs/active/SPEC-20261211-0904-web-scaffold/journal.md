@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-11 12:39
+**Last updated:** 2026-12-11 13:37
 **Where I am:** phases 1–5 done; criteria 1,2,3,5 verified [x]; waiting on the user for criterion 4 (Cloudflare Pages deploy)
 **Next step:** user connects Cloudflare Pages (settings in web/README.md); then check criterion 4 with --evidence, features docs, completion, close, merge PR
 **Last decision:** —
@@ -50,3 +50,11 @@
 ## 2026-12-11 12:39 — [blocker] Criterion 4 needs the user's Cloudflare account (Pages Git integration)
 
 ⎿ commit 64bf1ed+dirty · 2 files changed, 20 insertions(+), 13 deletions(-)
+
+## 2026-12-11 13:37 — [discovery] Preview URL live; smoke 4/4 on it after waiting for hydration
+
+Preview https://feat-web-scaffold-relativityplayground.alioth-latour.workers.dev: / → 301 /en/, /en/ 200, no Set-Cookie; Playwright smoke 4/4 with BASE_URL.
+Deploy target is Cloudflare Workers static assets (web/wrangler.jsonc), not Pages: the dashboard's current flow is Workers Builds. Needed previews {} (wrangler preview), workers_dev/preview_urls, and a one-time manual enable of workers.dev + Preview URLs (error 1042 before).
+Gotcha: clicks before astro-island hydration are lost on real networks; tests must wait for astro-island[ssr] count 0.
+Production workers.dev currently answers "Hello world" (main has no site yet) — the push-to-main half of criterion 4 can only be observed after merging PR #3.
+⎿ commit c3ce907
