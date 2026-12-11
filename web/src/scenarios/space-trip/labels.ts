@@ -2,6 +2,8 @@
 import { m } from "../../paraglide/messages.js";
 import type { Locale } from "../../lib/locales";
 import { formatNumber } from "../../lib/format";
+import type { Comparison } from "./compute";
+import { formatDuration } from "./duration";
 import type { DestinationId } from "./presets";
 import { type Destination, MAX_DISTANCE_LY } from "./state";
 
@@ -33,4 +35,12 @@ export function destinationLabel(d: Destination, locale: Locale): string {
 /** The largest accepted custom distance in words ("100 billion"), for the validation message. */
 export function maxDistanceText(locale: Locale): string {
   return formatNumber(MAX_DISTANCE_LY, locale, { notation: "compact", compactDisplay: "long" });
+}
+
+/** The relatable sentence: birthdays skipped (≥ 1 year) or how far the traveler's clock is behind. */
+export function comparisonText(c: Comparison, locale: Locale): string {
+  const o = { locale };
+  if (c.kind === "behind") return m.comparison_behind({ duration: formatDuration(c.seconds, locale) }, o);
+  if (new Intl.PluralRules(locale).select(c.count) === "one") return m.comparison_birthday_one({}, o);
+  return m.comparison_birthdays({ count: formatNumber(c.count, locale) }, o);
 }

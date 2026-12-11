@@ -41,5 +41,15 @@
   "age_traveler": "Traveler's age",
   "age_twin": "Twin's age (stays on Earth)",
   "age_invalid": "Enter a whole number of years from 0 to 150.",
-  "result_gamma": "Time dilation factor (γ)"
+  "result_gamma": "Time dilation factor (γ)",
+  "results_heading": "Results",
+  "result_difference": "Difference",
+  "comparison_birthday_one": "That's 1 birthday you skipped.",
+  "comparison_birthdays": "That's {count} birthdays you skipped.",
+  "comparison_behind": "Your clock is {duration} behind the clocks on Earth.",
+  "twin_heading": "Back home",
+  "twin_summary": "You are {traveler}, your twin is {twin}.",
+  "twin_you": "You (traveler)",
+  "twin_sibling": "Your twin (stayed on Earth)",
+  "avatar_label": "{who}, {age} years old"
 }

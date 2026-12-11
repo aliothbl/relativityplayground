@@ -152,6 +152,48 @@ test.describe("space trip", () => {
     await expect(page.getByTestId("stop-ninety-nine")).toHaveAttribute("aria-pressed", "true");
   });
 
+  test("proxima: 4.24 ly at 99% one way shows Earth ≈ 4.28 y and traveler ≈ 0.60 y", async ({ page }) => {
+    await open(page);
+    await page.getByTestId("dest-proxima").click();
+    await page.getByTestId("stop-ninety-nine").click();
+    await expect(page.getByTestId("summary-speed")).toHaveText("99% of light speed");
+    await expect(page.getByTestId("result-earth")).toHaveText("4.28 years");
+    const years = async (id: string) => Number(await page.getByTestId(id).getAttribute("data-seconds")) / 31_557_600;
+    expect(await years("result-earth")).toBeCloseTo(4.28, 2);
+    expect(await years("result-traveler")).toBeCloseTo(0.6, 2);
+    await expect(page.getByTestId("result-traveler")).toHaveText("221 days");
+    await expect(page.getByTestId("result-gamma")).toHaveText("7.088812");
+    await expect(page.getByTestId("comparison")).toHaveText("That's 3 birthdays you skipped.");
+    await expect(page.getByTestId("twin-ages")).toHaveCount(0);
+  });
+
+  test("proxima: a slow trip says how far the clock is behind instead of birthdays", async ({ page }) => {
+    await open(page, "?v=1&d=moon&g=0.999");
+    await expect(page.getByTestId("comparison")).toContainText("behind the clocks on Earth");
+  });
+
+  test("twin: a round trip shows both ages (default 20) and aged avatars", async ({ page }) => {
+    await open(page, "?v=1&d=proxima&g=0.01");
+    await page.getByTestId("trip-round").click();
+    await expect(page.getByTestId("age-traveler")).toHaveValue("20");
+    await expect(page.getByTestId("age-twin")).toHaveValue("20");
+    // Earth 8.57 y, traveler 1.21 y → 21 and 28.
+    await expect(page.getByTestId("twin-summary")).toHaveText("You are 21, your twin is 28.");
+    await expect(page.getByTestId("avatar-traveler")).toHaveAttribute("data-bucket", "young");
+    await expect(page.getByTestId("avatar-twin")).toHaveAttribute("data-bucket", "young");
+    await expect(page.getByRole("img", { name: "You (traveler), 21 years old" })).toBeVisible();
+    // Near light speed from age 10: the traveler stays a child while the twin grows up.
+    await page.getByTestId("age-traveler").fill("10");
+    await page.getByTestId("age-twin").fill("10");
+    await page.getByTestId("speed-thumb").focus();
+    await page.keyboard.press("End");
+    await expect(page.getByTestId("twin-summary")).toHaveText("You are 10, your twin is 18.");
+    await expect(page.getByTestId("avatar-traveler")).toHaveAttribute("data-bucket", "child");
+    await expect(page.getByTestId("avatar-twin")).toHaveAttribute("data-bucket", "young");
+    await page.getByTestId("age-twin").fill("55");
+    await expect(page.getByTestId("avatar-twin")).toHaveAttribute("data-bucket", "senior");
+  });
+
   test("home links to the Space Trip", async ({ page }) => {
     await page.goto("/en/");
     await page.getByRole("link", { name: "Start the Space Trip" }).click();
