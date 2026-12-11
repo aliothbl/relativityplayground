@@ -17,3 +17,8 @@ export function shipPosition(progress: number, roundTrip: boolean): number {
   if (!roundTrip) return p;
   return p <= 0.5 ? p * 2 : (1 - p) * 2;
 }
+
+/** Which way the ship faces: 1 towards the destination, −1 towards Earth (it turns at the destination). */
+export function shipHeading(progress: number, roundTrip: boolean): 1 | -1 {
+  return roundTrip && progress > 0.5 ? -1 : 1;
+}

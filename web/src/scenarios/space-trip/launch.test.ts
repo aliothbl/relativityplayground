@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EARTH_TURNS, handAngle, shipPosition } from "./launch";
+import { EARTH_TURNS, handAngle, shipHeading, shipPosition } from "./launch";
 
 describe("launch helpers", () => {
   it("the Earth hand completes whole turns over a launch", () => {
@@ -19,5 +19,17 @@ describe("launch helpers", () => {
     expect(shipPosition(0.5, false)).toBe(0.5);
     expect(shipPosition(0.5, true)).toBe(1);
     expect(shipPosition(1, true)).toBe(0);
+  });
+});
+
+describe("ship heading (turnaround)", () => {
+  it("a round trip faces the destination on the way out and Earth on the way back", () => {
+    expect(shipHeading(0, true)).toBe(1);
+    expect(shipHeading(0.5, true)).toBe(1);
+    expect(shipHeading(0.51, true)).toBe(-1);
+    expect(shipHeading(1, true)).toBe(-1);
+  });
+  it("a one-way trip always faces the destination", () => {
+    for (const p of [0, 0.5, 0.75, 1]) expect(shipHeading(p, false)).toBe(1);
   });
 });

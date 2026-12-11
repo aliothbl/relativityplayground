@@ -235,6 +235,18 @@ test.describe("space trip", () => {
     await expect(page.getByTestId("launch-clocks")).toHaveAttribute("aria-busy", "false");
   });
 
+  test("launch: on a round trip the ship turns at the destination and flies home nose first", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, "?v=1&d=proxima&g=0.01");
+    await page.getByTestId("launch-button").click();
+    await expect(page.getByTestId("launch-ship")).toHaveAttribute("data-heading", "1"); // one way: at the destination
+    await page.getByTestId("trip-round").click();
+    await page.getByTestId("launch-button").click();
+    await expect(page.getByTestId("launch-ship")).toHaveAttribute("data-progress", "1");
+    await expect(page.getByTestId("launch-ship")).toHaveAttribute("data-heading", "-1"); // back home, facing Earth
+    await expect(page.getByTestId("launch-ship")).toHaveAttribute("transform", /scale\(-1 1\)/);
+  });
+
   test("launch: a double tap runs one animation that finishes cleanly", async ({ page }) => {
     await open(page, "?v=1&d=proxima&g=0.01");
     await page.getByTestId("launch-button").dblclick();
