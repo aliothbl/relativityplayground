@@ -19,7 +19,8 @@ import { type Mesh, buildMesh, depthAt } from "../../scenarios/fabric/view";
 /**
  * Quality steps, best first: mesh segments and a scale on the device pixel ratio (fill rate is
  * usually the phone's bottleneck). PerformanceMonitor moves down on slow frames and back up on
- * fast ones, at most a few times (flipflops), then settles.
+ * fast ones; only real level changes count toward MAX_QUALITY_CHANGES, so a healthy screen keeps
+ * the monitor alive (drei's own `flipflops` also counts no-op inclines at the top level).
  */
 export const QUALITY = [
   { segments: 128, dpr: 1 },
@@ -28,6 +29,9 @@ export const QUALITY = [
   { segments: 64, dpr: 0.5 },
   { segments: 32, dpr: 0.5 },
 ] as const;
+const LOWEST = QUALITY.length - 1;
+/** After this many real quality changes the level stays put (stops oscillation). */
+const MAX_QUALITY_CHANGES = 6;
 const WIRE_SEGMENTS = 32;
 const BEND_SECONDS = 0.8;
 
@@ -275,10 +279,18 @@ function Probe({ body, extent, exaggeration, probe, bend }: Pick<SceneProps, "bo
 
 export default function FabricScene(props: SceneProps) {
   const [level, setLevel] = useState(0);
+  const changes = useRef(0);
+  const step = (by: 1 | -1) =>
+    setLevel((l) => {
+      const next = Math.min(LOWEST, Math.max(0, l + by));
+      if (next === l || changes.current >= MAX_QUALITY_CHANGES) return l;
+      changes.current++;
+      return next;
+    });
   const [ready, setReady] = useState(false);
   const [horizon, setHorizon] = useState(false);
   const bend = useRef(1);
-  const quality = QUALITY[level] ?? QUALITY[4];
+  const quality = QUALITY[Math.min(level, LOWEST)] ?? QUALITY[0];
   const deviceDpr = Math.min(2, typeof window === "undefined" ? 1 : window.devicePixelRatio || 1);
   const dpr = Math.max(1, deviceDpr * quality.dpr);
   const { body, extent, exaggeration } = props;
@@ -295,9 +307,8 @@ export default function FabricScene(props: SceneProps) {
     >
       <Canvas camera={{ position: [0, 1.55, 2.35], fov: 45, near: 0.01, far: 20 }} dpr={dpr}>
         <PerformanceMonitor
-          flipflops={4}
-          onDecline={() => setLevel((l) => Math.min(QUALITY.length - 1, l + 1))}
-          onIncline={() => setLevel((l) => Math.max(0, l - 1))}
+          onDecline={() => step(1)}
+          onIncline={() => step(-1)}
         />
         <ambientLight intensity={0.9} />
         <directionalLight position={[1, 3, 2]} intensity={1.4} />

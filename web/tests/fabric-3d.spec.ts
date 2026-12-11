@@ -77,6 +77,7 @@ test.describe("fabric 3D", () => {
   });
 
   test("lazy: the 3D chunk stays the only home of three.js and within its gzip budget", () => {
+    test.skip(!!process.env["BASE_URL"], "reads the local build in dist/");
     const dir = join(process.cwd(), "dist", "_astro");
     const chunks = readdirSync(dir).filter((f) => f.endsWith(".js"));
     const scene = chunks.filter((f) => f.startsWith("FabricScene"));
