@@ -1,13 +1,13 @@
 # SPEC-20261211-1832: fabric real shape
 
-**Status:** active
+**Status:** done
 **Size:** L
 **Owner:** @aliothbl
 **Created:** 2026-12-11 18:32
 **Activated:** 2026-12-11 19:46
-**Completed:** —
+**Completed:** 2026-12-11 21:03
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `3b1c915`
 **Keywords:** spacetime-fabric, 3d, three, react-three-fiber, flamm, probe, compress, buchdahl, time-color, svg-fallback, url-state
 **Features:** web/scenarios
 **Branch:** feat/fabric-real-shape
@@ -68,13 +68,13 @@ Size L: techspec + tasks before coding. State in a pure module like Space Trip (
 
 ## Acceptance criteria
 
-- [ ] Presets and custom object show the right well and probe numbers | verify: `cd web && npx playwright test fabric --grep probe`
-- [ ] Compressing past 9/8 r_s turns the object into a black hole with the horizon marked | verify: `cd web && npx playwright test fabric --grep collapse`
-- [ ] A shared URL restores the scene | verify: `cd web && npx playwright test fabric --grep url-state`
-- [ ] Without WebGL or with reduced motion, the SVG fallback shows the same probe values | verify: `cd web && npx playwright test fabric --grep fallback`
-- [ ] At 360×740 no horizontal scroll and axe finds no serious or critical violation | verify: `cd web && npx playwright test fabric --grep a11y`
-- [ ] The 3D code is not loaded on other pages | verify: `cd web && npx playwright test fabric --grep lazy`
-- [ ] 60 fps on a mid-range Android phone (or adaptive resolution keeps it ≥ 50 fps) | evidence: manual @aliothbl
+- [x] Presets and custom object show the right well and probe numbers (2026-12-11 21:02, commit `3b1c915`, verify: exit 0) | verify: `cd web && npx playwright test fabric --grep probe`
+- [x] Compressing past 9/8 r_s turns the object into a black hole with the horizon marked (2026-12-11 21:02, commit `3b1c915`, verify: exit 0) | verify: `cd web && npx playwright test fabric --grep collapse`
+- [x] A shared URL restores the scene (2026-12-11 21:02, commit `3b1c915`, verify: exit 0) | verify: `cd web && npx playwright test fabric --grep url-state`
+- [x] Without WebGL or with reduced motion, the SVG fallback shows the same probe values (2026-12-11 21:02, commit `3b1c915`, verify: exit 0) | verify: `cd web && npx playwright test fabric --grep fallback`
+- [x] At 360×740 no horizontal scroll and axe finds no serious or critical violation (2026-12-11 21:02, commit `3b1c915`, verify: exit 0) | verify: `cd web && npx playwright test fabric --grep a11y`
+- [x] The 3D code is not loaded on other pages (2026-12-11 21:02, commit `3b1c915`, verify: exit 0) | verify: `cd web && npx playwright test fabric --grep lazy`
+- [x] 60 fps on a mid-range Android phone (or adaptive resolution keeps it ≥ 50 fps) | evidence: manual @aliothbl (2026-12-11 20:17, commit `61d9935`)
 
 ## Open questions (user decisions, from the source spec)
 
