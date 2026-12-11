@@ -1,4 +1,7 @@
 docs/active/**/tmp/
+docs/archive/**/tmp/
+docs/discard/**/tmp/
+docs/future/**/tmp/
 .scratch/
 
 # Python
