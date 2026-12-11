@@ -3,7 +3,7 @@ import type { Locale } from "../../lib/locales";
 import { m } from "../../paraglide/messages.js";
 import type { TripResult } from "../../scenarios/space-trip/compute";
 import { formatDuration } from "../../scenarios/space-trip/duration";
-import { LAUNCH_SECONDS, handAngle, shipPosition } from "../../scenarios/space-trip/launch";
+import { LAUNCH_SECONDS, handAngle, shipHeading, shipPosition } from "../../scenarios/space-trip/launch";
 import Clock from "./Clock";
 
 const TRACK = { from: 24, to: 296 };
@@ -78,6 +78,7 @@ export default function LaunchView({
 
   const earth = formatDuration(progress * result.earthS, locale);
   const traveler = formatDuration(progress * result.travelerS, locale);
+  const heading = shipHeading(progress, roundTrip);
   const shipX = TRACK.from + shipPosition(progress, roundTrip) * (TRACK.to - TRACK.from);
   const earthName = m.clock_earth({}, o);
   const travelerName = m.clock_traveler({}, o);
@@ -99,10 +100,11 @@ export default function LaunchView({
         <circle cx={TRACK.to} cy="24" r="8" className="fill-amber-400" />
         <polygon
           points="-9,-6 9,0 -9,6"
-          transform={`translate(${shipX} 24)`}
+          transform={`translate(${shipX} 24) scale(${heading} 1)`}
           className="fill-accent"
           data-testid="launch-ship"
           data-progress={progress}
+          data-heading={heading}
         />
       </svg>
       <div className="flex justify-around" aria-busy={running} data-testid="launch-clocks">
