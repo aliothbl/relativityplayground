@@ -1,16 +1,16 @@
 # SPEC-20261211-1832: web curvature mirror
 
-**Status:** draft
+**Status:** active
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-11 18:32
-**Activated:** —
+**Activated:** 2026-12-11 19:38
 **Completed:** —
 **Paused at:** —
 **Final commit:** —
 **Keywords:** curvature, typescript, mirror, test-vectors, vitest, schwarzschild
 **Features:** web/physics
-**Branch:** —
+**Branch:** feat/web-curvature-mirror
 **Program:** spacetime-fabric
 **Workspace:** —
 **Origin:** `docs/spacetime-fabric-spec.md` (user, 2026-12-11 18:30)
@@ -56,8 +56,8 @@ Same structure as `special.ts`; the grid helper writes into preallocated Float32
 
 ## Acceptance criteria
 
-- [ ] All vectors (incl. curvature) match | verify: `cd web && npx vitest run src/physics`
-- [ ] Typecheck and lint clean | verify: `cd web && npm run check && npm run lint`
+- [x] All vectors (incl. curvature) match (2026-12-11 19:40, commit `dc97ee6`, verify: exit 0) | verify: `cd web && npx vitest run src/physics`
+- [x] Typecheck and lint clean (2026-12-11 19:40, commit `dc97ee6`, verify: exit 0) | verify: `cd web && npm run check && npm run lint`
 
 ## Open questions (user decisions, from the source spec)
 
