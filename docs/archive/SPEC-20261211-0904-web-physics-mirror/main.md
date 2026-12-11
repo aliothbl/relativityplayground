@@ -1,13 +1,13 @@
 # SPEC-20261211-0904: web physics mirror
 
-**Status:** active
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-11 09:04
 **Activated:** 2026-12-11 13:51
-**Completed:** —
+**Completed:** 2026-12-11 13:59
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `6302a34`
 **Keywords:** typescript, physics, constants, lorentz-factor, test-vectors, vitest, ci
 **Features:** web/physics
 **Branch:** feat/web-physics-mirror
