@@ -1,16 +1,16 @@
 # SPEC-20261211-0904: web scaffold
 
-**Status:** draft
+**Status:** active
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-11 09:04
-**Activated:** —
+**Activated:** 2026-12-11 11:33
 **Completed:** —
 **Paused at:** —
 **Final commit:** —
 **Keywords:** astro, typescript, react, tailwind, radix, paraglide, i18n, theme, vitest, playwright, cloudflare-pages, ci
 **Features:** web/shell, web/i18n, infra
-**Branch:** —
+**Branch:** feat/web-scaffold
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** product spec `docs/product-spec.md` § Phase 1 (2026-12-11)
