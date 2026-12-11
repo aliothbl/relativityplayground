@@ -27,6 +27,7 @@ Give people the familiar picture too, clearly labelled as an analogy, and let th
 - Add / remove / drag up to 3 objects; wells overlap.
 - Toggle Analogy ↔ Real shape (Real shape keeps one object; the toggle explains why).
 - View mode and object positions in the URL state.
+- Launch: link Spacetime Fabric from the home page and drop the page's `noindex` (user 2026-12-11 19:46: "esperar" — milestone 1 ships together with this view).
 - "Why?" drawer section on where the rubber sheet misleads (gravity explaining gravity; space vs time curvature).
 
 **OUT:**

@@ -8,6 +8,8 @@ interface Props {
   locale: Locale;
   title?: string;
   description?: string;
+  /** Keep the page out of search results (pages deployed before their launch). */
+  noindex?: boolean;
 }
 
 const { locale } = Astro.props;
@@ -25,6 +27,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {Astro.props.noindex && <meta name="robots" content="noindex" />}
     <script is:inline>
       (() => {
         const saved = localStorage.getItem("theme");
