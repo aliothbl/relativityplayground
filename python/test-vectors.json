@@ -1,0 +1,3733 @@
+{
+ "schema": "relativity-playground/test-vectors@1",
+ "library_version": "0.1.0.dev0",
+ "units": {
+  "time": "s",
+  "distance": "m",
+  "age": "julian_year"
+ },
+ "tolerance": {
+  "relative": 1e-09
+ },
+ "cases": [
+  {
+   "id": 1,
+   "fn": "lorentz_factor",
+   "input": {
+    "beta": 0.0
+   },
+   "expected": {
+    "gamma": 1.0
+   }
+  },
+  {
+   "id": 2,
+   "fn": "lorentz_factor",
+   "input": {
+    "beta": 1e-09
+   },
+   "expected": {
+    "gamma": 1.0
+   }
+  },
+  {
+   "id": 3,
+   "fn": "lorentz_factor",
+   "input": {
+    "beta": 1e-06
+   },
+   "expected": {
+    "gamma": 1.0000000000005
+   }
+  },
+  {
+   "id": 4,
+   "fn": "lorentz_factor",
+   "input": {
+    "beta": 0.001
+   },
+   "expected": {
+    "gamma": 1.000000500000375
+   }
+  },
+  {
+   "id": 5,
+   "fn": "lorentz_factor",
+   "input": {
+    "beta": 0.01
+   },
+   "expected": {
+    "gamma": 1.0000500037503126
+   }
+  },
+  {
+   "id": 6,
+   "fn": "lorentz_factor",
+   "input": {
+    "beta": 0.05
+   },
+   "expected": {
+    "gamma": 1.0012523486435176
+   }
+  },
+  {
+   "id": 7,
+   "fn": "lorentz_factor",
+   "input": {
+    "beta": 0.1
+   },
+   "expected": {
+    "gamma": 1.005037815259212
+   }
+  },
+  {
+   "id": 8,
+   "fn": "lorentz_factor",
+   "input": {
+    "beta": 0.2
+   },
+   "expected": {
+    "gamma": 1.0206207261596576
+   }
+  },
+  {
+   "id": 9,
+   "fn": "lorentz_factor",
+   "input": {
+    "beta": 0.25
+   },
+   "expected": {
+    "gamma": 1.0327955589886444
+   }
+  },
+  {
+   "id": 10,
+   "fn": "lorentz_factor",
+   "input": {
+    "beta": 0.3
+   },
+   "expected": {
+    "gamma": 1.0482848367219182
+   }
+  },
+  {
+   "id": 11,
+   "fn": "lorentz_factor",
+   "input": {
+    "beta": 0.4
+   },
+   "expected": {
+    "gamma": 1.0910894511799618
+   }
+  },
+  {
+   "id": 12,
+   "fn": "lorentz_factor",
+   "input": {
+    "beta": 0.5
+   },
+   "expected": {
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 13,
+   "fn": "lorentz_factor",
+   "input": {
+    "beta": 0.6
+   },
+   "expected": {
+    "gamma": 1.25
+   }
+  },
+  {
+   "id": 14,
+   "fn": "lorentz_factor",
+   "input": {
+    "beta": 0.7
+   },
+   "expected": {
+    "gamma": 1.4002800840280099
+   }
+  },
+  {
+   "id": 15,
+   "fn": "lorentz_factor",
+   "input": {
+    "beta": 0.75
+   },
+   "expected": {
+    "gamma": 1.5118578920369088
+   }
+  },
+  {
+   "id": 16,
+   "fn": "lorentz_factor",
+   "input": {
+    "beta": 0.8
+   },
+   "expected": {
+    "gamma": 1.6666666666666667
+   }
+  },
+  {
+   "id": 17,
+   "fn": "lorentz_factor",
+   "input": {
+    "beta": 0.866
+   },
+   "expected": {
+    "gamma": 1.9998240232285929
+   }
+  },
+  {
+   "id": 18,
+   "fn": "lorentz_factor",
+   "input": {
+    "beta": 0.9
+   },
+   "expected": {
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 19,
+   "fn": "lorentz_factor",
+   "input": {
+    "beta": 0.95
+   },
+   "expected": {
+    "gamma": 3.2025630761017414
+   }
+  },
+  {
+   "id": 20,
+   "fn": "lorentz_factor",
+   "input": {
+    "beta": 0.98
+   },
+   "expected": {
+    "gamma": 5.025189076296058
+   }
+  },
+  {
+   "id": 21,
+   "fn": "lorentz_factor",
+   "input": {
+    "beta": 0.99
+   },
+   "expected": {
+    "gamma": 7.088812050083356
+   }
+  },
+  {
+   "id": 22,
+   "fn": "lorentz_factor",
+   "input": {
+    "beta": 0.995
+   },
+   "expected": {
+    "gamma": 10.012523486435173
+   }
+  },
+  {
+   "id": 23,
+   "fn": "lorentz_factor",
+   "input": {
+    "beta": 0.998
+   },
+   "expected": {
+    "gamma": 15.819299929208308
+   }
+  },
+  {
+   "id": 24,
+   "fn": "lorentz_factor",
+   "input": {
+    "beta": 0.999
+   },
+   "expected": {
+    "gamma": 22.36627204212921
+   }
+  },
+  {
+   "id": 25,
+   "fn": "lorentz_factor",
+   "input": {
+    "gap": 1.0
+   },
+   "expected": {
+    "gamma": 1.0
+   }
+  },
+  {
+   "id": 26,
+   "fn": "lorentz_factor",
+   "input": {
+    "gap": 0.5
+   },
+   "expected": {
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 27,
+   "fn": "lorentz_factor",
+   "input": {
+    "gap": 0.1
+   },
+   "expected": {
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 28,
+   "fn": "lorentz_factor",
+   "input": {
+    "gap": 0.01
+   },
+   "expected": {
+    "gamma": 7.088812050083359
+   }
+  },
+  {
+   "id": 29,
+   "fn": "lorentz_factor",
+   "input": {
+    "gap": 0.001
+   },
+   "expected": {
+    "gamma": 22.366272042129218
+   }
+  },
+  {
+   "id": 30,
+   "fn": "lorentz_factor",
+   "input": {
+    "gap": 0.0001
+   },
+   "expected": {
+    "gamma": 70.71244595190174
+   }
+  },
+  {
+   "id": 31,
+   "fn": "lorentz_factor",
+   "input": {
+    "gap": 1e-05
+   },
+   "expected": {
+    "gamma": 223.60735676906967
+   }
+  },
+  {
+   "id": 32,
+   "fn": "lorentz_factor",
+   "input": {
+    "gap": 1e-06
+   },
+   "expected": {
+    "gamma": 707.1069579633091
+   }
+  },
+  {
+   "id": 33,
+   "fn": "lorentz_factor",
+   "input": {
+    "gap": 5e-07
+   },
+   "expected": {
+    "gamma": 1000.0001250000236
+   }
+  },
+  {
+   "id": 34,
+   "fn": "lorentz_factor",
+   "input": {
+    "gap": 1e-07
+   },
+   "expected": {
+    "gamma": 2236.0680334014914
+   }
+  },
+  {
+   "id": 35,
+   "fn": "lorentz_factor",
+   "input": {
+    "gap": 1e-08
+   },
+   "expected": {
+    "gamma": 7071.067829543145
+   }
+  },
+  {
+   "id": 36,
+   "fn": "lorentz_factor",
+   "input": {
+    "gap": 1e-09
+   },
+   "expected": {
+    "gamma": 22360.679780588067
+   }
+  },
+  {
+   "id": 37,
+   "fn": "lorentz_factor",
+   "input": {
+    "gap": 1e-10
+   },
+   "expected": {
+    "gamma": 70710.67812042251
+   }
+  },
+  {
+   "id": 38,
+   "fn": "lorentz_factor",
+   "input": {
+    "gap": 1e-12
+   },
+   "expected": {
+    "gamma": 707106.7811867243
+   }
+  },
+  {
+   "id": 39,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "distance": {
+     "value": 4.24,
+     "unit": "light_years"
+    },
+    "beta": 0.001,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 133804223999.99988,
+    "traveler_s": 133804157097.87114,
+    "difference_s": 66902.12873840332,
+    "gamma": 1.000000500000375
+   }
+  },
+  {
+   "id": 40,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "distance": {
+     "value": 4.24,
+     "unit": "light_years"
+    },
+    "beta": 0.001,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 267608447999.99976,
+    "traveler_s": 267608314195.74228,
+    "difference_s": 133804.25747680664,
+    "gamma": 1.000000500000375
+   }
+  },
+  {
+   "id": 41,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "distance": {
+     "value": 4.24,
+     "unit": "light_years"
+    },
+    "beta": 0.5,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 267608448.0,
+    "traveler_s": 231755714.23532695,
+    "difference_s": 35852733.764673054,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 42,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "distance": {
+     "value": 4.24,
+     "unit": "light_years"
+    },
+    "beta": 0.5,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 535216896.0,
+    "traveler_s": 463511428.4706539,
+    "difference_s": 71705467.52934611,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 43,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "distance": {
+     "value": 4.24,
+     "unit": "light_years"
+    },
+    "beta": 0.9,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 148671360.0,
+    "traveler_s": 64804343.4038755,
+    "difference_s": 83867016.5961245,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 44,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "distance": {
+     "value": 4.24,
+     "unit": "light_years"
+    },
+    "beta": 0.9,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 297342720.0,
+    "traveler_s": 129608686.807751,
+    "difference_s": 167734033.192249,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 45,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "distance": {
+     "value": 4.24,
+     "unit": "light_years"
+    },
+    "beta": 0.99,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 135155781.8181818,
+    "traveler_s": 19066069.302344184,
+    "difference_s": 116089712.51583762,
+    "gamma": 7.088812050083356
+   }
+  },
+  {
+   "id": 46,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "distance": {
+     "value": 4.24,
+     "unit": "light_years"
+    },
+    "beta": 0.99,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 270311563.6363636,
+    "traveler_s": 38132138.60468837,
+    "difference_s": 232179425.03167525,
+    "gamma": 7.088812050083356
+   }
+  },
+  {
+   "id": 47,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "distance": {
+     "value": 4.24,
+     "unit": "light_years"
+    },
+    "gap": 0.5,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 267608448.0,
+    "traveler_s": 231755714.23532695,
+    "difference_s": 35852733.764673054,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 48,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "distance": {
+     "value": 4.24,
+     "unit": "light_years"
+    },
+    "gap": 0.5,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 535216896.0,
+    "traveler_s": 463511428.4706539,
+    "difference_s": 71705467.52934611,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 49,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "distance": {
+     "value": 4.24,
+     "unit": "light_years"
+    },
+    "gap": 0.1,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 148671360.0,
+    "traveler_s": 64804343.403875515,
+    "difference_s": 83867016.59612449,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 50,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "distance": {
+     "value": 4.24,
+     "unit": "light_years"
+    },
+    "gap": 0.1,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 297342720.0,
+    "traveler_s": 129608686.80775103,
+    "difference_s": 167734033.19224897,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 51,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "distance": {
+     "value": 4.24,
+     "unit": "light_years"
+    },
+    "gap": 0.01,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 135155781.8181818,
+    "traveler_s": 19066069.302344177,
+    "difference_s": 116089712.51583764,
+    "gamma": 7.088812050083359
+   }
+  },
+  {
+   "id": 52,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "distance": {
+     "value": 4.24,
+     "unit": "light_years"
+    },
+    "gap": 0.01,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 270311563.6363636,
+    "traveler_s": 38132138.604688354,
+    "difference_s": 232179425.03167528,
+    "gamma": 7.088812050083359
+   }
+  },
+  {
+   "id": 53,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "distance": {
+     "value": 4.24,
+     "unit": "light_years"
+    },
+    "gap": 0.0001,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 133817605.76057607,
+    "traveler_s": 1892419.4172493785,
+    "difference_s": 131925186.34332669,
+    "gamma": 70.71244595190174
+   }
+  },
+  {
+   "id": 54,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "distance": {
+     "value": 4.24,
+     "unit": "light_years"
+    },
+    "gap": 0.0001,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 267635211.52115214,
+    "traveler_s": 3784838.834498757,
+    "difference_s": 263850372.68665338,
+    "gamma": 70.71244595190174
+   }
+  },
+  {
+   "id": 55,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "distance": {
+     "value": 4.24,
+     "unit": "light_years"
+    },
+    "gap": 1e-06,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 133804357.8043578,
+    "traveler_s": 189227.89020455477,
+    "difference_s": 133615129.91415325,
+    "gamma": 707.1069579633091
+   }
+  },
+  {
+   "id": 56,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "distance": {
+     "value": 4.24,
+     "unit": "light_years"
+    },
+    "gap": 1e-06,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 267608715.6087156,
+    "traveler_s": 378455.78040910955,
+    "difference_s": 267230259.8283065,
+    "gamma": 707.1069579633091
+   }
+  },
+  {
+   "id": 57,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 9460730472580800.0,
+    "distance": {
+     "value": 1.0,
+     "unit": "light_years"
+    },
+    "beta": 0.001,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 31557599999.99997,
+    "traveler_s": 31557584221.196022,
+    "difference_s": 15778.80394744873,
+    "gamma": 1.000000500000375
+   }
+  },
+  {
+   "id": 58,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 9460730472580800.0,
+    "distance": {
+     "value": 1.0,
+     "unit": "light_years"
+    },
+    "beta": 0.001,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 63115199999.99994,
+    "traveler_s": 63115168442.392044,
+    "difference_s": 31557.60789489746,
+    "gamma": 1.000000500000375
+   }
+  },
+  {
+   "id": 59,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 9460730472580800.0,
+    "distance": {
+     "value": 1.0,
+     "unit": "light_years"
+    },
+    "beta": 0.5,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 63115200.0,
+    "traveler_s": 54659366.5649356,
+    "difference_s": 8455833.435064398,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 60,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 9460730472580800.0,
+    "distance": {
+     "value": 1.0,
+     "unit": "light_years"
+    },
+    "beta": 0.5,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 126230400.0,
+    "traveler_s": 109318733.1298712,
+    "difference_s": 16911666.870128796,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 61,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 9460730472580800.0,
+    "distance": {
+     "value": 1.0,
+     "unit": "light_years"
+    },
+    "beta": 0.9,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 35064000.0,
+    "traveler_s": 15284043.255631015,
+    "difference_s": 19779956.744368985,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 62,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 9460730472580800.0,
+    "distance": {
+     "value": 1.0,
+     "unit": "light_years"
+    },
+    "beta": 0.9,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 70128000.0,
+    "traveler_s": 30568086.51126203,
+    "difference_s": 39559913.48873797,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 63,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 9460730472580800.0,
+    "distance": {
+     "value": 1.0,
+     "unit": "light_years"
+    },
+    "beta": 0.99,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 31876363.636363633,
+    "traveler_s": 4496714.458100043,
+    "difference_s": 27379649.17826359,
+    "gamma": 7.088812050083356
+   }
+  },
+  {
+   "id": 64,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 9460730472580800.0,
+    "distance": {
+     "value": 1.0,
+     "unit": "light_years"
+    },
+    "beta": 0.99,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 63752727.272727266,
+    "traveler_s": 8993428.916200086,
+    "difference_s": 54759298.35652718,
+    "gamma": 7.088812050083356
+   }
+  },
+  {
+   "id": 65,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 9460730472580800.0,
+    "distance": {
+     "value": 1.0,
+     "unit": "light_years"
+    },
+    "gap": 0.5,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 63115200.0,
+    "traveler_s": 54659366.5649356,
+    "difference_s": 8455833.435064398,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 66,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 9460730472580800.0,
+    "distance": {
+     "value": 1.0,
+     "unit": "light_years"
+    },
+    "gap": 0.5,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 126230400.0,
+    "traveler_s": 109318733.1298712,
+    "difference_s": 16911666.870128796,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 67,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 9460730472580800.0,
+    "distance": {
+     "value": 1.0,
+     "unit": "light_years"
+    },
+    "gap": 0.1,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 35064000.0,
+    "traveler_s": 15284043.255631017,
+    "difference_s": 19779956.744368985,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 68,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 9460730472580800.0,
+    "distance": {
+     "value": 1.0,
+     "unit": "light_years"
+    },
+    "gap": 0.1,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 70128000.0,
+    "traveler_s": 30568086.511262033,
+    "difference_s": 39559913.48873797,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 69,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 9460730472580800.0,
+    "distance": {
+     "value": 1.0,
+     "unit": "light_years"
+    },
+    "gap": 0.01,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 31876363.636363633,
+    "traveler_s": 4496714.458100041,
+    "difference_s": 27379649.17826359,
+    "gamma": 7.088812050083359
+   }
+  },
+  {
+   "id": 70,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 9460730472580800.0,
+    "distance": {
+     "value": 1.0,
+     "unit": "light_years"
+    },
+    "gap": 0.01,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 63752727.272727266,
+    "traveler_s": 8993428.916200083,
+    "difference_s": 54759298.35652718,
+    "gamma": 7.088812050083359
+   }
+  },
+  {
+   "id": 71,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 9460730472580800.0,
+    "distance": {
+     "value": 1.0,
+     "unit": "light_years"
+    },
+    "gap": 0.0001,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 31560756.075607564,
+    "traveler_s": 446325.33425692894,
+    "difference_s": 31114430.741350636,
+    "gamma": 70.71244595190174
+   }
+  },
+  {
+   "id": 72,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 9460730472580800.0,
+    "distance": {
+     "value": 1.0,
+     "unit": "light_years"
+    },
+    "gap": 0.0001,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 63121512.15121513,
+    "traveler_s": 892650.6685138579,
+    "difference_s": 62228861.48270127,
+    "gamma": 70.71244595190174
+   }
+  },
+  {
+   "id": 73,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 9460730472580800.0,
+    "distance": {
+     "value": 1.0,
+     "unit": "light_years"
+    },
+    "gap": 1e-06,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 31557631.557631556,
+    "traveler_s": 44629.219387866695,
+    "difference_s": 31513002.33824369,
+    "gamma": 707.1069579633091
+   }
+  },
+  {
+   "id": 74,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 9460730472580800.0,
+    "distance": {
+     "value": 1.0,
+     "unit": "light_years"
+    },
+    "gap": 1e-06,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 63115263.11526311,
+    "traveler_s": 89258.43877573339,
+    "difference_s": 63026004.67648738,
+    "gamma": 707.1069579633091
+   }
+  },
+  {
+   "id": 75,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "distance": {
+     "value": 8.6,
+     "unit": "light_years"
+    },
+    "beta": 0.001,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 271395359999.99976,
+    "traveler_s": 271395224302.2858,
+    "difference_s": 135697.71395874023,
+    "gamma": 1.000000500000375
+   }
+  },
+  {
+   "id": 76,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "distance": {
+     "value": 8.6,
+     "unit": "light_years"
+    },
+    "beta": 0.001,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 542790719999.9995,
+    "traveler_s": 542790448604.5716,
+    "difference_s": 271395.42791748047,
+    "gamma": 1.000000500000375
+   }
+  },
+  {
+   "id": 77,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "distance": {
+     "value": 8.6,
+     "unit": "light_years"
+    },
+    "beta": 0.5,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 542790720.0,
+    "traveler_s": 470070552.45844615,
+    "difference_s": 72720167.54155385,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 78,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "distance": {
+     "value": 8.6,
+     "unit": "light_years"
+    },
+    "beta": 0.5,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 1085581440.0,
+    "traveler_s": 940141104.9168923,
+    "difference_s": 145440335.0831077,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 79,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "distance": {
+     "value": 8.6,
+     "unit": "light_years"
+    },
+    "beta": 0.9,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 301550400.0,
+    "traveler_s": 131442771.99842674,
+    "difference_s": 170107628.00157326,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 80,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "distance": {
+     "value": 8.6,
+     "unit": "light_years"
+    },
+    "beta": 0.9,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 603100800.0,
+    "traveler_s": 262885543.99685347,
+    "difference_s": 340215256.0031465,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 81,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "distance": {
+     "value": 8.6,
+     "unit": "light_years"
+    },
+    "beta": 0.99,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 274136727.27272725,
+    "traveler_s": 38671744.33966037,
+    "difference_s": 235464982.93306687,
+    "gamma": 7.088812050083356
+   }
+  },
+  {
+   "id": 82,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "distance": {
+     "value": 8.6,
+     "unit": "light_years"
+    },
+    "beta": 0.99,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 548273454.5454545,
+    "traveler_s": 77343488.67932074,
+    "difference_s": 470929965.86613375,
+    "gamma": 7.088812050083356
+   }
+  },
+  {
+   "id": 83,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "distance": {
+     "value": 8.6,
+     "unit": "light_years"
+    },
+    "gap": 0.5,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 542790720.0,
+    "traveler_s": 470070552.45844615,
+    "difference_s": 72720167.54155385,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 84,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "distance": {
+     "value": 8.6,
+     "unit": "light_years"
+    },
+    "gap": 0.5,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 1085581440.0,
+    "traveler_s": 940141104.9168923,
+    "difference_s": 145440335.0831077,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 85,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "distance": {
+     "value": 8.6,
+     "unit": "light_years"
+    },
+    "gap": 0.1,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 301550400.0,
+    "traveler_s": 131442771.99842675,
+    "difference_s": 170107628.00157326,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 86,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "distance": {
+     "value": 8.6,
+     "unit": "light_years"
+    },
+    "gap": 0.1,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 603100800.0,
+    "traveler_s": 262885543.9968535,
+    "difference_s": 340215256.0031465,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 87,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "distance": {
+     "value": 8.6,
+     "unit": "light_years"
+    },
+    "gap": 0.01,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 274136727.27272725,
+    "traveler_s": 38671744.339660354,
+    "difference_s": 235464982.9330669,
+    "gamma": 7.088812050083359
+   }
+  },
+  {
+   "id": 88,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "distance": {
+     "value": 8.6,
+     "unit": "light_years"
+    },
+    "gap": 0.01,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 548273454.5454545,
+    "traveler_s": 77343488.67932071,
+    "difference_s": 470929965.8661338,
+    "gamma": 7.088812050083359
+   }
+  },
+  {
+   "id": 89,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "distance": {
+     "value": 8.6,
+     "unit": "light_years"
+    },
+    "gap": 0.0001,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 271422502.25022507,
+    "traveler_s": 3838397.874609589,
+    "difference_s": 267584104.37561548,
+    "gamma": 70.71244595190174
+   }
+  },
+  {
+   "id": 90,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "distance": {
+     "value": 8.6,
+     "unit": "light_years"
+    },
+    "gap": 0.0001,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 542845004.5004501,
+    "traveler_s": 7676795.749219178,
+    "difference_s": 535168208.75123096,
+    "gamma": 70.71244595190174
+   }
+  },
+  {
+   "id": 91,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "distance": {
+     "value": 8.6,
+     "unit": "light_years"
+    },
+    "gap": 1e-06,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 271395631.3956314,
+    "traveler_s": 383811.2867356536,
+    "difference_s": 271011820.1088957,
+    "gamma": 707.1069579633091
+   }
+  },
+  {
+   "id": 92,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "distance": {
+     "value": 8.6,
+     "unit": "light_years"
+    },
+    "gap": 1e-06,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 542791262.7912627,
+    "traveler_s": 767622.5734713072,
+    "difference_s": 542023640.2177914,
+    "gamma": 707.1069579633091
+   }
+  },
+  {
+   "id": 93,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.459789922871008e+20,
+    "distance": {
+     "value": 26000.0,
+     "unit": "light_years"
+    },
+    "beta": 0.001,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 820497599999999.2,
+    "traveler_s": 820497189751096.6,
+    "difference_s": 410248902.625,
+    "gamma": 1.000000500000375
+   }
+  },
+  {
+   "id": 94,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.459789922871008e+20,
+    "distance": {
+     "value": 26000.0,
+     "unit": "light_years"
+    },
+    "beta": 0.001,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 1640995199999998.5,
+    "traveler_s": 1640994379502193.2,
+    "difference_s": 820497805.25,
+    "gamma": 1.000000500000375
+   }
+  },
+  {
+   "id": 95,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.459789922871008e+20,
+    "distance": {
+     "value": 26000.0,
+     "unit": "light_years"
+    },
+    "beta": 0.5,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 1640995200000.0,
+    "traveler_s": 1421143530688.3257,
+    "difference_s": 219851669311.67432,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 96,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.459789922871008e+20,
+    "distance": {
+     "value": 26000.0,
+     "unit": "light_years"
+    },
+    "beta": 0.5,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 3281990400000.0,
+    "traveler_s": 2842287061376.6514,
+    "difference_s": 439703338623.34863,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 97,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.459789922871008e+20,
+    "distance": {
+     "value": 26000.0,
+     "unit": "light_years"
+    },
+    "beta": 0.9,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 911664000000.0,
+    "traveler_s": 397385124646.4064,
+    "difference_s": 514278875353.5936,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 98,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.459789922871008e+20,
+    "distance": {
+     "value": 26000.0,
+     "unit": "light_years"
+    },
+    "beta": 0.9,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 1823328000000.0,
+    "traveler_s": 794770249292.8127,
+    "difference_s": 1028557750707.1873,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 99,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.459789922871008e+20,
+    "distance": {
+     "value": 26000.0,
+     "unit": "light_years"
+    },
+    "beta": 0.99,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 828785454545.4545,
+    "traveler_s": 116914575910.60112,
+    "difference_s": 711870878634.8534,
+    "gamma": 7.088812050083356
+   }
+  },
+  {
+   "id": 100,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.459789922871008e+20,
+    "distance": {
+     "value": 26000.0,
+     "unit": "light_years"
+    },
+    "beta": 0.99,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 1657570909090.909,
+    "traveler_s": 233829151821.20224,
+    "difference_s": 1423741757269.7068,
+    "gamma": 7.088812050083356
+   }
+  },
+  {
+   "id": 101,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.459789922871008e+20,
+    "distance": {
+     "value": 26000.0,
+     "unit": "light_years"
+    },
+    "gap": 0.5,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 1640995200000.0,
+    "traveler_s": 1421143530688.3257,
+    "difference_s": 219851669311.67432,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 102,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.459789922871008e+20,
+    "distance": {
+     "value": 26000.0,
+     "unit": "light_years"
+    },
+    "gap": 0.5,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 3281990400000.0,
+    "traveler_s": 2842287061376.6514,
+    "difference_s": 439703338623.34863,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 103,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.459789922871008e+20,
+    "distance": {
+     "value": 26000.0,
+     "unit": "light_years"
+    },
+    "gap": 0.1,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 911664000000.0,
+    "traveler_s": 397385124646.40643,
+    "difference_s": 514278875353.59357,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 104,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.459789922871008e+20,
+    "distance": {
+     "value": 26000.0,
+     "unit": "light_years"
+    },
+    "gap": 0.1,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 1823328000000.0,
+    "traveler_s": 794770249292.8129,
+    "difference_s": 1028557750707.1871,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 105,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.459789922871008e+20,
+    "distance": {
+     "value": 26000.0,
+     "unit": "light_years"
+    },
+    "gap": 0.01,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 828785454545.4545,
+    "traveler_s": 116914575910.60107,
+    "difference_s": 711870878634.8534,
+    "gamma": 7.088812050083359
+   }
+  },
+  {
+   "id": 106,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.459789922871008e+20,
+    "distance": {
+     "value": 26000.0,
+     "unit": "light_years"
+    },
+    "gap": 0.01,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 1657570909090.909,
+    "traveler_s": 233829151821.20215,
+    "difference_s": 1423741757269.7068,
+    "gamma": 7.088812050083359
+   }
+  },
+  {
+   "id": 107,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.459789922871008e+20,
+    "distance": {
+     "value": 26000.0,
+     "unit": "light_years"
+    },
+    "gap": 0.0001,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 820579657965.7966,
+    "traveler_s": 11604458690.680151,
+    "difference_s": 808975199275.1165,
+    "gamma": 70.71244595190174
+   }
+  },
+  {
+   "id": 108,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.459789922871008e+20,
+    "distance": {
+     "value": 26000.0,
+     "unit": "light_years"
+    },
+    "gap": 0.0001,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 1641159315931.5933,
+    "traveler_s": 23208917381.360302,
+    "difference_s": 1617950398550.233,
+    "gamma": 70.71244595190174
+   }
+  },
+  {
+   "id": 109,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.459789922871008e+20,
+    "distance": {
+     "value": 26000.0,
+     "unit": "light_years"
+    },
+    "gap": 1e-06,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 820498420498.4205,
+    "traveler_s": 1160359704.0845342,
+    "difference_s": 819338060794.3359,
+    "gamma": 707.1069579633091
+   }
+  },
+  {
+   "id": 110,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.459789922871008e+20,
+    "distance": {
+     "value": 26000.0,
+     "unit": "light_years"
+    },
+    "gap": 1e-06,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 1640996840996.841,
+    "traveler_s": 2320719408.1690683,
+    "difference_s": 1638676121588.6719,
+    "gamma": 707.1069579633091
+   }
+  },
+  {
+   "id": 111,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.400187320893749e+22,
+    "distance": {
+     "value": 2537000.0,
+     "unit": "light_years"
+    },
+    "beta": 0.001,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 8.006163119999994e+16,
+    "traveler_s": 8.006159116917432e+16,
+    "difference_s": 40030825616.0,
+    "gamma": 1.000000500000375
+   }
+  },
+  {
+   "id": 112,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.400187320893749e+22,
+    "distance": {
+     "value": 2537000.0,
+     "unit": "light_years"
+    },
+    "beta": 0.001,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 1.6012326239999987e+17,
+    "traveler_s": 1.6012318233834864e+17,
+    "difference_s": 80061651232.0,
+    "gamma": 1.000000500000375
+   }
+  },
+  {
+   "id": 113,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.400187320893749e+22,
+    "distance": {
+     "value": 2537000.0,
+     "unit": "light_years"
+    },
+    "beta": 0.5,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 160123262400000.0,
+    "traveler_s": 138670812975241.61,
+    "difference_s": 21452449424758.39,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 114,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.400187320893749e+22,
+    "distance": {
+     "value": 2537000.0,
+     "unit": "light_years"
+    },
+    "beta": 0.5,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 320246524800000.0,
+    "traveler_s": 277341625950483.22,
+    "difference_s": 42904898849516.78,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 115,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.400187320893749e+22,
+    "distance": {
+     "value": 2537000.0,
+     "unit": "light_years"
+    },
+    "beta": 0.9,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 88957368000000.02,
+    "traveler_s": 38775617739535.89,
+    "difference_s": 50181750260464.125,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 116,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.400187320893749e+22,
+    "distance": {
+     "value": 2537000.0,
+     "unit": "light_years"
+    },
+    "beta": 0.9,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 177914736000000.03,
+    "traveler_s": 77551235479071.78,
+    "difference_s": 100363500520928.25,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 117,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.400187320893749e+22,
+    "distance": {
+     "value": 2537000.0,
+     "unit": "light_years"
+    },
+    "beta": 0.99,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 80870334545454.55,
+    "traveler_s": 11408164580199.81,
+    "difference_s": 69462169965254.734,
+    "gamma": 7.088812050083356
+   }
+  },
+  {
+   "id": 118,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.400187320893749e+22,
+    "distance": {
+     "value": 2537000.0,
+     "unit": "light_years"
+    },
+    "beta": 0.99,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 161740669090909.1,
+    "traveler_s": 22816329160399.62,
+    "difference_s": 138924339930509.47,
+    "gamma": 7.088812050083356
+   }
+  },
+  {
+   "id": 119,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.400187320893749e+22,
+    "distance": {
+     "value": 2537000.0,
+     "unit": "light_years"
+    },
+    "gap": 0.5,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 160123262400000.0,
+    "traveler_s": 138670812975241.61,
+    "difference_s": 21452449424758.39,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 120,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.400187320893749e+22,
+    "distance": {
+     "value": 2537000.0,
+     "unit": "light_years"
+    },
+    "gap": 0.5,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 320246524800000.0,
+    "traveler_s": 277341625950483.22,
+    "difference_s": 42904898849516.78,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 121,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.400187320893749e+22,
+    "distance": {
+     "value": 2537000.0,
+     "unit": "light_years"
+    },
+    "gap": 0.1,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 88957368000000.02,
+    "traveler_s": 38775617739535.9,
+    "difference_s": 50181750260464.12,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 122,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.400187320893749e+22,
+    "distance": {
+     "value": 2537000.0,
+     "unit": "light_years"
+    },
+    "gap": 0.1,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 177914736000000.03,
+    "traveler_s": 77551235479071.8,
+    "difference_s": 100363500520928.23,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 123,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.400187320893749e+22,
+    "distance": {
+     "value": 2537000.0,
+     "unit": "light_years"
+    },
+    "gap": 0.01,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 80870334545454.55,
+    "traveler_s": 11408164580199.807,
+    "difference_s": 69462169965254.74,
+    "gamma": 7.088812050083359
+   }
+  },
+  {
+   "id": 124,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.400187320893749e+22,
+    "distance": {
+     "value": 2537000.0,
+     "unit": "light_years"
+    },
+    "gap": 0.01,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 161740669090909.1,
+    "traveler_s": 22816329160399.613,
+    "difference_s": 138924339930509.48,
+    "gamma": 7.088812050083359
+   }
+  },
+  {
+   "id": 125,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.400187320893749e+22,
+    "distance": {
+     "value": 2537000.0,
+     "unit": "light_years"
+    },
+    "gap": 0.0001,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 80069638163816.39,
+    "traveler_s": 1132327373009.8286,
+    "difference_s": 78937310790806.56,
+    "gamma": 70.71244595190174
+   }
+  },
+  {
+   "id": 126,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.400187320893749e+22,
+    "distance": {
+     "value": 2537000.0,
+     "unit": "light_years"
+    },
+    "gap": 0.0001,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 160139276327632.78,
+    "traveler_s": 2264654746019.657,
+    "difference_s": 157874621581613.12,
+    "gamma": 70.71244595190174
+   }
+  },
+  {
+   "id": 127,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.400187320893749e+22,
+    "distance": {
+     "value": 2537000.0,
+     "unit": "light_years"
+    },
+    "gap": 1e-06,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 80061711261711.27,
+    "traveler_s": 113224329587.01782,
+    "difference_s": 79948486932124.25,
+    "gamma": 707.1069579633091
+   }
+  },
+  {
+   "id": 128,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 2.400187320893749e+22,
+    "distance": {
+     "value": 2537000.0,
+     "unit": "light_years"
+    },
+    "gap": 1e-06,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 160123422523422.53,
+    "traveler_s": 226448659174.03564,
+    "difference_s": 159896973864248.5,
+    "gamma": 707.1069579633091
+   }
+  },
+  {
+   "id": 129,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 384400000.0,
+    "distance": {
+     "value": 384400.0,
+     "unit": "km"
+    },
+    "beta": 0.001,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 1282.2203819416952,
+    "traveler_s": 1282.2197408313439,
+    "difference_s": 0.000641110351352836,
+    "gamma": 1.000000500000375
+   }
+  },
+  {
+   "id": 130,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 384400000.0,
+    "distance": {
+     "value": 384400.0,
+     "unit": "km"
+    },
+    "beta": 0.001,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 2564.4407638833904,
+    "traveler_s": 2564.4394816626877,
+    "difference_s": 0.001282220702705672,
+    "gamma": 1.000000500000375
+   }
+  },
+  {
+   "id": 131,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 384400000.0,
+    "distance": {
+     "value": 384400.0,
+     "unit": "km"
+    },
+    "beta": 0.5,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 2.564440763883393,
+    "traveler_s": 2.2208708480233894,
+    "difference_s": 0.3435699158600034,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 132,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 384400000.0,
+    "distance": {
+     "value": 384400.0,
+     "unit": "km"
+    },
+    "beta": 0.5,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 5.128881527766786,
+    "traveler_s": 4.441741696046779,
+    "difference_s": 0.6871398317200068,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 133,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 384400000.0,
+    "distance": {
+     "value": 384400.0,
+     "unit": "km"
+    },
+    "beta": 0.9,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 1.4246893132685516,
+    "traveler_s": 0.6210076742479976,
+    "difference_s": 0.803681639020554,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 134,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 384400000.0,
+    "distance": {
+     "value": 384400.0,
+     "unit": "km"
+    },
+    "beta": 0.9,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 2.8493786265371033,
+    "traveler_s": 1.2420153484959953,
+    "difference_s": 1.607363278041108,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 135,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 384400000.0,
+    "distance": {
+     "value": 384400.0,
+     "unit": "km"
+    },
+    "beta": 0.99,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 1.2951721029714105,
+    "traveler_s": 0.18270650904846333,
+    "difference_s": 1.112465593922947,
+    "gamma": 7.088812050083356
+   }
+  },
+  {
+   "id": 136,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 384400000.0,
+    "distance": {
+     "value": 384400.0,
+     "unit": "km"
+    },
+    "beta": 0.99,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 2.590344205942821,
+    "traveler_s": 0.36541301809692667,
+    "difference_s": 2.224931187845894,
+    "gamma": 7.088812050083356
+   }
+  },
+  {
+   "id": 137,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 384400000.0,
+    "distance": {
+     "value": 384400.0,
+     "unit": "km"
+    },
+    "gap": 0.5,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 2.564440763883393,
+    "traveler_s": 2.2208708480233894,
+    "difference_s": 0.3435699158600034,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 138,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 384400000.0,
+    "distance": {
+     "value": 384400.0,
+     "unit": "km"
+    },
+    "gap": 0.5,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 5.128881527766786,
+    "traveler_s": 4.441741696046779,
+    "difference_s": 0.6871398317200068,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 139,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 384400000.0,
+    "distance": {
+     "value": 384400.0,
+     "unit": "km"
+    },
+    "gap": 0.1,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 1.4246893132685516,
+    "traveler_s": 0.6210076742479977,
+    "difference_s": 0.8036816390205539,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 140,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 384400000.0,
+    "distance": {
+     "value": 384400.0,
+     "unit": "km"
+    },
+    "gap": 0.1,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 2.8493786265371033,
+    "traveler_s": 1.2420153484959955,
+    "difference_s": 1.6073632780411078,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 141,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 384400000.0,
+    "distance": {
+     "value": 384400.0,
+     "unit": "km"
+    },
+    "gap": 0.01,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 1.2951721029714105,
+    "traveler_s": 0.18270650904846325,
+    "difference_s": 1.1124655939229473,
+    "gamma": 7.088812050083359
+   }
+  },
+  {
+   "id": 142,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 384400000.0,
+    "distance": {
+     "value": 384400.0,
+     "unit": "km"
+    },
+    "gap": 0.01,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 2.590344205942821,
+    "traveler_s": 0.3654130180969265,
+    "difference_s": 2.2249311878458946,
+    "gamma": 7.088812050083359
+   }
+  },
+  {
+   "id": 143,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 384400000.0,
+    "distance": {
+     "value": 384400.0,
+     "unit": "km"
+    },
+    "gap": 0.0001,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 1.2823486168033769,
+    "traveler_s": 0.018134694671368377,
+    "difference_s": 1.2642139221320086,
+    "gamma": 70.71244595190174
+   }
+  },
+  {
+   "id": 144,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 384400000.0,
+    "distance": {
+     "value": 384400.0,
+     "unit": "km"
+    },
+    "gap": 0.0001,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 2.5646972336067537,
+    "traveler_s": 0.036269389342736755,
+    "difference_s": 2.528427844264017,
+    "gamma": 70.71244595190174
+   }
+  },
+  {
+   "id": 145,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 384400000.0,
+    "distance": {
+     "value": 384400.0,
+     "unit": "km"
+    },
+    "gap": 1e-06,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 1.2822216641633606,
+    "traveler_s": 0.0018133348140945509,
+    "difference_s": 1.280408329349266,
+    "gamma": 707.1069579633091
+   }
+  },
+  {
+   "id": 146,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 384400000.0,
+    "distance": {
+     "value": 384400.0,
+     "unit": "km"
+    },
+    "gap": 1e-06,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 2.564443328326721,
+    "traveler_s": 0.0036266696281891018,
+    "difference_s": 2.560816658698532,
+    "gamma": 707.1069579633091
+   }
+  },
+  {
+   "id": 147,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 54600000000.0,
+    "distance": {
+     "value": 54600000.0,
+     "unit": "km"
+    },
+    "beta": 0.001,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 182125.99597819085,
+    "traveler_s": 182125.90491517007,
+    "difference_s": 0.09106302077998407,
+    "gamma": 1.000000500000375
+   }
+  },
+  {
+   "id": 148,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 54600000000.0,
+    "distance": {
+     "value": 54600000.0,
+     "unit": "km"
+    },
+    "beta": 0.001,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 364251.9919563817,
+    "traveler_s": 364251.80983034015,
+    "difference_s": 0.18212604155996814,
+    "gamma": 1.000000500000375
+   }
+  },
+  {
+   "id": 149,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 54600000000.0,
+    "distance": {
+     "value": 54600000.0,
+     "unit": "km"
+    },
+    "beta": 0.5,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 364.251991956382,
+    "traveler_s": 315.4514784133118,
+    "difference_s": 48.800513543070224,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 150,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 54600000000.0,
+    "distance": {
+     "value": 54600000.0,
+     "unit": "km"
+    },
+    "beta": 0.5,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 728.503983912764,
+    "traveler_s": 630.9029568266236,
+    "difference_s": 97.60102708614045,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 151,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 54600000000.0,
+    "distance": {
+     "value": 54600000.0,
+     "unit": "km"
+    },
+    "beta": 0.9,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 202.3622177535456,
+    "traveler_s": 88.20764571784774,
+    "difference_s": 114.15457203569785,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 152,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 54600000000.0,
+    "distance": {
+     "value": 54600000.0,
+     "unit": "km"
+    },
+    "beta": 0.9,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 404.7244355070912,
+    "traveler_s": 176.41529143569548,
+    "difference_s": 228.3091440713957,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 153,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 54600000000.0,
+    "distance": {
+     "value": 54600000.0,
+     "unit": "km"
+    },
+    "beta": 0.99,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 183.96565250322325,
+    "traveler_s": 25.951548891899318,
+    "difference_s": 158.01410361132395,
+    "gamma": 7.088812050083356
+   }
+  },
+  {
+   "id": 154,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 54600000000.0,
+    "distance": {
+     "value": 54600000.0,
+     "unit": "km"
+    },
+    "beta": 0.99,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 367.9313050064465,
+    "traveler_s": 51.903097783798636,
+    "difference_s": 316.0282072226479,
+    "gamma": 7.088812050083356
+   }
+  },
+  {
+   "id": 155,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 54600000000.0,
+    "distance": {
+     "value": 54600000.0,
+     "unit": "km"
+    },
+    "gap": 0.5,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 364.251991956382,
+    "traveler_s": 315.4514784133118,
+    "difference_s": 48.800513543070224,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 156,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 54600000000.0,
+    "distance": {
+     "value": 54600000.0,
+     "unit": "km"
+    },
+    "gap": 0.5,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 728.503983912764,
+    "traveler_s": 630.9029568266236,
+    "difference_s": 97.60102708614045,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 157,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 54600000000.0,
+    "distance": {
+     "value": 54600000.0,
+     "unit": "km"
+    },
+    "gap": 0.1,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 202.3622177535456,
+    "traveler_s": 88.20764571784775,
+    "difference_s": 114.15457203569784,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 158,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 54600000000.0,
+    "distance": {
+     "value": 54600000.0,
+     "unit": "km"
+    },
+    "gap": 0.1,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 404.7244355070912,
+    "traveler_s": 176.4152914356955,
+    "difference_s": 228.30914407139568,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 159,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 54600000000.0,
+    "distance": {
+     "value": 54600000.0,
+     "unit": "km"
+    },
+    "gap": 0.01,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 183.96565250322325,
+    "traveler_s": 25.95154889189931,
+    "difference_s": 158.01410361132395,
+    "gamma": 7.088812050083359
+   }
+  },
+  {
+   "id": 160,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 54600000000.0,
+    "distance": {
+     "value": 54600000.0,
+     "unit": "km"
+    },
+    "gap": 0.01,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 367.9313050064465,
+    "traveler_s": 51.90309778379862,
+    "difference_s": 316.0282072226479,
+    "gamma": 7.088812050083359
+   }
+  },
+  {
+   "id": 161,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 54600000000.0,
+    "distance": {
+     "value": 54600000.0,
+     "unit": "km"
+    },
+    "gap": 0.0001,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 182.14421039923096,
+    "traveler_s": 2.5758437280351547,
+    "difference_s": 179.5683666711958,
+    "gamma": 70.71244595190174
+   }
+  },
+  {
+   "id": 162,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 54600000000.0,
+    "distance": {
+     "value": 54600000.0,
+     "unit": "km"
+    },
+    "gap": 0.0001,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 364.2884207984619,
+    "traveler_s": 5.151687456070309,
+    "difference_s": 359.1367333423916,
+    "gamma": 70.71244595190174
+   }
+  },
+  {
+   "id": 163,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 54600000000.0,
+    "distance": {
+     "value": 54600000.0,
+     "unit": "km"
+    },
+    "gap": 1e-06,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 182.12617810436913,
+    "traveler_s": 0.2575652467470408,
+    "difference_s": 181.86861285762208,
+    "gamma": 707.1069579633091
+   }
+  },
+  {
+   "id": 164,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 54600000000.0,
+    "distance": {
+     "value": 54600000.0,
+     "unit": "km"
+    },
+    "gap": 1e-06,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 364.25235620873826,
+    "traveler_s": 0.5151304934940816,
+    "difference_s": 363.73722571524416,
+    "gamma": 707.1069579633091
+   }
+  },
+  {
+   "id": 165,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 149597870700.0,
+    "distance": {
+     "value": 149597870.7,
+     "unit": "km"
+    },
+    "beta": 0.001,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 499004.78383615596,
+    "traveler_s": 499004.5343337016,
+    "difference_s": 0.24950245436048135,
+    "gamma": 1.000000500000375
+   }
+  },
+  {
+   "id": 166,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 149597870700.0,
+    "distance": {
+     "value": 149597870.7,
+     "unit": "km"
+    },
+    "beta": 0.001,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 998009.5676723119,
+    "traveler_s": 998009.0686674032,
+    "difference_s": 0.4990049087209627,
+    "gamma": 1.000000500000375
+   }
+  },
+  {
+   "id": 167,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 149597870700.0,
+    "distance": {
+     "value": 149597870.7,
+     "unit": "km"
+    },
+    "beta": 0.5,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 998.0095676723129,
+    "traveler_s": 864.3016388241477,
+    "difference_s": 133.70792884816512,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 168,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 149597870700.0,
+    "distance": {
+     "value": 149597870.7,
+     "unit": "km"
+    },
+    "beta": 0.5,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 1996.0191353446257,
+    "traveler_s": 1728.6032776482955,
+    "difference_s": 267.41585769633025,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 169,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 149597870700.0,
+    "distance": {
+     "value": 149597870.7,
+     "unit": "km"
+    },
+    "beta": 0.9,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 554.4497598179516,
+    "traveler_s": 241.6790472316849,
+    "difference_s": 312.77071258626677,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 170,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 149597870700.0,
+    "distance": {
+     "value": 149597870.7,
+     "unit": "km"
+    },
+    "beta": 0.9,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 1108.8995196359033,
+    "traveler_s": 483.3580944633698,
+    "difference_s": 625.5414251725335,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 171,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 149597870700.0,
+    "distance": {
+     "value": 149597870.7,
+     "unit": "km"
+    },
+    "beta": 0.99,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 504.0452361981378,
+    "traveler_s": 71.10433068855463,
+    "difference_s": 432.94090550958316,
+    "gamma": 7.088812050083356
+   }
+  },
+  {
+   "id": 172,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 149597870700.0,
+    "distance": {
+     "value": 149597870.7,
+     "unit": "km"
+    },
+    "beta": 0.99,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 1008.0904723962756,
+    "traveler_s": 142.20866137710925,
+    "difference_s": 865.8818110191663,
+    "gamma": 7.088812050083356
+   }
+  },
+  {
+   "id": 173,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 149597870700.0,
+    "distance": {
+     "value": 149597870.7,
+     "unit": "km"
+    },
+    "gap": 0.5,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 998.0095676723129,
+    "traveler_s": 864.3016388241477,
+    "difference_s": 133.70792884816512,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 174,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 149597870700.0,
+    "distance": {
+     "value": 149597870.7,
+     "unit": "km"
+    },
+    "gap": 0.5,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 1996.0191353446257,
+    "traveler_s": 1728.6032776482955,
+    "difference_s": 267.41585769633025,
+    "gamma": 1.1547005383792517
+   }
+  },
+  {
+   "id": 175,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 149597870700.0,
+    "distance": {
+     "value": 149597870.7,
+     "unit": "km"
+    },
+    "gap": 0.1,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 554.4497598179516,
+    "traveler_s": 241.67904723168496,
+    "difference_s": 312.77071258626665,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 176,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 149597870700.0,
+    "distance": {
+     "value": 149597870.7,
+     "unit": "km"
+    },
+    "gap": 0.1,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 1108.8995196359033,
+    "traveler_s": 483.3580944633699,
+    "difference_s": 625.5414251725333,
+    "gamma": 2.294157338705618
+   }
+  },
+  {
+   "id": 177,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 149597870700.0,
+    "distance": {
+     "value": 149597870.7,
+     "unit": "km"
+    },
+    "gap": 0.01,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 504.0452361981378,
+    "traveler_s": 71.1043306885546,
+    "difference_s": 432.9409055095832,
+    "gamma": 7.088812050083359
+   }
+  },
+  {
+   "id": 178,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 149597870700.0,
+    "distance": {
+     "value": 149597870.7,
+     "unit": "km"
+    },
+    "gap": 0.01,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 1008.0904723962756,
+    "traveler_s": 142.2086613771092,
+    "difference_s": 865.8818110191664,
+    "gamma": 7.088812050083359
+   }
+  },
+  {
+   "id": 179,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 149597870700.0,
+    "distance": {
+     "value": 149597870.7,
+     "unit": "km"
+    },
+    "gap": 0.0001,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 499.0546893050869,
+    "traveler_s": 7.05752265512837,
+    "difference_s": 491.99716664995856,
+    "gamma": 70.71244595190174
+   }
+  },
+  {
+   "id": 180,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 149597870700.0,
+    "distance": {
+     "value": 149597870.7,
+     "unit": "km"
+    },
+    "gap": 0.0001,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 998.1093786101738,
+    "traveler_s": 14.11504531025674,
+    "difference_s": 983.9943332999171,
+    "gamma": 70.71244595190174
+   }
+  },
+  {
+   "id": 181,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 149597870700.0,
+    "distance": {
+     "value": 149597870.7,
+     "unit": "km"
+    },
+    "gap": 1e-06,
+    "round_trip": false
+   },
+   "expected": {
+    "earth_s": 499.0052828414392,
+    "traveler_s": 0.7056998622651539,
+    "difference_s": 498.2995829791741,
+    "gamma": 707.1069579633091
+   }
+  },
+  {
+   "id": 182,
+   "fn": "trip_times",
+   "input": {
+    "distance_m": 149597870700.0,
+    "distance": {
+     "value": 149597870.7,
+     "unit": "km"
+    },
+    "gap": 1e-06,
+    "round_trip": true
+   },
+   "expected": {
+    "earth_s": 998.0105656828785,
+    "traveler_s": 1.4113997245303078,
+    "difference_s": 996.5991659583482,
+    "gamma": 707.1069579633091
+   }
+  },
+  {
+   "id": 183,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "beta": 0.001,
+    "traveler_age": 20.0,
+    "stay_at_home_age": 20.0
+   },
+   "expected": {
+    "traveler": 8499.995759998932,
+    "stay_at_home": 8499.999999999993
+   }
+  },
+  {
+   "id": 184,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "beta": 0.001,
+    "traveler_age": 8.0,
+    "stay_at_home_age": 35.0
+   },
+   "expected": {
+    "traveler": 8487.995759998932,
+    "stay_at_home": 8514.999999999993
+   }
+  },
+  {
+   "id": 185,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "beta": 0.5,
+    "traveler_age": 20.0,
+    "stay_at_home_age": 20.0
+   },
+   "expected": {
+    "traveler": 34.68779084818408,
+    "stay_at_home": 36.96
+   }
+  },
+  {
+   "id": 186,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "beta": 0.5,
+    "traveler_age": 8.0,
+    "stay_at_home_age": 35.0
+   },
+   "expected": {
+    "traveler": 22.68779084818408,
+    "stay_at_home": 51.96
+   }
+  },
+  {
+   "id": 187,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "beta": 0.9,
+    "traveler_age": 20.0,
+    "stay_at_home_age": 20.0
+   },
+   "expected": {
+    "traveler": 24.10705144902499,
+    "stay_at_home": 29.422222222222224
+   }
+  },
+  {
+   "id": 188,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "beta": 0.9,
+    "traveler_age": 8.0,
+    "stay_at_home_age": 35.0
+   },
+   "expected": {
+    "traveler": 12.10705144902499,
+    "stay_at_home": 44.422222222222224
+   }
+  },
+  {
+   "id": 189,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "beta": 0.99,
+    "traveler_age": 20.0,
+    "stay_at_home_age": 20.0
+   },
+   "expected": {
+    "traveler": 21.20833455664209,
+    "stay_at_home": 28.565656565656568
+   }
+  },
+  {
+   "id": 190,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "beta": 0.99,
+    "traveler_age": 8.0,
+    "stay_at_home_age": 35.0
+   },
+   "expected": {
+    "traveler": 9.208334556642088,
+    "stay_at_home": 43.56565656565657
+   }
+  },
+  {
+   "id": 191,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "gap": 0.5,
+    "traveler_age": 20.0,
+    "stay_at_home_age": 20.0
+   },
+   "expected": {
+    "traveler": 34.68779084818408,
+    "stay_at_home": 36.96
+   }
+  },
+  {
+   "id": 192,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "gap": 0.5,
+    "traveler_age": 8.0,
+    "stay_at_home_age": 35.0
+   },
+   "expected": {
+    "traveler": 22.68779084818408,
+    "stay_at_home": 51.96
+   }
+  },
+  {
+   "id": 193,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "gap": 0.1,
+    "traveler_age": 20.0,
+    "stay_at_home_age": 20.0
+   },
+   "expected": {
+    "traveler": 24.10705144902499,
+    "stay_at_home": 29.422222222222224
+   }
+  },
+  {
+   "id": 194,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "gap": 0.1,
+    "traveler_age": 8.0,
+    "stay_at_home_age": 35.0
+   },
+   "expected": {
+    "traveler": 12.10705144902499,
+    "stay_at_home": 44.422222222222224
+   }
+  },
+  {
+   "id": 195,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "gap": 0.01,
+    "traveler_age": 20.0,
+    "stay_at_home_age": 20.0
+   },
+   "expected": {
+    "traveler": 21.20833455664209,
+    "stay_at_home": 28.565656565656568
+   }
+  },
+  {
+   "id": 196,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "gap": 0.01,
+    "traveler_age": 8.0,
+    "stay_at_home_age": 35.0
+   },
+   "expected": {
+    "traveler": 9.208334556642088,
+    "stay_at_home": 43.56565656565657
+   }
+  },
+  {
+   "id": 197,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "gap": 0.0001,
+    "traveler_age": 20.0,
+    "stay_at_home_age": 20.0
+   },
+   "expected": {
+    "traveler": 20.119934305349542,
+    "stay_at_home": 28.480848084808482
+   }
+  },
+  {
+   "id": 198,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "gap": 0.0001,
+    "traveler_age": 8.0,
+    "stay_at_home_age": 35.0
+   },
+   "expected": {
+    "traveler": 8.119934305349544,
+    "stay_at_home": 43.480848084808486
+   }
+  },
+  {
+   "id": 199,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "gap": 1e-06,
+    "traveler_age": 20.0,
+    "stay_at_home_age": 20.0
+   },
+   "expected": {
+    "traveler": 20.01199254000333,
+    "stay_at_home": 28.48000848000848
+   }
+  },
+  {
+   "id": 200,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 4.011349720374259e+16,
+    "gap": 1e-06,
+    "traveler_age": 8.0,
+    "stay_at_home_age": 35.0
+   },
+   "expected": {
+    "traveler": 8.01199254000333,
+    "stay_at_home": 43.48000848000848
+   }
+  },
+  {
+   "id": 201,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "beta": 0.001,
+    "traveler_age": 20.0,
+    "stay_at_home_age": 20.0
+   },
+   "expected": {
+    "traveler": 17219.99139999783,
+    "stay_at_home": 17219.999999999985
+   }
+  },
+  {
+   "id": 202,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "beta": 0.001,
+    "traveler_age": 8.0,
+    "stay_at_home_age": 35.0
+   },
+   "expected": {
+    "traveler": 17207.99139999783,
+    "stay_at_home": 17234.999999999985
+   }
+  },
+  {
+   "id": 203,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "beta": 0.5,
+    "traveler_age": 20.0,
+    "stay_at_home_age": 20.0
+   },
+   "expected": {
+    "traveler": 49.791273890184684,
+    "stay_at_home": 54.4
+   }
+  },
+  {
+   "id": 204,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "beta": 0.5,
+    "traveler_age": 8.0,
+    "stay_at_home_age": 35.0
+   },
+   "expected": {
+    "traveler": 37.791273890184684,
+    "stay_at_home": 69.4
+   }
+  },
+  {
+   "id": 205,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "beta": 0.9,
+    "traveler_age": 20.0,
+    "stay_at_home_age": 20.0
+   },
+   "expected": {
+    "traveler": 28.330340203211065,
+    "stay_at_home": 39.111111111111114
+   }
+  },
+  {
+   "id": 206,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "beta": 0.9,
+    "traveler_age": 8.0,
+    "stay_at_home_age": 35.0
+   },
+   "expected": {
+    "traveler": 16.330340203211065,
+    "stay_at_home": 54.111111111111114
+   }
+  },
+  {
+   "id": 207,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "beta": 0.99,
+    "traveler_age": 20.0,
+    "stay_at_home_age": 20.0
+   },
+   "expected": {
+    "traveler": 22.450867261113668,
+    "stay_at_home": 37.37373737373737
+   }
+  },
+  {
+   "id": 208,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "beta": 0.99,
+    "traveler_age": 8.0,
+    "stay_at_home_age": 35.0
+   },
+   "expected": {
+    "traveler": 10.45086726111367,
+    "stay_at_home": 52.37373737373737
+   }
+  },
+  {
+   "id": 209,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "gap": 0.5,
+    "traveler_age": 20.0,
+    "stay_at_home_age": 20.0
+   },
+   "expected": {
+    "traveler": 49.791273890184684,
+    "stay_at_home": 54.4
+   }
+  },
+  {
+   "id": 210,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "gap": 0.5,
+    "traveler_age": 8.0,
+    "stay_at_home_age": 35.0
+   },
+   "expected": {
+    "traveler": 37.791273890184684,
+    "stay_at_home": 69.4
+   }
+  },
+  {
+   "id": 211,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "gap": 0.1,
+    "traveler_age": 20.0,
+    "stay_at_home_age": 20.0
+   },
+   "expected": {
+    "traveler": 28.330340203211065,
+    "stay_at_home": 39.111111111111114
+   }
+  },
+  {
+   "id": 212,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "gap": 0.1,
+    "traveler_age": 8.0,
+    "stay_at_home_age": 35.0
+   },
+   "expected": {
+    "traveler": 16.330340203211065,
+    "stay_at_home": 54.111111111111114
+   }
+  },
+  {
+   "id": 213,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "gap": 0.01,
+    "traveler_age": 20.0,
+    "stay_at_home_age": 20.0
+   },
+   "expected": {
+    "traveler": 22.450867261113668,
+    "stay_at_home": 37.37373737373737
+   }
+  },
+  {
+   "id": 214,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "gap": 0.01,
+    "traveler_age": 8.0,
+    "stay_at_home_age": 35.0
+   },
+   "expected": {
+    "traveler": 10.450867261113668,
+    "stay_at_home": 52.37373737373737
+   }
+  },
+  {
+   "id": 215,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "gap": 0.0001,
+    "traveler_age": 20.0,
+    "stay_at_home_age": 20.0
+   },
+   "expected": {
+    "traveler": 20.24326297783162,
+    "stay_at_home": 37.201720172017204
+   }
+  },
+  {
+   "id": 216,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "gap": 0.0001,
+    "traveler_age": 8.0,
+    "stay_at_home_age": 35.0
+   },
+   "expected": {
+    "traveler": 8.243262977831622,
+    "stay_at_home": 52.201720172017204
+   }
+  },
+  {
+   "id": 217,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "gap": 1e-06,
+    "traveler_age": 20.0,
+    "stay_at_home_age": 20.0
+   },
+   "expected": {
+    "traveler": 20.02432449151619,
+    "stay_at_home": 37.2000172000172
+   }
+  },
+  {
+   "id": 218,
+   "fn": "twin_ages",
+   "input": {
+    "distance_m": 8.136228206419488e+16,
+    "gap": 1e-06,
+    "traveler_age": 8.0,
+    "stay_at_home_age": 35.0
+   },
+   "expected": {
+    "traveler": 8.02432449151619,
+    "stay_at_home": 52.2000172000172
+   }
+  },
+  {
+   "id": 219,
+   "fn": "dilated_time",
+   "input": {
+    "proper_time": 2.2e-06,
+    "beta": 0.998
+   },
+   "expected": {
+    "time": 3.4802459844258276e-05
+   }
+  },
+  {
+   "id": 220,
+   "fn": "dilated_time",
+   "input": {
+    "proper_time": 2.2e-06,
+    "beta": 0.5
+   },
+   "expected": {
+    "time": 2.5403411844343538e-06
+   }
+  },
+  {
+   "id": 221,
+   "fn": "dilated_time",
+   "input": {
+    "proper_time": 2.2e-06,
+    "gap": 1e-06
+   },
+   "expected": {
+    "time": 0.00155563530751928
+   }
+  },
+  {
+   "id": 222,
+   "fn": "dilated_time",
+   "input": {
+    "proper_time": 1.0,
+    "beta": 0.998
+   },
+   "expected": {
+    "time": 15.819299929208308
+   }
+  },
+  {
+   "id": 223,
+   "fn": "dilated_time",
+   "input": {
+    "proper_time": 1.0,
+    "beta": 0.5
+   },
+   "expected": {
+    "time": 1.1547005383792517
+   }
+  },
+  {
+   "id": 224,
+   "fn": "dilated_time",
+   "input": {
+    "proper_time": 1.0,
+    "gap": 1e-06
+   },
+   "expected": {
+    "time": 707.1069579633091
+   }
+  },
+  {
+   "id": 225,
+   "fn": "dilated_time",
+   "input": {
+    "proper_time": 86400.0,
+    "beta": 0.998
+   },
+   "expected": {
+    "time": 1366787.5138835977
+   }
+  },
+  {
+   "id": 226,
+   "fn": "dilated_time",
+   "input": {
+    "proper_time": 86400.0,
+    "beta": 0.5
+   },
+   "expected": {
+    "time": 99766.12651596735
+   }
+  },
+  {
+   "id": 227,
+   "fn": "dilated_time",
+   "input": {
+    "proper_time": 86400.0,
+    "gap": 1e-06
+   },
+   "expected": {
+    "time": 61094041.16802991
+   }
+  }
+ ]
+}

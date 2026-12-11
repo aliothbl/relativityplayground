@@ -2,4 +2,6 @@
 
 > GENERATED — specctl index — DO NOT EDIT
 
-_No features yet._
+## general
+
+- **lib** — python, relativity-playground, special-relativity, lorentz-factor, trip-time, twin-paradox
