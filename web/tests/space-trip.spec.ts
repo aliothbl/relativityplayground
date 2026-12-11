@@ -261,13 +261,21 @@ test.describe("space trip", () => {
         expect(overflow, `${state}: horizontal overflow`).toBeLessThanOrEqual(0);
       };
       await open(page);
+      await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
       await scan("default");
       await page.getByTestId("dest-custom").click();
       await page.getByTestId("custom-distance").fill("-1");
+      await expect(page.getByRole("alert")).toBeVisible();
       await scan("custom distance, invalid");
       await open(page, "?v=1&d=andromeda&g=0.000001&rt=1&ta=150&wa=150");
       await page.getByTestId("launch-button").click();
-      await scan("round trip, longest numbers, after launch");
+      await expect(page.getByTestId("launch-ship")).toHaveAttribute("data-progress", "1");
+      await scan("round trip near c, after launch");
+      // Worst case for text width: farthest custom distance, slowest speed, oldest twins.
+      await open(page, "?v=1&d=custom&dist=100000000000&unit=ly&g=0.9999999&rt=1&ta=150&wa=150");
+      await page.getByTestId("launch-button").click();
+      await expect(page.getByTestId("launch-ship")).toHaveAttribute("data-progress", "1");
+      await scan("longest numbers, after launch");
     });
   }
 
