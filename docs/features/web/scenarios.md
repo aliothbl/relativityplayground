@@ -9,8 +9,8 @@
 **Summary:** Interactive scenarios. Phase 1 ships Space Trip at `/<locale>/space-trip/`: pick a destination and a speed (up to 99.9999% of c), see Earth vs traveler time, γ, a relatable comparison and, on round trips, both twins' ages with aged avatars; Launch animates two clocks.
 
 ## Specs for this feature
-### Active
-- SPEC-20261211-0904-space-trip-scenario | Space Trip scenario (Phase 1)
+### Completed
+- SPEC-20261211-0904-space-trip-scenario | 2026-12-11 | `431c58a` | Space Trip scenario (Phase 1)
 ### Planned (future/)
 - SPEC-20261211-0904-space-trip-explain-tour | "Why?" explanations and the 5-step guided tour | Phase 1
 
