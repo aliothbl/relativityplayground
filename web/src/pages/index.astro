@@ -1,0 +1,6 @@
+---
+import { DEFAULT_LOCALE } from "../lib/locales";
+
+// Static build: Astro emits a meta-refresh page; Phase 4 adds browser-language detection.
+return Astro.redirect(`/${DEFAULT_LOCALE}/`, 301);
+---

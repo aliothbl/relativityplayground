@@ -3,3 +3,4 @@
 > GENERATED — specctl index — DO NOT EDIT
 
 SPEC-20261211-0903-lib-special-v01 | done | lib | python, special-relativity, lorentz-factor, trip-time, twin-paradox, test-vectors, hypothesis | Python library core for v0.1 (`python/`): CODATA constants, the special-relativity module and the generator of the shared `test-vectors.json`, tested against the reference cases.
+SPEC-20261211-0904-web-scaffold | done | web/shell, web/i18n, infra | astro, typescript, react, tailwind, radix, paraglide, i18n, theme, vitest, playwright, cloudflare-pages, ci | Website skeleton in `web/`: Astro + TypeScript with React islands, English i18n scaffolding, base layout with light/dark theme, test tooling, CI and Cloudflare Pages deploy from `main`.

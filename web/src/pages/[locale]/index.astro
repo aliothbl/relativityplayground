@@ -1,0 +1,17 @@
+---
+import Base from "../../layouts/Base.astro";
+import { LOCALES, type Locale } from "../../lib/locales";
+import { m } from "../../paraglide/messages.js";
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const opts = { locale };
+---
+
+<Base locale={locale}>
+  <h1 class="text-2xl font-bold text-balance">{m.home_heading({}, opts)}</h1>
+  <p class="mt-4">{m.home_intro({}, opts)}</p>
+</Base>

@@ -7,11 +7,11 @@
   "team": "solo",
   "product": null,
   "commands": {
-    "test": "cd python && uv run pytest -q",
-    "typecheck": "cd python && uv run mypy src tests",
-    "lint": "cd python && uv run ruff check . && uv run ruff format --check .",
-    "dev": "",
-    "e2e": ""
+    "test": "cd python && uv run pytest -q && cd ../web && npm test",
+    "typecheck": "cd python && uv run mypy src tests && cd ../web && npm run check",
+    "lint": "cd python && uv run ruff check . && uv run ruff format --check . && cd ../web && npm run lint",
+    "dev": "cd web && npm run dev",
+    "e2e": "cd web && npm run e2e"
   },
   "lang": "en"
 }
