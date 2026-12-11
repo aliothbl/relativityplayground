@@ -87,3 +87,7 @@ export function massText(kg: number, locale: Locale): string {
 /** Masses in validation messages ("1E20"). */
 export const formatScientific = (value: number, locale: Locale): string =>
   formatNumber(value, locale, { notation: "scientific" });
+
+/** A share of the sheet (0 … 1) as a whole percentage, e.g. "63%". */
+export const formatPercentAcross = (share: number, locale: Locale): string =>
+  new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(share);
