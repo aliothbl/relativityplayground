@@ -1,16 +1,16 @@
 # SPEC-20261211-0904: space trip scenario
 
-**Status:** draft
+**Status:** active
 **Size:** L
 **Owner:** @aliothbl
 **Created:** 2026-12-11 09:04
-**Activated:** —
+**Activated:** 2026-12-11 15:06
 **Completed:** —
 **Paused at:** —
 **Final commit:** —
 **Keywords:** space-trip, time-dilation, slider, destinations, clocks, animation, results-card, twin-mode, url-state
 **Features:** web/scenarios
-**Branch:** —
+**Branch:** feat/space-trip-scenario
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** product spec `docs/product-spec.md` § Phase 1 (2026-12-11)
