@@ -1,5 +1,7 @@
 """Property tests: invariants that must hold for every valid input."""
 
+import math
+
 from hypothesis import given
 from hypothesis import strategies as st
 
@@ -51,4 +53,7 @@ def test_traveler_time_never_exceeds_earth_time_near_c(d: float, gap: float) -> 
 @given(st.floats(min_value=1e12, max_value=1e26), moving_betas, ages, ages)
 def test_traveling_twin_never_ends_older(d: float, beta: float, a: float, b: float) -> None:
     result = twin_ages(d, beta=beta, traveler_age=a, stay_at_home_age=b)
-    assert result.traveler - a <= result.stay_at_home - b
+    # Ages are sums (start age + trip time), each rounded once; at tiny beta the true gap
+    # (~1e-13 years) is below one ulp of a ~2e5-year age, so allow a few ulps of rounding.
+    slack = 4 * math.ulp(max(result.traveler, result.stay_at_home))
+    assert result.traveler - a <= result.stay_at_home - b + slack

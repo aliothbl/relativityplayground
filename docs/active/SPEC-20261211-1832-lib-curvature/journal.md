@@ -65,3 +65,8 @@ Curvature cases appended to test-vectors.json (schema stays @1, inputs carry a `
 
 curvature module + constants; 63 curvature tests (reference table, mpmath, astropy, Hypothesis, validation); 514 vectors; notebook executes; docs/curvature.md; mypy/ruff clean; web suite green with PENDING_MIRROR. Features lib and web/physics updated.
 ⎿ commit 7b4eda7+dirty · 12 files changed, 5020 insertions(+), 88 deletions(-)
+
+## 2026-12-11 19:34 — [attempt] First close aborted on a flaky property test
+
+close ran the full suite and Hypothesis hit test_traveling_twin_never_ends_older (d=1e12, beta=1e-9, a=1.807, b=0): traveler−a exceeded stay−b by rounding (true gap ~1e-13 yr < 1 ulp of a 2e5-yr age). Pre-existing test fragility, not a physics bug; fixed with a 4-ulp slack. My chained command still committed "Close …" (index only, docs/active still present) and pushed/opened PR #12 before the abort was noticed; corrected by a follow-up commit (no force push), PR not merged until the real close.
+⎿ commit f67e2ce+dirty · 1 file changed, 6 insertions(+), 1 deletion(-)
