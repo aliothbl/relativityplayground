@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 import { JULIAN_YEAR } from "../src/physics/constants";
 
@@ -225,6 +226,34 @@ test.describe("space trip", () => {
       (await page.getByTestId("result-earth").textContent()) ?? "",
     );
   });
+
+  for (const theme of ["light", "dark"] as const) {
+    test(`a11y: no serious or critical axe violations and no horizontal scroll at 360 px (${theme})`, async ({
+      page,
+    }) => {
+      await page.addInitScript((t) => localStorage.setItem("theme", t), theme);
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      const scan = async (state: string) => {
+        const { violations } = await new AxeBuilder({ page }).analyze();
+        const bad = violations
+          .filter((v) => v.impact === "serious" || v.impact === "critical")
+          .map((v) => `${state}: ${v.id} (${v.impact}) ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`);
+        expect(bad).toEqual([]);
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        );
+        expect(overflow, `${state}: horizontal overflow`).toBeLessThanOrEqual(0);
+      };
+      await open(page);
+      await scan("default");
+      await page.getByTestId("dest-custom").click();
+      await page.getByTestId("custom-distance").fill("-1");
+      await scan("custom distance, invalid");
+      await open(page, "?v=1&d=andromeda&g=0.000001&rt=1&ta=150&wa=150");
+      await page.getByTestId("launch-button").click();
+      await scan("round trip, longest numbers, after launch");
+    });
+  }
 
   test("home links to the Space Trip", async ({ page }) => {
     await page.goto("/en/");
