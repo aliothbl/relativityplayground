@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-11 16:16
+**Last updated:** 2026-12-11 16:20
 **Where I am:** 1.0, 2.0 done; 3.0 fixes 08a0b25 in review cycle 2; 4.0 implemented in worktree /tmp/claude-1001/s/191943324118/scratchpad/wt4 (branch wip/task4, 8cd7adc; tests green)
 **Next step:** 3.0 verdict → mark done → fast-forward/cherry-pick wip/task4 onto feat branch (squash into one task commit) → review 4.0 cycle 1
 **Last decision:** M-3 low-speed precision → new SPEC SPEC-20261211-1530-lib-precision-low-speed (user, 2026-12-11; PR #5)
@@ -92,3 +92,8 @@ Worktree /tmp/claude-1001/s/191943324118/scratchpad/wt4 (branch wip/task4, rebas
 Gotcha: a fresh worktree compiles Paraglide with no messages until project.inlang/cache is copied from the main checkout (plugins load from CDN cache).
 Dev server for the user on http://127.0.0.1:4400 (main checkout).
 ⎿ commit 08a0b25+dirty · 1 file changed, 11 insertions(+), 3 deletions(-)
+
+## 2026-12-11 16:20 — [note] task 03 review cycle 2: APPROVED WITH OBSERVATIONS
+
+H-1, M-1, L-1/4/5/6 confirmed fixed. New M-2 (drag through a stop flickered: direction rule applied to absolute pointer positions) fixed in 2370676: direction-aware snapping only after a key press (ref set onKeyDown, cleared onPointerDown); e2e drags slowly through 90% asserting aria-valuenow never decreases and release lands exactly on 90%. L-7 trailing blank line fixed. L-2 settled in task 4.0 (summary moved into the results card). Checks: lint 0, check 0 errors, vitest 309/309, playwright 16/16.
+⎿ commit 2370676
