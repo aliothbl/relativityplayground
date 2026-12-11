@@ -33,25 +33,47 @@ export default function LaunchView({
   const [launched, setLaunched] = useState(false);
   const [running, setRunning] = useState(false);
   const controls = useRef<{ stop: () => void } | undefined>(undefined);
+  // Only the latest Launch may animate: a double tap while Motion loads, or an unmount,
+  // invalidates earlier runs (review 5.0 M-1).
+  const run = useRef(0);
 
-  useEffect(() => () => controls.current?.stop(), []);
+  useEffect(
+    () => () => {
+      run.current += 1;
+      controls.current?.stop();
+    },
+    [],
+  );
+
+  function finish() {
+    setProgress(1);
+    setRunning(false);
+  }
 
   async function launch() {
+    const id = ++run.current;
     controls.current?.stop();
+    controls.current = undefined;
     setLaunched(true);
     if (prefersReducedMotion()) {
-      setProgress(1);
+      finish();
       return;
     }
     setProgress(0);
     setRunning(true);
-    const { animate } = await import("motion");
-    controls.current = animate(0, 1, {
-      duration: LAUNCH_SECONDS,
-      ease: "easeInOut",
-      onUpdate: setProgress,
-      onComplete: () => setRunning(false),
-    });
+    try {
+      const { animate } = await import("motion");
+      if (id !== run.current) return;
+      controls.current = animate(0, 1, {
+        duration: LAUNCH_SECONDS,
+        ease: "easeInOut",
+        onUpdate: setProgress,
+        onComplete: () => setRunning(false),
+      });
+    } catch {
+      // The animation chunk failed to load (offline, stale deploy): show the end state, as with reduced motion (review 5.0 H-1).
+      if (id === run.current) finish();
+    }
   }
 
   const earth = formatDuration(progress * result.earthS, locale);
@@ -83,7 +105,7 @@ export default function LaunchView({
           data-progress={progress}
         />
       </svg>
-      <div className="flex justify-around">
+      <div className="flex justify-around" aria-busy={running} data-testid="launch-clocks">
         <Clock
           label={earthName}
           time={earth}
@@ -102,7 +124,6 @@ export default function LaunchView({
       <button
         type="button"
         onClick={() => void launch()}
-        aria-busy={running}
         className="w-full rounded-full bg-accent px-4 py-3 font-semibold text-white"
         data-testid="launch-button"
       >

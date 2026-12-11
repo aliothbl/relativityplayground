@@ -55,7 +55,7 @@
   "launch_button": "Launch",
   "launch_again": "Launch again",
   "launch_heading": "Watch the clocks",
-  "launch_track_label": "Ship travelling from Earth to {destination}",
+  "launch_track_label": "Ship traveling from Earth to {destination}",
   "clock_earth": "Earth",
   "clock_traveler": "Traveler",
   "clock_label": "{who} clock: {time}"

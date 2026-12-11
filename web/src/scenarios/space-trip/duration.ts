@@ -19,14 +19,26 @@ export function pickUnit(seconds: number): { unit: Unit; value: number } {
   return { unit: "year", value: seconds / JULIAN_YEAR };
 }
 
+const formatters = new Map<string, Intl.NumberFormat>();
+
+/** Intl formatters are costly to build and the clocks format every animation frame: cache them. */
+function formatterFor(locale: Locale, unit: Unit, compact: boolean): Intl.NumberFormat {
+  const key = `${locale}|${unit}|${compact}`;
+  let f = formatters.get(key);
+  if (!f) {
+    f = new Intl.NumberFormat(locale, {
+      style: "unit",
+      unit,
+      unitDisplay: "long",
+      maximumSignificantDigits: 3,
+      ...(compact ? { notation: "compact", compactDisplay: "long" } : {}),
+    });
+    formatters.set(key, f);
+  }
+  return f;
+}
+
 export function formatDuration(seconds: number, locale: Locale): string {
   const { unit, value } = pickUnit(seconds);
-  const compact = unit === "year" && Math.abs(value) >= 10_000;
-  return new Intl.NumberFormat(locale, {
-    style: "unit",
-    unit,
-    unitDisplay: "long",
-    maximumSignificantDigits: 3,
-    ...(compact ? { notation: "compact", compactDisplay: "long" } : {}),
-  }).format(value);
+  return formatterFor(locale, unit, unit === "year" && Math.abs(value) >= 10_000).format(value);
 }

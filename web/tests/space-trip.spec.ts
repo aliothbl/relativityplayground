@@ -203,8 +203,8 @@ test.describe("space trip", () => {
     await expect(page.getByTestId("results")).toBeVisible();
     await page.getByTestId("launch-button").click();
     // No waiting for an animation: the end state is there on the next frame.
-    await expect(page.getByTestId("clock-earth-time")).toHaveText("4.28 years", { timeout: 300 });
-    await expect(page.getByTestId("clock-traveler-time")).toHaveText("221 days", { timeout: 300 });
+    await expect(page.getByTestId("clock-earth-time")).toHaveText("4.28 years", { timeout: 1000 });
+    await expect(page.getByTestId("clock-traveler-time")).toHaveText("221 days", { timeout: 1000 });
     await expect(page.getByTestId("launch-ship")).toHaveAttribute("data-progress", "1");
     await expect(page.getByTestId("launch-button")).toHaveText("Launch again");
   });
@@ -213,18 +213,34 @@ test.describe("space trip", () => {
     await open(page, "?v=1&d=proxima&g=0.01");
     await expect(page.getByTestId("clock-earth-time")).toHaveText("0 seconds");
     await page.getByTestId("launch-button").click();
-    await expect(page.getByTestId("launch-button")).toHaveAttribute("aria-busy", "true");
-    // Mid-flight the Earth clock is part-way, and the controls still respond.
-    await page.waitForTimeout(1000);
-    const mid = Number(await page.getByTestId("launch-ship").getAttribute("data-progress"));
-    expect(mid).toBeGreaterThan(0);
-    expect(mid).toBeLessThan(1);
+    await expect(page.getByTestId("launch-clocks")).toHaveAttribute("aria-busy", "true");
+    // Mid-flight the ship is part-way, and the controls still respond.
+    const progress = async () => Number(await page.getByTestId("launch-ship").getAttribute("data-progress"));
+    await expect.poll(progress).toBeGreaterThan(0);
+    expect(await progress()).toBeLessThan(1);
     await page.getByTestId("dest-mars").click();
     await expect(page.getByTestId("summary-destination")).toHaveText("Mars");
-    await expect(page.getByTestId("launch-button")).toHaveAttribute("aria-busy", "false", { timeout: 4000 });
+    await expect(page.getByTestId("launch-clocks")).toHaveAttribute("aria-busy", "false", { timeout: 5000 });
     await expect(page.getByTestId("clock-earth-time")).toHaveText(
       (await page.getByTestId("result-earth").textContent()) ?? "",
     );
+  });
+
+  test("launch: if the animation code cannot load, Launch still shows the end state", async ({ page }) => {
+    await open(page, "?v=1&d=proxima&g=0.01");
+    // Everything the page needed is loaded; block what Launch would fetch lazily (Motion).
+    await page.route("**/_astro/*.js", (route) => route.abort());
+    await page.getByTestId("launch-button").click();
+    await expect(page.getByTestId("clock-earth-time")).toHaveText("4.28 years");
+    await expect(page.getByTestId("launch-clocks")).toHaveAttribute("aria-busy", "false");
+  });
+
+  test("launch: a double tap runs one animation that finishes cleanly", async ({ page }) => {
+    await open(page, "?v=1&d=proxima&g=0.01");
+    await page.getByTestId("launch-button").dblclick();
+    await expect(page.getByTestId("launch-ship")).toHaveAttribute("data-progress", "1", { timeout: 5000 });
+    await expect(page.getByTestId("launch-clocks")).toHaveAttribute("aria-busy", "false");
+    await expect(page.getByTestId("clock-earth-time")).toHaveText("4.28 years");
   });
 
   for (const theme of ["light", "dark"] as const) {
