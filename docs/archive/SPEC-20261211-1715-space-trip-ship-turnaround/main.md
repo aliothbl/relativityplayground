@@ -1,13 +1,13 @@
 # SPEC-20261211-1715: space trip ship turnaround
 
-**Status:** active
+**Status:** done
 **Size:** S
 **Owner:** @aliothbl
 **Created:** 2026-12-11 17:15
 **Activated:** 2026-12-11 17:15
-**Completed:** —
+**Completed:** 2026-12-11 17:32
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `8848088`
 **Keywords:** space-trip, launch, ship, round-trip, turnaround, animation
 **Features:** web/scenarios
 **Branch:** fix/space-trip-ship-turnaround
@@ -54,5 +54,5 @@ In the Space Trip Launch animation, a round-trip ship reaches the destination an
 
 ## Acceptance criteria
 
-- [ ] On a round trip the ship faces the destination on the way out and Earth on the way back (unit + e2e)
-- [ ] One-way trips keep the ship facing the destination throughout (unit)
+- [x] On a round trip the ship faces the destination on the way out and Earth on the way back (unit + e2e) (2026-12-11 17:31, commit `8848088`)
+- [x] One-way trips keep the ship facing the destination throughout (unit) (2026-12-11 17:31, commit `8848088`)

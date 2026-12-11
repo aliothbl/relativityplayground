@@ -11,6 +11,7 @@
 ## Specs for this feature
 ### Completed
 - SPEC-20261211-0904-space-trip-scenario | 2026-12-11 | `431c58a` | Space Trip scenario (Phase 1)
+- SPEC-20261211-1715-space-trip-ship-turnaround | 2026-12-11 | `8848088` | Ship turns at the destination on round trips
 ### Planned (future/)
 - SPEC-20261211-0904-space-trip-explain-tour | "Why?" explanations and the 5-step guided tour | Phase 1
 
@@ -20,7 +21,7 @@ One React island (`SpaceTrip.tsx`, `client:load`, gets `locale` as a prop) owns 
 - **Slider** (`scale.ts`): 1000 positions, two log segments — log β from 1e-7 to 0.5 for 0–500, log gap from 0.5 to 1e-6 for 500–1000. `positionToGapSnapped(position, stops, fromGap?)` snaps within 6 positions of a labelled stop; with `fromGap` (keyboard steps only) it only snaps to stops strictly beyond the current gap in the direction of the move. Stop buttons set exact gaps: car 490 km/h, Parker 192 km/s, 50/90/99/99.99%.
 - **Results** (`compute.ts` → `ResultsCard`): destination, speed, Earth time, traveler time, difference, γ (7 significant digits), comparison. Birthdays: one way = floor(difference in Julian years); round trip = floor(twin age) − floor(traveler age), so the sentence always matches the ages shown. Under one birthday: "your clock is <duration> behind". Durations via `formatDuration` (Intl unit style, 3 significant digits, compact long notation from 10,000 years, cached formatters; 0 reads "0 seconds"). Speeds below 1% keep 3 significant digits (`formatPercent`).
 - **Twin mode**: ages default 20; `Avatar` SVG in four buckets (child < 13, young < 30, adult < 60, senior ≥ 60).
-- **Launch** (`LaunchView`): presentation only — results are always visible and update live. Motion is imported on the first Launch (own lazy chunk, P-6); the Earth hand makes 3 turns in 3 s and the traveler's 3/γ; the ship goes out (and back on round trips). Reduced motion, a failed chunk load or a superseded launch all land on the end state.
+- **Launch** (`LaunchView`): presentation only — results are always visible and update live. Motion is imported on the first Launch (own lazy chunk, P-6); the Earth hand makes 3 turns in 3 s and the traveler's 3/γ; the ship goes out (and back on round trips, turning at the destination so it always flies nose first — `shipHeading`). Reduced motion, a failed chunk load or a superseded launch all land on the end state.
 - **Tests**: Playwright tags match the acceptance criteria — `proxima`, `near-c`, `url-state`, `twin`, `a11y` (@axe-core/playwright, light + dark, zero serious/critical, no horizontal scroll at 360 px), `reduced-motion`; plus `launch` and `results`.
 
 ## Active architectural decisions
