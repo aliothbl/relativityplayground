@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-11 16:37
+**Last updated:** 2026-12-11 16:40
 **Where I am:** 1.0, 2.0 done; 3.0 fixes 08a0b25 in review cycle 2; 4.0 implemented in worktree /tmp/claude-1001/s/191943324118/scratchpad/wt4 (branch wip/task4, 8cd7adc; tests green)
 **Next step:** 3.0 verdict → mark done → fast-forward/cherry-pick wip/task4 onto feat branch (squash into one task commit) → review 4.0 cycle 1
 **Last decision:** M-3 low-speed precision → new SPEC SPEC-20261211-1530-lib-precision-low-speed (user, 2026-12-11; PR #5)
@@ -103,3 +103,12 @@ H-1, M-1, L-1/4/5/6 confirmed fixed. New M-2 (drag through a stop flickered: dir
 Task 5.0 (worktree branch wip/task5, 282437b): the results card is always visible and updates live; Launch only animates the two clocks (0 → final over 3 s, Earth hand 3 turns, traveler 3/γ) and the ship (out, or out and back). Why: a shared URL must show its results without pressing Launch (P-4, AC-3), and hiding numbers behind a timer would couple correctness to presentation — the techspec's own rejected alternative. AC-6 still holds: under reduced motion Launch jumps straight to the end state.
 Motion is imported dynamically on the first launch (separate 78 KB chunk, P-6). Pure helpers in scenarios/space-trip/launch.ts (+ unit). formatDuration(0) now reads "0 seconds". Checks in worktree: unit 327/327, e2e 21/21 (reduced-motion, launch mid-flight + live inputs), lint 0, check 0 errors.
 ⎿ commit 6ebcda5
+
+## 2026-12-11 16:40 — [note] task 04 review cycle 1: APPROVED WITH OBSERVATIONS
+
+M-1 birthday count could contradict the twin ages (4.0095 ly, 99%, round trip: "21 vs 28" + "6 birthdays") → round trips count floor(twin) − floor(traveler); unit test with the reproduction. Techspec wording "Birthdays = floor(differenceS / JULIAN_YEAR)" now holds for one-way trips only (decision recorded here; no AC change).
+M-2 Difference row off in the last digit at everyday speeds (earth − traveler cancellation) = the issue the user already routed to SPEC-20261211-1530-lib-precision-low-speed ("SPEC nuevo, después", 2026-12-11; PR #5) — same root cause and scope (special.ts/special.py difference). No new deferral decision needed.
+Low done: singular birthday message takes {count} (plural rule category, not a literal 1); avatar label "age {age}" (no plural); figcaption aria-hidden (name read once); e2e asserts the Difference row; Moon test retagged "results"; JULIAN_YEAR constant in e2e.
+For AC-1 at close: the page shows the traveler time as "221 days" (= 0.604 y); e2e checks data-seconds ≈ 0.60 y.
+Fix commit 4b62a17. Checks: lint 0, check 0 errors, vitest 323/323, playwright 19/19.
+⎿ commit 4b62a17

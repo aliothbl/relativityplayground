@@ -18,10 +18,10 @@ AC-1 (Proxima 99% → 4.28 y / 0.60 y), AC-4 (twin ages and avatars).
 
 ## Subtasks
 
-- [ ] 4.1 ResultsCard.tsx using computeTrip + formatDuration
-- [ ] 4.2 Comparison sentence: birthdays skipped or clock behind
-- [ ] 4.3 TwinAges.tsx + Avatar.tsx (four age buckets)
-- [ ] 4.4 Playwright tests tagged proxima and twin
+- [x] 4.1 ResultsCard.tsx using computeTrip + formatDuration (2026-12-11 16:40, commit `4b62a17`)
+- [x] 4.2 Comparison sentence: birthdays skipped or clock behind (2026-12-11 16:40, commit `4b62a17`)
+- [x] 4.3 TwinAges.tsx + Avatar.tsx (four age buckets) (2026-12-11 16:40, commit `4b62a17`)
+- [x] 4.4 Playwright tests tagged proxima and twin (2026-12-11 16:40, commit `4b62a17`)
 
 ## Implementation Details
 
@@ -34,8 +34,8 @@ See techspec.md § Data Models (TripResult), § Component Overview.
 
 ## Task Tests
 
-- [ ] Unit — compute/duration covered in 1.0
-- [ ] E2E proxima, twin — required
+- [x] Unit — compute/duration covered in 1.0 (2026-12-11 16:40, commit `4b62a17`)
+- [x] E2E proxima, twin — required (2026-12-11 16:40, commit `4b62a17`)
 
 <critical>ALWAYS CREATE AND RUN THE TASK TESTS BEFORE CONSIDERING IT DONE</critical>
 
