@@ -13,6 +13,7 @@
 ## Specs for this feature
 ### Completed
 - SPEC-20261211-0903-lib-special-v01 | 2026-12-11 | `e5095c0` | Python library core v0.1 (constants, special, test vectors)
+- SPEC-20261211-1530-lib-precision-low-speed | 2026-12-11 | `154d41b` | Stable Earth − traveler difference (no cancellation at low speed)
 ### Planned (future/)
 - SPEC-20261211-0904-lib-docs-release | lib docs release | docs site, notebook, PyPI 0.1.0
 

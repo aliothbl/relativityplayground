@@ -1,13 +1,13 @@
 # SPEC-20261211-1530: lib precision low speed
 
-**Status:** active
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-11 15:30
 **Activated:** 2026-12-11 19:04
-**Completed:** —
+**Completed:** 2026-12-11 19:07
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `154d41b`
 **Keywords:** precision, cancellation, time-difference, low-speed, trip-times, test-vectors
 **Features:** lib, web/physics
 **Branch:** feat/lib-precision-low-speed
