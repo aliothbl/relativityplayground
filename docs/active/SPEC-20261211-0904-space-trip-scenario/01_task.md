@@ -18,12 +18,12 @@ AC-1 (Proxima numbers), AC-2 (slider to 99.9999%), AC-3 (URL round-trip), AC-4 (
 
 ## Subtasks
 
-- [ ] 1.1 presets.ts: destination presets and speed stops (techspec § Data Models)
-- [ ] 1.2 scale.ts: positionToGap / gapToPosition, two-segment log scale, stop snapping
-- [ ] 1.3 state.ts: ScenarioState, DEFAULT_STATE, encodeState / decodeState (v=1, per-field fallback)
-- [ ] 1.4 duration.ts: formatDuration via Intl (s → million years)
-- [ ] 1.5 compute.ts: computeTrip(state) → TripResult incl. comparison and ages
-- [ ] 1.6 Unit tests for each module (techspec § Unit Tests)
+- [x] 1.1 presets.ts: destination presets and speed stops (techspec § Data Models) (2026-12-11 15:33, commit `fd3b1c2`)
+- [x] 1.2 scale.ts: positionToGap / gapToPosition, two-segment log scale, stop snapping (2026-12-11 15:33, commit `fd3b1c2`)
+- [x] 1.3 state.ts: ScenarioState, DEFAULT_STATE, encodeState / decodeState (v=1, per-field fallback) (2026-12-11 15:33, commit `fd3b1c2`)
+- [x] 1.4 duration.ts: formatDuration via Intl (s → million years) (2026-12-11 15:33, commit `fd3b1c2`)
+- [x] 1.5 compute.ts: computeTrip(state) → TripResult incl. comparison and ages (2026-12-11 15:33, commit `fd3b1c2`)
+- [x] 1.6 Unit tests for each module (techspec § Unit Tests) (2026-12-11 15:33, commit `fd3b1c2`)
 
 ## Implementation Details
 
@@ -37,9 +37,9 @@ See techspec.md § Data Models, § Main Interfaces, § Unit Tests.
 
 ## Task Tests
 
-- [ ] Unit tests (Vitest) — required
-- [ ] Integration tests — n/a (pure modules)
-- [ ] E2E — n/a
+- [x] Unit tests (Vitest) — required (2026-12-11 15:33, commit `fd3b1c2`)
+- [x] Integration tests — n/a (pure modules) (2026-12-11 15:33, commit `fd3b1c2`)
+- [x] E2E — n/a (2026-12-11 15:33, commit `fd3b1c2`)
 
 <critical>ALWAYS CREATE AND RUN THE TASK TESTS BEFORE CONSIDERING IT DONE</critical>
 

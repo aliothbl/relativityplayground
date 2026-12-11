@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-11 15:28
+**Last updated:** 2026-12-11 15:33
 **Where I am:** techspec + tasks done; implementing task 1.0
 **Next step:** sdd-run-task 1.0 (scenario core)
 **Last decision:** pipeline techspec+tasks, autonomous (user, 2026-12-11)
@@ -62,3 +62,8 @@ User answers (2026-12-11): pipeline "techspec + tasks (Recommended)" — no sepa
 
 C-1 crafted custom distance (1e300 ly) overflows to Infinity → tripTimes throws; H-1 stop snapping missing in scale.ts. Medium: unused GAP_MAX, duration boundary tests. M-3 (user decision): "behind" difference loses up to 1.7% precision at everyday speeds — root cause in web/src/physics (and the Python reference), cancellation in earth − traveler.
 ⎿ commit b47eeba
+
+## 2026-12-11 15:33 — [note] task 01 review cycle 2: APPROVED WITH OBSERVATIONS
+
+C-1 and H-1 fixed (fd3b1c2). Low observations carried forward: L-1 URL gap below slider minimum (thumb at min, results at URL speed) — acceptable, documented; L-2 compact-notation boundary test; L-3 cap readability; L-4 the slider (task 3.0) MUST use positionToGapSnapped and the custom-distance input MUST reuse isValidDistance(v, unit).
+⎿ commit fd3b1c2+dirty · 1 file changed, 45 insertions(+), 96 deletions(-)
