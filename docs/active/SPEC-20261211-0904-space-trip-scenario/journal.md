@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-11 16:40
+**Last updated:** 2026-12-11 16:45
 **Where I am:** 1.0, 2.0 done; 3.0 fixes 08a0b25 in review cycle 2; 4.0 implemented in worktree /tmp/claude-1001/s/191943324118/scratchpad/wt4 (branch wip/task4, 8cd7adc; tests green)
 **Next step:** 3.0 verdict → mark done → fast-forward/cherry-pick wip/task4 onto feat branch (squash into one task commit) → review 4.0 cycle 1
 **Last decision:** M-3 low-speed precision → new SPEC SPEC-20261211-1530-lib-precision-low-speed (user, 2026-12-11; PR #5)
@@ -112,3 +112,11 @@ Low done: singular birthday message takes {count} (plural rule category, not a l
 For AC-1 at close: the page shows the traveler time as "221 days" (= 0.604 y); e2e checks data-seconds ≈ 0.60 y.
 Fix commit 4b62a17. Checks: lint 0, check 0 errors, vitest 323/323, playwright 19/19.
 ⎿ commit 4b62a17
+
+## 2026-12-11 16:45 — [note] Two pushed commits lack the Spec trailer (R.17); user: keep them, no force push
+
+6ebcda5 (task 4.0 code) and 2380fe5 (task 5.0 code) were committed and pushed with git's default "Squashed commit of the following:" message, without the "Spec: SPEC-20261211-0904-space-trip-scenario" trailer. They came from `git merge --squash` of the worktree branches; the commit and push happened outside my commands (my own git commit then found nothing to commit) — most likely the VS Code git integration.
+Both commits belong to this SPEC: 6ebcda5 = task 4.0 (results card, twin ages), 2380fe5 = task 5.0 (Launch, clocks).
+User decision (2026-12-11 16:44): "déjalo anotado en el diario, sin force push" — history stays as is.
+Prevention: no more `git merge --squash`; worktree work is brought in with commits created in the same command (cherry-pick + amend message, or explicit commit).
+⎿ commit 2380fe5
