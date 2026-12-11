@@ -211,10 +211,20 @@ test.describe("fabric", () => {
     });
   }
 
-  test("noindex: the page stays out of search results until launch", async ({ page }) => {
-    await page.goto("/en/spacetime-fabric/");
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+  test("launch: the home page links the Spacetime Fabric and the page is indexable", async ({ page }) => {
     await page.goto("/en/");
-    await expect(page.locator('a[href*="spacetime-fabric"]')).toHaveCount(0);
+    await page.getByTestId("home-fabric-link").click();
+    await expect(page).toHaveURL(/\/en\/spacetime-fabric\/$/);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    await expect(page.getByTestId("fabric")).toHaveAttribute("data-loaded", "true");
+  });
+
+  test("why: the drawer explains where the rubber sheet misleads and what the Analogy view is", async ({ page }) => {
+    await open(page);
+    await page.getByTestId("fabric-why-button").click();
+    const drawer = page.getByTestId("fabric-why-drawer");
+    await expect(drawer).toContainText("Where the rubber sheet misleads");
+    await expect(drawer).toContainText("gravity to explain gravity");
+    await expect(drawer).toContainText("The Analogy view");
   });
 });

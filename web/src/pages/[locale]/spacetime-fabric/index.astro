@@ -12,13 +12,7 @@ const locale = Astro.params.locale as Locale;
 const opts = { locale };
 ---
 
-<!-- Unlisted and noindex until the Analogy view ships (user decision 2026-12-11, SPEC fabric-real-shape). -->
-<Base
-  locale={locale}
-  title={`${m.fabric_title({}, opts)} · ${m.site_name({}, opts)}`}
-  description={m.fabric_description({}, opts)}
-  noindex
->
+<Base locale={locale} title={`${m.fabric_title({}, opts)} · ${m.site_name({}, opts)}`} description={m.fabric_description({}, opts)}>
   <h1 class="text-2xl font-bold">{m.fabric_title({}, opts)}</h1>
   <p class="mt-2">{m.fabric_intro({}, opts)}</p>
   <SpacetimeFabric client:load locale={locale} />

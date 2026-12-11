@@ -2,12 +2,13 @@ import type { Locale } from "../../lib/locales";
 import { m } from "../../paraglide/messages.js";
 import Drawer from "../Drawer";
 
-/** "What am I looking at?": the real shape, the rubber-sheet caveat, honest scale, Buchdahl's limit. */
+/** "What am I looking at?": the real shape, the rubber-sheet caveat, the Analogy view, honest scale, Buchdahl's limit. */
 export default function FabricWhy({ locale }: { locale: Locale }) {
   const o = { locale };
   const sections = [
     [m.fabric_why_shape_heading({}, o), m.fabric_why_shape({}, o)],
     [m.fabric_why_sheet_heading({}, o), m.fabric_why_sheet({}, o)],
+    [m.fabric_why_analogy_heading({}, o), m.fabric_why_analogy({}, o)],
     [m.fabric_why_scale_heading({}, o), m.fabric_why_scale({}, o)],
     [m.fabric_why_collapse_heading({}, o), m.fabric_why_collapse({}, o)],
   ] as const;
