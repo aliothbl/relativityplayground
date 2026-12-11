@@ -1,13 +1,13 @@
 # SPEC-20261211-1832: web curvature mirror
 
-**Status:** active
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-11 18:32
 **Activated:** 2026-12-11 19:38
-**Completed:** —
+**Completed:** 2026-12-11 19:41
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `85f077d`
 **Keywords:** curvature, typescript, mirror, test-vectors, vitest, schwarzschild
 **Features:** web/physics
 **Branch:** feat/web-curvature-mirror

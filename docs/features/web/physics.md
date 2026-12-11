@@ -14,6 +14,7 @@
 ### Completed
 - SPEC-20261211-0904-web-physics-mirror | 2026-12-11 | `2415623` | TypeScript physics mirror checked against test vectors
 - SPEC-20261211-1530-lib-precision-low-speed | 2026-12-11 | `154d41b` | TS mirror uses the stable difference; low-speed vectors
+- SPEC-20261211-1832-web-curvature-mirror | 2026-12-11 | `85f077d` | TypeScript curvature mirror + grid helper
 ### Planned (future/)
 - SPEC-20261211-0904-space-trip-scenario | Space Trip UI built on this module | Phase 1
 
