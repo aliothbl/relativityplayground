@@ -66,4 +66,5 @@ DNS and redirect configured in Cloudflare; their settings recorded as a short ru
 - [ ] Lighthouse mobile performance and accessibility ≥ 90 (median of 3) | verify: `cd web && npx lhci autorun`
 - [ ] Donation links resolve | verify: `cd web && npx playwright test shell --grep donate-live`
 - [ ] 5 non-physicist testers completed the tour and explained the twin result | evidence: manual @aliothbl
+- [ ] A push to `main` deploys the site to Cloudflare production (Workers Builds) and the workers.dev URL serves `/en/` | verify: `curl -sf https://relativityplayground.alioth-latour.workers.dev/en/ | grep -q "<html lang=\"en\""`
 - [ ] Library results match the website in CI on `main` (Phase 1 gate) | verify: `cd python && uv run python -m relativity_playground.vectors --check && cd ../web && npx vitest run src/physics`

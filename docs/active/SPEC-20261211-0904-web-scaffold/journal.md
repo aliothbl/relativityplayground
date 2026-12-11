@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-11 13:37
+**Last updated:** 2026-12-11 13:41
 **Where I am:** phases 1–5 done; criteria 1,2,3,5 verified [x]; waiting on the user for criterion 4 (Cloudflare Pages deploy)
 **Next step:** user connects Cloudflare Pages (settings in web/README.md); then check criterion 4 with --evidence, features docs, completion, close, merge PR
 **Last decision:** —
@@ -58,3 +58,12 @@ Deploy target is Cloudflare Workers static assets (web/wrangler.jsonc), not Page
 Gotcha: clicks before astro-island hydration are lost on real networks; tests must wait for astro-island[ssr] count 0.
 Production workers.dev currently answers "Hello world" (main has no site yet) — the push-to-main half of criterion 4 can only be observed after merging PR #3.
 ⎿ commit c3ce907
+
+## 2026-12-11 13:38 — [decision] Criterion 4 split: PR preview here; main deploy moves to phase1-launch
+
+User chose "Dividir el criterio (Recommended)" (2026-12-11): criterion 4 becomes "A PR gets a working Cloudflare preview URL"; "a push to main deploys the site" moves to SPEC-20261211-0904-phase1-launch as a new criterion (production can only be observed after merging PR #3). Production will also be checked right after the merge and logged here.
+⎿ commit 53a28db+dirty · 2 files changed, 2 insertions(+), 1 deletion(-)
+
+## 2026-12-11 13:41 — [completion] Web scaffold delivered: Astro 7 + TS site in web/, Paraglide i18n, theme, lint/check/unit/smoke, web CI, Cloudflare Workers deploy with PR previews
+
+⎿ commit 53a28db+dirty · 3 files changed, 8 insertions(+), 2 deletions(-)
