@@ -1,0 +1,34 @@
+/**
+ * Slider position ↔ speed (as gap = 1 − β), techspec § Data Models.
+ * Positions 0–500: log10 β from −7 to log10 0.5. Positions 500–1000: log10 gap from log10 0.5 to −6.
+ * The halves meet at β = 0.5. Monotonic: a higher position is always faster (smaller gap).
+ */
+export const POSITION_MAX = 1000;
+const MID = POSITION_MAX / 2;
+const LOG_BETA_MIN = -7; // β = 1e-7 ≈ 108 km/h: a trip needs a speed above zero
+const LOG_HALF = Math.log10(0.5);
+const LOG_GAP_MIN = -6; // 99.9999% of c, the slider maximum
+export const GAP_MIN = 1e-6;
+export const GAP_MAX = 1 - 1e-7;
+
+export function positionToGap(position: number): number {
+  const p = Math.min(Math.max(position, 0), POSITION_MAX);
+  if (p >= POSITION_MAX) return GAP_MIN;
+  if (p === MID) return 0.5;
+  if (p < MID) {
+    const logBeta = LOG_BETA_MIN + (p / MID) * (LOG_HALF - LOG_BETA_MIN);
+    return 1 - 10 ** logBeta;
+  }
+  return 10 ** (LOG_HALF + ((p - MID) / MID) * (LOG_GAP_MIN - LOG_HALF));
+}
+
+export function gapToPosition(gap: number): number {
+  if (gap >= 0.5) {
+    const beta = 1 - gap;
+    if (beta <= 0) return 0;
+    const p = ((Math.log10(beta) - LOG_BETA_MIN) / (LOG_HALF - LOG_BETA_MIN)) * MID;
+    return Math.min(Math.max(p, 0), MID);
+  }
+  const p = MID + ((Math.log10(gap) - LOG_HALF) / (LOG_GAP_MIN - LOG_HALF)) * MID;
+  return Math.min(Math.max(p, MID), POSITION_MAX);
+}

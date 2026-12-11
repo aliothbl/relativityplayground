@@ -1,0 +1,44 @@
+import { describe, expect, it } from "vitest";
+import { JULIAN_YEAR, tripTimes, lightYearsToMeters } from "../../physics";
+import { computeTrip, destinationMeters } from "./compute";
+import { DEFAULT_STATE } from "./state";
+
+const years = (s: number) => s / JULIAN_YEAR;
+
+describe("computeTrip", () => {
+  it("Proxima at 99% one way: Earth ≈ 4.28 y, traveler ≈ 0.60 y", () => {
+    const r = computeTrip({ ...DEFAULT_STATE, gap: 0.01 });
+    expect(years(r.earthS).toFixed(2)).toBe("4.28");
+    expect(years(r.travelerS).toFixed(2)).toBe("0.60");
+    expect(r.gamma.toFixed(3)).toBe("7.089");
+    expect(r.ages).toBeUndefined();
+  });
+
+  it("matches the physics module exactly for the same input", () => {
+    const s = { ...DEFAULT_STATE, gap: 1e-6, roundTrip: true };
+    const t = tripTimes(lightYearsToMeters(4.24), { gap: 1e-6 }, { roundTrip: true });
+    const r = computeTrip(s);
+    expect([r.earthS, r.travelerS, r.differenceS]).toEqual([t.earth, t.traveler, t.difference]);
+  });
+
+  it("twin mode reports both ages on arrival home", () => {
+    const r = computeTrip({ ...DEFAULT_STATE, gap: 0.01, roundTrip: true });
+    expect(r.ages?.twin).toBeCloseTo(20 + (2 * 4.24) / 0.99, 10);
+    expect(r.ages?.traveler.toFixed(1)).toBe("21.2");
+  });
+
+  it("counts skipped birthdays when the gap is a year or more", () => {
+    const r = computeTrip({ ...DEFAULT_STATE, gap: 0.01, roundTrip: true });
+    expect(r.comparison).toEqual({ kind: "birthdays", count: Math.floor(years(r.differenceS)) });
+  });
+
+  it("reports a small lag when the difference is under a year", () => {
+    const r = computeTrip({ ...DEFAULT_STATE, destination: { kind: "preset", id: "moon" }, gap: 0.5 });
+    expect(r.comparison.kind).toBe("behind");
+  });
+
+  it("converts custom distances", () => {
+    expect(destinationMeters({ kind: "custom", value: 1000, unit: "km" })).toBe(1e6);
+    expect(destinationMeters({ kind: "custom", value: 4.24, unit: "ly" })).toBe(lightYearsToMeters(4.24));
+  });
+});

@@ -1,0 +1,86 @@
+/** Scenario state and its URL codec (P-4), techspec § Data Models. Invalid fields fall back to defaults. */
+import { type DestinationId, isDestinationId } from "./presets";
+import { GAP_MIN } from "./scale";
+
+export type DistanceUnit = "ly" | "km";
+export type Destination =
+  | { kind: "preset"; id: DestinationId }
+  | { kind: "custom"; value: number; unit: DistanceUnit };
+
+export interface ScenarioState {
+  destination: Destination;
+  /** 1 − β; GAP_MIN ≤ gap ≤ 1 − 1e-9. Never store β (P-7). */
+  gap: number;
+  roundTrip: boolean;
+  /** Starting ages in years; used when roundTrip. */
+  ages: { traveler: number; twin: number };
+}
+
+export const STATE_VERSION = "1";
+export const DEFAULT_AGE = 20;
+export const MAX_AGE = 150;
+const GAP_UPPER = 1 - 1e-9;
+
+export const DEFAULT_STATE: ScenarioState = Object.freeze({
+  destination: Object.freeze({ kind: "preset", id: "proxima" }) as Destination,
+  gap: 0.5,
+  roundTrip: false,
+  ages: Object.freeze({ traveler: DEFAULT_AGE, twin: DEFAULT_AGE }),
+}) as ScenarioState;
+
+const finite = (s: string | null): number | undefined => {
+  if (s === null || s.trim() === "") return undefined;
+  const n = Number(s);
+  return Number.isFinite(n) ? n : undefined;
+};
+
+export const isValidGap = (g: number): boolean => Number.isFinite(g) && g >= GAP_MIN && g <= GAP_UPPER;
+export const isValidAge = (a: number): boolean => Number.isFinite(a) && a >= 0 && a <= MAX_AGE;
+export const isValidDistance = (v: number): boolean => Number.isFinite(v) && v > 0;
+
+export function encodeState(s: ScenarioState): URLSearchParams {
+  const q = new URLSearchParams({ v: STATE_VERSION });
+  if (s.destination.kind === "preset") {
+    q.set("d", s.destination.id);
+  } else {
+    q.set("d", "custom");
+    q.set("dist", String(s.destination.value));
+    q.set("unit", s.destination.unit);
+  }
+  q.set("g", String(s.gap)); // shortest round-trip form: 1e-6 stays exact
+  if (s.roundTrip) {
+    q.set("rt", "1");
+    q.set("ta", String(s.ages.traveler));
+    q.set("wa", String(s.ages.twin));
+  }
+  return q;
+}
+
+function decodeDestination(q: URLSearchParams): Destination {
+  const d = q.get("d");
+  if (isDestinationId(d)) return { kind: "preset", id: d };
+  if (d === "custom") {
+    const value = finite(q.get("dist"));
+    const unit = q.get("unit");
+    if (value !== undefined && isValidDistance(value) && (unit === "ly" || unit === "km")) {
+      return { kind: "custom", value, unit };
+    }
+  }
+  return DEFAULT_STATE.destination;
+}
+
+export function decodeState(q: URLSearchParams): ScenarioState {
+  if (q.get("v") !== STATE_VERSION) return DEFAULT_STATE;
+  const gap = finite(q.get("g"));
+  const ta = finite(q.get("ta"));
+  const wa = finite(q.get("wa"));
+  return {
+    destination: decodeDestination(q),
+    gap: gap !== undefined && isValidGap(gap) ? gap : DEFAULT_STATE.gap,
+    roundTrip: q.get("rt") === "1",
+    ages: {
+      traveler: ta !== undefined && isValidAge(ta) ? ta : DEFAULT_AGE,
+      twin: wa !== undefined && isValidAge(wa) ? wa : DEFAULT_AGE,
+    },
+  };
+}
