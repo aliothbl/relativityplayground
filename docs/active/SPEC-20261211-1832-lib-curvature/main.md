@@ -1,16 +1,16 @@
 # SPEC-20261211-1832: lib curvature
 
-**Status:** draft
+**Status:** active
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-11 18:32
-**Activated:** —
+**Activated:** 2026-12-11 19:27
 **Completed:** —
 **Paused at:** —
 **Final commit:** —
 **Keywords:** curvature, schwarzschild, flamm, buchdahl, clock-rate, escape-speed, light-bending, test-vectors, notebook
 **Features:** lib
-**Branch:** —
+**Branch:** feat/lib-curvature
 **Program:** spacetime-fabric
 **Workspace:** —
 **Origin:** `docs/spacetime-fabric-spec.md` (user, 2026-12-11 18:30)
@@ -58,10 +58,10 @@ Pure functions in SI, keyword-only physical parameters, frozen dataclass only if
 
 ## Acceptance criteria
 
-- [ ] Reference cases and continuity hold (pytest) | verify: `cd python && uv run pytest -q -k curvature`
-- [ ] Test vectors include the curvature cases and are up to date | verify: `cd python && uv run python -m relativity_playground.vectors --check && grep -q schwarzschild_radius test-vectors.json`
-- [ ] Typecheck and lint clean | verify: `cd python && uv run mypy src tests && uv run ruff check .`
-- [ ] The spacetime well notebook executes | verify: `cd python && uv run jupyter nbconvert --to notebook --execute notebooks/spacetime_well.ipynb --stdout > /dev/null`
+- [x] Reference cases and continuity hold (pytest) (2026-12-11 19:33, commit `7b4eda7`, verify: exit 0) | verify: `cd python && uv run pytest -q -k curvature`
+- [x] Test vectors include the curvature cases and are up to date (2026-12-11 19:33, commit `7b4eda7`, verify: exit 0) | verify: `cd python && uv run python -m relativity_playground.vectors --check && grep -q schwarzschild_radius test-vectors.json`
+- [x] Typecheck and lint clean (2026-12-11 19:33, commit `7b4eda7`, verify: exit 0) | verify: `cd python && uv run mypy src tests && uv run ruff check .`
+- [x] The spacetime well notebook executes (2026-12-11 19:33, commit `7b4eda7`, verify: exit 0) | verify: `cd python && uv run jupyter nbconvert --to notebook --execute notebooks/spacetime_well.ipynb --stdout > /dev/null`
 
 ## Open questions (user decisions, from the source spec)
 

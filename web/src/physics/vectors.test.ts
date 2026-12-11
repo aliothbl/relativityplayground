@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { dilatedTime, lorentzFactor, type Speed, tripTimes, twinAges } from "./special";
 
-type Input = Record<string, number | boolean | undefined>;
+type Input = Record<string, number | boolean | string | undefined>;
 interface Case {
   id: number;
   fn: string;
@@ -45,6 +45,21 @@ const RUNNERS: Record<string, (i: Input) => Record<string, number>> = {
   },
 };
 
+/**
+ * Library functions whose TypeScript mirror is not built yet. Listing them is explicit and
+ * temporary: SPEC-20261211-1832-web-curvature-mirror adds runners and empties this set.
+ */
+const PENDING_MIRROR = new Set([
+  "schwarzschild_radius",
+  "buchdahl_radius",
+  "flamm_height",
+  "flamm_slope",
+  "clock_rate",
+  "seconds_lost_per_year",
+  "escape_speed",
+  "light_bending",
+]);
+
 function relErr(actual: number, expected: number): number {
   if (actual === expected) return 0;
   return Math.abs(actual - expected) / Math.max(Math.abs(expected), Number.MIN_VALUE);
@@ -54,10 +69,15 @@ describe("test vectors", () => {
   it("uses the known schema and has enough cases", () => {
     expect(doc.schema).toBe("relativity-playground/test-vectors@1");
     expect(doc.cases.length).toBeGreaterThanOrEqual(200);
-    expect(new Set(doc.cases.map((c) => c.fn))).toEqual(new Set(Object.keys(RUNNERS)));
+    const fns = new Set(doc.cases.map((c) => c.fn));
+    const pending = [...PENDING_MIRROR];
+    expect(pending.filter((fn) => fn in RUNNERS), "pending functions that already have a runner").toEqual([]);
+    expect(pending.filter((fn) => !fns.has(fn)), "pending functions not in the vectors").toEqual([]);
+    expect(fns).toEqual(new Set([...Object.keys(RUNNERS), ...pending]));
   });
 
-  it.each(doc.cases.map((c) => [c.id, c.fn, c] as const))("case %i %s", (_id, fn, c) => {
+  const mirrored = doc.cases.filter((c) => !PENDING_MIRROR.has(c.fn));
+  it.each(mirrored.map((c) => [c.id, c.fn, c] as const))("case %i %s", (_id, fn, c) => {
     const run = RUNNERS[fn];
     if (!run) throw new Error(`no TypeScript mirror for ${fn}`);
     const actual = run(c.input);

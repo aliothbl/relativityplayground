@@ -24,6 +24,13 @@ dev = [
     "ruff>=0.8",
     "mypy>=1.13",
 ]
+docs = [
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
+    "mkdocs-material>=9.8.2",
+    "mkdocstrings[python]>=1.0.8",
+    "nbconvert>=7.18.0",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -50,3 +57,7 @@ python_version = "3.11"
 [[tool.mypy.overrides]]
 module = ["mpmath", "astropy", "astropy.*"]
 ignore_missing_imports = true
+
+[tool.uv]
+# `uv run mkdocs …` / `uv run jupyter …` work without --group (acceptance verify commands).
+default-groups = ["dev", "docs"]

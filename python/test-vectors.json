@@ -4,7 +4,10 @@
  "units": {
   "time": "s",
   "distance": "m",
-  "age": "julian_year"
+  "age": "julian_year",
+  "mass": "kg",
+  "speed": "m/s",
+  "angle": "rad"
  },
  "tolerance": {
   "relative": 1e-09
@@ -5167,6 +5170,2640 @@
    },
    "expected": {
     "time": 61094041.16802991
+   }
+  },
+  {
+   "id": 308,
+   "fn": "schwarzschild_radius",
+   "input": {
+    "body": "earth",
+    "mass": 5.972167867791379e+24
+   },
+   "expected": {
+    "r_s": 0.008870055148059894
+   }
+  },
+  {
+   "id": 309,
+   "fn": "buchdahl_radius",
+   "input": {
+    "body": "earth",
+    "mass": 5.972167867791379e+24
+   },
+   "expected": {
+    "radius": 0.009978812041567382
+   }
+  },
+  {
+   "id": 310,
+   "fn": "schwarzschild_radius",
+   "input": {
+    "body": "sun",
+    "mass": 1.988409870698051e+30
+   },
+   "expected": {
+    "r_s": 2953.2500761002498
+   }
+  },
+  {
+   "id": 311,
+   "fn": "buchdahl_radius",
+   "input": {
+    "body": "sun",
+    "mass": 1.988409870698051e+30
+   },
+   "expected": {
+    "radius": 3322.406335612781
+   }
+  },
+  {
+   "id": 312,
+   "fn": "schwarzschild_radius",
+   "input": {
+    "body": "neutron-star",
+    "mass": 2.783773818977271e+30
+   },
+   "expected": {
+    "r_s": 4134.550106540349
+   }
+  },
+  {
+   "id": 313,
+   "fn": "buchdahl_radius",
+   "input": {
+    "body": "neutron-star",
+    "mass": 2.783773818977271e+30
+   },
+   "expected": {
+    "radius": 4651.368869857893
+   }
+  },
+  {
+   "id": 314,
+   "fn": "schwarzschild_radius",
+   "input": {
+    "body": "stellar-black-hole",
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "r_s": 29532.5007610025
+   }
+  },
+  {
+   "id": 315,
+   "fn": "buchdahl_radius",
+   "input": {
+    "body": "stellar-black-hole",
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "radius": 33224.06335612781
+   }
+  },
+  {
+   "id": 316,
+   "fn": "schwarzschild_radius",
+   "input": {
+    "body": "sagittarius-a",
+    "mass": 8.550162444001619e+36
+   },
+   "expected": {
+    "r_s": 12698975327.231073
+   }
+  },
+  {
+   "id": 317,
+   "fn": "buchdahl_radius",
+   "input": {
+    "body": "sagittarius-a",
+    "mass": 8.550162444001619e+36
+   },
+   "expected": {
+    "radius": 14286347243.134958
+   }
+  },
+  {
+   "id": 318,
+   "fn": "flamm_height",
+   "input": {
+    "body": "earth",
+    "r": 0.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "z": 356.77965454759885
+   }
+  },
+  {
+   "id": 319,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "earth",
+    "r": 0.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "slope": 0.0
+   }
+  },
+  {
+   "id": 320,
+   "fn": "clock_rate",
+   "input": {
+    "body": "earth",
+    "r": 0.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "rate": 0.9999999989569712
+   }
+  },
+  {
+   "id": 321,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "earth",
+    "r": 0.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "seconds": 0.032915482561938776
+   }
+  },
+  {
+   "id": 322,
+   "fn": "flamm_height",
+   "input": {
+    "body": "earth",
+    "r": 1594525.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "z": 364.2125640252548
+   }
+  },
+  {
+   "id": 323,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "earth",
+    "r": 1594525.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "slope": 9.323039121766558e-06
+   }
+  },
+  {
+   "id": 324,
+   "fn": "clock_rate",
+   "input": {
+    "body": "earth",
+    "r": 1594525.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "rate": 0.999999998978701
+   }
+  },
+  {
+   "id": 325,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "earth",
+    "r": 1594525.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "seconds": 0.0322297433421219
+   }
+  },
+  {
+   "id": 326,
+   "fn": "flamm_height",
+   "input": {
+    "body": "earth",
+    "r": 3189050.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "z": 386.51129246016063
+   }
+  },
+  {
+   "id": 327,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "earth",
+    "r": 3189050.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "slope": 1.864607824596417e-05
+   }
+  },
+  {
+   "id": 328,
+   "fn": "clock_rate",
+   "input": {
+    "body": "earth",
+    "r": 3189050.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "rate": 0.9999999990438904
+   }
+  },
+  {
+   "id": 329,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "earth",
+    "r": 3189050.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "seconds": 0.030172525682492457
+   }
+  },
+  {
+   "id": 330,
+   "fn": "flamm_height",
+   "input": {
+    "body": "earth",
+    "r": 5740290.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "z": 453.1101614030544
+   }
+  },
+  {
+   "id": 331,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "earth",
+    "r": 5740290.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "slope": 3.356294085580483e-05
+   }
+  },
+  {
+   "id": 332,
+   "fn": "clock_rate",
+   "input": {
+    "body": "earth",
+    "r": 5740290.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "rate": 0.9999999992385891
+   }
+  },
+  {
+   "id": 333,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "earth",
+    "r": 5740290.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "seconds": 0.02402830227080238
+   }
+  },
+  {
+   "id": 334,
+   "fn": "flamm_height",
+   "input": {
+    "body": "earth",
+    "r": 6371721.9,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "z": 475.4684720519636
+   }
+  },
+  {
+   "id": 335,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "earth",
+    "r": 6371721.9,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "slope": 3.725486435481357e-05
+   }
+  },
+  {
+   "id": 336,
+   "fn": "clock_rate",
+   "input": {
+    "body": "earth",
+    "r": 6371721.9,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "rate": 0.9999999993039524
+   }
+  },
+  {
+   "id": 337,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "earth",
+    "r": 6371721.9,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "seconds": 0.021965587724513895
+   }
+  },
+  {
+   "id": 338,
+   "fn": "flamm_height",
+   "input": {
+    "body": "earth",
+    "r": 6378100.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "z": 475.7062062288569
+   }
+  },
+  {
+   "id": 339,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "earth",
+    "r": 6378100.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "slope": 3.729215651137673e-05
+   }
+  },
+  {
+   "id": 340,
+   "fn": "clock_rate",
+   "input": {
+    "body": "earth",
+    "r": 6378100.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "rate": 0.9999999993046476
+   }
+  },
+  {
+   "id": 341,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "earth",
+    "r": 6378100.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "seconds": 0.021943655041292517
+   }
+  },
+  {
+   "id": 342,
+   "fn": "flamm_height",
+   "input": {
+    "body": "earth",
+    "r": 6384478.1,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "z": 475.9439998987392
+   }
+  },
+  {
+   "id": 343,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "earth",
+    "r": 6384478.1,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "slope": 3.7273524406010234e-05
+   }
+  },
+  {
+   "id": 344,
+   "fn": "clock_rate",
+   "input": {
+    "body": "earth",
+    "r": 6384478.1,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "rate": 0.9999999993053422
+   }
+  },
+  {
+   "id": 345,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "earth",
+    "r": 6384478.1,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "seconds": 0.021921733307976924
+   }
+  },
+  {
+   "id": 346,
+   "fn": "flamm_height",
+   "input": {
+    "body": "earth",
+    "r": 12756200.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "z": 672.7501687878012
+   }
+  },
+  {
+   "id": 347,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "earth",
+    "r": 12756200.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "slope": 2.636953674509649e-05
+   }
+  },
+  {
+   "id": 348,
+   "fn": "clock_rate",
+   "input": {
+    "body": "earth",
+    "r": 12756200.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "rate": 0.9999999996523237
+   }
+  },
+  {
+   "id": 349,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "earth",
+    "r": 12756200.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "seconds": 0.010971827518738937
+   }
+  },
+  {
+   "id": 350,
+   "fn": "flamm_height",
+   "input": {
+    "body": "earth",
+    "r": 63781000.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "z": 1504.3151097023924
+   }
+  },
+  {
+   "id": 351,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "earth",
+    "r": 63781000.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "slope": 1.1792815336162794e-05
+   }
+  },
+  {
+   "id": 352,
+   "fn": "clock_rate",
+   "input": {
+    "body": "earth",
+    "r": 63781000.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "rate": 0.9999999999304647
+   }
+  },
+  {
+   "id": 353,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "earth",
+    "r": 63781000.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "seconds": 0.0021943655034426164
+   }
+  },
+  {
+   "id": 354,
+   "fn": "flamm_height",
+   "input": {
+    "body": "earth",
+    "r": 637810000.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "z": 4757.062065563326
+   }
+  },
+  {
+   "id": 355,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "earth",
+    "r": 637810000.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "slope": 3.729215648570485e-06
+   }
+  },
+  {
+   "id": 356,
+   "fn": "clock_rate",
+   "input": {
+    "body": "earth",
+    "r": 637810000.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "rate": 0.9999999999930465
+   }
+  },
+  {
+   "id": 357,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "earth",
+    "r": 637810000.0,
+    "mass": 5.972167867791379e+24,
+    "radius": 6378100.0
+   },
+   "expected": {
+    "seconds": 0.00021943655033739525
+   }
+  },
+  {
+   "id": 358,
+   "fn": "escape_speed",
+   "input": {
+    "body": "earth",
+    "r": 6378100.0,
+    "mass": 5.972167867791379e+24
+   },
+   "expected": {
+    "speed": 11179.90725689236
+   }
+  },
+  {
+   "id": 359,
+   "fn": "flamm_height",
+   "input": {
+    "body": "sun",
+    "r": 0.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "z": 2150062.0315919914
+   }
+  },
+  {
+   "id": 360,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "sun",
+    "r": 0.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "slope": 0.0
+   }
+  },
+  {
+   "id": 361,
+   "fn": "clock_rate",
+   "input": {
+    "body": "sun",
+    "r": 0.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "rate": 0.9999968162427659
+   }
+  },
+  {
+   "id": 362,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "sun",
+    "r": 0.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "seconds": 100.47173728730213
+   }
+  },
+  {
+   "id": 363,
+   "fn": "flamm_height",
+   "input": {
+    "body": "sun",
+    "r": 173925000.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "z": 2194855.1361649157
+   }
+  },
+  {
+   "id": 364,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "sun",
+    "r": 173925000.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "slope": 0.0005150853246395994
+   }
+  },
+  {
+   "id": 365,
+   "fn": "clock_rate",
+   "input": {
+    "body": "sun",
+    "r": 173925000.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "rate": 0.9999968825709756
+   }
+  },
+  {
+   "id": 366,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "sun",
+    "r": 173925000.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "seconds": 98.37857817635354
+   }
+  },
+  {
+   "id": 367,
+   "fn": "flamm_height",
+   "input": {
+    "body": "sun",
+    "r": 347850000.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "z": 2329234.485536265
+   }
+  },
+  {
+   "id": 368,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "sun",
+    "r": 347850000.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "slope": 0.0010301710592557742
+   }
+  },
+  {
+   "id": 369,
+   "fn": "clock_rate",
+   "input": {
+    "body": "sun",
+    "r": 347850000.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "rate": 0.9999970815556576
+   }
+  },
+  {
+   "id": 370,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "sun",
+    "r": 347850000.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "seconds": 92.09909917748091
+   }
+  },
+  {
+   "id": 371,
+   "fn": "flamm_height",
+   "input": {
+    "body": "sun",
+    "r": 626130000.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "z": 2730581.1273748334
+   }
+  },
+  {
+   "id": 372,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "sun",
+    "r": 626130000.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "slope": 0.0018543101106997092
+   }
+  },
+  {
+   "id": 373,
+   "fn": "clock_rate",
+   "input": {
+    "body": "sun",
+    "r": 626130000.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "rate": 0.9999976758570458
+   }
+  },
+  {
+   "id": 374,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "sun",
+    "r": 626130000.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "seconds": 73.34437368964726
+   }
+  },
+  {
+   "id": 375,
+   "fn": "flamm_height",
+   "input": {
+    "body": "sun",
+    "r": 695004300.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "z": 2865319.752212004
+   }
+  },
+  {
+   "id": 376,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "sun",
+    "r": 695004300.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "slope": 0.0020582850442025093
+   }
+  },
+  {
+   "id": 377,
+   "fn": "clock_rate",
+   "input": {
+    "body": "sun",
+    "r": 695004300.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "rate": 0.9999978753737314
+   }
+  },
+  {
+   "id": 378,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "sun",
+    "r": 695004300.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "seconds": 67.04810593005368
+   }
+  },
+  {
+   "id": 379,
+   "fn": "flamm_height",
+   "input": {
+    "body": "sun",
+    "r": 695700000.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "z": 2866752.4178114384
+   }
+  },
+  {
+   "id": 380,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "sun",
+    "r": 695700000.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "slope": 0.002060345398333942
+   }
+  },
+  {
+   "id": 381,
+   "fn": "clock_rate",
+   "input": {
+    "body": "sun",
+    "r": 695700000.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "rate": 0.9999978774951774
+   }
+  },
+  {
+   "id": 382,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "sun",
+    "r": 695700000.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "seconds": 66.98115819153476
+   }
+  },
+  {
+   "id": 383,
+   "fn": "flamm_height",
+   "input": {
+    "body": "sun",
+    "r": 696395699.9999999,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "z": 2868185.441937027
+   }
+  },
+  {
+   "id": 384,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "sun",
+    "r": 696395699.9999999,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "slope": 0.002059315993254449
+   }
+  },
+  {
+   "id": 385,
+   "fn": "clock_rate",
+   "input": {
+    "body": "sun",
+    "r": 696395699.9999999,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "rate": 0.9999978796155641
+   }
+  },
+  {
+   "id": 386,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "sun",
+    "r": 696395699.9999999,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "seconds": 66.91424387664507
+   }
+  },
+  {
+   "id": 387,
+   "fn": "flamm_height",
+   "input": {
+    "body": "sun",
+    "r": 1391400000.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "z": 4054204.451775897
+   }
+  },
+  {
+   "id": 388,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "sun",
+    "r": 1391400000.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "slope": 0.0014568826566240946
+   }
+  },
+  {
+   "id": 389,
+   "fn": "clock_rate",
+   "input": {
+    "body": "sun",
+    "r": 1391400000.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "rate": 0.9999989387481518
+   }
+  },
+  {
+   "id": 390,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "sun",
+    "r": 1391400000.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "seconds": 33.49056132476961
+   }
+  },
+  {
+   "id": 391,
+   "fn": "flamm_height",
+   "input": {
+    "body": "sun",
+    "r": 6957000000.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "z": 9065484.445465323
+   }
+  },
+  {
+   "id": 392,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "sun",
+    "r": 6957000000.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "slope": 0.0006515371779337188
+   }
+  },
+  {
+   "id": 393,
+   "fn": "clock_rate",
+   "input": {
+    "body": "sun",
+    "r": 6957000000.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "rate": 0.9999997877497204
+   }
+  },
+  {
+   "id": 394,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "sun",
+    "r": 6957000000.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "seconds": 6.69810942159971
+   }
+  },
+  {
+   "id": 395,
+   "fn": "flamm_height",
+   "input": {
+    "body": "sun",
+    "r": 69570000000.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "z": 28667584.41673162
+   }
+  },
+  {
+   "id": 396,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "sun",
+    "r": 69570000000.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "slope": 0.00020603410689716903
+   }
+  },
+  {
+   "id": 397,
+   "fn": "clock_rate",
+   "input": {
+    "body": "sun",
+    "r": 69570000000.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "rate": 0.999999978774974
+   }
+  },
+  {
+   "id": 398,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "sun",
+    "r": 69570000000.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 695700000.0
+   },
+   "expected": {
+    "seconds": 0.6698108781845679
+   }
+  },
+  {
+   "id": 399,
+   "fn": "escape_speed",
+   "input": {
+    "body": "sun",
+    "r": 695700000.0,
+    "mass": 1.988409870698051e+30
+   },
+   "expected": {
+    "speed": 617674.7002752088
+   }
+  },
+  {
+   "id": 400,
+   "fn": "flamm_height",
+   "input": {
+    "body": "neutron-star",
+    "r": 0.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "z": 7512.839417515106
+   }
+  },
+  {
+   "id": 401,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "neutron-star",
+    "r": 0.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "slope": 0.0
+   }
+  },
+  {
+   "id": 402,
+   "fn": "clock_rate",
+   "input": {
+    "body": "neutron-star",
+    "r": 0.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "rate": 0.71440185071651
+   }
+  },
+  {
+   "id": 403,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "neutron-star",
+    "r": 0.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "seconds": 9012792.155828664
+   }
+  },
+  {
+   "id": 404,
+   "fn": "flamm_height",
+   "input": {
+    "body": "neutron-star",
+    "r": 3000.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "z": 7734.154963180576
+   }
+  },
+  {
+   "id": 405,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "neutron-star",
+    "r": 3000.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "slope": 0.14835106598629633
+   }
+  },
+  {
+   "id": 406,
+   "fn": "clock_rate",
+   "input": {
+    "body": "neutron-star",
+    "r": 3000.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "rate": 0.7198146782024604
+   }
+  },
+  {
+   "id": 407,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "neutron-star",
+    "r": 3000.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "seconds": 8841976.311158035
+   }
+  },
+  {
+   "id": 408,
+   "fn": "flamm_height",
+   "input": {
+    "body": "neutron-star",
+    "r": 6000.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "z": 8413.133355240732
+   }
+  },
+  {
+   "id": 409,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "neutron-star",
+    "r": 6000.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "slope": 0.30701022206958084
+   }
+  },
+  {
+   "id": 410,
+   "fn": "clock_rate",
+   "input": {
+    "body": "neutron-star",
+    "r": 6000.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "rate": 0.736420799981474
+   }
+  },
+  {
+   "id": 411,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "neutron-star",
+    "r": 6000.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "seconds": 8317926.962504634
+   }
+  },
+  {
+   "id": 412,
+   "fn": "flamm_height",
+   "input": {
+    "body": "neutron-star",
+    "r": 10800.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "z": 10598.4185969299
+   }
+  },
+  {
+   "id": 413,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "neutron-star",
+    "r": 10800.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "slope": 0.6221901356040896
+   }
+  },
+  {
+   "id": 414,
+   "fn": "clock_rate",
+   "input": {
+    "body": "neutron-star",
+    "r": 10800.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "rate": 0.789867438740129
+   }
+  },
+  {
+   "id": 415,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "neutron-star",
+    "r": 10800.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "seconds": 6631279.315214505
+   }
+  },
+  {
+   "id": 416,
+   "fn": "flamm_height",
+   "input": {
+    "body": "neutron-star",
+    "r": 11988.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "z": 11396.585245807553
+   }
+  },
+  {
+   "id": 417,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "neutron-star",
+    "r": 11988.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "slope": 0.723918668547788
+   }
+  },
+  {
+   "id": 418,
+   "fn": "clock_rate",
+   "input": {
+    "body": "neutron-star",
+    "r": 11988.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "rate": 0.8093886086716092
+   }
+  },
+  {
+   "id": 419,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "neutron-star",
+    "r": 11988.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "seconds": 6015238.042984823
+   }
+  },
+  {
+   "id": 420,
+   "fn": "flamm_height",
+   "input": {
+    "body": "neutron-star",
+    "r": 12000.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "z": 11405.278899701028
+   }
+  },
+  {
+   "id": 421,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "neutron-star",
+    "r": 12000.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "slope": 0.7250239372311588
+   }
+  },
+  {
+   "id": 422,
+   "fn": "clock_rate",
+   "input": {
+    "body": "neutron-star",
+    "r": 12000.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "rate": 0.8096012338110067
+   }
+  },
+  {
+   "id": 423,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "neutron-star",
+    "r": 12000.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "seconds": 6008528.103885775
+   }
+  },
+  {
+   "id": 424,
+   "fn": "flamm_height",
+   "input": {
+    "body": "neutron-star",
+    "r": 12011.999999999998,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "z": 11413.975871057351
+   }
+  },
+  {
+   "id": 425,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "neutron-star",
+    "r": 12011.999999999998,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "slope": 0.7244714993702432
+   }
+  },
+  {
+   "id": 426,
+   "fn": "clock_rate",
+   "input": {
+    "body": "neutron-star",
+    "r": 12011.999999999998,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "rate": 0.8098137807106491
+   }
+  },
+  {
+   "id": 427,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "neutron-star",
+    "r": 12011.999999999998,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "seconds": 6001820.633845619
+   }
+  },
+  {
+   "id": 428,
+   "fn": "flamm_height",
+   "input": {
+    "body": "neutron-star",
+    "r": 24000.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "z": 18125.63907546165
+   }
+  },
+  {
+   "id": 429,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "neutron-star",
+    "r": 24000.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "slope": 0.45621013298644686
+   }
+  },
+  {
+   "id": 430,
+   "fn": "clock_rate",
+   "input": {
+    "body": "neutron-star",
+    "r": 24000.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "rate": 0.9097950752197729
+   }
+  },
+  {
+   "id": 431,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "neutron-star",
+    "r": 24000.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "seconds": 2846650.934244496
+   }
+  },
+  {
+   "id": 432,
+   "fn": "flamm_height",
+   "input": {
+    "body": "neutron-star",
+    "r": 120000.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "z": 43774.49066300368
+   }
+  },
+  {
+   "id": 433,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "neutron-star",
+    "r": 120000.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "slope": 0.18890225991982554
+   }
+  },
+  {
+   "id": 434,
+   "fn": "clock_rate",
+   "input": {
+    "body": "neutron-star",
+    "r": 120000.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "rate": 0.9826217053265363
+   }
+  },
+  {
+   "id": 435,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "neutron-star",
+    "r": 120000.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "seconds": 548417.2719872966
+   }
+  },
+  {
+   "id": 436,
+   "fn": "flamm_height",
+   "input": {
+    "body": "neutron-star",
+    "r": 1200000.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "z": 140632.36644904935
+   }
+  },
+  {
+   "id": 437,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "neutron-star",
+    "r": 1200000.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "slope": 0.058799410277125395
+   }
+  },
+  {
+   "id": 438,
+   "fn": "clock_rate",
+   "input": {
+    "body": "neutron-star",
+    "r": 1200000.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "rate": 0.9982757843291016
+   }
+  },
+  {
+   "id": 439,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "neutron-star",
+    "r": 1200000.0,
+    "mass": 2.783773818977271e+30,
+    "radius": 12000.0
+   },
+   "expected": {
+    "seconds": 54412.10845594222
+   }
+  },
+  {
+   "id": 440,
+   "fn": "escape_speed",
+   "input": {
+    "body": "neutron-star",
+    "r": 12000.0,
+    "mass": 2.783773818977271e+30
+   },
+   "expected": {
+    "speed": 175972259.17740557
+   }
+  },
+  {
+   "id": 441,
+   "fn": "flamm_height",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 0.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "z": 344.1994286971212
+   }
+  },
+  {
+   "id": 442,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 0.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "slope": 0.0
+   }
+  },
+  {
+   "id": 443,
+   "fn": "clock_rate",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 0.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "rate": 0.11237243569579447
+   }
+  },
+  {
+   "id": 444,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 0.0,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "seconds": 28011395.6232864
+   }
+  },
+  {
+   "id": 445,
+   "fn": "flamm_height",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 885.9750228300749,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "z": 446.6488479025106
+   }
+  },
+  {
+   "id": 446,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 885.9750228300749,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "slope": 0.23440361546924773
+   }
+  },
+  {
+   "id": 447,
+   "fn": "clock_rate",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 885.9750228300749,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "rate": 0.12556737546463104
+   }
+  },
+  {
+   "id": 448,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 885.9750228300749,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "seconds": 27594994.992037363
+   }
+  },
+  {
+   "id": 449,
+   "fn": "flamm_height",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 1771.9500456601497,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "z": 772.1809349537475
+   }
+  },
+  {
+   "id": 450,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 1771.9500456601497,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "slope": 0.5129891760425771
+   }
+  },
+  {
+   "id": 451,
+   "fn": "clock_rate",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 1771.9500456601497,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "rate": 0.16749417519448984
+   }
+  },
+  {
+   "id": 452,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 1771.9500456601497,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "seconds": 26271885.816882372
+   }
+  },
+  {
+   "id": 453,
+   "fn": "flamm_height",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 3189.5100821882697,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "z": 2013.182574136697
+   }
+  },
+  {
+   "id": 454,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 3189.5100821882697,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "slope": 1.4411533842457847
+   }
+  },
+  {
+   "id": 455,
+   "fn": "clock_rate",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 3189.5100821882697,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "rate": 0.32732857942101007
+   }
+  },
+  {
+   "id": 456,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 3189.5100821882697,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "seconds": 21227895.622063536
+   }
+  },
+  {
+   "id": 457,
+   "fn": "flamm_height",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 3540.3561912289792,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "z": 2633.566423482507
+   }
+  },
+  {
+   "id": 458,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 3540.3561912289792,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "slope": 2.2227513285190077
+   }
+  },
+  {
+   "id": 459,
+   "fn": "clock_rate",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 3540.3561912289792,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "rate": 0.40723071638936004
+   }
+  },
+  {
+   "id": 460,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 3540.3561912289792,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "seconds": 18706375.944471136
+   }
+  },
+  {
+   "id": 461,
+   "fn": "flamm_height",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 3543.9000913202995,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "z": 2641.4671698866337
+   }
+  },
+  {
+   "id": 462,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 3543.9000913202995,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "slope": 2.2360679774997902
+   }
+  },
+  {
+   "id": 463,
+   "fn": "clock_rate",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 3543.9000913202995,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "rate": 0.40824829046386296
+   }
+  },
+  {
+   "id": 464,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 3543.9000913202995,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "seconds": 18674263.7488576
+   }
+  },
+  {
+   "id": 465,
+   "fn": "flamm_height",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 3547.443991411619,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "z": 2649.3797203206695
+   }
+  },
+  {
+   "id": 466,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 3547.443991411619,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "slope": 2.2293898103385508
+   }
+  },
+  {
+   "id": 467,
+   "fn": "clock_rate",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 3547.443991411619,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "rate": 0.4092666215307172
+   }
+  },
+  {
+   "id": 468,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 3547.443991411619,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "seconds": 18642127.66438224
+   }
+  },
+  {
+   "id": 469,
+   "fn": "flamm_height",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 7087.800182640599,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "z": 6988.665227861636
+   }
+  },
+  {
+   "id": 470,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 7087.800182640599,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "slope": 0.8451542547285166
+   }
+  },
+  {
+   "id": 471,
+   "fn": "clock_rate",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 7087.800182640599,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "rate": 0.7637626158259734
+   }
+  },
+  {
+   "id": 472,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 7087.800182640599,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "seconds": 7455084.874810265
+   }
+  },
+  {
+   "id": 473,
+   "fn": "flamm_height",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 35439.000913202995,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "z": 19589.644829026118
+   }
+  },
+  {
+   "id": 474,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 35439.000913202995,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "slope": 0.30151134457776363
+   }
+  },
+  {
+   "id": 475,
+   "fn": "clock_rate",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 35439.000913202995,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "rate": 0.9574271077563381
+   }
+  },
+  {
+   "id": 476,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 35439.000913202995,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "seconds": 1343498.3042685846
+   }
+  },
+  {
+   "id": 477,
+   "fn": "flamm_height",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 354390.00913202995,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "z": 64432.309765407284
+   }
+  },
+  {
+   "id": 478,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 354390.00913202995,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "slope": 0.09166984970282113
+   }
+  },
+  {
+   "id": 479,
+   "fn": "clock_rate",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 354390.00913202995,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "rate": 0.9958246164193104
+   }
+  },
+  {
+   "id": 480,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 354390.00913202995,
+    "mass": 1.988409870698051e+30,
+    "radius": 3543.9000913202995
+   },
+   "expected": {
+    "seconds": 131765.08488597051
+   }
+  },
+  {
+   "id": 481,
+   "fn": "escape_speed",
+   "input": {
+    "body": "near-buchdahl",
+    "r": 3543.9000913202995,
+    "mass": 1.988409870698051e+30
+   },
+   "expected": {
+    "speed": 273671819.69420016
+   }
+  },
+  {
+   "id": 482,
+   "fn": "flamm_height",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 29532.5007610025,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "z": 0.0
+   }
+  },
+  {
+   "id": 483,
+   "fn": "clock_rate",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 29532.5007610025,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "rate": 0.0
+   }
+  },
+  {
+   "id": 484,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 29532.5007610025,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "seconds": 31557600.0
+   }
+  },
+  {
+   "id": 485,
+   "fn": "escape_speed",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 29532.5007610025,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "speed": 299792458.0
+   }
+  },
+  {
+   "id": 486,
+   "fn": "flamm_height",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 29562.0332617635,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "z": 1867.799348108425
+   }
+  },
+  {
+   "id": 487,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 29562.0332617635,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "slope": 31.622776601684677
+   }
+  },
+  {
+   "id": 488,
+   "fn": "clock_rate",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 29562.0332617635,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "rate": 0.03160697706204982
+   }
+  },
+  {
+   "id": 489,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 29562.0332617635,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "seconds": 30560159.660666645
+   }
+  },
+  {
+   "id": 490,
+   "fn": "escape_speed",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 29562.0332617635,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "speed": 299642674.0995685
+   }
+  },
+  {
+   "id": 491,
+   "fn": "flamm_height",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 44298.751141503744,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "z": 41765.26310700348
+   }
+  },
+  {
+   "id": 492,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 44298.751141503744,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "slope": 1.4142135623730951
+   }
+  },
+  {
+   "id": 493,
+   "fn": "clock_rate",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 44298.751141503744,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "rate": 0.5773502691896257
+   }
+  },
+  {
+   "id": 494,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 44298.751141503744,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "seconds": 13337811.145021467
+   }
+  },
+  {
+   "id": 495,
+   "fn": "escape_speed",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 44298.751141503744,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "speed": 244779516.9449189
+   }
+  },
+  {
+   "id": 496,
+   "fn": "flamm_height",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 88597.50228300749,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "z": 83530.52621400697
+   }
+  },
+  {
+   "id": 497,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 88597.50228300749,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "slope": 0.7071067811865476
+   }
+  },
+  {
+   "id": 498,
+   "fn": "clock_rate",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 88597.50228300749,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "rate": 0.816496580927726
+   }
+  },
+  {
+   "id": 499,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 88597.50228300749,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "seconds": 5790927.497715194
+   }
+  },
+  {
+   "id": 500,
+   "fn": "escape_speed",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 88597.50228300749,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "speed": 173085256.3273196
+   }
+  },
+  {
+   "id": 501,
+   "fn": "flamm_height",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 295325.007610025,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "z": 177195.004566015
+   }
+  },
+  {
+   "id": 502,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 295325.007610025,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "slope": 0.3333333333333333
+   }
+  },
+  {
+   "id": 503,
+   "fn": "clock_rate",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 295325.007610025,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "rate": 0.9486832980505139
+   }
+  },
+  {
+   "id": 504,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 295325.007610025,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "seconds": 1619431.9534411056
+   }
+  },
+  {
+   "id": 505,
+   "fn": "escape_speed",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 295325.007610025,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "speed": 94802699.26203671
+   }
+  },
+  {
+   "id": 506,
+   "fn": "flamm_height",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 29532500.7610025,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "z": 1866865.214842694
+   }
+  },
+  {
+   "id": 507,
+   "fn": "flamm_slope",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 29532500.7610025,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "slope": 0.03163859985841663
+   }
+  },
+  {
+   "id": 508,
+   "fn": "clock_rate",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 29532500.7610025,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "rate": 0.999499874937461
+   }
+  },
+  {
+   "id": 509,
+   "fn": "seconds_lost_per_year",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 29532500.7610025,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "seconds": 15782.746673583584
+   }
+  },
+  {
+   "id": 510,
+   "fn": "escape_speed",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 29532500.7610025,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "speed": 9480269.92620367
+   }
+  },
+  {
+   "id": 511,
+   "fn": "light_bending",
+   "input": {
+    "body": "sun",
+    "b": 695700000.0,
+    "mass": 1.988409870698051e+30
+   },
+   "expected": {
+    "angle": 8.490010280581428e-06
+   }
+  },
+  {
+   "id": 512,
+   "fn": "light_bending",
+   "input": {
+    "body": "sun",
+    "b": 1391400000.0,
+    "mass": 1.988409870698051e+30
+   },
+   "expected": {
+    "angle": 4.245005140290714e-06
+   }
+  },
+  {
+   "id": 513,
+   "fn": "light_bending",
+   "input": {
+    "body": "sun",
+    "b": 149597870700.0,
+    "mass": 1.988409870698051e+30
+   },
+   "expected": {
+    "angle": 3.9482514855076075e-08
+   }
+  },
+  {
+   "id": 514,
+   "fn": "light_bending",
+   "input": {
+    "body": "earth",
+    "b": 6378100.0,
+    "mass": 5.972167867791379e+24
+   },
+   "expected": {
+    "angle": 2.7814098706699156e-09
    }
   }
  ]
