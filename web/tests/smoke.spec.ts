@@ -20,6 +20,8 @@ test("smoke: theme toggle switches and persists across reload", async ({ page })
   await page.goto("/en/");
   const html = page.locator("html");
   await expect(html).toHaveAttribute("data-theme", "light");
+  // Islands are inert until hydrated; on a real network that takes a moment.
+  await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
   await page.getByTestId("theme-toggle").click();
   await expect(html).toHaveAttribute("data-theme", "dark");
   await page.reload();
