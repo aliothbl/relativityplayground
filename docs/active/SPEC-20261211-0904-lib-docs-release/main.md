@@ -1,16 +1,16 @@
 # SPEC-20261211-0904: lib docs release
 
-**Status:** draft
+**Status:** active
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-11 09:04
-**Activated:** —
+**Activated:** 2026-12-11 17:07
 **Completed:** —
 **Paused at:** —
 **Final commit:** —
 **Keywords:** pypi, mkdocs, github-pages, notebook, colab, readme, release, trusted-publishing
 **Features:** lib
-**Branch:** —
+**Branch:** feat/lib-docs-release
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** product spec `docs/product-spec.md` § Phase 1 (2026-12-11)

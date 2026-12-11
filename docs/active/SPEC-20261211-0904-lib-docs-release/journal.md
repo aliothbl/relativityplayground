@@ -1,0 +1,49 @@
+# Journal — SPEC-20261211-0904
+
+## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
+
+**Last updated:** 2026-12-11 17:13
+**Where I am:** start — nothing done yet
+**Next step:** <first concrete step>
+**Last decision:** —
+**Current blocker:** none
+**On resume, read:** this SPEC's main.md
+
+### Phases
+| # | Description | Status | Updated |
+|---|---|---|---|
+| 1 | <phase> | pending | 2026-12-11 17:07 |
+
+### Confirmed facts / Likely inferences / Open questions
+<!-- anti-hallucination by structure: separate what is KNOWN (verified in code/tests) from what is a GUESS (inferred) from what is OPEN. Never treat an inference as a fact. -->
+- fact:
+- inference:
+- question:
+
+### Key user answers
+
+### Failed attempts
+
+### Files touched
+
+### Where I stopped
+
+### Sessions (max 5 lines + 1 aggregate)
+
+## LOG (append-only — NEVER edit old entries)
+<!-- types: activation discovery decision attempt blocker unblock refactor note completion | new entry: specctl log -->
+
+## 2026-12-11 17:07 — [activation] SPEC activated (branch feat/lib-docs-release, base main)
+
+## 2026-12-11 17:08 — [decision] Docs on GitHub Pages via a public repo; stop before the v0.1.0 tag
+
+User answers (2026-12-11 17:05):
+- Docs hosting: "Hacer el repo público (Recommended)" — the user makes aliothbl/relativityplayground public (Settings → General → Danger zone); Pages stays as the contract says.
+- PyPI: "Implementa y para antes del tag (Recommended)" — implement docs, notebook, README, LICENSE and release.yml; hand over the exact pypi.org / test.pypi.org pending-publisher steps; STOP before creating tag v0.1.0.
+Criteria 3 (install from PyPI) and 4 (docs live, manual evidence) can only be met after the user's outward actions.
+⎿ commit 93bfa81+dirty · 2 files changed, 2 insertions(+), 63 deletions(-)
+
+## 2026-12-11 17:13 — [note] Repo goes public only when the project is ready
+
+User (2026-12-11 17:12): "Vou alterar para publico assim que esteja pronto o projeto". So Pages cannot deploy yet: docs.yml always builds strict, and deploys only when the repository is public (github.event.repository.private == false). Criterion 4 (docs live, manual) — and the README/Colab badges — depend on that; at close the gap must go to the user (R.6.2), never deferred by me.
+⎿ commit 93bfa81+dirty · 4 files changed, 1619 insertions(+), 65 deletions(-)
