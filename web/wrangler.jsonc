@@ -3,6 +3,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "relativityplayground",
   "compatibility_date": "2026-12-01",
+  // Public URLs: <name>.<account>.workers.dev and one preview URL per PR branch.
+  "workers_dev": true,
+  "preview_urls": true,
   // Required by `wrangler preview` (PR preview builds); may stay empty.
   "previews": {},
   "assets": {
