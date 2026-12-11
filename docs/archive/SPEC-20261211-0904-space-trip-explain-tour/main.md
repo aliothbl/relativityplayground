@@ -1,16 +1,16 @@
 # SPEC-20261211-0904: space trip explain tour
 
-**Status:** draft
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-11 09:04
-**Activated:** —
-**Completed:** —
+**Activated:** 2026-12-11 19:10
+**Completed:** 2026-12-11 19:24
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `1674682`
 **Keywords:** why-drawer, explanation, katex, light-clock, guided-tour, fun-facts, onboarding
 **Features:** web/scenarios
-**Branch:** —
+**Branch:** feat/space-trip-explain-tour
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** product spec `docs/product-spec.md` § Phase 1 (2026-12-11)
@@ -56,7 +56,7 @@ Explanation content in en.json with params; KaTeX loaded lazily when the drawer 
 
 ## Acceptance criteria
 
-- [ ] The Math tab's substituted values equal the results card values for the same scenario | verify: `cd web && npx playwright test explain --grep math-matches`
-- [ ] The tour runs all 5 steps and ends in "try your own"; dismissing it keeps it closed after reload | verify: `cd web && npx playwright test tour`
-- [ ] KaTeX is not in the initial page bundle | verify: `cd web && npm run build && ! grep -l katex dist/en/index.html`
-- [ ] Drawer is keyboard-operable (focus trap, Esc closes) | verify: `cd web && npx playwright test explain --grep keyboard`
+- [x] The Math tab's substituted values equal the results card values for the same scenario (2026-12-11 19:23, commit `54b3bb2`, verify: exit 0) | verify: `cd web && npx playwright test explain --grep math-matches`
+- [x] The tour runs all 5 steps and ends in "try your own"; dismissing it keeps it closed after reload (2026-12-11 19:24, commit `54b3bb2`, verify: exit 0) | verify: `cd web && npx playwright test tour`
+- [x] KaTeX is not in the initial page bundle (2026-12-11 19:24, commit `54b3bb2`, verify: exit 0) | verify: `cd web && npm run build && ! grep -l katex dist/en/index.html`
+- [x] Drawer is keyboard-operable (focus trap, Esc closes) (2026-12-11 19:24, commit `54b3bb2`, verify: exit 0) | verify: `cd web && npx playwright test explain --grep keyboard`

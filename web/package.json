@@ -22,6 +22,7 @@
     "@inlang/paraglide-js": "^3.5.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.0",
+    "katex": "^0.16.47",
     "motion": "^15.0.2",
     "radix-ui": "^1.8.4",
     "react": "^19.3.1",
