@@ -27,7 +27,7 @@
 - *Canonical host:* `site: "https://relativityplayground.com"` in astro.config.mjs drives the `<link rel="canonical">`, og:url and the OG image URLs; .com is the only canonical host.
 - *Deploy:* a push to `main` runs Workers Builds (root `web`, `npm run build`, `npx wrangler deploy`), which updates the custom domain and the workers.dev URL together. Rollback: Workers & Pages → `relativityplayground` → Deployments → pick an earlier one → Rollback.
 - *Checks after any change:* the phase1-launch acceptance commands (`.com/en/` 200 over HTTPS, the .online 301 above, no `set-cookie`, the workers.dev URL serves `/en/`).
-- *Known gap:* `http://relativityplayground.com/` answers 200 over plain HTTP (no redirect to HTTPS). Turning on SSL/TLS → Edge Certificates → Always Use HTTPS in the .com zone fixes it.
+- *HTTPS only:* SSL/TLS → Edge Certificates → Always Use HTTPS is **on** in the .com zone (set 2026-12-12 via the API: `PATCH /zones/<zone id>/settings/always_use_https {"value":"on"}` with a short-lived token scoped to Zone Settings:Edit on this zone; no token is kept in the repo). `http://relativityplayground.com/en/?x=1` → 301 `https://relativityplayground.com/en/?x=1`.
 **CI:** `web.yml` (lint, check, unit, Playwright smoke; on web/ changes), `python.yml` (3.11–3.13), `docs-gate.yml` (lint, audits; main gate fails while a SPEC is in docs/active/ — by design, passes after close).
 
 ## Active architectural decisions

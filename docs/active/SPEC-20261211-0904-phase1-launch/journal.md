@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-12 17:52
+**Last updated:** 2026-12-12 18:06
 **Where I am:** 6/7 criteria [x]. Done: Lighthouse gate (aeb2e90), README GIF (.github/readme/demo.gif via `npm run readme-gif`), runbook in docs/features/infra.md, evidence/tester-script.md. Only criterion left: 5 non-physicist testers (MANUAL, user, with tester-script.md).
 **Next step:**
 1. Draft PR open: watch CI (first CI run of the Lighthouse step). Keep it draft until close (docs-gate main gate fails while the SPEC is active, by design).
@@ -60,3 +60,7 @@ Local medians: /en/ perf 1 a11y 1; space-trip perf 0.96 a11y 1; fabric 1/1; abou
 ## 2026-12-12 17:52 — [discovery] Workers Builds failure: inlang plugins fetched from jsDelivr at compile time
 
 ⎿ commit 4dc2ab6+dirty · 3 files changed, 162 insertions(+), 3 deletions(-)
+
+## 2026-12-12 18:06 — [note] Always Use HTTPS turned on in the .com zone (API)
+
+⎿ commit 51a8589+dirty · 1 file changed, 1 insertion(+), 1 deletion(-)
