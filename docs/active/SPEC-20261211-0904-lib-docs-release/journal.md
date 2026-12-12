@@ -2,11 +2,11 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-12 13:21
-**Where I am:** everything implemented and pushed (5eef354); criteria 1–2 verified; 3 waits for PyPI release; 4 waits for repo public
-**Next step:** user registers pending publishers (PyPI + TestPyPI) and gives the go → push tag v0.1.0 → verify criterion 3
-**Last decision:** —
-**Current blocker:** user-side PyPI setup + go-ahead for the tag (outward-facing)
+**Last updated:** 2026-12-12 13:28
+**Where I am:** 0.1.0 published on TestPyPI and PyPI (tag v0.1.0, run 48984679510); criteria 1–3 [x]; criterion 4 (Pages docs live) waits for the repo going public
+**Next step:** when the user makes the repo public, confirm the docs.yml Pages deploy, collect the evidence, close, PR, merge
+**Last decision:** 2026-12-12 13:28: keep the SPEC open until the repo is public (user)
+**Current blocker:** repo visibility (user-side, outward-facing)
 **On resume, read:** this SPEC's main.md
 
 ### Phases
@@ -91,3 +91,8 @@ Release run 48984679510 succeeded: build 19s, testpypi 18s, pypi 22s, with digit
 Remaining: criterion 4 (docs live on GitHub Pages, manual) waits for the repo to go public. That is the user's decision (2026-12-11 17:12).
 Annotation, non-blocking: actions/checkout, upload/download-artifact v4 and setup-uv v5 target Node 20, which is deprecated and forced onto Node 24.
 ⎿ commit 614a146+dirty · 2 files changed, 6 insertions(+), 2 deletions(-)
+
+## 2026-12-12 13:35 — [decision] Keep the SPEC open until the repo is public
+
+User (2026-12-12 13:28), answering what to do with criterion 4: "Leave the SPEC open (Recommended)". The SPEC stays active on feat/lib-docs-release. When the user makes the repo public: check that docs.yml deploys Pages, collect the manual evidence, close, then open the PR and merge. Other work proceeds on its own branches off main.
+⎿ commit 2f3aa82
