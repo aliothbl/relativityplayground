@@ -113,3 +113,50 @@ export function twinAges(
     stayAtHome: stayAtHomeAge + t.earth / JULIAN_YEAR,
   };
 }
+
+/** Length along the motion measured by a traveler at `speed`: L0 / gamma (same unit in/out). */
+export function contractedLength(length: number, speed: Speed): number {
+  if (!(Number.isFinite(length) && length >= 0)) {
+    throw new PhysicsInputError(`length must be finite and >= 0, got ${length}`);
+  }
+  const g = speedGap(speed);
+  return length * Math.sqrt(oneMinusBetaSquared(g));
+}
+
+function checkAngle(name: string, theta: number): void {
+  if (!(Number.isFinite(theta) && theta >= 0 && theta <= Math.PI)) {
+    throw new PhysicsInputError(`${name} must satisfy 0 <= ${name} <= pi, got ${theta}`);
+  }
+}
+
+/**
+ * Observed / emitted frequency of starlight seen at angle `theta` (radians, observer frame, 0 =
+ * straight ahead) by an observer moving at `speed`: 1 / (gamma (1 − beta cos theta)).
+ * 1 − beta cos theta is computed as 2 sin²(theta/2) + gap cos theta, exact near c.
+ */
+export function dopplerFactor(theta: number, speed: Speed): number {
+  checkAngle("theta", theta);
+  const g = speedGap(speed);
+  const half = Math.sin(0.5 * theta);
+  return Math.sqrt(oneMinusBetaSquared(g)) / (2 * half * half + g * Math.cos(theta));
+}
+
+/** Wavelength seen by the moving observer: wavelength / dopplerFactor(theta) (same unit). */
+export function observedWavelength(wavelength: number, theta: number, speed: Speed): number {
+  if (!(Number.isFinite(wavelength) && wavelength > 0)) {
+    throw new PhysicsInputError(`wavelength must be finite and > 0, got ${wavelength}`);
+  }
+  return wavelength / dopplerFactor(theta, speed);
+}
+
+/**
+ * Angle (radians, from the direction of motion) at which an observer moving at `speed` sees a
+ * star at rest-frame angle `theta`. Half-angle form tan(θ'/2) = √(gap/(2 − gap))·tan(θ/2).
+ * Every star moves toward the front (θ' ≤ θ).
+ */
+export function aberrationAngle(theta: number, speed: Speed): number {
+  checkAngle("theta", theta);
+  const g = speedGap(speed);
+  if (theta === Math.PI) return Math.PI;
+  return 2 * Math.atan(Math.sqrt(g / (2 - g)) * Math.tan(0.5 * theta));
+}

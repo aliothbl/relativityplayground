@@ -1,16 +1,16 @@
 # SPEC-20261212-2101: web effects mirror
 
-**Status:** draft
+**Status:** active
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-12 21:01
-**Activated:** —
+**Activated:** 2026-12-12 21:56
 **Completed:** —
 **Paused at:** —
 **Final commit:** —
 **Keywords:** length-contraction, doppler, aberration, typescript, mirror, test-vectors
 **Features:** web/physics
-**Branch:** —
+**Branch:** feat/web-effects-mirror
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** product spec `docs/product-spec.md` § Phase 3: Seeing Relativity. User, 2026-12-12 20:59: "Fase 3"
