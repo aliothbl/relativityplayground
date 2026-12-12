@@ -59,6 +59,8 @@ export default function LaunchPanel({
   const frame = useRef(0);
   const [run, setRun] = useState(0);
   const [drawing, setDrawing] = useState(false);
+  // Screen readers hear the outcome once per Launch, not at every slider step.
+  const [announced, setAnnounced] = useState("");
   const stop = () => {
     cancelAnimationFrame(frame.current);
     const el = pathRef.current;
@@ -70,12 +72,14 @@ export default function LaunchPanel({
   useEffect(() => {
     if (run === 0) return;
     const el = pathRef.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setDrawing(false);
+      return;
+    }
     const length = el.getTotalLength();
     el.style.strokeDasharray = `${length}`;
     el.style.strokeDashoffset = `${length}`;
     const start = performance.now();
-    setDrawing(true);
     const step = (now: number) => {
       const t = Math.min(1, (now - start) / DRAW_MS);
       el.style.strokeDashoffset = `${length * (1 - t)}`;
@@ -128,12 +132,13 @@ export default function LaunchPanel({
         : marble.outcome === "escape"
           ? m.fabric_launch_escape({}, o)
           : marble.outcome === "hits"
-            ? m.fabric_launch_hits({}, o)
+            ? marble.exact
+              ? m.fabric_launch_hits_exact({}, o)
+              : m.fabric_launch_hits({}, o)
             : m.fabric_launch_captured_marble({}, o);
-    outcome = [
-      { text, id: "launch-outcome" },
-      { text: m.fabric_launch_marble_note({}, o), id: "launch-note" },
-    ];
+    outcome = [{ text, id: "launch-outcome" }];
+    // A fall decided by relativity is not a Newtonian path: no Newton note, no orbit caveat.
+    if (!marble.exact) outcome.push({ text: m.fabric_launch_marble_note({}, o), id: "launch-note" });
     if (marble.caveat) outcome.push({ text: m.fabric_launch_marble_caveat({}, o), id: "launch-caveat" });
   }
 
@@ -229,6 +234,9 @@ export default function LaunchPanel({
         data-testid="launch-go"
         onClick={() => {
           if (launch === null) onChange({ ...value });
+          // Mark the draw as running in the same commit that mounts the path (no stale data-complete).
+          if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setDrawing(true);
+          setAnnounced(outcome.map((line) => line.text).join(" "));
           setRun((r) => r + 1);
         }}
       >
@@ -270,7 +278,7 @@ export default function LaunchPanel({
             />
             {start && <circle cx={start[0]} cy={-start[1]} r="0.025" className="fill-accent dark:fill-indigo-300" />}
           </svg>
-          <ul className="space-y-1" aria-live="polite">
+          <ul className="space-y-1">
             {outcome.map((line) => (
               <li key={line.id} data-testid={line.id}>
                 {line.text}
@@ -279,6 +287,9 @@ export default function LaunchPanel({
           </ul>
         </>
       )}
+      <p className="sr-only" aria-live="polite" data-testid="launch-announce">
+        {announced}
+      </p>
     </section>
   );
 }

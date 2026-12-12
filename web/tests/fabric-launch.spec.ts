@@ -57,7 +57,7 @@ test.describe("fabric light and orbits", () => {
     // Faster than √2 × circular speed, it escapes.
     await page.getByTestId("launch-speed-thumb").focus();
     await page.keyboard.press("End");
-    await expect(page.getByTestId("launch-speed")).toHaveText("Marble speed: 1.8 × circular speed");
+    await expect(page.getByTestId("launch-speed")).toHaveText("Marble speed: 1.8 × Newton’s circular speed");
     await expect(page.getByTestId("launch")).toHaveAttribute("data-outcome", "escape");
     await expect.poll(() => param(page, "lf")).toBe("1.8");
   });
@@ -75,8 +75,30 @@ test.describe("fabric light and orbits", () => {
     await page.reload();
     await expect(page.getByTestId("fabric")).toHaveAttribute("data-loaded", "true");
     await expect(page.getByTestId("launch")).toHaveAttribute("data-kind", "marble");
-    await expect(page.getByTestId("launch-speed")).toHaveText("Marble speed: 0.95 × circular speed");
+    await expect(page.getByTestId("launch-speed")).toHaveText("Marble speed: 0.95 × Newton’s circular speed");
     await expect(page.getByTestId("launch-view")).toBeVisible();
+  });
+
+  test("orbit: close to compact objects relativity decides; from the Sun's surface it still orbits", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    // Neutron star at Newton's circular speed, 3 r_s out: relativity pulls it down onto the surface.
+    await open(page, "?v=1&o=neutron-star&l=marble&ld=1&lf=1");
+    await expect(page.getByTestId("launch")).toHaveAttribute("data-outcome", "hits");
+    await expect(page.getByTestId("launch-outcome")).toContainText("worked out with full relativity");
+    await expect(page.getByTestId("launch-caveat")).toHaveCount(0);
+    await expect(page.getByTestId("launch-note")).toHaveCount(0);
+    // Black hole at the innermost stable orbit: captured.
+    await open(page, "?v=1&o=black-hole&l=marble&ld=1&lf=1");
+    await expect(page.getByTestId("launch")).toHaveAttribute("data-outcome", "captured");
+    await expect(page.getByTestId("launch-outcome")).toContainText("Falls into the black hole");
+    await expect(page.getByTestId("launch-caveat")).toHaveCount(0);
+    // Launched from the Sun's surface a little above circular speed: an orbit grazing the surface.
+    await open(page, "?v=1&o=sun&l=marble&ld=1&lf=1.2");
+    await expect(page.getByTestId("launch")).toHaveAttribute("data-outcome", "orbit");
+    await expect(page.getByTestId("launch-note")).toBeVisible();
+    // The outcome is announced once on Launch.
+    await page.getByTestId("launch-go").click();
+    await expect(page.getByTestId("launch-announce")).toHaveText(/^Orbits: one lap takes /);
   });
 
   for (const theme of ["light", "dark"] as const) {

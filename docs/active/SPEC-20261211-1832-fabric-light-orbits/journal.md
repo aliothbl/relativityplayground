@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-12 12:21
+**Last updated:** 2026-12-12 12:57
 **Where I am:** task 1.0 review fixes committed (73717ef); task 2.0 panel + e2e + feature doc committed (3d90e69). Branch NOT pushed. Neither task ticked yet.
 **Next step:** task 1.0 cycle 2 = APPROVED WITH OBSERVATIONS (01_task_review.md): fix M1 (faster-than-light marble around squeezed stars) + quick Lows, tick 1.0, review 2.0, then close, push, PR, merge after CI.
 **Last decision:** 22:57 — the slider sets the closest approach r0; line–arc–line ray turned by exactly δ·10^k; exact Schwarzschild `fallsIn` for marbles.
@@ -82,3 +82,18 @@ Review cycle 2 = APPROVED WITH OBSERVATIONS. Fixes:
 - L5: the tests import G and c from physics.
 Verified: tsc/svelte-check 0 errors, lint clean, vitest 684 pass, Playwright 74/74. Task 1.0 is ticked.
 ⎿ commit 8796b8c+dirty · 4 files changed, 102 insertions(+), 30 deletions(-)
+
+## 2026-12-12 12:57 — [note] Task 2.0 review cycle 1: CHANGES REQUESTED, fixed
+
+Fixes:
+- H1: periapsis = d when f ≥ 1, because the launch point is an apsis. Surface launches no longer flip into "hits" through rounding. A unit test covers every star preset at the slider end, f 0.3–1.8. From the surface with f < 1 the marble hits at once, so the path is just the start point. That is physically right, and the path stays invisible on purpose.
+- H2: MarblePath.exact marks falls decided by relativity. The panel shows the new message fabric_launch_hits_exact, and drops the Newton note and the caveat for those falls. Black-hole captures have caveat false. The speed label is now "Newton's circular" speed.
+- M1: the feature doc is updated.
+- M2: a new e2e covers the neutron-star exact hit, the black-hole capture and the Sun surface orbit at f = 1.2.
+- L1: the Why? text now says "far from compact objects … enlarged".
+- L2: the unused message is removed.
+- L3: drawing is set in the click handler, so there is no stale data-complete.
+- L4: an always-mounted sr-only live region announces once per Launch.
+- L5: kept as intended, since slider edits are shareable state like the rest of the page.
+Verified: check 0 errors, lint clean, vitest 685, Playwright 75/75.
+⎿ commit 2bbfdd9+dirty · 6 files changed, 97 insertions(+), 26 deletions(-)

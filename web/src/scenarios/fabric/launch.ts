@@ -198,7 +198,9 @@ export interface MarblePath {
   periodS: number | null;
   /** Closest approach of the conic, m. */
   periapsis: number;
-  /** True when the Newtonian path is too close to a compact object to be trusted (< 10 r_s). */
+  /** True when relativity, not the Newtonian conic, decided the outcome (drawn as a fall). */
+  exact: boolean;
+  /** True when the drawn Newtonian path is too close to a compact object to be trusted (< 10 r_s). */
   caveat: boolean;
   points: Point[];
 }
@@ -219,7 +221,9 @@ export function marblePath(body: Body, d: number, f: number, extent: number, sam
   const e = Math.sqrt(Math.max(0, 1 + (2 * energy * h * h) / (gm * gm)));
   const p = (h * h) / gm;
   const omega = f >= 1 ? Math.PI : 0; // start at periapsis (fast) or apoapsis (slow)
-  const periapsis = p / (1 + e);
+  // The launch point is an apsis: the periapsis when f ≥ 1 (exactly d, so a surface launch never
+  // rounds into a hit), else the far point and the periapsis is the other end.
+  const periapsis = f >= 1 ? d : p / (1 + e);
   const radius = body.radius ?? null;
   const r = (theta: number) => p / (1 + e * Math.cos(theta - omega));
   const at = (theta: number): Point => {
@@ -255,11 +259,16 @@ export function marblePath(body: Body, d: number, f: number, extent: number, sam
 
   const start = at(Math.PI);
   if (radius === null && fallsIn(d, v, body.mass)) {
-    return { outcome: "captured", periodS: null, periapsis, caveat: true, points: fallIn(start, rs / extent) };
+    const points = fallIn(start, rs / extent);
+    return { outcome: "captured", periodS: null, periapsis, exact: true, caveat: false, points };
   }
-  if (radius !== null && (periapsis < radius || (d > radius && reaches(d, v, body.mass, radius)))) {
-    const points = periapsis < radius ? sweep(radius) : fallIn(start, radius / extent);
-    return { outcome: "hits", periodS: null, periapsis, caveat, points };
+  if (radius !== null && periapsis < radius) {
+    // From the surface itself (d = R, f < 1) it drops straight back: the path is just the start.
+    return { outcome: "hits", periodS: null, periapsis, exact: false, caveat, points: sweep(radius) };
+  }
+  if (radius !== null && d > radius && reaches(d, v, body.mass, radius)) {
+    const points = fallIn(start, radius / extent);
+    return { outcome: "hits", periodS: null, periapsis, exact: true, caveat: false, points };
   }
   if (e < 1) {
     const a = p / (1 - e * e);
@@ -267,11 +276,12 @@ export function marblePath(body: Body, d: number, f: number, extent: number, sam
       outcome: "orbit",
       periodS: 2 * Math.PI * Math.sqrt((a * a * a) / gm),
       periapsis,
+      exact: false,
       caveat,
       points: sweep(null),
     };
   }
-  return { outcome: "escape", periodS: null, periapsis, caveat, points: sweep(OUT * extent) };
+  return { outcome: "escape", periodS: null, periapsis, exact: false, caveat, points: sweep(OUT * extent) };
 }
 
 /** Direction (rad) of the segment from point a to point b. */

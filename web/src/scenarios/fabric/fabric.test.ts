@@ -616,11 +616,39 @@ describe("light and orbits", () => {
     const close = marblePath(star, 1.2 * R, 1, starExtent);
     expect(close.periapsis).toBeGreaterThanOrEqual(R * (1 - 1e-9));
     expect(close.outcome).toBe("hits");
+    expect(close.exact).toBe(true);
+    expect(close.caveat).toBe(false);
     const [cx, cy] = close.points.at(-1)!;
     expect(Math.hypot(cx, cy) * starExtent).toBeCloseTo(R, -1);
     // Far out the exact rule agrees with the orbit.
     expect(reaches(20 * R, circular(20 * R), star.mass, R)).toBe(false);
     expect(marblePath(star, 20 * R, 1, starExtent).outcome).toBe("orbit");
+  });
+
+  it("launched from a star's surface: orbit below √2, escape above, hit below 1 — never decided by rounding", () => {
+    for (const id of PRESET_IDS) {
+      const body = bodyOf(stateForPreset(id));
+      if (body.radius == null) continue;
+      const extent = viewExtent(body);
+      const d = distanceFromPosition(1, body, extent, "marble");
+      for (let f = 0.3; f <= MAX_SPEED + 1e-9; f += 0.05) {
+        const path = marblePath(body, d, +f.toFixed(2), extent);
+        const label = `${id} f=${f.toFixed(2)}`;
+        if (f < 1 - 1e-9) expect(path.outcome, label).toBe("hits");
+        else if (d <= body.radius && f < Math.SQRT2) {
+          expect(path.outcome, label).toBe("orbit");
+          expect(path.points.length, label).toBe(361);
+        } else if (d <= body.radius) expect(path.outcome, label).toBe("escape");
+        expect(path.periapsis, label).toBeLessThanOrEqual(d);
+        if (f >= 1) expect(path.periapsis, label).toBe(d);
+      }
+    }
+    // A Newtonian capture is not "exact"; a black-hole fall is, with no orbit caveat.
+    const rs = schwarzschildRadius(hole.mass);
+    const fall = marblePath(hole, 3 * rs, 1, holeExtent);
+    expect(fall.exact).toBe(true);
+    expect(fall.caveat).toBe(false);
+    expect(marblePath(sun, 2 * (sun.radius as number), 0.3, sunExtent).exact).toBe(false);
   });
 
   it("a path that hits ends on the surface at the conic's crossing angle", () => {
