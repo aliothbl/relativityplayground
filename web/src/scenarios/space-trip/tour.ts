@@ -18,7 +18,7 @@ const ages = { traveler: DEFAULT_AGE, twin: DEFAULT_AGE };
 
 /** Scenario each step shows; the last step keeps whatever is on screen (null). */
 /** The tour sets the trip, never the "See it" tab the user is on. */
-export type TourScenario = Omit<ScenarioState, "see">;
+export type TourScenario = Omit<ScenarioState, "see" | "look">;
 
 export const TOUR_SCENARIOS: Readonly<Record<TourStepId, TourScenario | null>> = {
   mars: { destination: { kind: "preset", id: "mars" }, gap: stopGap("parker"), roundTrip: false, ages },

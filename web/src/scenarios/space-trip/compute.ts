@@ -29,7 +29,7 @@ export function destinationMeters(d: Destination): number {
 }
 
 /** Everything but the visual tab (`see`), so tour scenarios compute too. */
-export function computeTrip(s: Omit<ScenarioState, "see">): TripResult {
+export function computeTrip(s: Omit<ScenarioState, "see" | "look">): TripResult {
   const distanceM = destinationMeters(s.destination);
   const speed = { gap: s.gap };
   const t = tripTimes(distanceM, speed, { roundTrip: s.roundTrip });

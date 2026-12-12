@@ -1,16 +1,16 @@
 # SPEC-20261212-2101: effects doppler
 
-**Status:** draft
+**Status:** active
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-12 21:01
-**Activated:** —
+**Activated:** 2026-12-12 22:42
 **Completed:** —
 **Paused at:** —
 **Final commit:** —
 **Keywords:** doppler, color, wavelength, ultraviolet, infrared, see-it, canvas, color-bar, reduced-motion, fps
 **Features:** web/scenarios
-**Branch:** —
+**Branch:** feat/effects-doppler
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** product spec `docs/product-spec.md` § Phase 3: Seeing Relativity. User, 2026-12-12 20:59: "Fase 3"

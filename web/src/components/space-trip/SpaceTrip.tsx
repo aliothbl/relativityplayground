@@ -63,6 +63,8 @@ export default function SpaceTrip({ locale }: { locale: Locale }) {
       <SeeIt
         see={state.see}
         onSee={(see) => update({ see })}
+        look={state.look}
+        onLook={(look) => update({ look })}
         gap={state.gap}
         distanceM={result.distanceM}
         gamma={result.gamma}
