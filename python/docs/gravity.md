@@ -41,7 +41,7 @@ from relativity_playground import gps_drift
 
 d = gps_drift()
 print(d.gravity, d.speed, d.net)  # 45.65..., -7.21..., 38.43... (microseconds per day)
-print(d.position_error / 1e3)     # 11.5... km per day if nobody corrected the clocks
+print(d.position_error / 1e3)  # 11.5... km per day if nobody corrected the clocks
 ```
 
 Light travels about 300 m per microsecond, so an uncorrected 38 µs/day would put your position off by about 11.5 km after one day. The real system corrects it: the satellite clocks are set to tick slightly slower before launch.
