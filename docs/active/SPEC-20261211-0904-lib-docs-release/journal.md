@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-12 13:18
+**Last updated:** 2026-12-12 13:21
 **Where I am:** everything implemented and pushed (5eef354); criteria 1–2 verified; 3 waits for PyPI release; 4 waits for repo public
 **Next step:** user registers pending publishers (PyPI + TestPyPI) and gives the go → push tag v0.1.0 → verify criterion 3
 **Last decision:** —
@@ -80,3 +80,14 @@ User (2026-12-12 13:16): "pode enviar a tag, e troca pra uv venv".
 - Contract change, authorized by that quote: criterion 3's verify replaces `python3 -m venv` + pip with `uv venv` + `uv pip install --refresh`. The check is the same: a clean venv, install 0.1.0 from PyPI, import. The reason is that python3.12-venv (ensurepip) is missing on this machine.
 - Tag v0.1.0 is pushed on the branch HEAD, which triggers release.yml: tests, then TestPyPI, then PyPI.
 ⎿ commit 5d439fc+dirty · 1 file changed, 1 insertion(+), 1 deletion(-)
+
+## 2026-12-12 13:21 — [note] verify: 1/1 criteria passed (commit `614a146`)
+
+- PASS: Version 0.1.0 installs from PyPI in a clean venv and the RE…
+
+## 2026-12-12 13:21 — [completion] relativity-playground 0.1.0 published on TestPyPI and PyPI
+
+Release run 48984679510 succeeded: build 19s, testpypi 18s, pypi 22s, with digital attestations. Criterion 3 verify PASS: installs from PyPI in a clean uv venv. The README example prints 4.28 / 0.60 / 21.2 28.6.
+Remaining: criterion 4 (docs live on GitHub Pages, manual) waits for the repo to go public. That is the user's decision (2026-12-11 17:12).
+Annotation, non-blocking: actions/checkout, upload/download-artifact v4 and setup-uv v5 target Node 20, which is deprecated and forced onto Node 24.
+⎿ commit 614a146+dirty · 2 files changed, 6 insertions(+), 2 deletions(-)
