@@ -6,7 +6,7 @@
   - web/src/components/space-trip/{SpaceTrip,DestinationPicker,SpeedSlider,TripModeToggle,ResultsCard,TwinAges,Avatar,LaunchView,Clock}.tsx
   - web/src/pages/[locale]/space-trip/index.astro
   - web/tests/space-trip.spec.ts
-  - web/src/scenarios/gravity/{presets,scale,state,compute,labels,explain}.ts, web/src/components/gravity/{GravityClocks,PlacePicker,LogSlider,GravityLaunch,GravityResults,GravityExplain,GravityFacts}.tsx, web/src/pages/[locale]/gravity-clocks/index.astro, web/tests/gravity.spec.ts
+  - web/src/scenarios/gravity/{presets,scale,state,compute,labels,explain,gps}.ts, web/src/components/gravity/{GravityClocks,PlacePicker,LogSlider,GravityLaunch,GravityResults,GravityExplain,GravityFacts,GpsStory}.tsx, web/src/pages/[locale]/gravity-clocks/index.astro, web/tests/gravity.spec.ts
   - web/src/scenarios/fabric/{presets,state,view,color,probe,labels,analogy,launch}.ts
   - web/src/components/fabric/{SpacetimeFabric,FabricScene,FabricCrossSection,ViewToggle,AnalogyControls,AnalogyMap,ObjectPicker,CompressSlider,ExaggerationSlider,ProbePanel,LaunchPanel,Legend,FabricWhy,SceneBoundary}.tsx, web/src/components/Drawer.tsx
   - web/src/pages/[locale]/spacetime-fabric/index.astro
@@ -22,6 +22,7 @@
 - SPEC-20261211-1832-fabric-analogy-view | 2026-12-11 | `c4aadbf` | Spacetime Fabric Analogy view (rubber sheet, ≤ 3 draggable objects, compare toggle) and public launch
 - SPEC-20261212-1819-gravity-clocks-scenario | 2026-12-12 | `d442786` | Gravity Clocks: 8 places, black-hole distance 1.01–100 r_s, stay, two clocks, ISS/GPS combined mode
 - SPEC-20261212-1819-gravity-explain | 2026-12-12 | `59c0b37` | Gravity Clocks Why? drawer (Simple, Curious, Math) and fun facts
+- SPEC-20261212-1819-gravity-gps-story | 2026-12-12 | `05cbd1f` | GPS story: drift bars (gravity, speed, net) and a what-if position error map
 ### Planned (future/)
 
 ## Current state
@@ -53,6 +54,7 @@ One React island (`SpaceTrip.tsx`, `client:load`, gets `locale` as a prop) owns 
 - Sliders (`scale.ts`): `LogSlider` 0–1000 log positions, exact ends, values `tidy` to 3 s.f. and clamped; black hole 1.01–100 (stops 1.01, 1.5, 3, 10, 100; at 1.01 a note `bh-horizon-note` says why it stops), stay 1 h–10 y (stops hour/day/year/decade).
 - Wording (`labels.ts`): `formatSpan` = formatDuration plus nanoseconds under 1 µs; `formatRate` shows floor(−log10 deficit)+3 significant digits (sea level 0.999999999305); `slowdownText` → "N times" (deficit ≥ 1%), "parts per million" (≥ 1e-6), "parts per billion".
 - Why? drawer (SPEC-20261212-1819-gravity-explain, `GravityExplain` under the results, testId `why`): Simple (place, your time, far time, rate — the card's strings), Curious (deeper = slower via climbing light and the equivalence principle; nobody notices; speed vs gravity; a horizon section only for the black hole), Math via the shared `MathSteps` (now `rows` + `intro` props): rate equation (√(1 − rₛ/r), or √(1 − 3rₛ/(2r)) on orbits) with the substituted ratio (`texNumber`: 3 s.f., a × 10ⁿ below 0.001), the weak-field split for ISS/GPS, and t_far = t_you / rate. Every value from `formatRate`/`formatSpan` (invariant); KaTeX lazy. `GravityFacts`: GPS (Wikipedia GPS error analysis) and NIST 2010 clocks 33 cm apart.
+- GPS story (SPEC-20261212-1819-gravity-gps-story): button `gps-open` on the GPS orbit opens `GpsStory`; state `gps {open, days 0–7 step 0.5, correctionOff}`, URL `gps=1&gd=&off=1` (a `gps=1` link forces place gps; choosing another place closes it). `gps.ts`: `gpsBars()` from `gpsDrift()`, shown to 2 decimals so gravity + speed = net exactly on screen (+45.65 − 7.21 = +38.44; 1 decimal would read 45.7 − 7.2 ≠ 38.4); `positionErrorAfter(days, off)` = positionError × days (11.5 km/day, 80.7 km at 7). Inline SVG street map 200 km wide, 20 km scale bar, the red dot slides by CSS transition (motion-reduce: none) — no Motion import, no tiles, no external request (e2e gps-offline).
 - `GravityLaunch` reuses `Clock`, `handAngle` and the Space Trip launch pattern (Motion lazy, reduced motion/failed chunk → end state): far hand 3 turns, yours 3·rate.
 
 ## Active architectural decisions
