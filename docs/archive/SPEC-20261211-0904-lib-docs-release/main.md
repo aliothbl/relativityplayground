@@ -1,16 +1,17 @@
 # SPEC-20261211-0904: lib docs release
 
-**Status:** paused
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-11 09:04
 **Activated:** 2026-12-11 17:07
-**Completed:** —
+**Completed:** 2026-12-12 15:06
 **Paused at:** 2026-12-12 14:30 — criterion 4 (docs on GitHub Pages) waits for the repo going public; PR #7 merged with the SPEC active, user chose pause (2026-12-12 14:30: "pode pausar a SPEC")
-**Final commit:** —
+**Resumed at:** 2026-12-12 15:03
+**Final commit:** `fe409c0`
 **Keywords:** pypi, mkdocs, github-pages, notebook, colab, readme, release, trusted-publishing
 **Features:** lib
-**Branch:** feat/lib-docs-release
+**Branch:** chore/close-lib-docs-release
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** product spec `docs/product-spec.md` § Phase 1 (2026-12-11)
@@ -59,4 +60,4 @@ Docs live in `python/docs/` with `mkdocs.yml`; the notebook imports the installe
 - [x] Docs build in strict mode (2026-12-11 17:40, commit `97f7453`, verify: exit 0) | verify: `cd python && uv run mkdocs build --strict`
 - [x] Twin paradox notebook executes without error (2026-12-11 17:40, commit `97f7453`, verify: exit 0) | verify: `cd python && uv run jupyter nbconvert --to notebook --execute notebooks/twin_paradox.ipynb --stdout > /dev/null`
 - [x] Version 0.1.0 installs from PyPI in a clean venv and the README example runs (2026-12-12 13:21, commit `614a146`, verify: exit 0) | verify: `rm -rf .scratch/pypi-venv && uv venv -q .scratch/pypi-venv && uv pip install -q --refresh --python .scratch/pypi-venv relativity-playground==0.1.0 && .scratch/pypi-venv/bin/python -c "import relativity_playground"`
-- [ ] Docs site is live on GitHub Pages and linked from README and PyPI | evidence: manual @aliothbl
+- [x] Docs site is live on GitHub Pages and linked from README and PyPI | evidence: manual @aliothbl (2026-12-12 15:03, commit `fe409c0`, evidence: user @aliothbl 2026-12-12 15:02: "docs ok"; https://aliothbl.github.io/relativityplayground/ HTTP 200 (docs.yml run 48994183298); linked from README and the PyPI 0.1.0 description)
