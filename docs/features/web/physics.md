@@ -1,25 +1,29 @@
 # Feature: web/physics
 
-**Keywords:** typescript, physics, constants, lorentz-factor, trip-times, twin-ages, dilated-time, test-vectors, mirror
+**Keywords:** typescript, physics, constants, lorentz-factor, trip-times, twin-ages, dilated-time, test-vectors, mirror, gravity, orbit, weak-field, gps
 **Main files:**
   - web/src/physics/constants.ts
   - web/src/physics/special.ts
+  - web/src/physics/curvature.ts, web/src/physics/gravity.ts (+ .test.ts)
   - web/src/physics/index.ts
   - web/src/physics/vectors.test.ts
   - web/src/physics/special.test.ts
   - .github/workflows/physics-sync.yml
-**Summary:** Dependency-free TypeScript mirror of the Python library (constants + special relativity) that the website computes with, proven identical by running every case of `python/test-vectors.json` at 1e-9 relative.
+**Summary:** Dependency-free TypeScript mirror of the Python library (constants, special relativity, curvature, gravity) that the website computes with, proven identical by running every case of `python/test-vectors.json` at 1e-9 relative.
 
 ## Specs for this feature
 ### Completed
 - SPEC-20261211-0904-web-physics-mirror | 2026-12-11 | `2415623` | TypeScript physics mirror checked against test vectors
 - SPEC-20261211-1530-lib-precision-low-speed | 2026-12-11 | `154d41b` | TS mirror uses the stable difference; low-speed vectors
 - SPEC-20261211-1832-web-curvature-mirror | 2026-12-11 | `85f077d` | TypeScript curvature mirror + grid helper
+- SPEC-20261212-1819-web-gravity-mirror | 2026-12-12 | `a70dc3c` | TypeScript gravity mirror (orbit clocks, weak-field split, GPS drift)
 ### Planned (future/)
 - SPEC-20261211-0904-space-trip-scenario | Space Trip UI built on this module | Phase 1
 
 ## Current state
 `constants.ts`: SPEED_OF_LIGHT, JULIAN_YEAR, LIGHT_YEAR, KILOMETER, ASTRONOMICAL_UNIT + converters (lightYearsToMeters, kilometersToMeters, secondsToYears, yearsToSeconds). `special.ts`: `speedGap`, `lorentzFactor`, `dilatedTime`, `tripTimes(distance, speed, { roundTrip })` → `{ earth, traveler, difference, gamma }` (s), `twinAges(distance, speed, { travelerAge, stayAtHomeAge })` → `{ traveler, stayAtHome }` (Julian years). `Speed = { beta } | { gap }` (exactly one); invalid input throws `PhysicsInputError` (RangeError). `constants.ts` also mirrors gravity: GRAVITATIONAL_CONSTANT (CODATA 2018), IAU 2015 nominal SUN_GM/SUN_RADIUS/EARTH_GM/EARTH_RADIUS, SUN_MASS/EARTH_MASS = GM/G. `curvature.ts` mirrors `relativity_playground.curvature`: `schwarzschildRadius(mass)`, `buchdahlRadius(mass)`, `flammHeight/flammSlope/clockRate/secondsLostPerYear(r, { mass, radius })` (radius null/omitted = black hole; ≤ 9/8 r_s throws), `escapeSpeed(r, { mass })`, `lightBending(b, { mass })`; plus web-only `curvatureGrid(radii, body, { height, rate })` filling preallocated Float32Arrays from the same float64 kernels (NaN inside a horizon; 128×128 < 16 ms in Node). Import from `web/src/physics` (index). `difference` mirrors the Python stable form `earth·β²/(1+root)` and keeps a given `beta` exact (`betaAndGap`). Tests: 514 vector cases (special + curvature; vectors.test.ts maps each Python `fn` to a runner, curvature inputs without `radius` = black hole) + reference/validation/grid tests (544 in src/physics). CI: `physics-sync.yml` runs `vectors --check` then the TS suite on python/ or physics changes; `web.yml` also runs it via `npm test`.
+
+`gravity.ts` (SPEC-20261212-1819-web-gravity-mirror), op-for-op with `gravity.py`: `GPS_ORBIT_RADIUS`, `orbitClockRate(r, {mass})` √(1 − 1.5 r_s/r) (PhysicsInputError at r ≤ 1.5 r_s), `circularOrbitSpeed(r, {mass})`, `weakFieldTerms(r, v, {mass})` → `{gravity, speed, total}` shifts (negative = slower), `driftPerDay(rateA, rateB)` s/day, `gpsDrift()` → `{gravity, speed, net}` µs/day + `positionError` m/day (+45.65 / −7.21 / +38.44, 11.52 km). All 538 vectors have a runner (no PENDING_MIRROR).
 
 ## Active architectural decisions
 - DEC-20261211-1400-op-for-op [active] (SPEC-20261211-0904-web-physics-mirror) — the TS code repeats the Python operations in the same order (gap from beta, (1 − g)·c, gap·(2 − gap)), so most vectors match bit for bit, not just within 1e-9.

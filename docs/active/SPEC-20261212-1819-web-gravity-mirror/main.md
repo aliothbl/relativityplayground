@@ -55,5 +55,5 @@ A line-by-line port of `gravity.py`, reusing `curvature.ts` (clockRate, schwarzs
 
 ## Acceptance criteria
 
-- [ ] The TS gravity functions match every gravity vector to 1e-9 | verify: `cd web && npx vitest run src/physics`
-- [ ] Typecheck and lint are clean | verify: `cd web && npm run check && npm run lint`
+- [x] The TS gravity functions match every gravity vector to 1e-9 (2026-12-12 18:52, commit `a70dc3c`, verify: exit 0) | verify: `cd web && npx vitest run src/physics`
+- [x] Typecheck and lint are clean (2026-12-12 18:53, commit `a70dc3c`, verify: exit 0) | verify: `cd web && npm run check && npm run lint`
