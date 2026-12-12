@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   EARTH_MASS,
   EARTH_RADIUS,
+  GRAVITATIONAL_CONSTANT,
+  SPEED_OF_LIGHT,
   SUN_MASS,
   buchdahlRadius,
   clockRate,
@@ -38,6 +40,7 @@ import {
   distanceFromPosition,
   encodeLaunch,
   fallsIn,
+  reaches,
   heading,
   impactParameter,
   lightPath,
@@ -471,7 +474,7 @@ describe("light and orbits", () => {
   const star = bodyOf(stateForPreset("neutron-star"));
   const starExtent = viewExtent(star);
   const ARCSEC = Math.PI / (180 * 3600);
-  const C = 299_792_458;
+  const C = SPEED_OF_LIGHT;
 
   it("light grazing the Sun bends 1.75 arcseconds, the library value at b = impactParameter(r0)", () => {
     const r0 = distanceFromPosition(1, sun, sunExtent, "light");
@@ -535,16 +538,21 @@ describe("light and orbits", () => {
     expect(graze.outcome).toBe("pass");
     expect(graze.r0).toBe(star.radius);
     expect(graze.caveat).toBe(true);
-    // A star squeezed inside its photon sphere: the slider stops at 1.5 r_s, never below.
+    // A star squeezed inside its photon sphere: the slider stops just outside 1.5 r_s, and passes
+    // there (the boundary itself is the black hole's capture case).
     const rs = schwarzschildRadius(star.mass);
     const squeezed = { mass: star.mass, radius: 1.3 * rs };
-    expect(distanceFromPosition(1, squeezed, starExtent, "light")).toBe(1.5 * rs);
-    expect(distanceFromPosition(1, squeezed, starExtent, "marble")).toBe(1.3 * rs);
+    const edge = distanceFromPosition(1, squeezed, starExtent, "light");
+    expect(edge / rs).toBeCloseTo(1.5, 5);
+    expect(edge).toBeGreaterThan(1.5 * rs);
+    expect(lightPath(squeezed, edge, starExtent).outcome).toBe("pass");
+    // Marbles never start inside 3 r_s (see the launch-speed test).
+    expect(distanceFromPosition(1, squeezed, starExtent, "marble")).toBe(3 * rs);
   });
 
   it("fallsIn is the exact Schwarzschild capture rule, not a Newtonian periapsis cut", () => {
     const rs = schwarzschildRadius(hole.mass);
-    const circular = (d: number) => Math.sqrt((6.6743e-11 * hole.mass) / d);
+    const circular = (d: number) => Math.sqrt((GRAVITATIONAL_CONSTANT * hole.mass) / d);
     // Newtonian circular speed at 3 r_s is not enough in GR: it falls in.
     expect(fallsIn(3 * rs, circular(3 * rs), hole.mass)).toBe(true);
     expect(fallsIn(2.5 * rs, circular(2.5 * rs), hole.mass)).toBe(true);
@@ -563,7 +571,7 @@ describe("light and orbits", () => {
     const circle = marblePath(sun, d, 1, sunExtent);
     expect(circle.outcome).toBe("orbit");
     for (const [x, y] of circle.points) expect(Math.hypot(x, y) * sunExtent).toBeCloseTo(d, -3);
-    const gm = 6.6743e-11 * sun.mass;
+    const gm = GRAVITATIONAL_CONSTANT * sun.mass;
     expect(circle.periodS).toBeCloseTo(2 * Math.PI * Math.sqrt(d ** 3 / gm), 0);
     expect(marblePath(sun, d, 1.4, sunExtent).outcome).toBe("orbit");
     const escape = marblePath(sun, d, 1.42, sunExtent);
@@ -585,6 +593,52 @@ describe("light and orbits", () => {
     expect(wide.outcome).toBe("orbit");
     expect(wide.caveat).toBe(false);
     expect(marblePath(hole, 8 * rs, 1, holeExtent).caveat).toBe(true);
+  });
+
+  it("marble launches stay below c, even from the surface of the most compact star", () => {
+    const rs = schwarzschildRadius(star.mass);
+    for (const k of [9 / 8, 1.2, 1.6, 2, 2.9, 4]) {
+      const body = { mass: star.mass, radius: k * rs };
+      const d = distanceFromPosition(1, body, starExtent, "marble");
+      expect(d).toBe(Math.max(k * rs, 3 * rs));
+      const v = MAX_SPEED * Math.sqrt((GRAVITATIONAL_CONSTANT * star.mass) / d);
+      expect(v / C).toBeLessThan(0.75);
+      expect(marblePath(body, d, MAX_SPEED, starExtent).points.flat().every(Number.isFinite)).toBe(true);
+    }
+    expect(() => reaches(3 * rs, C, star.mass, rs)).toThrow(RangeError);
+  });
+
+  it("close to a compact star the exact rule decides a hit, even where the Newtonian conic misses", () => {
+    const R = star.radius as number;
+    const circular = (d: number) => Math.sqrt((GRAVITATIONAL_CONSTANT * star.mass) / d);
+    // The neutron star sits inside 3 r_s: a Newtonian circular launch at 1.2 R spirals onto it.
+    expect(reaches(1.2 * R, circular(1.2 * R), star.mass, R)).toBe(true);
+    const close = marblePath(star, 1.2 * R, 1, starExtent);
+    expect(close.periapsis).toBeGreaterThanOrEqual(R * (1 - 1e-9));
+    expect(close.outcome).toBe("hits");
+    const [cx, cy] = close.points.at(-1)!;
+    expect(Math.hypot(cx, cy) * starExtent).toBeCloseTo(R, -1);
+    // Far out the exact rule agrees with the orbit.
+    expect(reaches(20 * R, circular(20 * R), star.mass, R)).toBe(false);
+    expect(marblePath(star, 20 * R, 1, starExtent).outcome).toBe("orbit");
+  });
+
+  it("a path that hits ends on the surface at the conic's crossing angle", () => {
+    const d = 2 * (sun.radius as number);
+    const R = sun.radius as number;
+    const hit = marblePath(sun, d, 0.3, sunExtent);
+    const [hx, hy] = hit.points.at(-1)!;
+    // r(θ) = p / (1 + e cos θ) with ω = 0 (launched at apoapsis): cos θ = (p / R − 1) / e.
+    const gm = GRAVITATIONAL_CONSTANT * sun.mass;
+    const v = 0.3 * Math.sqrt(gm / d);
+    const h = d * v;
+    const e = Math.sqrt(1 + (2 * (v * v / 2 - gm / d) * h * h) / (gm * gm));
+    const theta = Math.acos((h * h / gm / R - 1) / e);
+    expect(Math.atan2(hy, hx)).toBeCloseTo(theta, 9);
+    // Launched slowly from the surface itself: it goes straight back down, ending next to the start.
+    const surface = marblePath(sun, R, 0.5, sunExtent);
+    expect(surface.outcome).toBe("hits");
+    expect(surface.points.length).toBeLessThanOrEqual(3);
   });
 
   it("distance slider is log-spaced from the edge to the closest distance, exact at both ends", () => {

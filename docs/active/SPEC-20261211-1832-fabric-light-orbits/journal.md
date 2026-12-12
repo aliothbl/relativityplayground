@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-11 23:01
+**Last updated:** 2026-12-12 12:21
 **Where I am:** task 1.0 review fixes committed (73717ef); task 2.0 panel + e2e + feature doc committed (3d90e69). Branch NOT pushed. Neither task ticked yet.
 **Next step:** task 1.0 cycle 2 = APPROVED WITH OBSERVATIONS (01_task_review.md): fix M1 (faster-than-light marble around squeezed stars) + quick Lows, tick 1.0, review 2.0, then close, push, PR, merge after CI.
 **Last decision:** 22:57 — the slider sets the closest approach r0; line–arc–line ray turned by exactly δ·10^k; exact Schwarzschild `fallsIn` for marbles.
@@ -70,3 +70,15 @@ No Critical/High findings. Observations to consider on resume:
 - M2: the neutron-star marble "hits" uses the Newtonian periapsis (caveat shown). Making it exact needs a decision.
 - Low: at r0 = 1.5 r_s a squeezed star passes while a black hole captures; sweep end points can be up to 1° late; fallsIn has no guard for β ≥ 1; light "hits" can't be reached from the slider; tests hard-code G and c.
 ⎿ commit 013071e+dirty · 1 file changed, 77 insertions(+), 99 deletions(-)
+
+## 2026-12-12 12:21 — [decision] Task 1.0 cycle 2 observations: marbles start ≥ 3 r_s, exact surface-hit rule for stars
+
+Review cycle 2 = APPROVED WITH OBSERVATIONS. Fixes:
+- M1: the marble's minimum distance is max(R, 3 r_s) for every body, so launch speed ≤ 0.735 c. A test covers R = 9/8 … 4 r_s.
+- M2: `fallsIn` is generalised to `reaches(d, v, mass, inner)`, which throws for v ≥ c (L3). Stars hit when the Newtonian periapsis is below R or `reaches` reaches R. When only the exact rule hits, the path is drawn as a fall onto the surface. A grid check (R = 1.13–5 r_s, d = min…3·min, f = 0.3–1.8) found 0 cases of Newton-only hits away from the surface. The neutron star at 1.2 R with f = 1 now hits. The techspec § Decisions marble bullet is updated.
+- L1: the squeezed-star light slider stops at 1.5 r_s·(1+1e-6), which is a pass.
+- L2: the crossing angle on the stop circle is found by bisection and tested against the closed form to 1e-9.
+- L4: "hits" for light is documented as API-only.
+- L5: the tests import G and c from physics.
+Verified: tsc/svelte-check 0 errors, lint clean, vitest 684 pass, Playwright 74/74. Task 1.0 is ticked.
+⎿ commit 8796b8c+dirty · 4 files changed, 102 insertions(+), 30 deletions(-)

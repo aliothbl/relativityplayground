@@ -34,14 +34,17 @@ export type Point = readonly [number, number];
 
 /**
  * The smallest launch distance. Light: the surface, but never inside the photon sphere (1.5 r_s) of a
- * star squeezed below it, since no ray from far away turns around there; for a black hole the
- * horizon. Marbles: the surface; for a black hole 3 r_s (the innermost stable circular orbit, where
- * launch speeds stay below c).
+ * star squeezed below it, since no ray from far away turns around there (just outside it, so the
+ * end of the slider is a pass, never the capture boundary itself); for a black hole the horizon.
+ * Marbles: the surface, but never inside 3 r_s (the innermost stable circular orbit of a black hole),
+ * so that even MAX_SPEED × circular speed stays below c (≈ 0.73 c at 3 r_s) for compact stars too.
  */
 export function minDistance(body: Body, kind: LaunchKind): number {
   const rs = schwarzschildRadius(body.mass);
-  if (body.radius != null) return kind === "light" ? Math.max(body.radius, 1.5 * rs) : body.radius;
-  return kind === "light" ? rs : 3 * rs;
+  const photonSphere = 1.5 * rs;
+  if (kind === "marble") return Math.max(body.radius ?? 0, 3 * rs);
+  if (body.radius != null) return Math.max(body.radius, photonSphere * (1 + 1e-6));
+  return rs;
 }
 
 /** Log-spaced from the view's edge (t = 0) to the smallest distance (t = 1); exact at both ends. */
@@ -126,8 +129,8 @@ function fallIn(start: Point, end: number, samples = 80): Point[] {
 
 /**
  * A light ray whose closest approach to the centre is `r0` (m). Inside the photon sphere (1.5 r_s,
- * i.e. b < (3√3/2) r_s) a black hole captures it; below a body's radius it hits the surface.
- * Otherwise the angle shown is lightBending(b) for b = impactParameter(r0) (invariant).
+ * i.e. b < (3√3/2) r_s) a black hole captures it; below a body's radius it hits the surface (API
+ * only: the slider stops at the surface, so the panel never shows it for light). Otherwise the angle shown is lightBending(b) for b = impactParameter(r0) (invariant).
  */
 export function lightPath(body: Body, r0: number, extent: number): LightPath {
   const rs = schwarzschildRadius(body.mass);
@@ -166,24 +169,28 @@ export function lightPath(body: Body, r0: number, extent: number): LightPath {
 
 /**
  * Does a body launched tangentially at d with local speed v (m/s, measured by a static observer)
- * fall into a black hole? Exact for Schwarzschild: L = γ v d, E² = (1 − r_s/d) γ², effective
- * potential V(r) = (1 − r_s/r)(1 + L²/(c² r²)). It falls in when it starts moving inwards and no
- * barrier V(r) ≥ E² stands between it and the horizon.
+ * get down to radius `inner` (m, r_s ≤ inner < d)? Exact for Schwarzschild: L = γ v d,
+ * E² = (1 − r_s/d) γ², effective potential V(r) = (1 − r_s/r)(1 + L²/(c² r²)). It does when it
+ * starts moving inwards and no barrier V(r) ≥ E² stands between d and `inner`. Throws for v ≥ c.
  */
-export function fallsIn(d: number, v: number, mass: number): boolean {
+export function reaches(d: number, v: number, mass: number, inner: number): boolean {
   const rs = schwarzschildRadius(mass);
   const beta = v / SPEED_OF_LIGHT;
+  if (!(beta >= 0 && beta < 1)) throw new RangeError(`launch speed must be in [0, c), got ${beta} c`);
   const gamma2 = 1 / (1 - beta * beta);
   const l2 = gamma2 * beta * beta * d * d; // (L / c)², m²
   const energy2 = (1 - rs / d) * gamma2;
   const potential = (r: number) => (1 - rs / r) * (1 + l2 / (r * r));
   if (potential(d * (1 - 1e-7)) >= energy2) return false; // d is a closest approach: it moves out
   for (let i = 1; i <= 4000; i++) {
-    const r = d * Math.exp((Math.log(rs) - Math.log(d)) * (i / 4000));
+    const r = d * Math.exp((Math.log(inner) - Math.log(d)) * (i / 4000));
     if (potential(r) >= energy2) return false;
   }
   return true;
 }
+
+/** Does a marble launched tangentially at d with speed v fall into a black hole? `reaches` the horizon. */
+export const fallsIn = (d: number, v: number, mass: number): boolean => reaches(d, v, mass, schwarzschildRadius(mass));
 
 export interface MarblePath {
   outcome: "orbit" | "escape" | "hits" | "captured";
@@ -198,8 +205,10 @@ export interface MarblePath {
 
 /**
  * A marble launched at distance `d` (m) from the left, straight up (tangential), at f × circular
- * speed √(GM/d). Drawn as a Newtonian conic r(θ) = p / (1 + e cos(θ − ω)) (the start is an apsis);
- * whether a black hole captures it is decided exactly by `fallsIn`.
+ * speed √(GM/d). Drawn as a Newtonian conic r(θ) = p / (1 + e cos(θ − ω)) (the start is an apsis).
+ * Whether it ends on the object is decided exactly by `reaches`: a black hole captures it, a star's
+ * surface stops it. When only the exact rule says so (close to compact stars), the path is drawn as a
+ * fall onto the surface instead of the conic.
  */
 export function marblePath(body: Body, d: number, f: number, extent: number, samples = 360): MarblePath {
   const gm = GRAVITATIONAL_CONSTANT * body.mass;
@@ -220,14 +229,22 @@ export function marblePath(body: Body, d: number, f: number, extent: number, sam
   const caveat = periapsis < 10 * rs;
   /** Clockwise from the start on the left; stops on the circle of radius `stop` (m) when it crosses it. */
   const sweep = (stop: number | null): Point[] => {
+    const rAt = (theta: number) => (1 + e * Math.cos(theta - omega) > 1e-9 ? r(theta) : Infinity);
+    const past = (rr: number) => stop !== null && (stop <= d ? rr <= stop : rr >= stop);
     const out: Point[] = [];
     for (let i = 0; i <= samples; i++) {
       const theta = Math.PI - (2 * Math.PI * i) / samples;
-      const den = 1 + e * Math.cos(theta - omega);
-      const rr = den > 1e-9 ? r(theta) : Infinity;
-      const crossed = i > 0 && stop !== null && (stop < d ? rr <= stop : rr >= stop);
-      if (crossed) {
-        out.push([(stop / extent) * Math.cos(theta), (stop / extent) * Math.sin(theta)]);
+      const rr = rAt(theta);
+      if (i > 0 && stop !== null && past(rr)) {
+        // The crossing lies between the previous sample and this one: bisect for its angle.
+        let lo = Math.PI - (2 * Math.PI * (i - 1)) / samples;
+        let hi = theta;
+        for (let k = 0; k < 50; k++) {
+          const mid = (lo + hi) / 2;
+          if (past(rAt(mid))) hi = mid;
+          else lo = mid;
+        }
+        out.push([(stop / extent) * Math.cos(hi), (stop / extent) * Math.sin(hi)]);
         break;
       }
       if (!Number.isFinite(rr)) break;
@@ -236,12 +253,13 @@ export function marblePath(body: Body, d: number, f: number, extent: number, sam
     return out;
   };
 
+  const start = at(Math.PI);
   if (radius === null && fallsIn(d, v, body.mass)) {
-    const start = at(Math.PI);
     return { outcome: "captured", periodS: null, periapsis, caveat: true, points: fallIn(start, rs / extent) };
   }
-  if (radius !== null && periapsis < radius) {
-    return { outcome: "hits", periodS: null, periapsis, caveat, points: sweep(radius) };
+  if (radius !== null && (periapsis < radius || (d > radius && reaches(d, v, body.mass, radius)))) {
+    const points = periapsis < radius ? sweep(radius) : fallIn(start, radius / extent);
+    return { outcome: "hits", periodS: null, periapsis, caveat, points };
   }
   if (e < 1) {
     const a = p / (1 - e * e);
