@@ -24,6 +24,7 @@ nav:
   - Quickstart: quickstart.md
   - Physics notes: physics.md
   - Curvature (general relativity): curvature.md
+  - Clocks in gravity: gravity.md
   - API reference: api.md
 
 plugins:

@@ -1,6 +1,6 @@
 {
  "schema": "relativity-playground/test-vectors@1",
- "library_version": "0.1.0",
+ "library_version": "0.2.0",
  "units": {
   "time": "s",
   "distance": "m",
@@ -7804,6 +7804,310 @@
    },
    "expected": {
     "angle": 2.7814098706699156e-09
+   }
+  },
+  {
+   "id": 515,
+   "fn": "circular_orbit_speed",
+   "input": {
+    "body": "iss",
+    "r": 6798100.0,
+    "mass": 5.972167867791379e+24
+   },
+   "expected": {
+    "speed": 7657.289921154523
+   }
+  },
+  {
+   "id": 516,
+   "fn": "orbit_clock_rate",
+   "input": {
+    "body": "iss",
+    "r": 6798100.0,
+    "mass": 5.972167867791379e+24
+   },
+   "expected": {
+    "rate": 0.9999999990214116
+   }
+  },
+  {
+   "id": 517,
+   "fn": "weak_field_terms",
+   "input": {
+    "body": "iss",
+    "r": 6798100.0,
+    "v": 0.0,
+    "mass": 5.972167867791379e+24
+   },
+   "expected": {
+    "gravity": -6.523922234197713e-10,
+    "speed": -0.0,
+    "total": -6.523922234197713e-10
+   }
+  },
+  {
+   "id": 518,
+   "fn": "weak_field_terms",
+   "input": {
+    "body": "iss",
+    "r": 6798100.0,
+    "v": 7657.289921154523,
+    "mass": 5.972167867791379e+24
+   },
+   "expected": {
+    "gravity": -6.523922234197713e-10,
+    "speed": -3.2619611170988563e-10,
+    "total": -9.78588335129657e-10
+   }
+  },
+  {
+   "id": 519,
+   "fn": "circular_orbit_speed",
+   "input": {
+    "body": "gps",
+    "r": 26560000.0,
+    "mass": 5.972167867791379e+24
+   },
+   "expected": {
+    "speed": 3873.957302387688
+   }
+  },
+  {
+   "id": 520,
+   "fn": "orbit_clock_rate",
+   "input": {
+    "body": "gps",
+    "r": 26560000.0,
+    "mass": 5.972167867791379e+24
+   },
+   "expected": {
+    "rate": 0.9999999997495278
+   }
+  },
+  {
+   "id": 521,
+   "fn": "weak_field_terms",
+   "input": {
+    "body": "gps",
+    "r": 26560000.0,
+    "v": 0.0,
+    "mass": 5.972167867791379e+24
+   },
+   "expected": {
+    "gravity": -1.6698145986558536e-10,
+    "speed": -0.0,
+    "total": -1.6698145986558536e-10
+   }
+  },
+  {
+   "id": 522,
+   "fn": "weak_field_terms",
+   "input": {
+    "body": "gps",
+    "r": 26560000.0,
+    "v": 3873.957302387688,
+    "mass": 5.972167867791379e+24
+   },
+   "expected": {
+    "gravity": -1.6698145986558536e-10,
+    "speed": -8.34907299327927e-11,
+    "total": -2.5047218979837803e-10
+   }
+  },
+  {
+   "id": 523,
+   "fn": "circular_orbit_speed",
+   "input": {
+    "body": "moon",
+    "r": 384400000.0,
+    "mass": 5.972167867791379e+24
+   },
+   "expected": {
+    "speed": 1018.3033572405257
+   }
+  },
+  {
+   "id": 524,
+   "fn": "orbit_clock_rate",
+   "input": {
+    "body": "moon",
+    "r": 384400000.0,
+    "mass": 5.972167867791379e+24
+   },
+   "expected": {
+    "rate": 0.9999999999826937
+   }
+  },
+  {
+   "id": 525,
+   "fn": "weak_field_terms",
+   "input": {
+    "body": "moon",
+    "r": 384400000.0,
+    "v": 0.0,
+    "mass": 5.972167867791379e+24
+   },
+   "expected": {
+    "gravity": -1.1537532710795908e-11,
+    "speed": -0.0,
+    "total": -1.1537532710795908e-11
+   }
+  },
+  {
+   "id": 526,
+   "fn": "weak_field_terms",
+   "input": {
+    "body": "moon",
+    "r": 384400000.0,
+    "v": 1018.3033572405257,
+    "mass": 5.972167867791379e+24
+   },
+   "expected": {
+    "gravity": -1.1537532710795908e-11,
+    "speed": -5.768766355397954e-12,
+    "total": -1.730629906619386e-11
+   }
+  },
+  {
+   "id": 527,
+   "fn": "weak_field_terms",
+   "input": {
+    "body": "sea-level",
+    "r": 6378100.0,
+    "v": 0.0,
+    "mass": 5.972167867791379e+24
+   },
+   "expected": {
+    "gravity": -6.953524676674789e-10,
+    "speed": -0.0,
+    "total": -6.953524676674789e-10
+   }
+  },
+  {
+   "id": 528,
+   "fn": "orbit_clock_rate",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 44301.70439157985,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "rate": 0.008164693657364617
+   }
+  },
+  {
+   "id": 529,
+   "fn": "orbit_clock_rate",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 59065.001522005,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "rate": 0.5
+   }
+  },
+  {
+   "id": 530,
+   "fn": "orbit_clock_rate",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 88597.50228300749,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "rate": 0.7071067811865476
+   }
+  },
+  {
+   "id": 531,
+   "fn": "orbit_clock_rate",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 177195.00456601498,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "rate": 0.8660254037844386
+   }
+  },
+  {
+   "id": 532,
+   "fn": "orbit_clock_rate",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 2953250.07610025,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "rate": 0.9924716620639604
+   }
+  },
+  {
+   "id": 533,
+   "fn": "orbit_clock_rate",
+   "input": {
+    "body": "stellar-black-hole",
+    "r": 29532500761.0025,
+    "mass": 1.988409870698051e+31
+   },
+   "expected": {
+    "rate": 0.9999992499997188
+   }
+  },
+  {
+   "id": 534,
+   "fn": "drift_per_day",
+   "input": {
+    "rate_a": 1.0,
+    "rate_b": 1.0
+   },
+   "expected": {
+    "seconds": 0.0
+   }
+  },
+  {
+   "id": 535,
+   "fn": "drift_per_day",
+   "input": {
+    "rate_a": 0.9999999993,
+    "rate_b": 0.9999999993013
+   },
+   "expected": {
+    "seconds": -1.1231655605570268e-07
+   }
+  },
+  {
+   "id": 536,
+   "fn": "drift_per_day",
+   "input": {
+    "rate_a": 0.99999999983,
+    "rate_b": 0.9999999993
+   },
+   "expected": {
+    "seconds": 4.5791994196520136e-05
+   }
+  },
+  {
+   "id": 537,
+   "fn": "drift_per_day",
+   "input": {
+    "rate_a": 0.0995,
+    "rate_b": 1.0
+   },
+   "expected": {
+    "seconds": -77803.2
+   }
+  },
+  {
+   "id": 538,
+   "fn": "gps_drift",
+   "input": {},
+   "expected": {
+    "gravity_us": 45.6512550740836,
+    "speed_us": -7.2135990661932885,
+    "net_us": 38.43765600789031,
+    "position_error_m": 11523.319374363904
    }
   }
  ]

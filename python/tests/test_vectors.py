@@ -29,10 +29,18 @@ def test_vectors_have_enough_unique_cases() -> None:
         "escape_speed",
         "light_bending",
     }
-    assert {c["fn"] for c in cases} == special | curvature
+    gravity = {
+        "circular_orbit_speed",
+        "orbit_clock_rate",
+        "weak_field_terms",
+        "drift_per_day",
+        "gps_drift",
+    }
+    assert {c["fn"] for c in cases} == special | curvature | gravity
     # The source spec's reference bodies are all present (docs/spacetime-fabric-spec.md).
     bodies = {c["input"].get("body") for c in cases}
     assert {"earth", "sun", "neutron-star", "stellar-black-hole"} <= bodies
+    assert {"iss", "gps", "sea-level"} <= bodies
 
 
 def test_check_mode_detects_stale_file(tmp_path: Path) -> None:
