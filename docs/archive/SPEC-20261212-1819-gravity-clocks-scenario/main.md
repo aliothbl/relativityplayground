@@ -1,13 +1,13 @@
 # SPEC-20261212-1819: gravity clocks scenario
 
-**Status:** active
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-12 18:19
 **Activated:** 2026-12-12 19:01
-**Completed:** —
+**Completed:** 2026-12-12 19:49
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `5a172bb`
 **Keywords:** gravity-clocks, scenario, places, black-hole, slider, duration, clocks, combined-mode, iss, gps, url-state
 **Features:** web/scenarios
 **Branch:** feat/gravity-clocks-scenario
