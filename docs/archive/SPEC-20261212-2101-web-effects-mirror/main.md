@@ -1,16 +1,16 @@
 # SPEC-20261212-2101: web effects mirror
 
-**Status:** draft
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-12 21:01
-**Activated:** —
-**Completed:** —
+**Activated:** 2026-12-12 21:56
+**Completed:** 2026-12-12 22:01
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `5455544`
 **Keywords:** length-contraction, doppler, aberration, typescript, mirror, test-vectors
 **Features:** web/physics
-**Branch:** —
+**Branch:** feat/web-effects-mirror
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** product spec `docs/product-spec.md` § Phase 3: Seeing Relativity. User, 2026-12-12 20:59: "Fase 3"
@@ -56,6 +56,6 @@ Same pattern as web-gravity-mirror: copy the vectors file through the existing s
 
 ## Acceptance criteria
 
-- [ ] All test vectors, including the four effects kinds, pass in Vitest and `PENDING_MIRROR` is empty | verify: `cd web && npx vitest run src/physics/vectors`
-- [ ] Validation and edge cases (θ = 0, π/2, π; gap 1e-6) pass | verify: `cd web && npx vitest run src/physics/special`
-- [ ] Typecheck and lint are clean | verify: `cd web && npm run check && npm run lint`
+- [x] All test vectors, including the four effects kinds, pass in Vitest and `PENDING_MIRROR` is empty (2026-12-12 21:56, commit `27c303f`, verify: exit 0) | verify: `cd web && npx vitest run src/physics/vectors`
+- [x] Validation and edge cases (θ = 0, π/2, π; gap 1e-6) pass (2026-12-12 21:56, commit `27c303f`, verify: exit 0) | verify: `cd web && npx vitest run src/physics/special`
+- [x] Typecheck and lint are clean (2026-12-12 21:57, commit `27c303f`, verify: exit 0) | verify: `cd web && npm run check && npm run lint`

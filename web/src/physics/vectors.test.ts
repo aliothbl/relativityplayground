@@ -21,8 +21,12 @@ import {
   weakFieldTerms,
 } from "./gravity";
 import {
+  aberrationAngle,
+  contractedLength,
   dilatedTime,
+  dopplerFactor,
   lorentzFactor,
+  observedWavelength,
   type Speed,
   tripTimes,
   twinAges,
@@ -115,6 +119,22 @@ const RUNNERS: Record<string, (i: Input) => Record<string, number>> = {
   drift_per_day: (i) => ({
     seconds: driftPerDay(i["rate_a"] as number, i["rate_b"] as number),
   }),
+  contracted_length: (i) => ({
+    length: contractedLength(i["length"] as number, speedOf(i)),
+  }),
+  doppler_factor: (i) => ({
+    factor: dopplerFactor(i["theta"] as number, speedOf(i)),
+  }),
+  observed_wavelength: (i) => ({
+    wavelength: observedWavelength(
+      i["wavelength"] as number,
+      i["theta"] as number,
+      speedOf(i),
+    ),
+  }),
+  aberration_angle: (i) => ({
+    theta: aberrationAngle(i["theta"] as number, speedOf(i)),
+  }),
   gps_drift: () => {
     const d = gpsDrift();
     return {
@@ -125,17 +145,6 @@ const RUNNERS: Record<string, (i: Input) => Record<string, number>> = {
     };
   },
 };
-
-/**
- * Library functions whose TypeScript mirror is not built yet. Listing them is explicit and
- * temporary: SPEC-20261212-2101-web-effects-mirror adds runners and empties this set.
- */
-const PENDING_MIRROR = new Set([
-  "contracted_length",
-  "doppler_factor",
-  "observed_wavelength",
-  "aberration_angle",
-]);
 
 function relErr(actual: number, expected: number): number {
   if (actual === expected) return 0;
@@ -148,21 +157,12 @@ describe("test vectors", () => {
   it("uses the known schema and has enough cases", () => {
     expect(doc.schema).toBe("relativity-playground/test-vectors@1");
     expect(doc.cases.length).toBeGreaterThanOrEqual(200);
-    const fns = new Set(doc.cases.map((c) => c.fn));
-    const pending = [...PENDING_MIRROR];
-    expect(
-      pending.filter((fn) => fn in RUNNERS),
-      "pending functions that already have a runner",
-    ).toEqual([]);
-    expect(
-      pending.filter((fn) => !fns.has(fn)),
-      "pending functions not in the vectors",
-    ).toEqual([]);
-    expect(fns).toEqual(new Set([...Object.keys(RUNNERS), ...pending]));
+    expect(new Set(doc.cases.map((c) => c.fn))).toEqual(
+      new Set(Object.keys(RUNNERS)),
+    );
   });
 
-  const mirrored = doc.cases.filter((c) => !PENDING_MIRROR.has(c.fn));
-  it.each(mirrored.map((c) => [c.id, c.fn, c] as const))(
+  it.each(doc.cases.map((c) => [c.id, c.fn, c] as const))(
     "case %i %s",
     (_id, fn, c) => {
       const run = RUNNERS[fn];
