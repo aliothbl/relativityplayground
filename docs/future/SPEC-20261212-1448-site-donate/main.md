@@ -1,0 +1,56 @@
+# SPEC-20261212-1448: site donate
+
+**Status:** draft
+**Size:** M
+**Owner:** @aliothbl
+**Created:** 2026-12-12 14:48
+**Activated:** —
+**Completed:** —
+**Paused at:** —
+**Final commit:** —
+**Keywords:** donate, ko-fi, github-sponsors, footer, results-card
+**Features:** web/shell
+**Branch:** —
+**Program:** relativity-playground
+**Workspace:** —
+**Origin:** split out of SPEC-20261211-0904-site-share-donate-pwa. The user, 2026-12-12 14:33: "pode fazer sem a doação"
+**Summary:** Donate links (Ko-fi and/or GitHub Sponsors) in the footer and on the results card. They are plain links, never a popup.
+
+## Goal
+
+Let visitors support the site without a backend while it stays ad-free and tracker-free (P-5). This scope was moved out of site-share-donate-pwa because the user is not setting up donations yet.
+
+## Scope
+
+**IN:**
+- Donate links in the footer and on the results card. They open in a new tab and are plain links, never a popup.
+- The platform choice (Ko-fi alone, or Ko-fi plus GitHub Sponsors) is confirmed with the user at activation. The links are config values.
+
+**OUT:**
+- Paid tier / checkout
+
+## Invariants
+
+- NEVER a popup, interstitial or cookie for donations (P-5)
+
+## Implementation
+
+The link URLs live in one config module, and the footer (Base layout) and the results card read them. The texts come from en.json.
+
+### Data model
+
+| Entity | Fields / change |
+|---|---|
+| — | no data change |
+
+## Risks
+
+- The donation accounts do not exist yet. Mitigation: activate only after the user has created them.
+
+## Success signals
+
+- The donation links are visible on every page and on the results card, and they lead to working donation pages.
+
+## Acceptance criteria
+
+- [ ] Donate links appear in the footer and on the results card and open in a new tab, no dialog | verify: `cd web && npx playwright test shell --grep donate`
