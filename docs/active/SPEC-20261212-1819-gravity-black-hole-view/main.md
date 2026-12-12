@@ -1,16 +1,16 @@
 # SPEC-20261212-1819: gravity black hole view
 
-**Status:** draft
+**Status:** active
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-12 18:19
-**Activated:** —
+**Activated:** 2026-12-12 20:38
 **Completed:** —
 **Paused at:** —
 **Final commit:** —
 **Keywords:** black-hole, horizon, photon-sphere, top-down, svg, ship, 2d
 **Features:** web/scenarios
-**Branch:** —
+**Branch:** feat/gravity-black-hole-view
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** product spec `docs/product-spec.md` § Phase 2: Gravity Clocks. User, 2026-12-12 18:19: "pode criar as SPECs da Fase 2"
@@ -57,5 +57,5 @@ The black-hole place needs a picture: where the ship is compared with the horizo
 
 ## Acceptance criteria
 
-- [ ] The view shows the horizon, a labelled photon sphere and the ship at the slider's distance; dragging the ship updates the slider and the clock | verify: `cd web && npx playwright test gravity --grep bh-view`
-- [ ] The radial mapping is monotonic, places 1.01× and 100× inside the view at 360 px and keeps the ship outside the horizon | verify: `cd web && npx vitest run src/scenarios/gravity/bhview`
+- [x] The view shows the horizon, a labelled photon sphere and the ship at the slider's distance; dragging the ship updates the slider and the clock (2026-12-12 20:49, commit `f0401eb`, verify: exit 0) | verify: `cd web && npx playwright test gravity --grep bh-view`
+- [x] The radial mapping is monotonic, places 1.01× and 100× inside the view at 360 px and keeps the ship outside the horizon (2026-12-12 20:49, commit `f0401eb`, verify: exit 0) | verify: `cd web && npx vitest run src/scenarios/gravity/bhview`
