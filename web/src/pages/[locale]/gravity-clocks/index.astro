@@ -1,0 +1,24 @@
+---
+import GravityClocks from "../../../components/gravity/GravityClocks";
+import Base from "../../../layouts/Base.astro";
+import { LOCALES, type Locale } from "../../../lib/locales";
+import { m } from "../../../paraglide/messages.js";
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const opts = { locale };
+---
+
+<Base
+  locale={locale}
+  page="gravity-clocks"
+  title={`${m.gravity_title({}, opts)} · ${m.site_name({}, opts)}`}
+  description={m.gravity_description({}, opts)}
+>
+  <h1 class="text-2xl font-bold">{m.gravity_title({}, opts)}</h1>
+  <p class="mt-2">{m.gravity_intro({}, opts)}</p>
+  <GravityClocks client:load locale={locale} />
+</Base>

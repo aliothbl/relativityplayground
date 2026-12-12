@@ -2,7 +2,7 @@ import { m } from "../paraglide/messages.js";
 import type { Locale } from "./locales";
 
 /** Every page of the site, for Open Graph images and meta (SPEC site-share-donate-pwa). */
-export const PAGE_IDS = ["home", "space-trip", "spacetime-fabric", "about"] as const;
+export const PAGE_IDS = ["home", "space-trip", "gravity-clocks", "spacetime-fabric", "about"] as const;
 export type PageId = (typeof PAGE_IDS)[number];
 
 export const REPO_URL = "https://github.com/aliothbl/relativityplayground";
@@ -17,6 +17,8 @@ export function pageText(id: PageId, locale: Locale): { title: string; descripti
       return { title: m.site_name({}, o), description: m.site_description({}, o) };
     case "space-trip":
       return { title: m.space_trip_title({}, o), description: m.space_trip_description({}, o) };
+    case "gravity-clocks":
+      return { title: m.gravity_title({}, o), description: m.gravity_description({}, o) };
     case "spacetime-fabric":
       return { title: m.fabric_title({}, o), description: m.fabric_description({}, o) };
     case "about":
