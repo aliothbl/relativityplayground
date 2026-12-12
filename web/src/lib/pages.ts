@@ -1,0 +1,28 @@
+import { m } from "../paraglide/messages.js";
+import type { Locale } from "./locales";
+
+/** Every page of the site, for Open Graph images and meta (SPEC site-share-donate-pwa). */
+export const PAGE_IDS = ["home", "space-trip", "spacetime-fabric", "about"] as const;
+export type PageId = (typeof PAGE_IDS)[number];
+
+export const REPO_URL = "https://github.com/aliothbl/relativityplayground";
+export const ISSUES_URL = `${REPO_URL}/issues`;
+export const LIBRARY_DOCS_URL = "https://aliothbl.github.io/relativityplayground/";
+
+/** Title and description shown in the page meta and drawn on its preview image (all from en.json). */
+export function pageText(id: PageId, locale: Locale): { title: string; description: string } {
+  const o = { locale };
+  switch (id) {
+    case "home":
+      return { title: m.site_name({}, o), description: m.site_description({}, o) };
+    case "space-trip":
+      return { title: m.space_trip_title({}, o), description: m.space_trip_description({}, o) };
+    case "spacetime-fabric":
+      return { title: m.fabric_title({}, o), description: m.fabric_description({}, o) };
+    case "about":
+      return { title: m.about_title({}, o), description: m.about_description({}, o) };
+  }
+}
+
+/** Path of the page's 1200×630 preview image, rendered at build time. */
+export const ogImagePath = (id: PageId, locale: Locale): string => `/og/${locale}/${id}.png`;
