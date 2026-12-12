@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-12 13:05
+**Last updated:** 2026-12-12 13:06
 **Where I am:** task 1.0 review fixes committed (73717ef); task 2.0 panel + e2e + feature doc committed (3d90e69). Branch NOT pushed. Neither task ticked yet.
 **Next step:** task 1.0 cycle 2 = APPROVED WITH OBSERVATIONS (01_task_review.md): fix M1 (faster-than-light marble around squeezed stars) + quick Lows, tick 1.0, review 2.0, then close, push, PR, merge after CI.
 **Last decision:** 22:57 — the slider sets the closest approach r0; line–arc–line ray turned by exactly δ·10^k; exact Schwarzschild `fallsIn` for marbles.
@@ -105,3 +105,8 @@ Cycle 2 = APPROVED. The two optional Lows are fixed:
 - The live region is cleared before each announcement, so repeating a Launch with the same outcome is announced again.
 Verified: check 0 errors, lint clean, vitest 685, Playwright 75/75. Tasks 1.0 and 2.0 are ticked.
 ⎿ commit d2b3548+dirty · 5 files changed, 67 insertions(+), 112 deletions(-)
+
+## 2026-12-12 13:06 — [note] verify: 2/2 criteria passed (commit `ae8d2bb`)
+
+- PASS: A light ray past the Sun at b = 1 R☉ shows ≈ 1.75″ | verify…
+- PASS: A marble can orbit and the reduced-motion path shows the fi…

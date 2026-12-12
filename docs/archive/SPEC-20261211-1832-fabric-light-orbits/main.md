@@ -1,13 +1,13 @@
 # SPEC-20261211-1832: fabric light orbits
 
-**Status:** active
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-11 18:32
 **Activated:** 2026-12-11 22:32
-**Completed:** —
+**Completed:** 2026-12-12 13:06
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `ae8d2bb`
 **Keywords:** spacetime-fabric, light-bending, orbits, marble, geodesics, stretch
 **Features:** web/scenarios
 **Branch:** feat/fabric-light-orbits
@@ -56,8 +56,8 @@ Decide in the techspec: weak-field angle for the display vs integrating Schwarzs
 
 ## Acceptance criteria
 
-- [ ] A light ray past the Sun at b = 1 R☉ shows ≈ 1.75″ | verify: `cd web && npx playwright test fabric --grep light`
-- [ ] A marble can orbit and the reduced-motion path shows the final trajectory | verify: `cd web && npx playwright test fabric --grep orbit`
+- [x] A light ray past the Sun at b = 1 R☉ shows ≈ 1.75″ (2026-12-12 13:06, commit `ae8d2bb`, verify: exit 0) | verify: `cd web && npx playwright test fabric --grep light`
+- [x] A marble can orbit and the reduced-motion path shows the final trajectory (2026-12-12 13:06, commit `ae8d2bb`, verify: exit 0) | verify: `cd web && npx playwright test fabric --grep orbit`
 
 ## Open questions (user decisions, from the source spec)
 
