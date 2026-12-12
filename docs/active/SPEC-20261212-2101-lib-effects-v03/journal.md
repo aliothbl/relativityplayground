@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-12 21:35
+**Last updated:** 2026-12-12 21:41
 **Where I am:** start — nothing done yet
 **Next step:** <first concrete step>
 **Last decision:** —
@@ -50,3 +50,7 @@
 - PASS: The test vectors include the effects cases and are fresh | …
 - PASS: ruff, mypy --strict and the docs build are clean | verify: …
 - FAIL: `relativity-playground==0.3.0` is on PyPI | verify: `curl -…
+
+## 2026-12-12 21:41 — [note] Implementation done, awaiting tag go-ahead
+
+⎿ commit f7056f5
