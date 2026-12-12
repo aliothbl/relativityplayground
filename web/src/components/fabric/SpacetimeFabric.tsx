@@ -29,6 +29,7 @@ import FabricCrossSection from "./FabricCrossSection";
 import FabricWhy from "./FabricWhy";
 import Legend from "./Legend";
 import ObjectPicker from "./ObjectPicker";
+import LaunchPanel from "./LaunchPanel";
 import ProbePanel from "./ProbePanel";
 import SceneBoundary from "./SceneBoundary";
 import ViewToggle from "./ViewToggle";
@@ -242,6 +243,14 @@ export default function SpacetimeFabric({ locale }: { locale: Locale }) {
                 fraction={state.probe.r}
                 values={probe}
                 onFraction={(r) => setState((s) => ({ ...s, probe: { ...s.probe, r } }))}
+                locale={locale}
+              />
+              <LaunchPanel
+                body={body}
+                extent={extent}
+                launch={state.launch}
+                onChange={(launch) => setState((s) => ({ ...s, launch }))}
+                objectLabel={label}
                 locale={locale}
               />
               <FabricWhy locale={locale} />

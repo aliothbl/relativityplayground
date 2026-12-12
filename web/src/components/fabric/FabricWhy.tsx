@@ -9,6 +9,7 @@ export default function FabricWhy({ locale }: { locale: Locale }) {
     [m.fabric_why_shape_heading({}, o), m.fabric_why_shape({}, o)],
     [m.fabric_why_sheet_heading({}, o), m.fabric_why_sheet({}, o)],
     [m.fabric_why_analogy_heading({}, o), m.fabric_why_analogy({}, o)],
+    [m.fabric_why_light_heading({}, o), m.fabric_why_light({}, o)],
     [m.fabric_why_scale_heading({}, o), m.fabric_why_scale({}, o)],
     [m.fabric_why_collapse_heading({}, o), m.fabric_why_collapse({}, o)],
   ] as const;
