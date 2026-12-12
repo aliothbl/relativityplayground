@@ -63,8 +63,8 @@ Functions go next to `lorentz_factor` in `special.py` and reuse `_beta_and_gap` 
 
 ## Acceptance criteria
 
-- [x] The new `special` functions pass unit and Hypothesis property tests (contraction ≤ L₀, Doppler forward·backward = 1, aberration monotonic toward the front, aberration/Doppler consistency) (2026-12-12 21:35, commit `b936cca`, verify: exit 0) | verify: `cd python && uv run pytest -q tests/test_special.py`
-- [x] Proxima ruler: 4.24 ly at 99% of c contracts to 0.60 ly (2 decimals), and at 99.9999% the result matches the exact gap formula to 1e-12 relative (2026-12-12 21:35, commit `b936cca`, verify: exit 0) | verify: `cd python && uv run pytest -q tests/test_special.py -k contraction`
-- [x] The test vectors include the effects cases and are fresh (2026-12-12 21:35, commit `b936cca`, verify: exit 0) | verify: `cd python && uv run python -m relativity_playground.vectors --check`
-- [x] ruff, mypy --strict and the docs build are clean (2026-12-12 21:35, commit `b936cca`, verify: exit 0) | verify: `cd python && uv run ruff check . && uv run ruff format --check . && uv run mypy src tests && uv run mkdocs build --strict`
+- [x] The new `special` functions pass unit and Hypothesis property tests (contraction ≤ L₀, Doppler forward·backward = 1, aberration monotonic toward the front, aberration/Doppler consistency) (2026-12-12 21:35, commit `337ccc9`, verify: exit 0) | verify: `cd python && uv run pytest -q tests/test_special.py`
+- [x] Proxima ruler: 4.24 ly at 99% of c contracts to 0.60 ly (2 decimals), and at 99.9999% the result matches the exact gap formula to 1e-12 relative (2026-12-12 21:35, commit `337ccc9`, verify: exit 0) | verify: `cd python && uv run pytest -q tests/test_special.py -k contraction`
+- [x] The test vectors include the effects cases and are fresh (2026-12-12 21:35, commit `337ccc9`, verify: exit 0) | verify: `cd python && uv run python -m relativity_playground.vectors --check`
+- [x] ruff, mypy --strict and the docs build are clean (2026-12-12 21:35, commit `337ccc9`, verify: exit 0) | verify: `cd python && uv run ruff check . && uv run ruff format --check . && uv run mypy src tests && uv run mkdocs build --strict`
 - [ ] `relativity-playground==0.3.0` is on PyPI | verify: `curl -sf https://pypi.org/pypi/relativity-playground/0.3.0/json > /dev/null`
