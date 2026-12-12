@@ -2,9 +2,9 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-11 23:00
+**Last updated:** 2026-12-11 23:01
 **Where I am:** task 1.0 review fixes committed (73717ef); task 2.0 panel + e2e + feature doc committed (3d90e69). Branch NOT pushed. Neither task ticked yet.
-**Next step:** read the task 1.0 review cycle 2 verdict in 01_task_review.md (the reviewer ran at 22:58). APPROVED → tick 1.0, review 2.0 (sdd-task-reviewer, no Playwright). Then: [completion], Completed entry in scenarios.md, close --dry, close, push, PR, merge after CI.
+**Next step:** task 1.0 cycle 2 = APPROVED WITH OBSERVATIONS (01_task_review.md): fix M1 (faster-than-light marble around squeezed stars) + quick Lows, tick 1.0, review 2.0, then close, push, PR, merge after CI.
 **Last decision:** 22:57 — the slider sets the closest approach r0; line–arc–line ray turned by exactly δ·10^k; exact Schwarzschild `fallsIn` for marbles.
 **Current blocker:** none (the user stopped for the night at 23:00)
 **On resume, read:** main.md, techspec.md § Decisions, 01_task_review.md
@@ -62,3 +62,11 @@ Supersedes parts of the 22:32 decision (techspec § Decisions updated):
 - Low items: sweep ends exactly on the surface or the escape circle; the URL rounds ld to 4 decimals and lf to 2.
 Verified: vitest 681 pass, tsc, eslint, and the fabric-launch e2e (6/6) unchanged.
 ⎿ commit 8d9bbc7+dirty · 8 files changed, 293 insertions(+), 116 deletions(-)
+
+## 2026-12-11 23:01 — [note] task 01 review cycle 2: APPROVED WITH OBSERVATIONS
+
+No Critical/High findings. Observations to consider on resume:
+- M1: a custom star with R < 1.62 r_s lets a marble launch faster than light at f = 1.8. Fix: cap the marble's minimum distance or speed.
+- M2: the neutron-star marble "hits" uses the Newtonian periapsis (caveat shown). Making it exact needs a decision.
+- Low: at r0 = 1.5 r_s a squeezed star passes while a black hole captures; sweep end points can be up to 1° late; fallsIn has no guard for β ≥ 1; light "hits" can't be reached from the slider; tests hard-code G and c.
+⎿ commit 013071e+dirty · 1 file changed, 77 insertions(+), 99 deletions(-)

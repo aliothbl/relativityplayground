@@ -3,152 +3,130 @@
 **Reviewer:** AI Code Reviewer
 **Date:** 2026-12-11
 **Task file:** 01_task.md
-**Review cycle:** 1/3
-**Status:** CHANGES REQUESTED
+**Review cycle:** 2/3
+**Status:** APPROVED WITH OBSERVATIONS
 
 ## Summary
 
-Commit 8d9bbc7 adds `web/src/scenarios/fabric/launch.ts`, which covers the log distance mapping, the light path (weak-field angle from `lightBending`, a hyperbola drawn with the same δ × 10^k, capture below b_crit, and hits), and the marble path (Newtonian conic plus the orbit, escape, hits and captured outcomes). It also adds the `launch` field and the `l`/`ld`/`lf` URL params in `state.ts`, plus Vitest cases. Typecheck, lint and all 679 unit tests pass.
+Commit 73717ef, on top of 8d9bbc7, reworks `web/src/scenarios/fabric/launch.ts` to follow the revised design. The journal's 22:57 [decision] entry and techspec § Decisions record that design:
+- The distance slider sets the true closest approach r0, and b = r0/√(1 − r_s/r0) is derived from it.
+- The drawn ray is line, then an arc of radius r0, then a line. The outgoing line is turned by exactly `drawnDeflection`.
+- Black-hole capture of light is r0 ≤ 1.5 r_s.
+- Marble capture is decided by an exact Schwarzschild effective-potential test, `fallsIn`.
 
-The invariant holds. The shown `deflection` is exactly `lightBending(b, {mass})` and the test asserts it with `toBe`. The 1.75″ Sun case is reproduced. The marble conic is correct: e = |f² − 1|, p = d f², the start is the periapsis for f ≥ 1 and the apoapsis for f < 1, the vis-viva energy is right, and the Kepler period is right. URL back-compat is additive and sound.
+`state.ts` wiring is unchanged since cycle 1 and still correct. `fabric.test.ts` was strengthened.
 
-Three problems block approval:
-- The SPEC's named risk, "drawn paths that disagree with the stated angle", does happen. Once the path is cut off at 1.5 view units, the visible turn can be about half the stated drawn angle, and the test tolerance hides this.
-- The marble capture rule does not follow the techspec decision, and its comment claims an equivalence that is false.
-- At the slider's surface end, a grazing ray "passes" or "hits" depending on floating-point rounding. It hits for the neutron star preset.
+All cycle 1 findings are resolved (table below). Typecheck, eslint and the 681 unit tests pass. The physics checks out:
+- I verified `fallsIn` analytically: L = γvd, E² = (1 − r_s/d)γ², V(r) = (1 − r_s/r)(1 + L²/c²r²), and the turning-point direction test.
+- I also verified it numerically. Over the black-hole slider range d ∈ [3, 4.5] r_s, capture flips exactly at the GR circular speed (f ≈ 1.22 at 3 r_s, 1.13 at 4.5 r_s). Escape at f = √2 matches the GR E² ≥ 1 boundary, because β² = r_s/d in both cases.
+- No marble that is not captured is drawn inside the horizon.
+
+What remains are new edge cases on custom or compact stars. None of them blocks this task.
+
+### Cycle 1 findings: status
+
+| Finding | Status | Evidence |
+|---|---|---|
+| C1: drawn turn ≠ printed angle | Resolved | `bentRay` (`launch.ts:99-111`): the tangent at the arc end is (cos δ, −sin δ), and the outgoing line runs to the ±VIEW edge. The test asserts the entry heading is 0 and the exit heading is −drawn to 1e-9, and that the closest point is r0, for the sun, neutron star and black hole at t ∈ {0, 0.4, 0.8, 1}. The entry height is r0/extent, which the techspec now documents. |
+| H1: marble capture rule | Resolved | `fallsIn` (`launch.ts:173-186`) is exact. The techspec and journal record the change from h < 2 r_s c. |
+| H2: weak drawn-angle test | Resolved | The test now uses a 1e-9 tolerance across 3 bodies and 4 slider positions, plus a check of `bentRay` geometry on its own. |
+| M1: endpoint rounding | Resolved | `distanceFromPosition` returns `extent`/`lo` exactly. The neutron star at t = 1 passes with r0 === R (tested). |
+| M2: GR closest approach for compact stars | Resolved | r0 is now the true GR closest approach, so "r0 < R hits" is exact. The slider stops at max(R, 1.5 r_s). |
+| M3: capture tests could not tell the rules apart | Resolved | The tests include 3 r_s at f = 1 (falls in, although the Newtonian periapsis is 3 r_s), 2.5 r_s at √2 (escapes), and the GR circular orbit at 6 r_s (survives). |
+| L1: MAX_DRAWN | Resolved | Removed. k = 0 is bounded by 2 r_s/b_crit ≈ 44°, and k > 0 lands in (6°, 60°]. |
+| L2: sweep end points | Mostly resolved | The end points sit on the stop circle. The remaining angle quantisation is covered by L2 below. |
+| L3: `heading` doc, URL length | Resolved | The doc is fixed, and `ld`/`lf` are rounded to 4 and 2 decimals. The round trip is tested. |
 
 ## Files Reviewed
 
 | File | Status | Findings |
 |------|--------|----------|
-| web/src/scenarios/fabric/launch.ts | ❌ Critical | 1 Critical, 1 High, 2 Medium, 3 Low |
+| web/src/scenarios/fabric/launch.ts | ⚠️ Issues | 2 Medium, 3 Low |
 | web/src/scenarios/fabric/state.ts | ✅ OK | 0 |
-| web/src/scenarios/fabric/fabric.test.ts | ⚠️ Issues | 1 High, 1 Medium |
+| web/src/scenarios/fabric/fabric.test.ts | ✅ OK | 1 Low |
 
 ## Findings
 
 ### 🔴 Critical
 
-**C1. The drawn ray does not turn by `drawnDeflection` within the drawn extent. The angle and the path disagree, which is the SPEC's named risk.** `launch.ts:70-89` (`hyperbola`), `launch.ts:29` (`OUT = 1.5`), `launch.ts:139`.
-
-`hyperbola` sets the closest approach `rp = b/extent` and drops every sample with r > 1.5. Asymptotes are only reached far beyond that radius, so the segment that is drawn turns by much less than the printed angle whenever b is a sizeable fraction of the view. I measured the end-segment headings (the same method as the test) with presets at slider t = 0:
-
-| preset, t | drawnDeflection | visible turn | entry heading | entry y (view) |
-|---|---|---|---|---|
-| neutron-star, 0 | 98.7° | 54.3° | −22.2° | 1.43 (outside the ±1 box) |
-| earth, 0 | 39.8° | 26.5° | −6.7° | 1.21 |
-| black-hole, 0 | 25.5° | 17.4° | −4.0° | 1.13 |
-| earth, 0.6 | 91.5° | 78.6° | −6.5° | 0.82 |
-| sun, 1 | 48.6° | 47.1° | −0.8° | 0.37 |
-
-There is a second effect. Because `rp = b`, the incoming asymptote sits at the hyperbola's impact parameter b·√((e+1)/(e−1)), not at b. The ray therefore enters above the slider's b, by 9 % at 10° and by about 55 % at 48° (the Sun at its surface). That contradicts the doc comment "enters from the left horizontally", and the panel will print "bend drawn × 10^k" next to a picture that visibly bends less.
-
-Suggested fix:
-1. Make the asymptotes real in the picture. Sample the hyperbola out to a large radius (for example `max(OUT, 50 * rp)`) and let the SVG viewBox clip it. Or sample the hyperbola to OUT and then extend the first and last points along the exact asymptote directions (0 and −δ).
-2. Decide what b means in the drawing and say so in the comment. The weak-field-consistent choice is that b is the impact parameter, so `rp = y * Math.sqrt((e - 1) / (e + 1))`. The ray then enters at height b and the deflection belongs to that b. The drawn ray could then dip inside the disc at the surface end when strongly exaggerated (rp < R/extent). The UI can draw that, or clamp `rp >= R/extent` and accept the offset with a note. Either way, record the choice in the techspec or journal.
+No critical findings.
 
 ### 🟠 High
 
-**H1. The marble capture rule differs from the techspec decision, and the comment claims a false equivalence.** `launch.ts:154-159, 190`.
-
-The techspec § Decisions and the journal decision entry say a marble is captured when the angular momentum h < 2 r_s c (L < 4GM/c). The code uses `periapsis < 2 * rs`, and its comment says the two are the same. They are not. For a Newtonian parabolic orbit, h = 4GM/c corresponds to periapsis h²/(2GM) = 8GM/c² = 4 r_s. GR's marginally bound periastron of 2 r_s is a GR radius and does not carry over to the Newtonian conic.
-
-In practice, the code calls these cases "orbit" or "escape":
-- black hole, d = 3 r_s, f = 1: h ≈ 2.45 GM/c. That is below 2√3 GM/c, so GR has no centrifugal barrier and the marble plunges at any energy.
-- d = 2.5 r_s, f = √2: h ≈ 3.16 GM/c and E ≥ 0, so GR captures it.
-
-The <10 r_s caveat softens this, but the outcome label itself is wrong.
-
-Suggested fix: follow the decision.
-
-```ts
-const C = 299_792_458; // or import SPEED_OF_LIGHT from ../../physics if exported
-if (radius === null && h < 2 * rs * C) { ...captured... }
-```
-
-If you prefer a different rule (L < 2√3 GM/c is "captured for sure"), that changes the techspec decision. Log it as a `decision` and update techspec.md. Do not change it silently.
-
-**H2. The test for the drawn deflection is too weak to protect the invariant's companion risk.** `fabric.test.ts`, "draws the ray bent by exactly the drawn angle…".
-
-- The tolerance is 0.1 rad (5.7°) against drawn angles as small as 10° (0.17 rad).
-- Only the Sun is tested, which is the preset where the truncation error happens to be smallest (≤ 3.5°).
-- It uses the tangents at r = 1.5 instead of the asymptotes.
-
-C1 passes this test. The techspec's Tests section asks for asymptotes that "differ by exactly drawnDeflection".
-
-Suggested fix: after C1, assert the entry and exit directions to within about 1e-3 rad, for every preset and several t values (include neutron-star t = 0 and earth t = 0.6). Also assert that the entry height equals b/extent (or the documented rp convention). Testing `hyperbola()` directly is also worthwhile: check that the points satisfy r(1 + e cos θ) = p and that the asymptote angle is acos(−1/e).
+No high findings.
 
 ### 🟡 Medium
 
-**M1. At slider t = 1, a grazing ray passes or hits depending on rounding.** `launch.ts:36-40, 118`.
+**M1. Marble launch speed can exceed c for compact custom stars.** `launch.ts:41-44` (`minDistance`, marble branch), `launch.ts:207`.
 
-`distanceFromPosition(1, …)` computes `exp(log(extent) + (log(lo) − log(extent)))`, which is not exactly `lo`. Measured `b − R`:
+For a body with a surface, the marble's minimum distance is R, and v = f·√(GM/d) = f·c·√(r_s/2d). With f = MAX_SPEED = 1.8, v ≥ c whenever d < 1.62 r_s. `bodyOf` allows R down to 9/8 r_s (Buchdahl), so custom objects reach this case. I measured v/c at the surface with f = 1.8:
 
-| preset | b − R | outcome |
+| R / r_s | v / c |
+|---|---|
+| 1.2 | 1.16 |
+| 1.4 | 1.08 |
+| 1.6 | 1.006 |
+| 2.0 | 0.90 |
+
+The Newtonian conic still draws an "escape" for a launch faster than light. The black-hole branch avoids this on purpose (its doc says 3 r_s keeps "launch speeds below c"), but the star branch does not. The presets are safe (the neutron star is at R ≈ 2.9 r_s, giving 0.75c).
+
+Suggested fix, any one of:
+- Make the marble minimum `Math.max(body.radius, 3 * rs)` for stars as well. This is consistent with the black-hole ISCO choice.
+- Cap `f` so that v < c, for example `f ≤ 0.99 / Math.sqrt(rs / (2 * d))`, and expose the cap to the UI.
+- Mark `caveat` and let task 2.0 say so.
+
+Add a test with `{ mass, radius: 1.2 * rs }`.
+
+**M2. The marble "hits" rule is Newtonian even where the exact rule is available, so the neutron star shows "orbit" where GR has the marble hit the surface.** `launch.ts:239-245`.
+
+The techspec applies the exact `fallsIn` rule only to black holes, and the code follows that. Yet the same effective-potential test, with the inner stop at R instead of r_s, is the exact "reaches the surface" rule. For the neutron-star preset (R ≈ 2.9 r_s, inside the ISCO at 3 r_s), the two disagree:
+
+| d, f | Newtonian | GR (barrier scan down to R) |
 |---|---|---|
-| earth | +5.6e-9 m | pass |
-| sun | +2.4e-7 m | pass |
-| white-dwarf | +4.7e-9 m | pass |
-| neutron-star | −7.3e-12 m | **hits** |
+| 1.2 R, f = 1 | orbit (circular) | hits the surface |
+| 1.5 R, f = 1.1 | orbit | hits the surface |
 
-AC-1 (the Sun at b = 1 R☉ shows 1.75″) only works because the rounding happens to go the right way.
-
-Fix: return the endpoints exactly.
-
-```ts
-if (c >= 1) return lo; if (c <= 0) return extent;
-```
-
-Or compare with a relative epsilon (`b < radius * (1 - 1e-12)`). Add a test that every preset with a surface gives "pass" at t = 1.
-
-**M2. Strong-field honesty for compact stars with a surface.** `launch.ts:110-128`.
-
-`bodyOf` only turns a body into a black hole at or below the Buchdahl radius (9/8 r_s). A custom compact star with R < b_crit therefore lets rays with R ≤ b < b_crit "pass" with a drawn bend, while GR has them hit the surface. The neutron-star preset also "passes" for b between R and about 14.8 km. The caveat flag is set in both cases, and the techspec rule is "b below the star's radius hits", so this follows the spec. Still, the exact rule costs one line:
-
-- R ≥ 1.5 r_s: hits iff b < R/√(1 − r_s/R)
-- R < 1.5 r_s: hits iff b < b_crit
-
-Consider adopting it as a logged decision, or at least note it in the caveat text in task 2.0.
-
-**M3. The capture tests do not tell the rule apart.** `fabric.test.ts`.
-
-`marblePath(hole, 10 rs, 0.4)` gives periapsis ≈ 0.87 r_s and h ≈ 1.8 GM/c, so it is "captured" under both the implemented rule and the techspec rule. Add a case between the two rules, such as d = 3 r_s with f = 1 (captured under h < 4GM/c), and a case just outside, such as d = 20 r_s with f = 1, which is already present.
+The `caveat` flag is set (periapsis < 10 r_s), so the result is not silent. Still, the reasoning that drove the H1 fix ("exact strong-field facts kept honest") applies here too, and the change is small: add an `inner` radius parameter to `fallsIn` (default r_s) and use it with R for stars. Adopting it changes a techspec decision, so log a `decision` and update techspec § Decisions. Otherwise, have the task 2.0 caveat text say that close to compact stars the real path can differ in outcome, not only in shape.
 
 ### 🟢 Low
 
-- **L1.** `launch.ts:131`: `MAX_DRAWN` (120°) can never bind. With minimal k, k > 0 gives under 100°, and k = 0 is at most 2/1.125 rad ≈ 102° at the Buchdahl limit. If it ever did bind, "× 10^k" would be false. Remove it, or expose a `capped` flag so the label can say so.
-- **L2.** `launch.ts:183-185`: `sweep` pushes the first sample past the stop radius, so "hits" and "captured" paths end slightly inside the surface or the 2 r_s circle. Interpolate the last point onto the stop radius, or drop it. This is cosmetic.
-- **L3.** `launch.ts:217`: the `heading` doc says "from point i to point j", but the parameters are `a` and `b`. `encodeLaunch` writes `String(l.d)`, which gives long URLs for slider floats. Consider rounding, for example `+l.d.toFixed(4)`.
+- **L1. The boundary at r0 = 1.5 r_s is inconsistent.** `launch.ts:43, 137`. For a black hole, `r0 <= 1.5 * rs` is captured. A custom star squeezed below its photon sphere stops its slider at exactly 1.5 r_s, and there `radius !== null` → "pass", shown at 44.1° (with the caveat). The same r0 gives two outcomes. Physically it is the unstable photon orbit, so neither outcome is exact, but the endpoint looks odd. Consider a slightly larger minimum (`1.5 * rs * (1 + 1e-6)`), or the same inclusive comparison for both.
+- **L2. Sweep end points are quantised by one sample.** `launch.ts:228-231`. The stop point has the exact radius (R or 2·extent) but sits at the angle of the first sample past the crossing, which can be up to 1° late with 360 samples. For "hits" the crossing angle is closed-form, so it can be exact: `cos(θ − ω) = (p / R − 1) / e`. This is cosmetic.
+- **L3. Robustness of the exported `fallsIn`.** `launch.ts:173-186`.
+  - It has no guard for β ≥ 1, where `gamma2` becomes ≤ 0 or Infinity and the result is meaningless. Callers keep β ≤ 0.735 today.
+  - The 4000-step scan can miss a barrier that only grazes E² (measure-zero in practice).
+  - An early `if (v >= SPEED_OF_LIGHT) throw …` or a clamp would make the contract explicit.
+- **L4. The `"hits"` light outcome cannot be reached from the slider.** The slider now stops at max(R, 1.5 r_s), so the outcome is only reachable through the API. That is fine, but task 2.0 can skip UI copy for it. Alternatively, document that it is API-only.
+- **L5. Test constants are hand-written.** `fabric.test.ts`, "light and orbits" block. `6.6743e-11` and `299_792_458` are hard-coded, while `GRAVITATIONAL_CONSTANT` and `SPEED_OF_LIGHT` are exported from `../../physics`. Import them so the tests cannot drift from the single physics source.
 
 ## ✅ Positive Highlights
 
-- The invariant is enforced structurally. The angle has one source (`lightBending`), and the test checks it with exact `toBe` equality and the 1.75″ ± 0.005″ value.
-- The marble conic is clean and correct. e = |f² − 1|, the apsis choice (ω = π for f ≥ 1, 0 otherwise) and the clockwise sweep consistent with "launched straight up from the left" all check out analytically. Period, circular radius and the f = √2 boundary are tested.
-- `captureImpact` (3√3/2 r_s) is correct and tested. The light caveat threshold matches 2 r_s/b > 0.1 rad exactly.
-- URL handling is strictly additive. `l` absent gives null, so old v=1 links decode unchanged. Unknown kinds and out-of-range `ld`/`lf` fall back safely. Light ignores `lf` in both encode and decode, and the round trip is covered in the existing state-array test.
-- The code is pure, with no DOM dependencies, and is typed throughout (no `any`).
+- The redesign resolves the review's core risk structurally instead of by tolerance. The ray's turn is now an exact construction, and the test proves it to 1e-9 on several presets and slider positions.
+- Parameterising by the closest approach r0 is the right physical choice. It makes "hits the surface" exact, gives b from the exact Schwarzschild relation, and reduces black-hole capture to r0 ≤ 1.5 r_s (equivalent to b ≤ b_crit, which is tested).
+- `fallsIn` is a correct, compact implementation of the Schwarzschild effective potential. The tests were chosen to tell it apart from the Newtonian cut: 3 r_s at f = 1, 2.5 r_s at √2 with the 0.632c vs 0.577c reasoning in a comment, and the GR circular orbit at 6 r_s.
+- Exact slider endpoints, plus the neutron-star graze test, close the rounding issue for good.
+- The design change was handled by the process: a `decision` journal entry, an updated techspec § Decisions and Tests, and the removal of dead code (MAX_DRAWN).
+- URL handling stays additive and back-compatible. Rounding is tested.
 
 ## Standards Compliance
 
-Standards source: CLAUDE.md, docs/CONSTITUTION.md, the web ESLint/Astro check config and the established style of `web/src/scenarios/fabric/*`.
+Standards source: CLAUDE.md, docs/CONSTITUTION.md, the web ESLint config and the established style of `web/src/scenarios/fabric/*`. Prettier reports differences, but the project has no Prettier config and does not enforce it in `lint`, so this is not a finding.
 
 | Standard | Status |
 |----------|--------|
 | Project code conventions | ✅ |
-| Lint / format (`npm run lint`) | ✅ |
-| Typecheck (`npm run check`: 0 errors) | ✅ |
-| Physics single source (`web/src/physics`) | ✅ |
-| Techspec decisions followed | ❌ (H1 capture rule) |
-| Tests (679 pass; strength insufficient for C1, M3) | ⚠️ |
+| Lint (`npx eslint src/scenarios/fabric`) | ✅ |
+| Typecheck (`npx tsc --noEmit -p .`: 0 errors) | ✅ |
+| Physics single source (`web/src/physics`; invariant `deflection === lightBending(b)`) | ✅ |
+| Techspec decisions followed (revised 22:57) | ✅ |
+| Tests (`npx vitest run`: 681 pass; cover every techspec Tests item for 1.0) | ✅ |
 
 ## Recommendations
 
-1. Fix C1: draw real asymptotes, settle the b/rp convention and document it.
-2. Fix H2: tighten the drawn-deflection test across presets and t values so it would have caught C1.
-3. Fix H1: implement h < 2 r_s c as decided, or log a new decision and update the techspec.
-4. Fix M1: return the exact endpoints from `distanceFromPosition` and add a per-preset grazing test.
-5. Optional: M2 and M3, then the Low items.
+1. M1: keep marble launch speeds below c for compact custom stars (clamp the minimum distance or the speed) and add a test.
+2. M2: decide with a logged `decision` whether to extend `fallsIn` to "reaches the surface" for stars. If not, make the task 2.0 caveat copy cover a wrong outcome.
+3. L1–L5 as convenient. L5 (import the physics constants in tests) is trivial.
 
 ## Verdict
 
-**CHANGES REQUESTED.** The invariant on the shown number is met. But the drawn path visibly disagrees with the stated drawn angle (up to 44° short for the neutron star), and the marble capture rule deviates from the recorded techspec decision. Fix C1, H1, H2 and M1, then request review cycle 2.
+**APPROVED WITH OBSERVATIONS.** All cycle 1 findings are resolved, and the invariant and the "drawn path agrees with the stated angle" risk are now enforced by construction and tested to 1e-9. The two Medium items concern custom or compact stars (superluminal marble launches below R ≈ 1.62 r_s, and the Newtonian outcome near the neutron star). They do not affect the presets' black-hole or light behaviour and can be handled alongside task 2.0 or recorded as decisions.
