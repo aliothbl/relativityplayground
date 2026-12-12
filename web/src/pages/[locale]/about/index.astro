@@ -1,0 +1,41 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { LOCALES, type Locale } from "../../../lib/locales";
+import { ISSUES_URL, LIBRARY_DOCS_URL, REPO_URL } from "../../../lib/pages";
+import { m } from "../../../paraglide/messages.js";
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const opts = { locale };
+const link = "text-accent underline dark:text-indigo-300";
+---
+
+<Base
+  locale={locale}
+  page="about"
+  title={`${m.about_title({}, opts)} · ${m.site_name({}, opts)}`}
+  description={m.about_description({}, opts)}
+>
+  <h1 class="text-2xl font-bold text-balance">{m.about_heading({}, opts)}</h1>
+  <p class="mt-4">{m.about_intro({}, opts)}</p>
+
+  <h2 class="mt-8 text-xl font-bold">{m.about_made_heading({}, opts)}</h2>
+  <p class="mt-2">{m.about_made({}, opts)}</p>
+  <p class="mt-2"><a href={REPO_URL} class={link} data-testid="about-code">{m.about_code_link({}, opts)}</a></p>
+
+  <h2 class="mt-8 text-xl font-bold">{m.about_sources_heading({}, opts)}</h2>
+  <p class="mt-2">{m.about_sources_library({}, opts)}</p>
+  <p class="mt-2">
+    <a href={LIBRARY_DOCS_URL} class={link} data-testid="about-library">{m.about_library_link({}, opts)}</a>
+  </p>
+  <p class="mt-2">{m.about_sources_constants({}, opts)}</p>
+
+  <h2 class="mt-8 text-xl font-bold">{m.about_error_heading({}, opts)}</h2>
+  <p class="mt-2">{m.about_error({}, opts)}</p>
+  <p class="mt-2">
+    <a href={ISSUES_URL} class={link} data-testid="about-issues">{m.about_error_link({}, opts)}</a>
+  </p>
+</Base>

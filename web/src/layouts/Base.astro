@@ -1,11 +1,16 @@
 ---
 import "../styles/global.css";
+import ShareButton from "../components/shell/ShareButton";
 import ThemeToggle from "../components/ThemeToggle";
 import type { Locale } from "../lib/locales";
+import { type PageId, ogImagePath, pageText } from "../lib/pages";
+import { OG_HEIGHT, OG_WIDTH } from "../lib/og-size";
 import { m } from "../paraglide/messages.js";
 
 interface Props {
   locale: Locale;
+  /** Which page this is: picks its Open Graph text and preview image. */
+  page: PageId;
   title?: string;
   description?: string;
   /** Keep the page out of search results (pages deployed before their launch). */
@@ -17,6 +22,9 @@ const opts = { locale };
 const title = Astro.props.title ?? m.site_name({}, opts);
 const description = Astro.props.description ?? m.site_description({}, opts);
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = pageText(Astro.props.page, locale);
+const ogImage = new URL(ogImagePath(Astro.props.page, locale), Astro.site);
+const ogAlt = m.og_alt({ title: og.title, description: og.description }, opts);
 ---
 
 <!doctype html>
@@ -28,6 +36,26 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {Astro.props.noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={m.site_name({}, opts)} />
+    <meta property="og:title" content={og.title} />
+    <meta property="og:description" content={og.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={locale} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={String(OG_WIDTH)} />
+    <meta property="og:image:height" content={String(OG_HEIGHT)} />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={og.title} />
+    <meta name="twitter:description" content={og.description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="theme-color" content="#4f46e5" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script is:inline src="/registerSW.js" defer></script>
     <script is:inline>
       (() => {
         const saved = localStorage.getItem("theme");
@@ -40,7 +68,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <a href="#main" class="sr-only focus:not-sr-only">{m.skip_to_content({}, opts)}</a>
     <header class="flex items-center justify-between gap-4 px-4 py-3">
       <a href={`/${locale}/`} class="font-semibold">{m.site_name({}, opts)}</a>
-      <ThemeToggle client:load label={m.theme_toggle_label({}, opts)} />
+      <div class="flex items-center gap-3">
+        <ShareButton
+          client:load
+          label={m.share_button({}, opts)}
+          copied={m.share_copied({}, opts)}
+          failed={m.share_failed({}, opts)}
+          title={og.title}
+          text={m.share_text({}, opts)}
+        />
+        <ThemeToggle client:load label={m.theme_toggle_label({}, opts)} />
+      </div>
     </header>
     <main id="main" class="mx-auto w-full max-w-3xl flex-1 px-4 py-6">
       <slot />
@@ -48,6 +86,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <footer class="px-4 py-6 text-sm opacity-80">
       <slot name="footer" />
       <p>{m.footer_license({}, opts)}</p>
+      <p class="mt-2">
+        <a href={`/${locale}/about/`} class="underline" data-testid="footer-about">{m.footer_about({}, opts)}</a>
+      </p>
     </footer>
   </body>
 </html>
