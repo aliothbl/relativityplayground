@@ -1,13 +1,13 @@
 # SPEC-20261211-0904: site share donate pwa
 
-**Status:** active
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-11 09:04
 **Activated:** 2026-12-12 14:39
-**Completed:** —
+**Completed:** 2026-12-12 15:18
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `b220595`
 **Keywords:** about, donate, ko-fi, github-sponsors, share, open-graph, satori, pwa, offline
 **Features:** web/shell
 **Branch:** feat/site-share-pwa
@@ -57,7 +57,7 @@ OG images generated per page and per destination preset in the build step. Servi
 
 ## Acceptance criteria
 
-- [ ] About page renders with a working GitHub issues link | verify: `cd web && npx playwright test shell --grep about`
-- [ ] Share copies a URL that restores the same scenario | verify: `cd web && npx playwright test shell --grep share`
-- [ ] Every page has og:title, og:description and a 1200×630 og:image | verify: `cd web && npx playwright test shell --grep og-meta`
-- [ ] After one visit, reloading `/en/` offline works | verify: `cd web && npx playwright test shell --grep offline`
+- [x] About page renders with a working GitHub issues link (2026-12-12 15:17, commit `b220595`, verify: exit 0) | verify: `cd web && npx playwright test shell --grep about`
+- [x] Share copies a URL that restores the same scenario (2026-12-12 15:18, commit `b220595`, verify: exit 0) | verify: `cd web && npx playwright test shell --grep share`
+- [x] Every page has og:title, og:description and a 1200×630 og:image (2026-12-12 15:18, commit `b220595`, verify: exit 0) | verify: `cd web && npx playwright test shell --grep og-meta`
+- [x] After one visit, reloading `/en/` offline works (2026-12-12 15:18, commit `b220595`, verify: exit 0) | verify: `cd web && npx playwright test shell --grep offline`

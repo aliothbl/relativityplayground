@@ -1,6 +1,6 @@
 # Feature: web/shell
 
-**Keywords:** astro, layout, theme, dark-mode, tailwind, radix, react-islands, playwright, smoke, 360px
+**Keywords:** astro, layout, theme, dark-mode, tailwind, radix, react-islands, playwright, smoke, 360px, about, share, open-graph, satori, pwa, offline, service-worker
 **Main files:**
   - web/src/layouts/Base.astro
   - web/src/components/ThemeToggle.tsx
@@ -8,17 +8,29 @@
   - web/astro.config.mjs
   - web/tests/smoke.spec.ts
   - web/playwright.config.ts
+  - web/src/lib/pages.ts, web/src/lib/og.ts, web/src/lib/og-size.ts, web/src/pages/og/[locale]/[page].png.ts
+  - web/src/components/shell/ShareButton.tsx, web/src/pages/[locale]/about/index.astro
+  - web/scripts/make-icons.mjs, web/public/icons/*, web/public/favicon.svg
+  - web/tests/shell.spec.ts
 **Summary:** Static Astro 7 site shell in `web/`: base layout (skip link, canonical, header, footer slot), persisted light/dark theme, Tailwind 4 + Radix, and the Playwright smoke suite at 360×740.
 
 ## Specs for this feature
 ### Completed
 - SPEC-20261211-0904-web-scaffold | 2026-12-11 | `53a28db` | Web scaffold: Astro + TS, i18n, theme, tests, CI
 ### Planned (future/)
-- SPEC-20261211-0904-site-share-donate-pwa | About, donate, share/OG, PWA | Phase 1
+- SPEC-20261212-1448-site-donate | Donate links (footer + results card), split out of site-share-donate-pwa | Phase 1
 - SPEC-20261211-0904-phase1-launch | Domains, analytics, Lighthouse, production deploy check | Phase 1
 
 ## Current state
 `output: "static"`, `trailingSlash: "always"`, TS `strictest`, React islands via @astrojs/react. `Base.astro` takes `locale` (+ optional title/description) and renders all text through Paraglide. Theme: inline head script sets `html[data-theme]` from `localStorage.theme` or `prefers-color-scheme` before paint; `ThemeToggle` (Radix Switch, `client:load`, label passed as prop) writes it back. Tailwind dark variant keys on `[data-theme=dark]`. Smoke tests: redirect, no horizontal scroll at 360 px, theme persists, no cookies; `BASE_URL=<url> npm run e2e` runs them against a deployed site.
+
+**Shell features (SPEC-20261211-0904-site-share-donate-pwa):**
+- `Base.astro` requires `page: PageId` (`lib/pages.ts`: home, space-trip, spacetime-fabric, about). It renders og:type/site_name/title/description/url/locale/image (absolute on `site`, 1200×630, alt from `og_alt`), twitter summary_large_image, theme-color, favicon.svg, the apple-touch icon, `/manifest.webmanifest` and `<script src="/registerSW.js">`. A new page must add its id to `PAGE_IDS` and `pageText`; that also gives it an OG image.
+- OG images: `pages/og/[locale]/[page].png.ts` is a static endpoint that calls `renderOgImage` (Satori → SVG → resvg PNG, Inter woff from @fontsource read via createRequire, build-time Node only). The text comes only from en.json. There is one image per page, not per scenario: the state is in the query string, and per-scenario OG needs a Worker (OUT). Gotcha: Satori under-measures wrapped text in a `space-between` column, so the layout is top-down with explicit widths.
+- Share: `ShareButton` (`client:load`, header, every page) uses `navigator.share` when present (AbortError means the user cancelled), otherwise it copies `location.href` to the clipboard with a role=status message ("Link copied"). The URL carries the scenario state because the islands write it with replaceState (P-4).
+- About page `/<locale>/about/` (footer link): who made it, sources (library + constants), "Spotted an error?" link to GitHub issues. The URLs are in `lib/pages.ts`.
+- PWA: `@vite-pwa/astro` 2.x (`AstroPWAIntegration`, named export) in astro.config.mjs. The manifest comes from en.json, with start_url /en/. Use the `generateSW` option, not the deprecated `workbox`. Gotcha: `injectRegister: "script"` emits /registerSW.js, but nothing injects it into Astro pages, so Base loads it. Everything except og/** is precached (~2.1 MB, 58 entries, includes the 3D chunk), with autoUpdate, clientsClaim, skipWaiting and cleanupOutdatedCaches; `experimental.directoryAndTrailingSlashHandler` maps `/en/` to index.html. Icons: `node scripts/make-icons.mjs` (one SVG → 192/512/maskable/apple-touch; outputs committed).
+- Tests `shell.spec.ts`: about, share (navigator.share stubbed undefined, clipboard permission, copied URL reopens the same Fabric launch), og-meta (every page, PNG header 1200×630), offline (wait for the SW controller, setOffline, reload /en/ and /en/about/), manifest.
 
 ## Active architectural decisions
 - DEC-20261211-1338-theme-attr [active] (SPEC-20261211-0904-web-scaffold) — theme is a `data-theme` attribute set by an inline script before paint (no flash), choice in localStorage only (P-5).
