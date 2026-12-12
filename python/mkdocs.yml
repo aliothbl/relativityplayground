@@ -23,6 +23,7 @@ nav:
   - Home: index.md
   - Quickstart: quickstart.md
   - Physics notes: physics.md
+  - Curvature (general relativity): curvature.md
   - API reference: api.md
 
 plugins:
