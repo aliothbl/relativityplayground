@@ -1,13 +1,13 @@
 # SPEC-20261212-2101: web effects mirror
 
-**Status:** active
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-12 21:01
 **Activated:** 2026-12-12 21:56
-**Completed:** —
+**Completed:** 2026-12-12 22:01
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `5455544`
 **Keywords:** length-contraction, doppler, aberration, typescript, mirror, test-vectors
 **Features:** web/physics
 **Branch:** feat/web-effects-mirror
