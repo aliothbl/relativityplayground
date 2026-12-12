@@ -1,13 +1,13 @@
 # SPEC-20261212-2101: effects doppler
 
-**Status:** active
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-12 21:01
 **Activated:** 2026-12-12 22:42
-**Completed:** —
+**Completed:** 2026-12-12 22:50
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `48c9255`
 **Keywords:** doppler, color, wavelength, ultraviolet, infrared, see-it, canvas, color-bar, reduced-motion, fps
 **Features:** web/scenarios
 **Branch:** feat/effects-doppler
