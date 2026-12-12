@@ -1,8 +1,9 @@
 """Physical constants and unit conversions, in SI units.
 
-Values are exact by definition (SI 2019, IAU 2012); no measured constant is needed for
-special relativity. Every function in this package works in SI internally; convert at the
-edge with the helpers below.
+Special-relativity values are exact by definition (SI 2019, IAU 2012). Gravity needs the
+measured constant G (CODATA 2018) and IAU 2015 nominal values for the Sun and the Earth
+(Resolution B3): masses are the nominal mass parameters GM divided by G. Every function in
+this package works in SI internally; convert at the edge with the helpers below.
 """
 
 from typing import Final
@@ -23,6 +24,27 @@ KILOMETER: Final[float] = 1_000.0
 
 ASTRONOMICAL_UNIT: Final[float] = 149_597_870_700.0
 """Astronomical unit, m (exact, IAU 2012)."""
+
+GRAVITATIONAL_CONSTANT: Final[float] = 6.674_30e-11
+"""Newtonian constant of gravitation G, m^3 kg^-1 s^-2 (CODATA 2018, measured)."""
+
+SUN_GM: Final[float] = 1.327_124_4e20
+"""Nominal solar mass parameter GM, m^3/s^2 (IAU 2015 B3)."""
+
+SUN_MASS: Final[float] = SUN_GM / GRAVITATIONAL_CONSTANT
+"""Solar mass, kg: nominal GM / G (about 1.989e30)."""
+
+SUN_RADIUS: Final[float] = 6.957e8
+"""Nominal solar radius (photosphere), m (IAU 2015 B3)."""
+
+EARTH_GM: Final[float] = 3.986_004e14
+"""Nominal terrestrial mass parameter GM, m^3/s^2 (IAU 2015 B3)."""
+
+EARTH_MASS: Final[float] = EARTH_GM / GRAVITATIONAL_CONSTANT
+"""Earth mass, kg: nominal GM / G (about 5.972e24)."""
+
+EARTH_RADIUS: Final[float] = 6.378_1e6
+"""Nominal equatorial Earth radius (sea level), m (IAU 2015 B3)."""
 
 
 def light_years_to_meters(light_years: float) -> float:

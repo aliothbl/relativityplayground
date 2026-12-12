@@ -1,9 +1,10 @@
-import { formatNumber } from "../../lib/format";
 import type { Locale } from "../../lib/locales";
 import { m } from "../../paraglide/messages.js";
 import type { TripResult } from "../../scenarios/space-trip/compute";
 import { comparisonText } from "../../scenarios/space-trip/labels";
 import { formatDuration } from "../../scenarios/space-trip/duration";
+import type { ReactNode } from "react";
+import { formatGamma } from "../../scenarios/space-trip/explain";
 import TwinAges from "./TwinAges";
 
 /** Earth time, traveler time, difference, γ and the relatable comparison; twin ages on round trips. */
@@ -12,11 +13,14 @@ export default function ResultsCard({
   destination,
   speed,
   locale,
+  children,
 }: {
   result: TripResult;
   destination: string;
   speed: string;
   locale: Locale;
+  /** Extra actions under the results (the Why? drawer). */
+  children?: ReactNode;
 }) {
   const o = { locale };
   const rows: Array<{ label: string; value: string; testId: string; seconds?: number }> = [
@@ -37,7 +41,7 @@ export default function ResultsCard({
     },
     {
       label: m.result_gamma({}, o),
-      value: formatNumber(result.gamma, locale, { maximumSignificantDigits: 7 }),
+      value: formatGamma(result.gamma, locale),
       testId: "result-gamma",
     },
   ];
@@ -64,6 +68,7 @@ export default function ResultsCard({
         {comparisonText(result.comparison, locale)}
       </p>
       {result.ages && <TwinAges ages={result.ages} locale={locale} />}
+      {children}
     </section>
   );
 }

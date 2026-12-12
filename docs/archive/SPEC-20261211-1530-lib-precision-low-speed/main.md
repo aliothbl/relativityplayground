@@ -1,16 +1,16 @@
 # SPEC-20261211-1530: lib precision low speed
 
-**Status:** draft
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-11 15:30
-**Activated:** —
-**Completed:** —
+**Activated:** 2026-12-11 19:04
+**Completed:** 2026-12-11 19:07
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `154d41b`
 **Keywords:** precision, cancellation, time-difference, low-speed, trip-times, test-vectors
 **Features:** lib, web/physics
-**Branch:** —
+**Branch:** feat/lib-precision-low-speed
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** review of SPEC-20261211-0904-space-trip-scenario task 1.0 (finding M-3); user chose a new SPEC (2026-12-11)
@@ -48,6 +48,6 @@ Change one expression in each language; add vectors; nothing user-facing changes
 
 ## Acceptance criteria
 
-- [ ] Python difference matches mpmath (50 digits) within 1e-12 relative for β in 1e-9…0.999 | verify: `cd python && uv run pytest -q -k difference`
-- [ ] Vectors are current and include low-speed difference cases | verify: `cd python && uv run python -m relativity_playground.vectors --check`
-- [ ] TypeScript mirror passes all vectors | verify: `cd web && npx vitest run src/physics`
+- [x] Python difference matches mpmath (50 digits) within 1e-12 relative for β in 1e-9…0.999 (2026-12-11 19:07, commit `6b74aa9`, verify: exit 0) | verify: `cd python && uv run pytest -q -k difference`
+- [x] Vectors are current and include low-speed difference cases (2026-12-11 19:07, commit `6b74aa9`, verify: exit 0) | verify: `cd python && uv run python -m relativity_playground.vectors --check`
+- [x] TypeScript mirror passes all vectors (2026-12-11 19:07, commit `6b74aa9`, verify: exit 0) | verify: `cd web && npx vitest run src/physics`

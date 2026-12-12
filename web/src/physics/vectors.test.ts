@@ -2,9 +2,20 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import {
+  type Body,
+  buchdahlRadius,
+  clockRate,
+  escapeSpeed,
+  flammHeight,
+  flammSlope,
+  lightBending,
+  schwarzschildRadius,
+  secondsLostPerYear,
+} from "./curvature";
 import { dilatedTime, lorentzFactor, type Speed, tripTimes, twinAges } from "./special";
 
-type Input = Record<string, number | boolean | undefined>;
+type Input = Record<string, number | boolean | string | undefined>;
 interface Case {
   id: number;
   fn: string;
@@ -27,6 +38,11 @@ function speedOf(input: Input): Speed {
     : { gap: input["gap"] as number };
 }
 
+/** Curvature inputs: a missing `radius` is a black hole. */
+function bodyOf(input: Input): Body {
+  return { mass: input["mass"] as number, radius: (input["radius"] as number | undefined) ?? null };
+}
+
 const RUNNERS: Record<string, (i: Input) => Record<string, number>> = {
   lorentz_factor: (i) => ({ gamma: lorentzFactor(speedOf(i)) }),
   dilated_time: (i) => ({ time: dilatedTime(i["proper_time"] as number, speedOf(i)) }),
@@ -43,6 +59,14 @@ const RUNNERS: Record<string, (i: Input) => Record<string, number>> = {
     });
     return { traveler: a.traveler, stay_at_home: a.stayAtHome };
   },
+  schwarzschild_radius: (i) => ({ r_s: schwarzschildRadius(i["mass"] as number) }),
+  buchdahl_radius: (i) => ({ radius: buchdahlRadius(i["mass"] as number) }),
+  flamm_height: (i) => ({ z: flammHeight(i["r"] as number, bodyOf(i)) }),
+  flamm_slope: (i) => ({ slope: flammSlope(i["r"] as number, bodyOf(i)) }),
+  clock_rate: (i) => ({ rate: clockRate(i["r"] as number, bodyOf(i)) }),
+  seconds_lost_per_year: (i) => ({ seconds: secondsLostPerYear(i["r"] as number, bodyOf(i)) }),
+  escape_speed: (i) => ({ speed: escapeSpeed(i["r"] as number, { mass: i["mass"] as number }) }),
+  light_bending: (i) => ({ angle: lightBending(i["b"] as number, { mass: i["mass"] as number }) }),
 };
 
 function relErr(actual: number, expected: number): number {
