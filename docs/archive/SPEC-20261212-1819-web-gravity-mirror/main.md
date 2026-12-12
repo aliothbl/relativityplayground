@@ -1,13 +1,13 @@
 # SPEC-20261212-1819: web gravity mirror
 
-**Status:** active
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-12 18:19
 **Activated:** 2026-12-12 18:49
-**Completed:** —
+**Completed:** 2026-12-12 18:55
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `aade548`
 **Keywords:** gravity, typescript, mirror, test-vectors, orbit, gps, drift
 **Features:** web/physics
 **Branch:** feat/web-gravity-mirror
