@@ -236,7 +236,10 @@ export default function LaunchPanel({
           if (launch === null) onChange({ ...value });
           // Mark the draw as running in the same commit that mounts the path (no stale data-complete).
           if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setDrawing(true);
-          setAnnounced(outcome.map((line) => line.text).join(" "));
+          // Cleared first, so launching again with the same outcome is announced again.
+          const text = outcome.map((line) => line.text).join(" ");
+          setAnnounced("");
+          requestAnimationFrame(() => setAnnounced(text));
           setRun((r) => r + 1);
         }}
       >

@@ -57,7 +57,7 @@ test.describe("fabric light and orbits", () => {
     // Faster than √2 × circular speed, it escapes.
     await page.getByTestId("launch-speed-thumb").focus();
     await page.keyboard.press("End");
-    await expect(page.getByTestId("launch-speed")).toHaveText("Marble speed: 1.8 × Newton’s circular speed");
+    await expect(page.getByTestId("launch-speed")).toHaveText("Marble speed: 1.8 × Newton's circular speed");
     await expect(page.getByTestId("launch")).toHaveAttribute("data-outcome", "escape");
     await expect.poll(() => param(page, "lf")).toBe("1.8");
   });
@@ -75,7 +75,7 @@ test.describe("fabric light and orbits", () => {
     await page.reload();
     await expect(page.getByTestId("fabric")).toHaveAttribute("data-loaded", "true");
     await expect(page.getByTestId("launch")).toHaveAttribute("data-kind", "marble");
-    await expect(page.getByTestId("launch-speed")).toHaveText("Marble speed: 0.95 × Newton’s circular speed");
+    await expect(page.getByTestId("launch-speed")).toHaveText("Marble speed: 0.95 × Newton's circular speed");
     await expect(page.getByTestId("launch-view")).toBeVisible();
   });
 
