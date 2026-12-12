@@ -1,13 +1,13 @@
 # SPEC-20261212-1819: lib gravity v02
 
-**Status:** active
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-12 18:19
 **Activated:** 2026-12-12 18:25
-**Completed:** —
+**Completed:** 2026-12-12 18:44
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `847f3d0`
 **Keywords:** gravity, schwarzschild, clock-rate, orbit, weak-field, gps, test-vectors, pypi, v0.2
 **Features:** lib
 **Branch:** feat/lib-gravity-v02
