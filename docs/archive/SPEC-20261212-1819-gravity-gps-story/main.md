@@ -1,13 +1,13 @@
 # SPEC-20261212-1819: gravity gps story
 
-**Status:** active
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-12 18:19
 **Activated:** 2026-12-12 20:24
-**Completed:** —
+**Completed:** 2026-12-12 20:30
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `f9bd7ce`
 **Keywords:** gps, satellite, drift, relativity-correction, toggle, map, microseconds
 **Features:** web/scenarios
 **Branch:** feat/gravity-gps-story
