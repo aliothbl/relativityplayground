@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-12 17:08
+**Last updated:** 2026-12-12 17:12
 **Where I am:** 6/7 criteria [x]. Done: Lighthouse gate (aeb2e90), README GIF (.github/readme/demo.gif via `npm run readme-gif`), runbook in docs/features/infra.md, evidence/tester-script.md. Only criterion left: 5 non-physicist testers (MANUAL, user, with tester-script.md).
 **Next step:**
 1. Draft PR open: watch CI (first CI run of the Lighthouse step). Keep it draft until close (docs-gate main gate fails while the SPEC is active, by design).
@@ -52,3 +52,7 @@ Local medians: /en/ perf 1 a11y 1; space-trip perf 0.96 a11y 1; fabric 1/1; abou
 ## 2026-12-12 17:07 — [completion] README GIF, production-domain runbook, tester script
 
 ⎿ commit aeb2e90+dirty · 4 files changed, 23 insertions(+), 11 deletions(-)
+
+## 2026-12-12 17:12 — [discovery] PR #20 CI: Lighthouse passed in CI; Workers Builds preview failed
+
+⎿ commit d5c0632
