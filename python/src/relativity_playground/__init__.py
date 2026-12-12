@@ -13,7 +13,7 @@ from .curvature import (
 )
 from .special import TripTimes, TwinAges, dilated_time, lorentz_factor, trip_times, twin_ages
 
-__version__ = "0.1.0.dev0"
+__version__ = "0.1.0"
 
 __all__ = [
     "TripTimes",
