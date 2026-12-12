@@ -1,13 +1,13 @@
 # SPEC-20261212-2101: lib effects v03
 
-**Status:** active
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-12 21:01
 **Activated:** 2026-12-12 21:30
-**Completed:** —
+**Completed:** 2026-12-12 21:44
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `4d0d4bf`
 **Keywords:** length-contraction, doppler, aberration, special, test-vectors, pypi, v0.3
 **Features:** lib
 **Branch:** feat/lib-effects-v03
