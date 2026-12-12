@@ -1,16 +1,16 @@
 # SPEC-20261212-2101: effects doppler
 
-**Status:** draft
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-12 21:01
-**Activated:** —
-**Completed:** —
+**Activated:** 2026-12-12 22:42
+**Completed:** 2026-12-12 22:50
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `48c9255`
 **Keywords:** doppler, color, wavelength, ultraviolet, infrared, see-it, canvas, color-bar, reduced-motion, fps
 **Features:** web/scenarios
-**Branch:** —
+**Branch:** feat/effects-doppler
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** product spec `docs/product-spec.md` § Phase 3: Seeing Relativity. User, 2026-12-12 20:59: "Fase 3"
@@ -60,7 +60,7 @@ The second Phase 3 visual: what the traveler sees out of the window. Light from 
 
 ## Acceptance criteria
 
-- [ ] The Colors tab shows the window and the color bar; at 0% the Sun-like star peaks at 500 nm both ways; at 50% forward reads 289 nm (ultraviolet, invisible) and back reads 866 nm (infrared, invisible); `look=` round-trips | verify: `cd web && npx playwright test space-trip --grep see-doppler`
-- [ ] wavelength → RGB and band classification: 380/750 nm edges, 450 nm blue-dominant, 650 nm red-dominant, outside the band classified ultraviolet/infrared | verify: `cd web && npx vitest run src/scenarios/effects/spectrum src/scenarios/effects/doppler`
-- [ ] The visual has a one-sentence caption and a Why? drawer with three depths; axe reports no violations with the drawer open | verify: `cd web && npx playwright test space-trip --grep see-doppler-why`
-- [ ] A slider drag redraws at ≥ 55 fps median under ×4 CPU throttling; reduced motion changes nothing visible but transitions | verify: `cd web && npx playwright test fps --grep doppler`
+- [x] The Colors tab shows the window and the color bar; at 0% the Sun-like star peaks at 500 nm both ways; at 50% forward reads 289 nm (ultraviolet, invisible) and back reads 866 nm (infrared, invisible); `look=` round-trips (2026-12-12 22:49, commit `91365a3`, verify: exit 0) | verify: `cd web && npx playwright test space-trip --grep see-doppler`
+- [x] wavelength → RGB and band classification: 380/750 nm edges, 450 nm blue-dominant, 650 nm red-dominant, outside the band classified ultraviolet/infrared (2026-12-12 22:50, commit `91365a3`, verify: exit 0) | verify: `cd web && npx vitest run src/scenarios/effects/spectrum src/scenarios/effects/doppler`
+- [x] The visual has a one-sentence caption and a Why? drawer with three depths; axe reports no violations with the drawer open (2026-12-12 22:50, commit `91365a3`, verify: exit 0) | verify: `cd web && npx playwright test space-trip --grep see-doppler-why`
+- [x] A slider drag redraws at ≥ 55 fps median under ×4 CPU throttling; reduced motion changes nothing visible but transitions (2026-12-12 22:50, commit `91365a3`, verify: exit 0) | verify: `cd web && npx playwright test fps --grep doppler`

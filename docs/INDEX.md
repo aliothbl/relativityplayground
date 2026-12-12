@@ -11,5 +11,5 @@
 
 - **web/i18n** — paraglide, inlang, messages, en.json, locale, routing
 - **web/physics** — typescript, physics, constants, lorentz-factor, trip-times, twin-ages
-- **web/scenarios** — see-it, length-contraction, ruler, fps, gravity-clocks, places
+- **web/scenarios** — see-it, doppler, wavelength, color-bar, canvas, length-contraction
 - **web/shell** — astro, layout, theme, dark-mode, tailwind, radix

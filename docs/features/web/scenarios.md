@@ -1,12 +1,13 @@
 # Feature: web/scenarios
 
-**Keywords:** see-it, length-contraction, ruler, fps, gravity-clocks, places, horizon, combined-mode, gps, iss, space-trip, spacetime-fabric, fabric, analogy, light-bending, orbit, marble, photon-sphere, rubber-sheet, potential, flamm, schwarzschild, black-hole, three, r3f, webgl, noindex, scenario, slider, log-scale, url-state, twin, avatar, launch, motion, clocks, reduced-motion, axe, a11y
+**Keywords:** see-it, doppler, wavelength, color-bar, canvas, length-contraction, ruler, fps, gravity-clocks, places, horizon, combined-mode, gps, iss, space-trip, spacetime-fabric, fabric, analogy, light-bending, orbit, marble, photon-sphere, rubber-sheet, potential, flamm, schwarzschild, black-hole, three, r3f, webgl, noindex, scenario, slider, log-scale, url-state, twin, avatar, launch, motion, clocks, reduced-motion, axe, a11y
 **Main files:**
   - web/src/scenarios/space-trip/{presets,scale,state,duration,compute,labels,ages,launch}.ts
   - web/src/components/space-trip/{SpaceTrip,DestinationPicker,SpeedSlider,TripModeToggle,ResultsCard,TwinAges,Avatar,LaunchView,Clock}.tsx
   - web/src/pages/[locale]/space-trip/index.astro
   - web/src/scenarios/effects/contraction.ts, web/src/components/effects/{SeeIt,ContractionVisual,ContractionExplain}.tsx, useAnimatedValue.ts
   - web/tests/fps.ts, web/tests/fps.spec.ts
+  - web/src/scenarios/effects/{spectrum,doppler}.ts, web/src/components/effects/{DopplerVisual,DopplerExplain}.tsx, dopplerText.ts
   - web/tests/space-trip.spec.ts
   - web/src/scenarios/gravity/{presets,scale,state,compute,labels,explain,gps,bhview}.ts, web/src/components/gravity/{GravityClocks,PlacePicker,LogSlider,GravityLaunch,GravityResults,GravityExplain,GravityFacts,GpsStory,BlackHoleView}.tsx, web/src/pages/[locale]/gravity-clocks/index.astro, web/tests/gravity.spec.ts
   - web/src/scenarios/fabric/{presets,state,view,color,probe,labels,analogy,launch}.ts
@@ -27,6 +28,7 @@
 - SPEC-20261212-1819-gravity-gps-story | 2026-12-12 | `05cbd1f` | GPS story: drift bars (gravity, speed, net) and a what-if position error map
 - SPEC-20261212-1819-gravity-black-hole-view | 2026-12-12 | `f0401eb` | Black-hole top-down view: horizon, photon sphere, draggable ship
 - SPEC-20261212-2101-effects-contraction | 2026-12-12 | `ce74d0d` | "See it" panel in Space Trip + length-contraction visual, fps harness
+- SPEC-20261212-2101-effects-doppler | 2026-12-12 | `91365a3` | "See it" Colors tab: Doppler window, color bar
 ### Planned (future/)
 
 ## Current state
@@ -66,6 +68,7 @@ One React island (`SpaceTrip.tsx`, `client:load`, gets `locale` as a prop) owns 
 - "Shorter trip" (`ContractionVisual.tsx`, model `scenarios/effects/contraction.ts`): two SVG rows (viewBox 320×44, track 24→296). "Measured from Earth": full dashed distance, ship contracted (SHIP_PX 48·1/γ). "Measured by you": ship at rest length, distance contracted (TRACK_PX 272·1/γ) over a faded rest outline. Drawn lengths never go below MIN_PX 3 (`drawnAt`). Ruler label `contraction_ruler` uses `rulerDistance`: ly from 0.01 ly, km below; < 1 → exactly 2 significant digits ("0.60", "0.060"); ≥ 1e6 → long compact ("2.54 million", "56.7 billion km"); else 3 s.f. `oneWayS` = tripTimes(d).traveler (= the card's one-way traveler time) feeds the Why? Simple text and the Math row t = L/v.
 - `useAnimatedValue(target)` eases the drawn factor with lazily imported Motion (0.5 s easeOut); reduced motion or a failed chunk jumps. The wrapper exposes `data-factor` (exact) and `data-shown` (animated) for tests.
 - Why? drawer `ContractionExplain.tsx` uses the shared Drawer with testId `contraction-why` (tabs `contraction-why-tab-*`), Curious: who is right (reciprocity), only along the motion, Terrell photo caveat.
+- "Colors" (SPEC-20261212-2101-effects-doppler, `see=colors`): state `look` (`LOOK_IDS` fwd|back, URL `look=` always written, unknown → fwd; tour scenarios and `computeTrip` omit `see`/`look`). Model `doppler.ts`: `SUN_PEAK_NM` 500 (the Sun's peak is blue-green; it looks white because its spectrum is wide), `dopplerView(gap)` → `{ahead, behind}` Shift `{nm, band, color, rgb|null, barX, off}` from `observedWavelength(500, 0|π)`; bar 300–900 nm on x 10–310, clamped with `off` −1/1; `formatNm` whole nm ≥ 10, else 2 s.f.; `windowStars()` seeded mulberry32 (36 stars). `spectrum.ts`: band ultraviolet < 380 ≤ visible ≤ 750 < infrared; `wavelengthToRgb` = Bruton piecewise + edge falloff to 30% + gamma 0.8, null outside the band (invariant: invisible light is never colored — drawn as dashed outlines); `colorName` violet < 450 ≤ blue < 480 ≤ cyan < 495 ≤ green < 565 ≤ yellow < 590 ≤ orange < 625 ≤ red (500 nm sits mid-green so near-rest shifts never flip the name). `DopplerVisual.tsx`: Radix ToggleGroup Forward/Back, Canvas 2D 320×160 (DPR-scaled, redrawn only when the shift changes, space background #050816), readouts `doppler-ahead`/`doppler-behind` (▼/▲ match the bar markers: ahead above, behind below; text names nm + color or band, X-rays below 10 nm), SVG bar with hatched UV/IR (labels with paint-order stroke), markers with `motion-safe:transition-transform`. Why? `doppler-why` (Curious: why squeezed, does the star vanish, Ives–Stilwell). Drag redraw measured 59.9 fps median at ×4 throttling.
 - Frame-rate harness `tests/fps.ts`: `measureFps(page, drive, ms)` sets CDP `Emulation.setCPUThrottlingRate` 4 (stand-in for a mid-range Android), times rAF frames and returns the median fps; `recordAttribute` logs every value of a data attribute (tells animation from a jump). Gate: median ≥ 55 fps (contraction measured 59.9).
 
 ## Active architectural decisions
@@ -86,6 +89,7 @@ One React island (`SpaceTrip.tsx`, `client:load`, gets `locale` as a prop) owns 
 - SPEC-20261211-0904-space-trip-scenario | Position-based direction check for stop snapping — rejected at 2026-12-11 16:11. Stops sit at fractional positions while the thumb is rounded, so the stop still counted as "ahead" and the thumb stuck; compare gaps instead.
 
 ## Gotchas
+- SPEC-20261212-2101-effects-doppler | A leftover `astro preview` on port 4329 (from a screenshot script) is silently reused by Playwright locally (`reuseExistingServer`), so tests run against an old build and new test ids are "not found" (2026-12-12 23:02) — kill it (`ss -ltnp | grep 4329`) before running the suite.
 - SPEC-20261212-2101-effects-contraction | The `four-nines` speed stop is 99.99% (gap 1e-4), not the slider top; 99.9999% is reached with End on `speed-thumb` (2026-12-12 22:30).
 - SPEC-20261212-2101-effects-contraction | A Node script outside web/ cannot resolve `@playwright/test` (ESM ignores NODE_PATH): import it by absolute path to web/node_modules (2026-12-12 22:33).
 - SPEC-20261211-1832-fabric-light-orbits | A hyperbola with the right total deflection, clipped to a finite view, visibly turns less than the printed angle (2026-12-11 22:57). Draw straight in/out legs to the view edge (line–arc–line) so the drawn turn is exact.

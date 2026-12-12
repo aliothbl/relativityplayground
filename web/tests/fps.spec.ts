@@ -60,4 +60,41 @@ test.describe("frame rate (×4 CPU throttling)", () => {
     expect(seen).toHaveLength(2);
     expect(seen[1]).toBe(await view.getAttribute("data-factor"));
   });
+
+  test("doppler: dragging the slider redraws at 55+ fps", async ({ page }) => {
+    await openTrip(page, "?v=1&d=proxima&g=0.5&see=colors");
+    const box = await page.getByTestId("speed-slider").boundingBox();
+    if (!box) throw new Error("slider not laid out");
+    const y = box.y + box.height / 2;
+    const ahead = page.getByTestId("doppler-ahead");
+    const before = await ahead.textContent();
+    const { median, frames } = await measureFps(page, async () => {
+      await page.mouse.move(box.x + 4, y);
+      await page.mouse.down();
+      for (let i = 0; i <= 60; i++) {
+        await page.mouse.move(box.x + 4 + ((box.width - 8) * i) / 60, y);
+        await page.waitForTimeout(40);
+      }
+      await page.mouse.up();
+    });
+    console.log(
+      `doppler: median ${median.toFixed(1)} fps over ${frames} frames`,
+    );
+    expect(await ahead.textContent()).not.toBe(before);
+    expect(median).toBeGreaterThanOrEqual(55);
+  });
+
+  test("doppler: reduced motion keeps the picture but drops the marker transition", async ({
+    page,
+  }) => {
+    const duration = () =>
+      page
+        .getByTestId("doppler-marker-behind")
+        .evaluate((el) => getComputedStyle(el).transitionDuration);
+    await openTrip(page, "?v=1&d=proxima&g=0.5&see=colors");
+    expect(await duration()).not.toBe("0s");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    expect(await duration()).toBe("0s");
+    await expect(page.getByTestId("doppler-behind")).toContainText("866 nm");
+  });
 });

@@ -1,8 +1,13 @@
 import { Tabs } from "radix-ui";
 import type { Locale } from "../../lib/locales";
 import { m } from "../../paraglide/messages.js";
-import { type SeeId, isSeeId } from "../../scenarios/space-trip/state";
+import {
+  type Look,
+  type SeeId,
+  isSeeId,
+} from "../../scenarios/space-trip/state";
 import ContractionVisual from "./ContractionVisual";
+import DopplerVisual from "./DopplerVisual";
 
 const tab =
   "rounded-full border border-slate-300 px-3 py-1.5 text-sm data-[state=active]:border-accent data-[state=active]:bg-accent data-[state=active]:text-white";
@@ -14,6 +19,8 @@ const tab =
 export default function SeeIt({
   see,
   onSee,
+  look,
+  onLook,
   gap,
   distanceM,
   gamma,
@@ -23,6 +30,8 @@ export default function SeeIt({
 }: {
   see: SeeId;
   onSee: (see: SeeId) => void;
+  look: Look;
+  onLook: (look: Look) => void;
   gap: number;
   distanceM: number;
   gamma: number;
@@ -56,6 +65,13 @@ export default function SeeIt({
           >
             {m.see_tab_contraction({}, o)}
           </Tabs.Trigger>
+          <Tabs.Trigger
+            value="colors"
+            className={tab}
+            data-testid="see-tab-colors"
+          >
+            {m.see_tab_doppler({}, o)}
+          </Tabs.Trigger>
         </Tabs.List>
         <Tabs.Content value="contraction">
           <ContractionVisual
@@ -63,6 +79,15 @@ export default function SeeIt({
             distanceM={distanceM}
             gamma={gamma}
             destination={destination}
+            speed={speed}
+            locale={locale}
+          />
+        </Tabs.Content>
+        <Tabs.Content value="colors">
+          <DopplerVisual
+            gap={gap}
+            look={look}
+            onLook={onLook}
             speed={speed}
             locale={locale}
           />

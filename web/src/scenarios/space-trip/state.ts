@@ -9,9 +9,14 @@ export type Destination =
   | { kind: "custom"; value: number; unit: DistanceUnit };
 
 /** Tabs of the "See it" panel (Phase 3 visuals); one value per visual. */
-export const SEE_IDS = ["contraction"] as const;
+export const SEE_IDS = ["contraction", "colors"] as const;
 export type SeeId = (typeof SEE_IDS)[number];
 export const isSeeId = (s: string | null): s is SeeId => (SEE_IDS as readonly (string | null)[]).includes(s);
+
+/** Colors tab: which window the traveler looks out of. */
+export const LOOK_IDS = ["fwd", "back"] as const;
+export type Look = (typeof LOOK_IDS)[number];
+export const isLook = (s: string | null): s is Look => (LOOK_IDS as readonly (string | null)[]).includes(s);
 
 export interface ScenarioState {
   destination: Destination;
@@ -22,6 +27,8 @@ export interface ScenarioState {
   ages: { traveler: number; twin: number };
   /** Active tab of the "See it" panel. */
   see: SeeId;
+  /** Colors tab: looking forward or back. */
+  look: Look;
 }
 
 export const STATE_VERSION = "1";
@@ -35,6 +42,7 @@ export const DEFAULT_STATE: ScenarioState = Object.freeze({
   roundTrip: false,
   ages: Object.freeze({ traveler: DEFAULT_AGE, twin: DEFAULT_AGE }),
   see: "contraction",
+  look: "fwd",
 }) as ScenarioState;
 
 const finite = (s: string | null): number | undefined => {
@@ -71,6 +79,7 @@ export function encodeState(s: ScenarioState): URLSearchParams {
     q.set("wa", String(s.ages.twin));
   }
   q.set("see", s.see);
+  q.set("look", s.look);
   return q;
 }
 
@@ -101,5 +110,6 @@ export function decodeState(q: URLSearchParams): ScenarioState {
       twin: wa !== undefined && isValidAge(wa) ? wa : DEFAULT_AGE,
     },
     see: isSeeId(q.get("see")) ? (q.get("see") as SeeId) : DEFAULT_STATE.see,
+    look: isLook(q.get("look")) ? (q.get("look") as Look) : DEFAULT_STATE.look,
   };
 }
