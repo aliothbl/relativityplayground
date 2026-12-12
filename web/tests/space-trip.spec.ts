@@ -114,7 +114,7 @@ test.describe("space trip", () => {
     await page.getByTestId("dest-moon").click();
     await page.getByTestId("trip-round").click();
     await page.getByTestId("age-traveler").fill("8");
-    await expect.poll(() => new URL(page.url()).searchParams.toString()).toBe("v=1&d=moon&g=0.01&rt=1&ta=8&wa=20");
+    await expect.poll(() => new URL(page.url()).searchParams.toString()).toBe("v=1&d=moon&g=0.01&rt=1&ta=8&wa=20&see=contraction");
     expect(await page.evaluate(() => history.length)).toBe(before);
   });
 
@@ -295,5 +295,72 @@ test.describe("space trip", () => {
     await page.goto("/en/");
     await page.getByRole("link", { name: "Start the Space Trip" }).click();
     await expect(page).toHaveURL(/\/en\/space-trip\//);
+  });
+});
+
+test.describe("see it: shorter trip", () => {
+  test("see-contraction: the ruler follows the slider and see= round-trips through the URL", async ({ page }) => {
+    await open(page, "?v=1&d=proxima&g=0.01&see=contraction");
+    await expect(page.getByTestId("see-tab-contraction")).toHaveAttribute("aria-selected", "true");
+    const ruler = page.getByTestId("contraction-ruler");
+    await expect(ruler).toHaveText("4.24 light-years becomes 0.60 light-years for you");
+    await page.getByTestId("stop-half").click();
+    await expect(ruler).toHaveText("4.24 light-years becomes 3.67 light-years for you");
+    await page.getByTestId("stop-four-nines").click();
+    await expect(ruler).toHaveText("4.24 light-years becomes 0.060 light-years for you");
+    await page.getByTestId("speed-thumb").focus();
+    await page.keyboard.press("End"); // 99.9999%: about 2.2 light-days, shown in km
+    await expect(ruler).toHaveText("4.24 light-years becomes 56.7 billion km for you");
+    expect(new URL(page.url()).searchParams.get("see")).toBe("contraction");
+    // Unknown tab values fall back to the default and the URL is rewritten.
+    await open(page, "?v=1&d=proxima&g=0.01&see=warp");
+    await expect.poll(() => new URL(page.url()).searchParams.get("see")).toBe("contraction");
+    await expect(ruler).toHaveText("4.24 light-years becomes 0.60 light-years for you");
+  });
+
+  test("see-contraction: the drawing shrinks with speed but never below its minimum width", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, "?v=1&d=proxima&g=0.5");
+    const trip = page.getByTestId("contraction-trip");
+    const ship = page.getByTestId("contraction-ship");
+    const width = async (l: typeof trip) => Number(await l.getAttribute("data-width"));
+    const slowTrip = await width(trip);
+    const slowShip = await width(ship);
+    await page.getByTestId("stop-ninety-nine").click();
+    await expect.poll(() => width(trip)).toBeLessThan(slowTrip);
+    expect(await width(ship)).toBeLessThan(slowShip);
+    await page.getByTestId("speed-thumb").focus();
+    await page.keyboard.press("End");
+    await expect.poll(() => width(trip)).toBe(3);
+    expect(await width(ship)).toBe(3);
+  });
+
+  test("see-contraction-why: one-sentence caption, three depths, no axe violations, numbers match the card", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, "?v=1&d=proxima&g=0.01");
+    const caption = (await page.getByTestId("contraction-caption").textContent()) ?? "";
+    expect(caption.trim().split(/[.!?](\s|$)/).filter((s) => s.trim()).length).toBe(1);
+    const traveler = (await page.getByTestId("result-traveler").textContent()) ?? "";
+    const trigger = page.getByTestId("contraction-why-button");
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    const drawer = page.getByTestId("contraction-why-drawer");
+    await expect(drawer).toBeVisible();
+    await expect(page.getByTestId("contraction-why-simple")).toContainText("0.60 light-years");
+    await expect(page.getByTestId("contraction-why-simple")).toContainText(traveler);
+    for (const tab of ["simple", "curious", "math"] as const) {
+      await page.getByTestId(`contraction-why-tab-${tab}`).click();
+      if (tab === "math") await expect(page.getByTestId("math-steps")).toHaveAttribute("data-ready", "true");
+      const { violations } = await new AxeBuilder({ page })
+        .include('[data-testid="contraction-why-drawer"]')
+        .analyze();
+      const bad = violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${tab}: ${v.id}`);
+      expect(bad).toEqual([]);
+    }
+    await page.keyboard.press("Escape");
+    await expect(drawer).toBeHidden();
+    await expect(trigger).toBeFocused();
   });
 });

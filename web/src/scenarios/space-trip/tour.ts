@@ -17,7 +17,10 @@ const stopGap = (id: (typeof SPEED_STOPS)[number]["id"]): number => {
 const ages = { traveler: DEFAULT_AGE, twin: DEFAULT_AGE };
 
 /** Scenario each step shows; the last step keeps whatever is on screen (null). */
-export const TOUR_SCENARIOS: Readonly<Record<TourStepId, ScenarioState | null>> = {
+/** The tour sets the trip, never the "See it" tab the user is on. */
+export type TourScenario = Omit<ScenarioState, "see">;
+
+export const TOUR_SCENARIOS: Readonly<Record<TourStepId, TourScenario | null>> = {
   mars: { destination: { kind: "preset", id: "mars" }, gap: stopGap("parker"), roundTrip: false, ages },
   "proxima-half": { destination: { kind: "preset", id: "proxima" }, gap: 0.5, roundTrip: false, ages },
   "proxima-99": { destination: { kind: "preset", id: "proxima" }, gap: 0.01, roundTrip: false, ages },

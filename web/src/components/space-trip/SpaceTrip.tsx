@@ -6,6 +6,7 @@ import { computeTrip } from "../../scenarios/space-trip/compute";
 import { destinationLabel } from "../../scenarios/space-trip/labels";
 import { DEFAULT_STATE, type ScenarioState, decodeState, encodeState } from "../../scenarios/space-trip/state";
 import DestinationPicker from "./DestinationPicker";
+import SeeIt from "../effects/SeeIt";
 import ExplainDrawer from "./ExplainDrawer";
 import FunFacts from "./FunFacts";
 import LaunchView from "./LaunchView";
@@ -40,7 +41,7 @@ export default function SpaceTrip({ locale }: { locale: Locale }) {
 
   return (
     <section data-testid="space-trip" data-loaded={loaded} className="mt-6 space-y-6">
-      <Tour onScenario={setState} locale={locale} />
+      <Tour onScenario={(s) => setState((prev) => ({ ...prev, ...s }))} locale={locale} />
       <DestinationPicker value={state.destination} onChange={(destination) => update({ destination })} locale={locale} />
       <SpeedSlider gap={state.gap} onChange={(gap) => update({ gap })} locale={locale} />
       <TripModeToggle
@@ -59,6 +60,16 @@ export default function SpaceTrip({ locale }: { locale: Locale }) {
       >
         <ExplainDrawer result={result} gap={state.gap} roundTrip={state.roundTrip} speed={speed} locale={locale} />
       </ResultsCard>
+      <SeeIt
+        see={state.see}
+        onSee={(see) => update({ see })}
+        gap={state.gap}
+        distanceM={result.distanceM}
+        gamma={result.gamma}
+        destination={destination}
+        speed={speed}
+        locale={locale}
+      />
       <FunFacts locale={locale} />
     </section>
   );

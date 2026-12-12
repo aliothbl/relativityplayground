@@ -28,7 +28,8 @@ export function destinationMeters(d: Destination): number {
   return d.unit === "ly" ? lightYearsToMeters(d.value) : kilometersToMeters(d.value);
 }
 
-export function computeTrip(s: ScenarioState): TripResult {
+/** Everything but the visual tab (`see`), so tour scenarios compute too. */
+export function computeTrip(s: Omit<ScenarioState, "see">): TripResult {
   const distanceM = destinationMeters(s.destination);
   const speed = { gap: s.gap };
   const t = tripTimes(distanceM, speed, { roundTrip: s.roundTrip });
