@@ -1,13 +1,13 @@
 # SPEC-20261212-2101: effects contraction
 
-**Status:** active
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-12 21:01
 **Activated:** 2026-12-12 22:13
-**Completed:** —
+**Completed:** 2026-12-12 22:33
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `ae8b701`
 **Keywords:** length-contraction, ruler, see-it, space-trip, svg, motion, reduced-motion, fps
 **Features:** web/scenarios
 **Branch:** feat/effects-contraction
