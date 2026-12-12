@@ -1,16 +1,16 @@
 # SPEC-20261212-1819: web gravity mirror
 
-**Status:** draft
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-12 18:19
-**Activated:** —
-**Completed:** —
+**Activated:** 2026-12-12 18:49
+**Completed:** 2026-12-12 18:55
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `aade548`
 **Keywords:** gravity, typescript, mirror, test-vectors, orbit, gps, drift
 **Features:** web/physics
-**Branch:** —
+**Branch:** feat/web-gravity-mirror
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** product spec `docs/product-spec.md` § Phase 2: Gravity Clocks. User, 2026-12-12 18:19: "pode criar as SPECs da Fase 2"
@@ -55,5 +55,5 @@ A line-by-line port of `gravity.py`, reusing `curvature.ts` (clockRate, schwarzs
 
 ## Acceptance criteria
 
-- [ ] The TS gravity functions match every gravity vector to 1e-9 | verify: `cd web && npx vitest run src/physics`
-- [ ] Typecheck and lint are clean | verify: `cd web && npm run check && npm run lint`
+- [x] The TS gravity functions match every gravity vector to 1e-9 (2026-12-12 18:52, commit `a70dc3c`, verify: exit 0) | verify: `cd web && npx vitest run src/physics`
+- [x] Typecheck and lint are clean (2026-12-12 18:53, commit `a70dc3c`, verify: exit 0) | verify: `cd web && npm run check && npm run lint`
