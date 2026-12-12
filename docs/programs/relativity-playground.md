@@ -2,7 +2,7 @@
 
 **Owner:** @aliothbl
 
-Phase 1 (Space Trip MVP) of `docs/product-spec.md`. Phases 2–4 join as new nodes when planned.
+Phase 1 (Space Trip MVP) and Phase 2 (Gravity Clocks) of `docs/product-spec.md`. Phases 3–4 join as new nodes when planned.
 
 - SPEC-20261211-0903-lib-special-v01 | depends on: —
 - SPEC-20261211-0904-web-scaffold | depends on: —
@@ -14,3 +14,9 @@ Phase 1 (Space Trip MVP) of `docs/product-spec.md`. Phases 2–4 join as new nod
 - SPEC-20261212-1448-site-donate | depends on: SPEC-20261211-0904-space-trip-scenario
 - SPEC-20261211-0904-phase1-launch | depends on: SPEC-20261211-0904-lib-docs-release, SPEC-20261211-0904-space-trip-explain-tour, SPEC-20261211-0904-site-share-donate-pwa
 - SPEC-20261211-1530-lib-precision-low-speed | depends on: SPEC-20261211-0903-lib-special-v01
+- SPEC-20261212-1819-lib-gravity-v02 | depends on: SPEC-20261211-0904-lib-docs-release
+- SPEC-20261212-1819-web-gravity-mirror | depends on: SPEC-20261212-1819-lib-gravity-v02
+- SPEC-20261212-1819-gravity-clocks-scenario | depends on: SPEC-20261212-1819-web-gravity-mirror
+- SPEC-20261212-1819-gravity-gps-story | depends on: SPEC-20261212-1819-gravity-clocks-scenario
+- SPEC-20261212-1819-gravity-black-hole-view | depends on: SPEC-20261212-1819-gravity-clocks-scenario
+- SPEC-20261212-1819-gravity-explain | depends on: SPEC-20261212-1819-gravity-clocks-scenario
