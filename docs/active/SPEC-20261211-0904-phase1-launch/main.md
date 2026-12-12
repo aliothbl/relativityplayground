@@ -1,16 +1,16 @@
 # SPEC-20261211-0904: phase1 launch
 
-**Status:** draft
+**Status:** active
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-11 09:04
-**Activated:** —
+**Activated:** 2026-12-12 15:25
 **Completed:** —
 **Paused at:** —
 **Final commit:** —
 **Keywords:** launch, domains, dns, https, redirect, analytics, lighthouse, usability-test, readme-gif
 **Features:** infra, web/shell
-**Branch:** —
+**Branch:** feat/phase1-launch
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** product spec `docs/product-spec.md` § Phase 1 (2026-12-11)
@@ -60,11 +60,10 @@ DNS and redirect configured in Cloudflare; their settings recorded as a short ru
 
 ## Acceptance criteria
 
-- [ ] `https://relativityplayground.com/en/` answers 200 over HTTPS | verify: `curl -sfo /dev/null -w '%{http_code}' https://relativityplayground.com/en/ | grep -q 200`
-- [ ] .online answers 301 to the same path on .com | verify: `curl -sI https://relativityplayground.online/en/?x=1 | grep -iqE '^location: https://relativityplayground.com/en/\?x=1'`
-- [ ] No page sets a cookie | verify: `! curl -sI https://relativityplayground.com/en/ | grep -iq '^set-cookie'`
-- [ ] Lighthouse mobile performance and accessibility ≥ 90 (median of 3) | verify: `cd web && npx lhci autorun`
-- [ ] Donation links resolve | verify: `cd web && npx playwright test shell --grep donate-live`
+- [x] `https://relativityplayground.com/en/` answers 200 over HTTPS (2026-12-12 15:27, commit `c23f306`, verify: exit 0) | verify: `curl -sfo /dev/null -w '%{http_code}' https://relativityplayground.com/en/ | grep -q 200`
+- [x] .online answers 301 to the same path on .com (2026-12-12 15:27, commit `c23f306`, verify: exit 0) | verify: `curl -sI https://relativityplayground.online/en/?x=1 | grep -iqE '^location: https://relativityplayground.com/en/\?x=1'`
+- [x] No page sets a cookie (2026-12-12 15:27, commit `c23f306`, verify: exit 0) | verify: `! curl -sI https://relativityplayground.com/en/ | grep -iq '^set-cookie'`
+- [ ] Lighthouse mobile performance and accessibility ≥ 90 (median of 3) | verify: `cd web && npm run lighthouse`
 - [ ] 5 non-physicist testers completed the tour and explained the twin result | evidence: manual @aliothbl
-- [ ] A push to `main` deploys the site to Cloudflare production (Workers Builds) and the workers.dev URL serves `/en/` | verify: `curl -sf https://relativityplayground.alioth-latour.workers.dev/en/ | grep -q "<html lang=\"en\""`
-- [ ] Library results match the website in CI on `main` (Phase 1 gate) | verify: `cd python && uv run python -m relativity_playground.vectors --check && cd ../web && npx vitest run src/physics`
+- [x] A push to `main` deploys the site to Cloudflare production (Workers Builds) and the workers.dev URL serves `/en/` (2026-12-12 15:27, commit `c23f306`, verify: exit 0) | verify: `curl -sf https://relativityplayground.alioth-latour.workers.dev/en/ | grep -q "<html lang=\"en\""`
+- [x] Library results match the website in CI on `main` (Phase 1 gate) (2026-12-12 15:27, commit `c23f306`, verify: exit 0) | verify: `cd python && uv run python -m relativity_playground.vectors --check && cd ../web && npx vitest run src/physics`

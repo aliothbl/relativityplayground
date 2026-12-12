@@ -54,3 +54,4 @@ The link URLs live in one config module, and the footer (Base layout) and the re
 ## Acceptance criteria
 
 - [ ] Donate links appear in the footer and on the results card and open in a new tab, no dialog | verify: `cd web && npx playwright test shell --grep donate`
+- [ ] Donation links resolve on the live site | verify: `BASE_URL=https://relativityplayground.com npx --prefix web playwright test -c web/playwright.config.ts shell --grep donate-live`
