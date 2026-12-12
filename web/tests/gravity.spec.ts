@@ -211,3 +211,72 @@ test.describe("gravity explain", () => {
     await expect(trigger).toBeFocused();
   });
 });
+
+test.describe("gps story", () => {
+  test("gps-breakdown: +45.65, −7.21, +38.44 µs/day (within 0.1 of the library) and the shown bars sum to the net", async ({
+    page,
+  }) => {
+    await open(page, "?v=1&p=gps");
+    await expect(page.getByTestId("gps-story")).toHaveCount(0);
+    await page.getByTestId("gps-open").click();
+    await expect.poll(() => param(page, "gps")).toBe("1");
+    const shown = async (id: string) =>
+      Number((await page.getByTestId(`gps-bar-${id}-value`).textContent())?.match(/[+-]?\d+\.\d+/)?.[0]);
+    const g = await shown("gravity");
+    const s = await shown("speed");
+    const n = await shown("net");
+    expect(Math.abs(g - 45.7)).toBeLessThanOrEqual(0.1);
+    expect(Math.abs(s + 7.2)).toBeLessThanOrEqual(0.1);
+    expect(Math.abs(n - 38.5)).toBeLessThanOrEqual(0.1);
+    expect(Math.round((g + s) * 100)).toBe(Math.round(n * 100));
+    await expect(page.getByTestId("gps-bar-gravity-value")).toHaveText("+45.65 microseconds per day");
+    await expect(page.getByTestId("gps-bar-speed-value")).toHaveText("-7.21 microseconds per day");
+    await expect(page.getByTestId("gps-bar-net-value")).toHaveText("+38.44 microseconds per day");
+    await expect(page.getByTestId("gps-correction-note")).toContainText("The real system corrects this");
+  });
+
+  test("gps-drift: with the correction off, about 11.5 km after 1 day, growing linearly", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, "?v=1&p=gps&gps=1&gd=1");
+    await expect(page.getByTestId("gps-error")).toHaveText("Corrected: your position stays right.");
+    await page.getByTestId("gps-correction-off").check();
+    await expect(page.getByTestId("gps-error")).toHaveText("Your position would be off by 11.5 kilometers.");
+    const meters = async () => Number(await page.getByTestId("gps-error").getAttribute("data-meters"));
+    const oneDay = await meters();
+    const x1 = Number(await page.getByTestId("gps-map-dot").getAttribute("data-x"));
+    await page.getByTestId("gps-days-thumb").focus();
+    await page.keyboard.press("ArrowRight"); // +0.5 day
+    await page.keyboard.press("ArrowRight");
+    await expect(page.getByTestId("gps-days-readout")).toHaveText("After 2 days");
+    expect(await meters()).toBeCloseTo(2 * oneDay, 3);
+    await page.keyboard.press("End");
+    await expect(page.getByTestId("gps-days-readout")).toHaveText("After 7 days");
+    expect(await meters()).toBeCloseTo(7 * oneDay, 3);
+    await expect(page.getByTestId("gps-error")).toHaveText("Your position would be off by 80.7 kilometers.");
+    expect(Number(await page.getByTestId("gps-map-dot").getAttribute("data-x"))).toBeGreaterThan(x1);
+    await expect.poll(() => param(page, "off")).toBe("1");
+    expect(param(page, "gd")).toBe("7");
+    // Leaving the GPS orbit closes the story and drops its URL fields.
+    await page.getByTestId("place-iss").click();
+    await expect(page.getByTestId("gps-story")).toHaveCount(0);
+    await expect.poll(() => param(page, "gps")).toBeNull();
+  });
+
+  test("gps-offline: no request leaves the origin on the GPS panel; no axe violations", async ({ page }) => {
+    const origin = new URL(test.info().project.use.baseURL ?? "http://localhost:4329").origin;
+    const foreign: string[] = [];
+    page.on("request", (r) => {
+      if (!r.url().startsWith(origin) && !r.url().startsWith("data:")) foreign.push(r.url());
+    });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, "?v=1&p=gps&gps=1&gd=3&off=1");
+    await expect(page.getByTestId("gps-map")).toBeVisible();
+    await page.getByTestId("gps-days-thumb").focus();
+    await page.keyboard.press("End");
+    await page.getByTestId("gps-correction-off").uncheck();
+    await page.waitForLoadState("networkidle");
+    expect(foreign).toEqual([]);
+    const { violations } = await new AxeBuilder({ page }).include('[data-testid="gps-story"]').analyze();
+    expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id)).toEqual([]);
+  });
+});
