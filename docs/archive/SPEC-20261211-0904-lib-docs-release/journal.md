@@ -2,17 +2,19 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-12 14:30
-**Where I am:** 0.1.0 published on TestPyPI and PyPI (tag v0.1.0, run 48984679510); criteria 1–3 [x]; criterion 4 (Pages docs live) waits for the repo going public
-**Next step:** when the user makes the repo public, confirm the docs.yml Pages deploy, collect the evidence, close, PR, merge
+**Last updated:** 2026-12-12 15:05
+**Where I am:** done. 0.1.0 is on PyPI (tag v0.1.0). The docs are live on GitHub Pages, and the user confirmed them ("docs ok"). All 4 criteria are [x].
+**Next step:** close, PR, merge
 **Last decision:** 2026-12-12 13:28: keep the SPEC open until the repo is public (user)
-**Current blocker:** repo visibility (user-side, outward-facing)
+**Current blocker:** none
 **On resume, read:** this SPEC's main.md
 
 ### Phases
 | # | Description | Status | Updated |
 |---|---|---|---|
-| 1 | <phase> | pending | 2026-12-11 17:07 |
+| 1 | Docs site, notebook, README, LICENSE, workflows | done | 2026-12-11 17:41 |
+| 2 | Release 0.1.0 (TestPyPI → PyPI) | done | 2026-12-12 13:20 |
+| 3 | Docs live on Pages (repo public) | done | 2026-12-12 15:03 |
 
 ### Confirmed facts / Likely inferences / Open questions
 <!-- anti-hallucination by structure: separate what is KNOWN (verified in code/tests) from what is a GUESS (inferred) from what is OPEN. Never treat an inference as a fact. -->
@@ -98,3 +100,10 @@ User (2026-12-12 13:28), answering what to do with criterion 4: "Leave the SPEC 
 ⎿ commit 2f3aa82
 
 ## 2026-12-12 14:30 — [note] Paused: criterion 4 (docs on GitHub Pages) waits for the repo going public; PR #7 merged with the SPEC active, user chose pause (2026-12-12 14:30: "pode pausar a SPEC")
+
+## 2026-12-12 15:03 — [unblock] Resumed (resume)
+
+## 2026-12-12 15:05 — [unblock] Repo public; Pages live; user confirmed the docs
+
+User (2026-12-12 14:51): "Ja fiz o repo publico". A secret scan of the whole history found only the AWS documented example key used in the specctl self-test fixtures. Pages was enabled (source: GitHub Actions), and docs.yml run 48994183298 deployed https://aliothbl.github.io/relativityplayground/ (HTTP 200). The user (15:02): "docs ok". Curvature notes were added to the MkDocs nav (strict build passes).
+⎿ commit fe409c0+dirty · 5 files changed, 4 insertions(+), 165 deletions(-)
