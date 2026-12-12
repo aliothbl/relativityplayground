@@ -1,16 +1,16 @@
 # SPEC-20261212-1819: gravity clocks scenario
 
-**Status:** draft
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-12 18:19
-**Activated:** —
-**Completed:** —
+**Activated:** 2026-12-12 19:01
+**Completed:** 2026-12-12 19:49
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `5a172bb`
 **Keywords:** gravity-clocks, scenario, places, black-hole, slider, duration, clocks, combined-mode, iss, gps, url-state
 **Features:** web/scenarios
-**Branch:** —
+**Branch:** feat/gravity-clocks-scenario
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** product spec `docs/product-spec.md` § Phase 2: Gravity Clocks. User, 2026-12-12 18:19: "pode criar as SPECs da Fase 2"
@@ -64,8 +64,8 @@ Mirror Space Trip's structure: `src/scenarios/gravity/{presets,state,scale,compu
 
 ## Acceptance criteria
 
-- [ ] All 8 places compute through `src/physics`, and the URL round-trips every state | verify: `cd web && npx vitest run src/scenarios/gravity`
-- [ ] Black hole at 1.01 r_s shows a clock rate of 0.0995 and the slider cannot go below 1.01 (an explanation is shown) | verify: `cd web && npx playwright test gravity --grep horizon`
-- [ ] Combined mode shows the gravity, speed and net effects for the ISS and GPS, with the right signs (ISS net slower than sea level, GPS net faster) | verify: `cd web && npx playwright test gravity --grep combined`
-- [ ] 360 px: no horizontal scroll, no axe violations, keyboard-operable sliders | verify: `cd web && npx playwright test gravity --grep a11y`
-- [ ] Lighthouse mobile performance and accessibility ≥ 90 on `/en/gravity-clocks/` | verify: `cd web && npm run lighthouse`
+- [x] All 8 places compute through `src/physics`, and the URL round-trips every state (2026-12-12 19:46, commit `d442786`, verify: exit 0) | verify: `cd web && npx vitest run src/scenarios/gravity`
+- [x] Black hole at 1.01 r_s shows a clock rate of 0.0995 and the slider cannot go below 1.01 (an explanation is shown) (2026-12-12 19:47, commit `d442786`, verify: exit 0) | verify: `cd web && npx playwright test gravity --grep horizon`
+- [x] Combined mode shows the gravity, speed and net effects for the ISS and GPS, with the right signs (ISS net slower than sea level, GPS net faster) (2026-12-12 19:47, commit `d442786`, verify: exit 0) | verify: `cd web && npx playwright test gravity --grep combined`
+- [x] 360 px: no horizontal scroll, no axe violations, keyboard-operable sliders (2026-12-12 19:47, commit `d442786`, verify: exit 0) | verify: `cd web && npx playwright test gravity --grep a11y`
+- [x] Lighthouse mobile performance and accessibility ≥ 90 on `/en/gravity-clocks/` (2026-12-12 19:48, commit `d442786`, verify: exit 0) | verify: `cd web && npm run lighthouse`
