@@ -15,7 +15,9 @@
     "test": "npm run i18n && vitest run",
     "e2e": "playwright test",
     "check:i18n": "inlang check --project ./project.inlang",
-    "i18n": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --emit-ts-declarations"
+    "i18n": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --emit-ts-declarations && node scripts/check-messages.mjs",
+    "lighthouse": "npm run build && node scripts/lighthouse.mjs",
+    "readme-gif": "npm run build && node scripts/readme-gif.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
@@ -41,6 +43,9 @@
     "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
     "@inlang/cli": "^3.8.0",
+    "@inlang/plugin-m-function-matcher": "2.3.0",
+    "@inlang/plugin-message-format": "4.5.0",
+    "@lhci/cli": "0.17.0",
     "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
