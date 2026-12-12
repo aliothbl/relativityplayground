@@ -2,18 +2,18 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-12 18:29
-**Where I am:** implementation done (commit f8b1c3c): gravity.py, 27 tests, 538 vectors, docs/gravity.md, README, CHANGELOG, version 0.2.0. Criteria 1–5 [x]. Web vectors.test.ts lists the 5 gravity fns in PENDING_MIRROR (precedent from lib-curvature; web-gravity-mirror empties it).
-**Next step:** push + draft PR, CI green → ask the user's go-ahead for tag v0.2.0 (release.yml: testpypi → pypi) → verify criterion 6 → update docs/features/lib.md (R.7) → close → merge.
-**Last decision:** 18:28 drift_per_day takes rates (exact subtraction by Sterbenz when within a factor 2); gps_drift is computed from the weak-field terms directly (no cancellation).
-**Current blocker:** tag v0.2.0 needs the user's go-ahead (outward)
+**Last updated:** 2026-12-12 18:44
+**Where I am:** all 6 criteria [x]. 0.2.0 published (release run 49017644650: build, testpypi, pypi success; clean-venv install from PyPI prints 0.2.0 / 38.4377). docs/features/lib.md updated (R.7). Closing.
+**Next step:** close → push → mark PR #22 ready → merge after CI.
+**Last decision:** 18:40 user: "pode enviar a tag" → v0.2.0 pushed at 1daaa05.
+**Current blocker:** none
 **On resume, read:** this SPEC's main.md
 
 ### Phases
 | # | Description | Status | Updated |
 |---|---|---|---|
 | 1 | gravity module, tests, vectors, docs | done | 2026-12-12 18:30 |
-| 2 | release 0.2.0 to PyPI | waiting go-ahead | 2026-12-12 18:30 |
+| 2 | release 0.2.0 to PyPI | done | 2026-12-12 18:48 |
 
 ### Confirmed facts / Likely inferences / Open questions
 <!-- anti-hallucination by structure: separate what is KNOWN (verified in code/tests) from what is a GUESS (inferred) from what is OPEN. Never treat an inference as a fact. -->
@@ -57,3 +57,11 @@
 ## 2026-12-12 18:29 — [completion] gravity module, tests, vectors, docs, v0.2.0
 
 ⎿ commit f8b1c3c+dirty · 2 files changed, 30 insertions(+), 11 deletions(-)
+
+## 2026-12-12 18:42 — [note] verify: 1/1 criteria passed (commit `1daaa05`)
+
+- PASS: `relativity-playground==0.2.0` is on PyPI | verify: `curl -…
+
+## 2026-12-12 18:44 — [completion] 0.2.0 released to PyPI
+
+⎿ commit 1daaa05+dirty · 3 files changed, 20 insertions(+), 9 deletions(-)

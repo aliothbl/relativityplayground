@@ -69,4 +69,4 @@ New module next to `curvature.py`, same input validation helpers. The drift is c
 - [x] Black hole edge: r = 1.01 r_s gives clock rate 0.0995 (3 s.f.) (2026-12-12 18:28, commit `f8b1c3c`, verify: exit 0) | verify: `cd python && uv run pytest -q tests/test_gravity.py -k horizon_edge`
 - [x] The test vectors include the gravity cases and are fresh (2026-12-12 18:28, commit `f8b1c3c`, verify: exit 0) | verify: `cd python && uv run python -m relativity_playground.vectors --check`
 - [x] ruff, mypy --strict and the docs build are clean (2026-12-12 18:28, commit `f8b1c3c`, verify: exit 0) | verify: `cd python && uv run ruff check . && uv run mypy src tests && uv run mkdocs build --strict`
-- [ ] `relativity-playground==0.2.0` is on PyPI | verify: `curl -sf https://pypi.org/pypi/relativity-playground/0.2.0/json > /dev/null`
+- [x] `relativity-playground==0.2.0` is on PyPI (2026-12-12 18:42, commit `1daaa05`, verify: exit 0) | verify: `curl -sf https://pypi.org/pypi/relativity-playground/0.2.0/json > /dev/null`
