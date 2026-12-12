@@ -1,16 +1,16 @@
 # SPEC-20261212-1819: web gravity mirror
 
-**Status:** draft
+**Status:** active
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-12 18:19
-**Activated:** —
+**Activated:** 2026-12-12 18:49
 **Completed:** —
 **Paused at:** —
 **Final commit:** —
 **Keywords:** gravity, typescript, mirror, test-vectors, orbit, gps, drift
 **Features:** web/physics
-**Branch:** —
+**Branch:** feat/web-gravity-mirror
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** product spec `docs/product-spec.md` § Phase 2: Gravity Clocks. User, 2026-12-12 18:19: "pode criar as SPECs da Fase 2"
