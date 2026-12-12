@@ -1,13 +1,13 @@
 # SPEC-20261212-1819: gravity explain
 
-**Status:** active
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-12 18:19
 **Activated:** 2026-12-12 20:04
-**Completed:** —
+**Completed:** 2026-12-12 20:15
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `99f6228`
 **Keywords:** why, drawer, explain, katex, gravity, simple, curious, math, fun-facts
 **Features:** web/scenarios
 **Branch:** feat/gravity-explain
