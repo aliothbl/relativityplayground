@@ -2,33 +2,39 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-11 22:57
-**Where I am:** start — nothing done yet
-**Next step:** <first concrete step>
-**Last decision:** —
-**Current blocker:** none
-**On resume, read:** this SPEC's main.md
+**Last updated:** 2026-12-11 23:00
+**Where I am:** task 1.0 review fixes committed (73717ef); task 2.0 panel + e2e + feature doc committed (3d90e69). Branch NOT pushed. Neither task ticked yet.
+**Next step:** read the task 1.0 review cycle 2 verdict in 01_task_review.md (the reviewer ran at 22:58). APPROVED → tick 1.0, review 2.0 (sdd-task-reviewer, no Playwright). Then: [completion], Completed entry in scenarios.md, close --dry, close, push, PR, merge after CI.
+**Last decision:** 22:57 — the slider sets the closest approach r0; line–arc–line ray turned by exactly δ·10^k; exact Schwarzschild `fallsIn` for marbles.
+**Current blocker:** none (the user stopped for the night at 23:00)
+**On resume, read:** main.md, techspec.md § Decisions, 01_task_review.md
 
 ### Phases
 | # | Description | Status | Updated |
 |---|---|---|---|
-| 1 | <phase> | pending | 2026-12-11 22:32 |
+| 1 | Task 1.0 core (launch.ts, state, tests) | review cycle 2 | 2026-12-11 23:00 |
+| 2 | Task 2.0 panel, Why, e2e, feature doc | done, not reviewed | 2026-12-11 23:00 |
+| 3 | Close, PR, merge | pending | 2026-12-11 23:00 |
 
 ### Confirmed facts / Likely inferences / Open questions
-<!-- anti-hallucination by structure: separate what is KNOWN (verified in code/tests) from what is a GUESS (inferred) from what is OPEN. Never treat an inference as a fact. -->
-- fact:
-- inference:
-- question:
+- fact: vitest 681 pass, Playwright 74/74, tsc/eslint/prettier clean at 3d90e69.
+- fact: Sun graze → "Bends by 1.75 arcseconds"; screenshots in tmp/.
+- question: none.
 
 ### Key user answers
+- "Pode ser" — continue with fabric-light-orbits (autonomous cycle).
 
 ### Failed attempts
+- Hyperbola drawing clipped to the view showed less turn than printed (review C1) → line–arc–line.
 
 ### Files touched
+- web/src/scenarios/fabric/{launch,state,labels}.ts, fabric.test.ts; web/src/components/fabric/{LaunchPanel,SpacetimeFabric,FabricWhy}.tsx; en.json; tests/fabric-launch.spec.ts; docs/features/web/scenarios.md
 
 ### Where I stopped
+Waiting for the task 1.0 cycle 2 verdict; the user went to sleep.
 
 ### Sessions (max 5 lines + 1 aggregate)
+- 2026-12-11 22:32–23:00: activated, tasks 1.0+2.0 implemented, review cycle 1 fixes.
 
 ## LOG (append-only — NEVER edit old entries)
 <!-- types: activation discovery decision attempt blocker unblock refactor note completion | new entry: specctl log -->
