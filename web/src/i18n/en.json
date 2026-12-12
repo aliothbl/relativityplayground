@@ -317,5 +317,10 @@
   "gps_map_label": "Map: you are here, and the position GPS would show {distance} away",
   "gps_map_you": "You are here",
   "gps_map_gps": "GPS says",
-  "gps_map_scale": "{distance}"
+  "gps_map_scale": "{distance}",
+  "bh_view_label": "Top-down view of the black hole: your ship at {distance}, its clock at {rate} of the far-away rate. Drag the ship or use the distance slider to move it.",
+  "bh_view_horizon": "Horizon",
+  "bh_view_photon": "Photon sphere (1.5×)",
+  "bh_view_ship": "You",
+  "bh_view_caption": "Not to scale: the view stretches distances near the horizon (a log scale on the distance to the horizon). Rings mark 1.5, 3, 10 and 100 times the horizon radius. At the photon sphere, light itself can circle the black hole."
 }

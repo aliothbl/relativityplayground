@@ -6,7 +6,7 @@
   - web/src/components/space-trip/{SpaceTrip,DestinationPicker,SpeedSlider,TripModeToggle,ResultsCard,TwinAges,Avatar,LaunchView,Clock}.tsx
   - web/src/pages/[locale]/space-trip/index.astro
   - web/tests/space-trip.spec.ts
-  - web/src/scenarios/gravity/{presets,scale,state,compute,labels,explain,gps}.ts, web/src/components/gravity/{GravityClocks,PlacePicker,LogSlider,GravityLaunch,GravityResults,GravityExplain,GravityFacts,GpsStory}.tsx, web/src/pages/[locale]/gravity-clocks/index.astro, web/tests/gravity.spec.ts
+  - web/src/scenarios/gravity/{presets,scale,state,compute,labels,explain,gps,bhview}.ts, web/src/components/gravity/{GravityClocks,PlacePicker,LogSlider,GravityLaunch,GravityResults,GravityExplain,GravityFacts,GpsStory,BlackHoleView}.tsx, web/src/pages/[locale]/gravity-clocks/index.astro, web/tests/gravity.spec.ts
   - web/src/scenarios/fabric/{presets,state,view,color,probe,labels,analogy,launch}.ts
   - web/src/components/fabric/{SpacetimeFabric,FabricScene,FabricCrossSection,ViewToggle,AnalogyControls,AnalogyMap,ObjectPicker,CompressSlider,ExaggerationSlider,ProbePanel,LaunchPanel,Legend,FabricWhy,SceneBoundary}.tsx, web/src/components/Drawer.tsx
   - web/src/pages/[locale]/spacetime-fabric/index.astro
@@ -23,6 +23,7 @@
 - SPEC-20261212-1819-gravity-clocks-scenario | 2026-12-12 | `d442786` | Gravity Clocks: 8 places, black-hole distance 1.01–100 r_s, stay, two clocks, ISS/GPS combined mode
 - SPEC-20261212-1819-gravity-explain | 2026-12-12 | `59c0b37` | Gravity Clocks Why? drawer (Simple, Curious, Math) and fun facts
 - SPEC-20261212-1819-gravity-gps-story | 2026-12-12 | `05cbd1f` | GPS story: drift bars (gravity, speed, net) and a what-if position error map
+- SPEC-20261212-1819-gravity-black-hole-view | 2026-12-12 | `f0401eb` | Black-hole top-down view: horizon, photon sphere, draggable ship
 ### Planned (future/)
 
 ## Current state
@@ -55,6 +56,7 @@ One React island (`SpaceTrip.tsx`, `client:load`, gets `locale` as a prop) owns 
 - Wording (`labels.ts`): `formatSpan` = formatDuration plus nanoseconds under 1 µs; `formatRate` shows floor(−log10 deficit)+3 significant digits (sea level 0.999999999305); `slowdownText` → "N times" (deficit ≥ 1%), "parts per million" (≥ 1e-6), "parts per billion".
 - Why? drawer (SPEC-20261212-1819-gravity-explain, `GravityExplain` under the results, testId `why`): Simple (place, your time, far time, rate — the card's strings), Curious (deeper = slower via climbing light and the equivalence principle; nobody notices; speed vs gravity; a horizon section only for the black hole), Math via the shared `MathSteps` (now `rows` + `intro` props): rate equation (√(1 − rₛ/r), or √(1 − 3rₛ/(2r)) on orbits) with the substituted ratio (`texNumber`: 3 s.f., a × 10ⁿ below 0.001), the weak-field split for ISS/GPS, and t_far = t_you / rate. Every value from `formatRate`/`formatSpan` (invariant); KaTeX lazy. `GravityFacts`: GPS (Wikipedia GPS error analysis) and NIST 2010 clocks 33 cm apart.
 - GPS story (SPEC-20261212-1819-gravity-gps-story): button `gps-open` on the GPS orbit opens `GpsStory`; state `gps {open, days 0–7 step 0.5, correctionOff}`, URL `gps=1&gd=&off=1` (a `gps=1` link forces place gps; choosing another place closes it). `gps.ts`: `gpsBars()` from `gpsDrift()`, shown to 2 decimals so gravity + speed = net exactly on screen (+45.65 − 7.21 = +38.44; 1 decimal would read 45.7 − 7.2 ≠ 38.4); `positionErrorAfter(days, off)` = positionError × days (11.5 km/day, 80.7 km at 7). Inline SVG street map 200 km wide, 20 km scale bar, the red dot slides by CSS transition (motion-reduce: none) — no Motion import, no tiles, no external request (e2e gps-offline).
+- Black-hole view (SPEC-20261212-1819-gravity-black-hole-view): `BlackHoleView` under the distance slider (black hole only). `bhview.ts`: square 320 viewBox, horizon disc 22 px, radius = log10(r/r_s − 1) mapped from 0.01→32 px to 99→140 px (1.01× sits 10 px outside the disc, 100× inside a 360 px phone), `multipleAt` inverts and clamps/tidies like the slider. Rings at 1.5 (dashed amber, labelled photon sphere), 3, 10, 100; caption says not to scale. Ship tinted by the fabric `rampRgb` (viridis) on log deficit between 100× and 1.01×; label "You: <rate>" with a dark paint-order stroke. Pointer drag (setPointerCapture) sets `bhDistance`; angle is presentation-only local state; keyboard = the slider. No animation, so reduced motion needs nothing.
 - `GravityLaunch` reuses `Clock`, `handAngle` and the Space Trip launch pattern (Motion lazy, reduced motion/failed chunk → end state): far hand 3 turns, yours 3·rate.
 
 ## Active architectural decisions
@@ -93,3 +95,4 @@ One React island (`SpaceTrip.tsx`, `client:load`, gets `locale` as a prop) owns 
 - SPEC-20261211-0904-space-trip-explain-tour | Astro puts CSS reached through an island's dynamic `import()` into the page head (2026-12-11 19:21) — import lazily-needed CSS with `?url` and attach a `<link>` at runtime; the `lazy` e2e test guards it.
 - SPEC-20261211-0904-space-trip-explain-tour | One-line KaTeX equations overflowed a 360 px drawer (2026-12-11 19:24) — stack steps with `\begin{aligned}`.
 - SPEC-20261212-1819-gravity-clocks-scenario | Radix ToggleGroup roving focus moves a tick after ArrowRight (2026-12-12 19:40) — in e2e, assert the next item `toBeFocused()` before pressing Enter/Space.
+- SPEC-20261212-1819-gravity-black-hole-view | Playwright mouse drags outside the viewport fire no events (2026-12-12 21:00) — `scrollIntoViewIfNeeded()` before `boundingBox()` + `page.mouse`; the view sits below the fold at 360×740.
