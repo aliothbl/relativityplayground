@@ -6,7 +6,7 @@
   - web/src/components/space-trip/{SpaceTrip,DestinationPicker,SpeedSlider,TripModeToggle,ResultsCard,TwinAges,Avatar,LaunchView,Clock}.tsx
   - web/src/pages/[locale]/space-trip/index.astro
   - web/tests/space-trip.spec.ts
-  - web/src/scenarios/gravity/{presets,scale,state,compute,labels}.ts, web/src/components/gravity/{GravityClocks,PlacePicker,LogSlider,GravityLaunch,GravityResults}.tsx, web/src/pages/[locale]/gravity-clocks/index.astro, web/tests/gravity.spec.ts
+  - web/src/scenarios/gravity/{presets,scale,state,compute,labels,explain}.ts, web/src/components/gravity/{GravityClocks,PlacePicker,LogSlider,GravityLaunch,GravityResults,GravityExplain,GravityFacts}.tsx, web/src/pages/[locale]/gravity-clocks/index.astro, web/tests/gravity.spec.ts
   - web/src/scenarios/fabric/{presets,state,view,color,probe,labels,analogy,launch}.ts
   - web/src/components/fabric/{SpacetimeFabric,FabricScene,FabricCrossSection,ViewToggle,AnalogyControls,AnalogyMap,ObjectPicker,CompressSlider,ExaggerationSlider,ProbePanel,LaunchPanel,Legend,FabricWhy,SceneBoundary}.tsx, web/src/components/Drawer.tsx
   - web/src/pages/[locale]/spacetime-fabric/index.astro
@@ -21,6 +21,7 @@
 - SPEC-20261211-1832-fabric-real-shape | 2026-12-11 | `3b1c915` | Spacetime Fabric: real Schwarzschild shape, collapse, probe, lazy 3D + SVG fallback (unlisted until the Analogy view)
 - SPEC-20261211-1832-fabric-analogy-view | 2026-12-11 | `c4aadbf` | Spacetime Fabric Analogy view (rubber sheet, ≤ 3 draggable objects, compare toggle) and public launch
 - SPEC-20261212-1819-gravity-clocks-scenario | 2026-12-12 | `d442786` | Gravity Clocks: 8 places, black-hole distance 1.01–100 r_s, stay, two clocks, ISS/GPS combined mode
+- SPEC-20261212-1819-gravity-explain | 2026-12-12 | `59c0b37` | Gravity Clocks Why? drawer (Simple, Curious, Math) and fun facts
 ### Planned (future/)
 
 ## Current state
@@ -51,6 +52,7 @@ One React island (`SpaceTrip.tsx`, `client:load`, gets `locale` as a prop) owns 
 - Results (`compute.ts`): youS = the stay; farS = youS/rate; difference = youS·deficit/rate; slowdown = 1/rate. `combinedAt` (ISS/GPS only, when `cm`): weak-field orbit vs sea level over the stay — gravityS > 0, speedS < 0, net (ISS net behind, GPS +38.4 µs/day).
 - Sliders (`scale.ts`): `LogSlider` 0–1000 log positions, exact ends, values `tidy` to 3 s.f. and clamped; black hole 1.01–100 (stops 1.01, 1.5, 3, 10, 100; at 1.01 a note `bh-horizon-note` says why it stops), stay 1 h–10 y (stops hour/day/year/decade).
 - Wording (`labels.ts`): `formatSpan` = formatDuration plus nanoseconds under 1 µs; `formatRate` shows floor(−log10 deficit)+3 significant digits (sea level 0.999999999305); `slowdownText` → "N times" (deficit ≥ 1%), "parts per million" (≥ 1e-6), "parts per billion".
+- Why? drawer (SPEC-20261212-1819-gravity-explain, `GravityExplain` under the results, testId `why`): Simple (place, your time, far time, rate — the card's strings), Curious (deeper = slower via climbing light and the equivalence principle; nobody notices; speed vs gravity; a horizon section only for the black hole), Math via the shared `MathSteps` (now `rows` + `intro` props): rate equation (√(1 − rₛ/r), or √(1 − 3rₛ/(2r)) on orbits) with the substituted ratio (`texNumber`: 3 s.f., a × 10ⁿ below 0.001), the weak-field split for ISS/GPS, and t_far = t_you / rate. Every value from `formatRate`/`formatSpan` (invariant); KaTeX lazy. `GravityFacts`: GPS (Wikipedia GPS error analysis) and NIST 2010 clocks 33 cm apart.
 - `GravityLaunch` reuses `Clock`, `handAngle` and the Space Trip launch pattern (Motion lazy, reduced motion/failed chunk → end state): far hand 3 turns, yours 3·rate.
 
 ## Active architectural decisions
