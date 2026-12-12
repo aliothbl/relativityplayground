@@ -1,13 +1,13 @@
 # SPEC-20261212-1819: gravity black hole view
 
-**Status:** active
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-12 18:19
 **Activated:** 2026-12-12 20:38
-**Completed:** —
+**Completed:** 2026-12-12 20:51
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `06f0777`
 **Keywords:** black-hole, horizon, photon-sphere, top-down, svg, ship, 2d
 **Features:** web/scenarios
 **Branch:** feat/gravity-black-hole-view
