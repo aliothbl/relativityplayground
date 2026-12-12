@@ -5,7 +5,7 @@
 [![docs](https://img.shields.io/badge/docs-aliothbl.github.io-blue)](https://aliothbl.github.io/relativityplayground/)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aliothbl/relativityplayground/blob/main/python/notebooks/twin_paradox.ipynb)
 
-Exact relativity formulas — Lorentz factor, trip times, the twin paradox, curved spacetime and clocks in gravity (GPS) — behind [relativityplayground.com](https://relativityplayground.com). Pure Python 3.11+, no dependencies.
+Exact relativity formulas — Lorentz factor, trip times, the twin paradox, curved spacetime, clocks in gravity (GPS) and what a fast traveler sees (length contraction, Doppler, aberration) — behind [relativityplayground.com](https://relativityplayground.com). Pure Python 3.11+, no dependencies.
 
 ## Install
 
@@ -40,9 +40,20 @@ print(d.gravity, d.speed, d.net)  # +45.7 us (weaker gravity), -7.2 us (speed), 
 print(d.position_error / 1e3)  # 11.5 km of position error per day if uncorrected
 ```
 
+## Example: what the traveler sees
+
+```python
+import math
+from relativity_playground import aberration_angle, contracted_length, observed_wavelength
+
+print(contracted_length(4.24, beta=0.99))  # 0.60 ly: the trip itself is shorter for you
+print(observed_wavelength(500, beta=0.5))  # 288.7 nm: yellow light ahead turns ultraviolet
+print(math.degrees(aberration_angle(math.pi / 2, beta=0.99)))  # 8.1: side stars crowd ahead
+```
+
 ## What's inside
 
-- `special`: Lorentz factor, trip times, twin ages, time dilation.
+- `special`: Lorentz factor, trip times, twin ages, time dilation, length contraction, Doppler shift at any viewing angle, aberration.
 - `curvature`: Schwarzschild radius, the shape of space (Flamm), clock rate inside and outside a body, escape speed, light bending.
 - `gravity`: clocks on circular orbits, the weak-field split into gravity and speed, clock drift per day, the GPS decomposition.
 - `constants`: CODATA and IAU values, unit helpers.

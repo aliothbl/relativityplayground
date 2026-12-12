@@ -1,4 +1,4 @@
-"""Special relativity: Lorentz factor, trip times and the twin paradox.
+"""Special relativity: Lorentz factor, trip times, the twin paradox and what a traveler sees.
 
 Speeds are given as a fraction of light speed, either as ``beta`` (v / c) or as ``gap``
 (1 - beta), keyword-only, exactly one of the two. Near light speed pass ``gap``: a value
@@ -8,6 +8,9 @@ like 1e-9 cannot be represented as ``beta`` without losing most of its digits.
 full precision as beta approaches 1.
 
 Model: constant speed, instant acceleration (turnaround included for round trips).
+
+Viewing angles (Doppler, aberration) are in radians, measured from the direction of motion:
+0 is straight ahead, pi straight behind.
 """
 
 import math
@@ -18,8 +21,12 @@ from .constants import JULIAN_YEAR, SPEED_OF_LIGHT
 __all__ = [
     "TripTimes",
     "TwinAges",
+    "aberration_angle",
+    "contracted_length",
     "dilated_time",
+    "doppler_factor",
     "lorentz_factor",
+    "observed_wavelength",
     "speed_gap",
     "trip_times",
     "twin_ages",
@@ -148,3 +155,72 @@ def twin_ages(
         traveler=traveler_age + t.traveler / JULIAN_YEAR,
         stay_at_home=stay_at_home_age + t.earth / JULIAN_YEAR,
     )
+
+
+def contracted_length(
+    length: float, *, beta: float | None = None, gap: float | None = None
+) -> float:
+    """Length along the motion as measured by a traveler moving at ``beta``: L0 / gamma.
+
+    ``length`` is the rest length (e.g. the Earth-star distance in the Earth frame); same unit
+    in and out. Example: 4.24 ly at 99% of c is about 0.60 ly for the traveler.
+    """
+    if not (math.isfinite(length) and length >= 0.0):
+        raise ValueError(f"length must be finite and >= 0, got {length!r}")
+    g = speed_gap(beta=beta, gap=gap)
+    return length * math.sqrt(_one_minus_beta_squared(g))
+
+
+def _check_angle(name: str, theta: float) -> None:
+    if not (math.isfinite(theta) and 0.0 <= theta <= math.pi):
+        raise ValueError(f"{name} must satisfy 0 <= {name} <= pi, got {theta!r}")
+
+
+def doppler_factor(
+    theta: float = 0.0, *, beta: float | None = None, gap: float | None = None
+) -> float:
+    """Observed / emitted frequency of light from a source at rest (a star), as seen by an
+    observer moving at ``beta``, looking at angle ``theta`` from the direction of motion.
+
+    D = 1 / (gamma (1 - beta cos theta)), with ``theta`` measured in the observer's frame
+    (where the light is seen to come from). D > 1 is a blueshift. Straight ahead (theta = 0)
+    D = sqrt((1 + beta) / (1 - beta)); straight behind (theta = pi) it is the inverse.
+
+    1 - beta cos theta is computed as 2 sin^2(theta / 2) + gap cos theta, exact near c.
+    """
+    _check_angle("theta", theta)
+    g = speed_gap(beta=beta, gap=gap)
+    half = math.sin(0.5 * theta)
+    return math.sqrt(_one_minus_beta_squared(g)) / (2.0 * half * half + g * math.cos(theta))
+
+
+def observed_wavelength(
+    wavelength: float,
+    theta: float = 0.0,
+    *,
+    beta: float | None = None,
+    gap: float | None = None,
+) -> float:
+    """Wavelength seen by the moving observer: wavelength / doppler_factor(theta).
+
+    Same unit in and out. Example: 500 nm straight ahead at 50% of c is about 289 nm
+    (ultraviolet); straight behind, about 866 nm (infrared).
+    """
+    if not (math.isfinite(wavelength) and wavelength > 0.0):
+        raise ValueError(f"wavelength must be finite and > 0, got {wavelength!r}")
+    return wavelength / doppler_factor(theta, beta=beta, gap=gap)
+
+
+def aberration_angle(theta: float, *, beta: float | None = None, gap: float | None = None) -> float:
+    """Angle from the direction of motion at which an observer moving at ``beta`` sees a star
+    that lies at angle ``theta`` in the rest frame (radians, both in [0, pi]).
+
+    cos theta' = (cos theta + beta) / (1 + beta cos theta), computed in the half-angle form
+    tan(theta' / 2) = sqrt(gap / (2 - gap)) tan(theta / 2), which keeps full precision near c.
+    Every star moves toward the front (theta' <= theta): the "tunnel" seen near light speed.
+    """
+    _check_angle("theta", theta)
+    g = speed_gap(beta=beta, gap=gap)
+    if theta == math.pi:
+        return math.pi
+    return 2.0 * math.atan(math.sqrt(g / (2.0 - g)) * math.tan(0.5 * theta))
