@@ -60,7 +60,7 @@ Phase 3 makes the effects visible. Length contraction answers "how did the trave
 
 ## Acceptance criteria
 
-- [ ] The "See it" panel shows the contraction visual; moving the slider updates the ruler label (4.24 ly at 99% reads 0.60 ly) and `see=` round-trips through the URL | verify: `cd web && npx playwright test space-trip --grep see-contraction`
-- [ ] Pure contraction mapping: monotonic in speed, rest length at 0, minimum drawn width respected at 99.9999% | verify: `cd web && npx vitest run src/scenarios/effects/contraction`
-- [ ] The visual has a one-sentence caption and a Why? drawer with three depths; axe reports no violations with the drawer open | verify: `cd web && npx playwright test space-trip --grep see-contraction-why`
-- [ ] The shrink animation holds ≥ 55 fps median under ×4 CPU throttling, and reduced motion shows the end state with no animation | verify: `cd web && npx playwright test fps --grep contraction`
+- [x] The "See it" panel shows the contraction visual; moving the slider updates the ruler label (4.24 ly at 99% reads 0.60 ly) and `see=` round-trips through the URL (2026-12-12 22:26, commit `ce74d0d`, verify: exit 0) | verify: `cd web && npx playwright test space-trip --grep see-contraction`
+- [x] Pure contraction mapping: monotonic in speed, rest length at 0, minimum drawn width respected at 99.9999% (2026-12-12 22:26, commit `ce74d0d`, verify: exit 0) | verify: `cd web && npx vitest run src/scenarios/effects/contraction`
+- [x] The visual has a one-sentence caption and a Why? drawer with three depths; axe reports no violations with the drawer open (2026-12-12 22:26, commit `ce74d0d`, verify: exit 0) | verify: `cd web && npx playwright test space-trip --grep see-contraction-why`
+- [x] The shrink animation holds ≥ 55 fps median under ×4 CPU throttling, and reduced motion shows the end state with no animation (2026-12-12 22:26, commit `ce74d0d`, verify: exit 0) | verify: `cd web && npx playwright test fps --grep contraction`

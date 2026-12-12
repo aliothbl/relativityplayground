@@ -1,10 +1,12 @@
 # Feature: web/scenarios
 
-**Keywords:** gravity-clocks, places, horizon, combined-mode, gps, iss, space-trip, spacetime-fabric, fabric, analogy, light-bending, orbit, marble, photon-sphere, rubber-sheet, potential, flamm, schwarzschild, black-hole, three, r3f, webgl, noindex, scenario, slider, log-scale, url-state, twin, avatar, launch, motion, clocks, reduced-motion, axe, a11y
+**Keywords:** see-it, length-contraction, ruler, fps, gravity-clocks, places, horizon, combined-mode, gps, iss, space-trip, spacetime-fabric, fabric, analogy, light-bending, orbit, marble, photon-sphere, rubber-sheet, potential, flamm, schwarzschild, black-hole, three, r3f, webgl, noindex, scenario, slider, log-scale, url-state, twin, avatar, launch, motion, clocks, reduced-motion, axe, a11y
 **Main files:**
   - web/src/scenarios/space-trip/{presets,scale,state,duration,compute,labels,ages,launch}.ts
   - web/src/components/space-trip/{SpaceTrip,DestinationPicker,SpeedSlider,TripModeToggle,ResultsCard,TwinAges,Avatar,LaunchView,Clock}.tsx
   - web/src/pages/[locale]/space-trip/index.astro
+  - web/src/scenarios/effects/contraction.ts, web/src/components/effects/{SeeIt,ContractionVisual,ContractionExplain}.tsx, useAnimatedValue.ts
+  - web/tests/fps.ts, web/tests/fps.spec.ts
   - web/tests/space-trip.spec.ts
   - web/src/scenarios/gravity/{presets,scale,state,compute,labels,explain,gps,bhview}.ts, web/src/components/gravity/{GravityClocks,PlacePicker,LogSlider,GravityLaunch,GravityResults,GravityExplain,GravityFacts,GpsStory,BlackHoleView}.tsx, web/src/pages/[locale]/gravity-clocks/index.astro, web/tests/gravity.spec.ts
   - web/src/scenarios/fabric/{presets,state,view,color,probe,labels,analogy,launch}.ts
@@ -24,6 +26,7 @@
 - SPEC-20261212-1819-gravity-explain | 2026-12-12 | `59c0b37` | Gravity Clocks Why? drawer (Simple, Curious, Math) and fun facts
 - SPEC-20261212-1819-gravity-gps-story | 2026-12-12 | `05cbd1f` | GPS story: drift bars (gravity, speed, net) and a what-if position error map
 - SPEC-20261212-1819-gravity-black-hole-view | 2026-12-12 | `f0401eb` | Black-hole top-down view: horizon, photon sphere, draggable ship
+- SPEC-20261212-2101-effects-contraction | 2026-12-12 | `ce74d0d` | "See it" panel in Space Trip + length-contraction visual, fps harness
 ### Planned (future/)
 
 ## Current state
@@ -59,6 +62,12 @@ One React island (`SpaceTrip.tsx`, `client:load`, gets `locale` as a prop) owns 
 - Black-hole view (SPEC-20261212-1819-gravity-black-hole-view): `BlackHoleView` under the distance slider (black hole only). `bhview.ts`: square 320 viewBox, horizon disc 22 px, radius = log10(r/r_s − 1) mapped from 0.01→32 px to 99→140 px (1.01× sits 10 px outside the disc, 100× inside a 360 px phone), `multipleAt` inverts and clamps/tidies like the slider. Rings at 1.5 (dashed amber, labelled photon sphere), 3, 10, 100; caption says not to scale. Ship tinted by the fabric `rampRgb` (viridis) on log deficit between 100× and 1.01×; label "You: <rate>" with a dark paint-order stroke. Pointer drag (setPointerCapture) sets `bhDistance`; angle is presentation-only local state; keyboard = the slider. No animation, so reduced motion needs nothing.
 - `GravityLaunch` reuses `Clock`, `handAngle` and the Space Trip launch pattern (Motion lazy, reduced motion/failed chunk → end state): far hand 3 turns, yours 3·rate.
 
+**See it panel (Phase 3, SPEC-20261212-2101-effects-contraction).** `SeeIt.tsx` sits below the results card in Space Trip: an h2 "See it" and Radix Tabs whose value is `ScenarioState.see` (`SEE_IDS` in state.ts, currently `["contraction"]`; URL `see=` ALWAYS written, unknown → default). New visuals add an id to `SEE_IDS`, a trigger `see-tab-<id>` and a `Tabs.Content`. Tour scenarios are `TourScenario = Omit<ScenarioState, "see">` and are merged into state, so the tour never changes the tab; `computeTrip` takes `Omit<ScenarioState, "see">`. Every visual reads the slider's `gap` (single state).
+- "Shorter trip" (`ContractionVisual.tsx`, model `scenarios/effects/contraction.ts`): two SVG rows (viewBox 320×44, track 24→296). "Measured from Earth": full dashed distance, ship contracted (SHIP_PX 48·1/γ). "Measured by you": ship at rest length, distance contracted (TRACK_PX 272·1/γ) over a faded rest outline. Drawn lengths never go below MIN_PX 3 (`drawnAt`). Ruler label `contraction_ruler` uses `rulerDistance`: ly from 0.01 ly, km below; < 1 → exactly 2 significant digits ("0.60", "0.060"); ≥ 1e6 → long compact ("2.54 million", "56.7 billion km"); else 3 s.f. `oneWayS` = tripTimes(d).traveler (= the card's one-way traveler time) feeds the Why? Simple text and the Math row t = L/v.
+- `useAnimatedValue(target)` eases the drawn factor with lazily imported Motion (0.5 s easeOut); reduced motion or a failed chunk jumps. The wrapper exposes `data-factor` (exact) and `data-shown` (animated) for tests.
+- Why? drawer `ContractionExplain.tsx` uses the shared Drawer with testId `contraction-why` (tabs `contraction-why-tab-*`), Curious: who is right (reciprocity), only along the motion, Terrell photo caveat.
+- Frame-rate harness `tests/fps.ts`: `measureFps(page, drive, ms)` sets CDP `Emulation.setCPUThrottlingRate` 4 (stand-in for a mid-range Android), times rAF frames and returns the median fps; `recordAttribute` logs every value of a data attribute (tells animation from a jump). Gate: median ≥ 55 fps (contraction measured 59.9).
+
 ## Active architectural decisions
 - DEC-20261211-1510-gap-only-state [active] (SPEC-20261211-0904-space-trip-scenario) — the scenario stores speed only as gap (1 − β); the URL carries the shortest JS string of it.
 - DEC-20261211-1510-replace-state [active] (SPEC-20261211-0904-space-trip-scenario) — URL sync with `history.replaceState`: shareable at every moment without flooding history.
@@ -77,6 +86,8 @@ One React island (`SpaceTrip.tsx`, `client:load`, gets `locale` as a prop) owns 
 - SPEC-20261211-0904-space-trip-scenario | Position-based direction check for stop snapping — rejected at 2026-12-11 16:11. Stops sit at fractional positions while the thumb is rounded, so the stop still counted as "ahead" and the thumb stuck; compare gaps instead.
 
 ## Gotchas
+- SPEC-20261212-2101-effects-contraction | The `four-nines` speed stop is 99.99% (gap 1e-4), not the slider top; 99.9999% is reached with End on `speed-thumb` (2026-12-12 22:30).
+- SPEC-20261212-2101-effects-contraction | A Node script outside web/ cannot resolve `@playwright/test` (ESM ignores NODE_PATH): import it by absolute path to web/node_modules (2026-12-12 22:33).
 - SPEC-20261211-1832-fabric-light-orbits | A hyperbola with the right total deflection, clipped to a finite view, visibly turns less than the printed angle (2026-12-11 22:57). Draw straight in/out legs to the view edge (line–arc–line) so the drawn turn is exact.
 - SPEC-20261211-1832-fabric-light-orbits | The capture limit L < 4GM/c (h < 2 r_s c) only holds for parabolic orbits (2026-12-11 22:57). For bound marbles, use the full effective-potential check (`fallsIn`). Example: circular Newtonian speed at 3 r_s still falls in.
 - SPEC-20261211-1832-fabric-light-orbits | `Intl.NumberFormat` `unit: "arc-second"` throws RangeError (2026-12-11 22:20). Only `degree` is a sanctioned angle unit; use messages for arcseconds and arcminutes.
