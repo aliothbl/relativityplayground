@@ -58,5 +58,5 @@ Docs live in `python/docs/` with `mkdocs.yml`; the notebook imports the installe
 
 - [x] Docs build in strict mode (2026-12-11 17:40, commit `97f7453`, verify: exit 0) | verify: `cd python && uv run mkdocs build --strict`
 - [x] Twin paradox notebook executes without error (2026-12-11 17:40, commit `97f7453`, verify: exit 0) | verify: `cd python && uv run jupyter nbconvert --to notebook --execute notebooks/twin_paradox.ipynb --stdout > /dev/null`
-- [ ] Version 0.1.0 installs from PyPI in a clean venv and the README example runs | verify: `python3 -m venv .scratch/pypi-venv && .scratch/pypi-venv/bin/pip install relativity-playground==0.1.0 && .scratch/pypi-venv/bin/python -c "import relativity_playground"`
+- [ ] Version 0.1.0 installs from PyPI in a clean venv and the README example runs | verify: `rm -rf .scratch/pypi-venv && uv venv -q .scratch/pypi-venv && uv pip install -q --refresh --python .scratch/pypi-venv relativity-playground==0.1.0 && .scratch/pypi-venv/bin/python -c "import relativity_playground"`
 - [ ] Docs site is live on GitHub Pages and linked from README and PyPI | evidence: manual @aliothbl

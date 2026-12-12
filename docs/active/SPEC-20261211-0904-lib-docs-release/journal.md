@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-12 13:14
+**Last updated:** 2026-12-12 13:18
 **Where I am:** everything implemented and pushed (5eef354); criteria 1–2 verified; 3 waits for PyPI release; 4 waits for repo public
 **Next step:** user registers pending publishers (PyPI + TestPyPI) and gives the go → push tag v0.1.0 → verify criterion 3
 **Last decision:** —
@@ -73,3 +73,10 @@ Re-verified at the merge commit: ruff, mypy and pytest 121 pass; mkdocs --strict
 Still waiting on the user: go-ahead to push tag v0.1.0, which publishes to TestPyPI then PyPI (outward-facing, irreversible).
 Note for criterion 3: its verify uses `python3 -m venv`, which fails on this machine because python3.12-venv (ensurepip) is not installed.
 ⎿ commit 0ef7cbe
+
+## 2026-12-12 13:18 — [decision] Criterion 3 verify uses uv venv; go-ahead for tag v0.1.0
+
+User (2026-12-12 13:16): "pode enviar a tag, e troca pra uv venv".
+- Contract change, authorized by that quote: criterion 3's verify replaces `python3 -m venv` + pip with `uv venv` + `uv pip install --refresh`. The check is the same: a clean venv, install 0.1.0 from PyPI, import. The reason is that python3.12-venv (ensurepip) is missing on this machine.
+- Tag v0.1.0 is pushed on the branch HEAD, which triggers release.yml: tests, then TestPyPI, then PyPI.
+⎿ commit 5d439fc+dirty · 1 file changed, 1 insertion(+), 1 deletion(-)
