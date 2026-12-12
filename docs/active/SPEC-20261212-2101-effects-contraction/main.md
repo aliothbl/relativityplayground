@@ -1,16 +1,16 @@
 # SPEC-20261212-2101: effects contraction
 
-**Status:** draft
+**Status:** active
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-12 21:01
-**Activated:** —
+**Activated:** 2026-12-12 22:13
 **Completed:** —
 **Paused at:** —
 **Final commit:** —
 **Keywords:** length-contraction, ruler, see-it, space-trip, svg, motion, reduced-motion, fps
 **Features:** web/scenarios
-**Branch:** —
+**Branch:** feat/effects-contraction
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** product spec `docs/product-spec.md` § Phase 3: Seeing Relativity. User, 2026-12-12 20:59: "Fase 3"

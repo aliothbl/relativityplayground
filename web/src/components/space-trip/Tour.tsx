@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "../../lib/locales";
 import { m } from "../../paraglide/messages.js";
-import type { ScenarioState } from "../../scenarios/space-trip/state";
 import {
   TOUR_SCENARIOS,
+  type TourScenario,
   TOUR_STEP_IDS,
   type TourStepId,
   readTourDone,
@@ -32,7 +32,7 @@ function stepText(id: TourStepId, locale: Locale): string {
 }
 
 /** "Start here" tour: offered on a first visit, 5 steps that drive the scenario, dismissal kept in localStorage (P-5). */
-export default function Tour({ onScenario, locale }: { onScenario: (s: ScenarioState) => void; locale: Locale }) {
+export default function Tour({ onScenario, locale }: { onScenario: (s: TourScenario) => void; locale: Locale }) {
   const o = { locale };
   // Read storage after hydration so server and client markup match; nothing shows until then.
   const [done, setDone] = useState<boolean | null>(null);

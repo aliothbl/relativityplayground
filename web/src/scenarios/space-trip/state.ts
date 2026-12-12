@@ -8,6 +8,11 @@ export type Destination =
   | { kind: "preset"; id: DestinationId }
   | { kind: "custom"; value: number; unit: DistanceUnit };
 
+/** Tabs of the "See it" panel (Phase 3 visuals); one value per visual. */
+export const SEE_IDS = ["contraction"] as const;
+export type SeeId = (typeof SEE_IDS)[number];
+export const isSeeId = (s: string | null): s is SeeId => (SEE_IDS as readonly (string | null)[]).includes(s);
+
 export interface ScenarioState {
   destination: Destination;
   /** 1 − β; GAP_MIN ≤ gap ≤ 1 − 1e-9. Never store β (P-7). */
@@ -15,6 +20,8 @@ export interface ScenarioState {
   roundTrip: boolean;
   /** Starting ages in years; used when roundTrip. */
   ages: { traveler: number; twin: number };
+  /** Active tab of the "See it" panel. */
+  see: SeeId;
 }
 
 export const STATE_VERSION = "1";
@@ -27,6 +34,7 @@ export const DEFAULT_STATE: ScenarioState = Object.freeze({
   gap: 0.5,
   roundTrip: false,
   ages: Object.freeze({ traveler: DEFAULT_AGE, twin: DEFAULT_AGE }),
+  see: "contraction",
 }) as ScenarioState;
 
 const finite = (s: string | null): number | undefined => {
@@ -62,6 +70,7 @@ export function encodeState(s: ScenarioState): URLSearchParams {
     q.set("ta", String(s.ages.traveler));
     q.set("wa", String(s.ages.twin));
   }
+  q.set("see", s.see);
   return q;
 }
 
@@ -91,5 +100,6 @@ export function decodeState(q: URLSearchParams): ScenarioState {
       traveler: ta !== undefined && isValidAge(ta) ? ta : DEFAULT_AGE,
       twin: wa !== undefined && isValidAge(wa) ? wa : DEFAULT_AGE,
     },
+    see: isSeeId(q.get("see")) ? (q.get("see") as SeeId) : DEFAULT_STATE.see,
   };
 }

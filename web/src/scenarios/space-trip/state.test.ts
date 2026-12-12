@@ -10,6 +10,7 @@ describe("URL state codec", () => {
     ["custom km", { ...DEFAULT_STATE, destination: { kind: "custom", value: 12345.6, unit: "km" }, gap: 0.01 }],
     ["custom ly", { ...DEFAULT_STATE, destination: { kind: "custom", value: 4.2465, unit: "ly" }, gap: 0.9999995459 }],
     ["round trip with ages", { ...DEFAULT_STATE, roundTrip: true, ages: { traveler: 8, twin: 35 } }],
+    ["see tab", { ...DEFAULT_STATE, see: "contraction" }],
   ])("round-trips %s exactly", (_name, s) => {
     expect(roundTrip(s)).toEqual(s);
   });
@@ -62,5 +63,12 @@ describe("distance limits (review C-1)", () => {
       value: 1e11,
       unit: "ly",
     });
+  });
+});
+
+describe("see tab", () => {
+  it("is always written and an unknown value falls back to the default", () => {
+    expect(encodeState(DEFAULT_STATE).get("see")).toBe("contraction");
+    expect(decodeState(new URLSearchParams("v=1&see=warp")).see).toBe("contraction");
   });
 });
