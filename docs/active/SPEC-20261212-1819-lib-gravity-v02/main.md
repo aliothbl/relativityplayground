@@ -64,9 +64,9 @@ New module next to `curvature.py`, same input validation helpers. The drift is c
 
 ## Acceptance criteria
 
-- [ ] `gravity` functions pass unit and Hypothesis property tests (rate in (0, 1], monotonic in r, orbit rate < static rate at the same r) | verify: `cd python && uv run pytest -q tests/test_gravity.py`
-- [ ] GPS drift matches the textbook decomposition within 1 µs/day: gravity ≈ +45.7, speed ≈ −7.2, net ≈ +38.5 | verify: `cd python && uv run pytest -q tests/test_gravity.py -k gps`
-- [ ] Black hole edge: r = 1.01 r_s gives clock rate 0.0995 (3 s.f.) | verify: `cd python && uv run pytest -q tests/test_gravity.py -k horizon_edge`
-- [ ] The test vectors include the gravity cases and are fresh | verify: `cd python && uv run python -m relativity_playground.vectors --check`
-- [ ] ruff, mypy --strict and the docs build are clean | verify: `cd python && uv run ruff check . && uv run mypy && uv run mkdocs build --strict`
+- [x] `gravity` functions pass unit and Hypothesis property tests (rate in (0, 1], monotonic in r, orbit rate < static rate at the same r) (2026-12-12 18:28, commit `f8b1c3c`, verify: exit 0) | verify: `cd python && uv run pytest -q tests/test_gravity.py`
+- [x] GPS drift matches the textbook decomposition within 1 µs/day: gravity ≈ +45.7, speed ≈ −7.2, net ≈ +38.5 (2026-12-12 18:28, commit `f8b1c3c`, verify: exit 0) | verify: `cd python && uv run pytest -q tests/test_gravity.py -k gps`
+- [x] Black hole edge: r = 1.01 r_s gives clock rate 0.0995 (3 s.f.) (2026-12-12 18:28, commit `f8b1c3c`, verify: exit 0) | verify: `cd python && uv run pytest -q tests/test_gravity.py -k horizon_edge`
+- [x] The test vectors include the gravity cases and are fresh (2026-12-12 18:28, commit `f8b1c3c`, verify: exit 0) | verify: `cd python && uv run python -m relativity_playground.vectors --check`
+- [x] ruff, mypy --strict and the docs build are clean (2026-12-12 18:28, commit `f8b1c3c`, verify: exit 0) | verify: `cd python && uv run ruff check . && uv run mypy src tests && uv run mkdocs build --strict`
 - [ ] `relativity-playground==0.2.0` is on PyPI | verify: `curl -sf https://pypi.org/pypi/relativity-playground/0.2.0/json > /dev/null`
