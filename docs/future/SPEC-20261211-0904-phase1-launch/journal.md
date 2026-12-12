@@ -2,15 +2,15 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-12 18:06
-**Where I am:** 6/7 criteria [x]. Done: Lighthouse gate (aeb2e90), README GIF (.github/readme/demo.gif via `npm run readme-gif`), runbook in docs/features/infra.md, evidence/tester-script.md. Only criterion left: 5 non-physicist testers (MANUAL, user, with tester-script.md).
-**Next step:**
-1. Draft PR open: watch CI (first CI run of the Lighthouse step). Keep it draft until close (docs-gate main gate fails while the SPEC is active, by design).
-2. User runs the 5 testers and fills the notes table in evidence/tester-script.md → mark criterion 5.
-3. Close: ask R.6.2 for Cloudflare Web Analytics (user 16:00 "analytics vejo depois" is NOT an acceptance): implement / new SPEC / accept gap. Never commit a token (R.15).
-4. Tell the user: http://relativityplayground.com answers 200 over plain HTTP; Always Use HTTPS is a dashboard toggle (theirs).
-**Last decision:** 15:24: donation criterion moved to site-donate. 15:29: `npx lhci` was a placeholder npm package (false PASS, reverted, see LOG). Lesson: never `npx <bare-name>`.
-**Current blocker:** none for 1–3; testers and analytics need the user
+**Last updated:** 2026-12-12 18:11
+**Where I am:** PAUSED (user 18:10 "pode pausar a SPEC") so PR #20 can merge. 6/7 criteria [x]. Merged work: Lighthouse gate, README GIF, runbook (docs/features/infra.md), inlang plugins from node_modules + check-messages guard, Always Use HTTPS on.
+**Next step (on resume):**
+1. `specctl resume SPEC-20261211-0904-phase1-launch` on a new branch.
+2. User runs the 5 testers with evidence/tester-script.md and fills T1–T5 → mark criterion 5.
+3. Ask R.6.2 for Cloudflare Web Analytics (user 16:00 "analytics vejo depois" is NOT an acceptance): implement / new SPEC / accept gap. Token via ~/.config/cf-token, never in chat or repo.
+4. Close.
+**Last decision:** 18:10 paused (option 2). 17:52 inlang plugins vendored via npm (CDN fetch made the CF build fail).
+**Current blocker:** user-side (testers, analytics decision)
 **On resume, read:** main.md; this SNAPSHOT
 
 ## LOG (append-only — NEVER edit old entries)
@@ -64,3 +64,5 @@ Local medians: /en/ perf 1 a11y 1; space-trip perf 0.96 a11y 1; fabric 1/1; abou
 ## 2026-12-12 18:06 — [note] Always Use HTTPS turned on in the .com zone (API)
 
 ⎿ commit 51a8589+dirty · 1 file changed, 1 insertion(+), 1 deletion(-)
+
+## 2026-12-12 18:11 — [note] Paused: User 2026-12-12 18:10: "pode pausar a SPEC" (option 2: pause and merge PR #20 now). Remaining: criterion 5 (5 non-physicist testers, manual, evidence/tester-script.md ready) and the Cloudflare Web Analytics scope item (user 16:00: "analytics vejo depois"; ask R.6.2 at close). Everything else done and verified.
