@@ -2,16 +2,15 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-12 15:58
-**Where I am:** activated on feat/phase1-launch. Already live and verified [x]: .com 200 over HTTPS, .online 301 with path and query kept, no Set-Cookie, a push to main deploys to Workers Builds (workers.dev 200), and library = website vectors. Production already serves today's build (og:image, registerSW, About).
+**Last updated:** 2026-12-12 17:08
+**Where I am:** 6/7 criteria [x]. Done: Lighthouse gate (aeb2e90), README GIF (.github/readme/demo.gif via `npm run readme-gif`), runbook in docs/features/infra.md, evidence/tester-script.md. Only criterion left: 5 non-physicist testers (MANUAL, user, with tester-script.md).
 **Next step:**
-1. Lighthouse: add the pinned devDependency @lhci/cli; web/lighthouserc.json (collect.staticDistDir ./dist, numberOfRuns 3, URLs /en/, /en/space-trip/, /en/spacetime-fabric/, /en/about/; assert categories:performance and accessibility minScore 0.9, aggregationMethod median-run); script "lighthouse": "npm run build && lhci autorun"; locally CHROME_PATH = the Playwright chromium; add a step to .github/workflows/web.yml. Then `specctl verify`.
-2. Cloudflare Web Analytics (cookieless): needs the user's dashboard (site token, or automatic setup on the zone). Ask the user, never commit a token (R.15). If the beacon goes in Base.astro, check that the no-cookie criterion still passes.
-3. README animated GIF of the site (Playwright video → ffmpeg gif?) — scope IN.
-4. Runbook (DNS, redirect rule, Workers Builds) in docs/features/web/shell.md (no credentials).
-5. Usability (5 non-physicist testers, script + anonymised notes in evidence/) is MANUAL by the user: prepare evidence/tester-script.md, then ask.
-**Last decision:** 15:24: donation criterion moved to site-donate (user: "phase1-launch"). 15:29: `npx lhci` was a placeholder npm package (false PASS, reverted, see LOG).
-**Current blocker:** none (analytics and testers need the user)
+1. Draft PR open: watch CI (first CI run of the Lighthouse step). Keep it draft until close (docs-gate main gate fails while the SPEC is active, by design).
+2. User runs the 5 testers and fills the notes table in evidence/tester-script.md → mark criterion 5.
+3. Close: ask R.6.2 for Cloudflare Web Analytics (user 16:00 "analytics vejo depois" is NOT an acceptance): implement / new SPEC / accept gap. Never commit a token (R.15).
+4. Tell the user: http://relativityplayground.com answers 200 over plain HTTP; Always Use HTTPS is a dashboard toggle (theirs).
+**Last decision:** 15:24: donation criterion moved to site-donate. 15:29: `npx lhci` was a placeholder npm package (false PASS, reverted, see LOG). Lesson: never `npx <bare-name>`.
+**Current blocker:** none for 1–3; testers and analytics need the user
 **On resume, read:** main.md; this SNAPSHOT
 
 ## LOG (append-only — NEVER edit old entries)
@@ -49,3 +48,7 @@ Lesson: never `npx <bare-name>` for a scoped tool; pin it as a devDependency.
 The real @lhci/cli 0.17.0 (GoogleChrome/lighthouse-ci) is a pinned devDependency. web/lighthouserc.json: staticDistDir ./dist, 3 runs per URL over /en/, /en/space-trip/, /en/spacetime-fabric/ and /en/about/, median-run assertions with categories:performance and categories:accessibility minScore 0.9. The reports go to web/.lighthouseci/ (gitignored). web/scripts/lighthouse.mjs points CHROME_PATH at the Playwright Chromium when it is unset. `npm run lighthouse` builds and then runs it. The web.yml step runs after e2e, on the dist built by the e2e web server.
 Local medians: /en/ perf 1 a11y 1; space-trip perf 0.96 a11y 1; fabric 1/1; about 1/1. Criterion 4 verify PASS.
 ⎿ commit d003f19+dirty · 6 files changed, 2758 insertions(+), 33 deletions(-)
+
+## 2026-12-12 17:07 — [completion] README GIF, production-domain runbook, tester script
+
+⎿ commit aeb2e90+dirty · 4 files changed, 23 insertions(+), 11 deletions(-)

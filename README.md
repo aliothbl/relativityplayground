@@ -2,6 +2,8 @@
 
 Play with Einstein's relativity: [relativityplayground.com](https://relativityplayground.com) is a free, mobile-first website where you pick a destination and a speed and watch two clocks drift apart.
 
+<p align="center"><img src=".github/readme/demo.gif" width="320" alt="The Space Trip guided tour on a phone: a trip to Proxima Centauri at 99% of light speed, the two clocks drifting apart, the twins back home aged 21 and 28, then the spacetime fabric curving around a black hole."></p>
+
 This repository holds both parts of the project:
 
 | Folder | What | Docs |
