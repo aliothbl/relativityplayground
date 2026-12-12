@@ -47,7 +47,16 @@ from .gravity import (
     orbit_clock_rate,
     weak_field_terms,
 )
-from .special import dilated_time, lorentz_factor, trip_times, twin_ages
+from .special import (
+    aberration_angle,
+    contracted_length,
+    dilated_time,
+    doppler_factor,
+    lorentz_factor,
+    observed_wavelength,
+    trip_times,
+    twin_ages,
+)
 
 SCHEMA = "relativity-playground/test-vectors@1"
 DEFAULT_PATH = Path("test-vectors.json")
@@ -332,9 +341,68 @@ def _gravity_cases() -> Iterator[dict[str, Any]]:
     }
 
 
+# Visual effects: speeds from the slider's range and beyond, angles from ahead to behind.
+EFFECT_SPEEDS: tuple[tuple[str, str], ...] = (
+    ("beta", "0"),
+    ("beta", "0.1"),
+    ("beta", "0.5"),
+    ("beta", "0.9"),
+    ("beta", "0.99"),
+    ("gap", "0.001"),
+    ("gap", "1e-6"),
+    ("gap", "1e-9"),
+    ("gap", "1e-12"),
+)
+# Angles in radians as decimal literals: 0, ~10, 30, 60, 90, 120, 150 degrees and pi.
+EFFECT_ANGLES: tuple[str, ...] = (
+    "0",
+    "0.17453292519943295",
+    "0.5235987755982988",
+    "1.0471975511965976",
+    "1.5707963267948966",
+    "2.0943951023931953",
+    "2.6179938779914944",
+    "3.141592653589793",
+)
+LENGTHS_LY: tuple[str, ...] = ("4.24", "1", "26000")
+# Peak wavelengths in nm: Sun-like, a hot blue star, a cool red star.
+WAVELENGTHS_NM: tuple[str, ...] = ("500", "290", "950")
+
+
+def _effects_cases() -> Iterator[dict[str, Any]]:
+    for kind, s in EFFECT_SPEEDS:
+        for length in LENGTHS_LY:
+            yield {
+                "fn": "contracted_length",
+                "input": {"length": float(length), **_speed(kind, s)},
+                "expected": {"length": contracted_length(float(length), **_speed(kind, s))},
+            }
+        for a in EFFECT_ANGLES:
+            theta = float(a)
+            yield {
+                "fn": "doppler_factor",
+                "input": {"theta": theta, **_speed(kind, s)},
+                "expected": {"factor": doppler_factor(theta, **_speed(kind, s))},
+            }
+            yield {
+                "fn": "aberration_angle",
+                "input": {"theta": theta, **_speed(kind, s)},
+                "expected": {"theta": aberration_angle(theta, **_speed(kind, s))},
+            }
+        for w in WAVELENGTHS_NM:
+            for a in ("0", "1.5707963267948966", "3.141592653589793"):
+                yield {
+                    "fn": "observed_wavelength",
+                    "input": {"wavelength": float(w), "theta": float(a), **_speed(kind, s)},
+                    "expected": {
+                        "wavelength": observed_wavelength(float(w), float(a), **_speed(kind, s))
+                    },
+                }
+
+
 def build() -> dict[str, Any]:
     """Return the full vector document."""
-    all_cases = [*_cases(), *_curvature_cases(), *_gravity_cases()]
+    all_cases = [*_cases(), *_curvature_cases(), *_gravity_cases(), *_effects_cases()]
     cases = [{"id": i, **c} for i, c in enumerate(all_cases, start=1)]
     return {
         "schema": SCHEMA,

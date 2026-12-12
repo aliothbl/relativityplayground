@@ -1,6 +1,6 @@
 [project]
 name = "relativity-playground"
-version = "0.2.0"
+version = "0.3.0"
 description = "Exact special and general relativity formulas behind relativityplayground.com"
 readme = "README.md"
 license = "MIT"

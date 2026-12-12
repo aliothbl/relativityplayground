@@ -36,7 +36,8 @@ def test_vectors_have_enough_unique_cases() -> None:
         "drift_per_day",
         "gps_drift",
     }
-    assert {c["fn"] for c in cases} == special | curvature | gravity
+    effects = {"contracted_length", "doppler_factor", "observed_wavelength", "aberration_angle"}
+    assert {c["fn"] for c in cases} == special | curvature | gravity | effects
     # The source spec's reference bodies are all present (docs/spacetime-fabric-spec.md).
     bodies = {c["input"].get("body") for c in cases}
     assert {"earth", "sun", "neutron-star", "stellar-black-hole"} <= bodies

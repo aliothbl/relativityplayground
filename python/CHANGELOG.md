@@ -2,6 +2,12 @@
 
 All notable changes to `relativity-playground`. Versions follow [SemVer](https://semver.org/).
 
+## 0.3.0 — 2026-12-12
+
+### Added
+- `special`: `contracted_length` (L₀/γ), `doppler_factor` and `observed_wavelength` (light from a star seen at any angle from the direction of motion), `aberration_angle` (stars crowd toward the front). All keep full precision near light speed when given `gap=`.
+- Test vectors for every new function (790 cases in all); docs page "What a traveler sees".
+
 ## 0.2.0 — 2026-12-12
 
 ### Added
