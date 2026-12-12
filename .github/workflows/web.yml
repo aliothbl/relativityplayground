@@ -29,6 +29,10 @@ jobs:
       - run: npm test
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
+      # Phase 1 gate: mobile Lighthouse, performance and accessibility >= 90, median of 3 runs
+      # (lighthouserc.json). Uses the Chromium Playwright installed above; the pinned @lhci/cli.
+      - name: Lighthouse
+        run: node scripts/lighthouse.mjs # dist/ was built by the e2e web server
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
