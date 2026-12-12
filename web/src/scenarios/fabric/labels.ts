@@ -91,3 +91,24 @@ export const formatScientific = (value: number, locale: Locale): string =>
 /** A share of the sheet (0 … 1) as a whole percentage, e.g. "63%". */
 export const formatPercentAcross = (share: number, locale: Locale): string =>
   new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(share);
+
+/**
+ * A bending angle (rad) in the unit that reads best: arcseconds, arcminutes or degrees, 3 significant
+ * digits. Intl has no arc-second / arc-minute unit, so those two come from messages.
+ */
+export function formatAngle(rad: number, locale: Locale): string {
+  const deg = (rad * 180) / Math.PI;
+  const digits = (v: number) => new Intl.NumberFormat(locale, { maximumSignificantDigits: 3 }).format(v);
+  if (deg < 1 / 60) return m.fabric_angle_arcsec({ value: digits(deg * 3600) }, { locale });
+  if (deg < 1) return m.fabric_angle_arcmin({ value: digits(deg * 60) }, { locale });
+  return new Intl.NumberFormat(locale, {
+    style: "unit",
+    unit: "degree",
+    unitDisplay: "long",
+    maximumSignificantDigits: 3,
+  }).format(deg);
+}
+
+/** A speed as a multiple of the circular speed, e.g. "1.25". */
+export const formatMultiple = (value: number, locale: Locale): string =>
+  new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value);

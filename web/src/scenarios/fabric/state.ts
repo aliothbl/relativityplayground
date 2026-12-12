@@ -4,6 +4,7 @@
  */
 import { EARTH_MASS, SUN_MASS } from "../../physics";
 import { type AnalogyObject, DEFAULT_ANALOGY, decodeAnalogy, encodeAnalogy } from "./analogy";
+import { type Launch, decodeLaunch, encodeLaunch } from "./launch";
 import { PRESETS, type PresetId, isPresetId } from "./presets";
 
 export type MassUnit = "earth" | "sun";
@@ -25,6 +26,8 @@ export interface FabricState {
   view: FabricView;
   /** The analogy's objects (1–3); kept while the Real view is shown. */
   analogy: readonly AnalogyObject[];
+  /** Light ray or marble launched past the object (Real view); null = none. */
+  launch: Launch | null;
 }
 
 export const STATE_VERSION = "1";
@@ -45,6 +48,7 @@ export function stateForPreset(id: PresetId): FabricState {
     probe: { ...DEFAULT_PROBE },
     view: "real",
     analogy: DEFAULT_ANALOGY,
+    launch: null,
   };
 }
 
@@ -99,6 +103,7 @@ export function encodeState(s: FabricState): URLSearchParams {
   if (s.view === "analogy") q.set("view", "analogy");
   const a = encodeAnalogy(s.analogy);
   if (a !== encodeAnalogy(DEFAULT_ANALOGY)) q.set("a", a);
+  encodeLaunch(s.launch, q);
   return q;
 }
 
@@ -149,5 +154,6 @@ export function decodeState(q: URLSearchParams): FabricState {
     },
     view: q.get("view") === "analogy" ? "analogy" : "real",
     analogy: decodeAnalogy(q.get("a")) ?? DEFAULT_ANALOGY,
+    launch: decodeLaunch(q),
   };
 }
