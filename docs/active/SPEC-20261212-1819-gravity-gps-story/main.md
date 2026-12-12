@@ -1,16 +1,16 @@
 # SPEC-20261212-1819: gravity gps story
 
-**Status:** draft
+**Status:** active
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-12 18:19
-**Activated:** —
+**Activated:** 2026-12-12 20:24
 **Completed:** —
 **Paused at:** —
 **Final commit:** —
 **Keywords:** gps, satellite, drift, relativity-correction, toggle, map, microseconds
 **Features:** web/scenarios
-**Branch:** —
+**Branch:** feat/gravity-gps-story
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** product spec `docs/product-spec.md` § Phase 2: Gravity Clocks. User, 2026-12-12 18:19: "pode criar as SPECs da Fase 2"
@@ -56,6 +56,6 @@ GPS is the everyday proof that relativity matters. It is the real-world hook the
 
 ## Acceptance criteria
 
-- [ ] The panel shows +45.7, −7.2 and +38.5 µs/day (within 0.1 of `gpsDrift()`) and the bars sum to the net | verify: `cd web && npx playwright test gravity --grep gps-breakdown`
-- [ ] With the correction off, the error after 1 day reads about 11.5 km and grows linearly with the day slider | verify: `cd web && npx playwright test gravity --grep gps-drift`
-- [ ] No request leaves the origin on the GPS panel | verify: `cd web && npx playwright test gravity --grep gps-offline`
+- [x] The panel shows +45.7, −7.2 and +38.5 µs/day (within 0.1 of `gpsDrift()`) and the bars sum to the net (2026-12-12 20:29, commit `05cbd1f`, verify: exit 0) | verify: `cd web && npx playwright test gravity --grep gps-breakdown`
+- [x] With the correction off, the error after 1 day reads about 11.5 km and grows linearly with the day slider (2026-12-12 20:29, commit `05cbd1f`, verify: exit 0) | verify: `cd web && npx playwright test gravity --grep gps-drift`
+- [x] No request leaves the origin on the GPS panel (2026-12-12 20:29, commit `05cbd1f`, verify: exit 0) | verify: `cd web && npx playwright test gravity --grep gps-offline`
