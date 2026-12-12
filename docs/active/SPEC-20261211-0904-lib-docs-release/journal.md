@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-11 17:50
+**Last updated:** 2026-12-12 13:14
 **Where I am:** everything implemented and pushed (5eef354); criteria 1–2 verified; 3 waits for PyPI release; 4 waits for repo public
 **Next step:** user registers pending publishers (PyPI + TestPyPI) and gives the go → push tag v0.1.0 → verify criterion 3
 **Last decision:** —
@@ -64,3 +64,12 @@ Criterion 3 FAIL as expected (0.1.0 not on PyPI). Needs, from the user (outward-
 Criterion 4 (docs live on Pages, manual) waits for the repo going public ("assim que esteja pronto o projeto") — at close this goes to the user under R.6.2.
 Loop stopped here.
 ⎿ commit 5eef354
+
+## 2026-12-12 13:14 — [unblock] PyPI and TestPyPI pending publishers registered; branch synced with main
+
+User (2026-12-12 10:38): "cadastrei no testpypi também". They had registered pypi.org first (10:36). Values: owner aliothbl, repo relativityplayground, workflow release.yml, environments pypi and testpypi. These match release.yml.
+Merged main (45 commits) into the branch. The only conflict was the generated docs/PROGRAMS.md, which was regenerated.
+Re-verified at the merge commit: ruff, mypy and pytest 121 pass; mkdocs --strict and notebook exit 0. uv build gives relativity_playground-0.1.0 wheel+sdist. The wheel installs in a clean venv, and the README example prints 4.28 / 0.60 / 21.2 28.6.
+Still waiting on the user: go-ahead to push tag v0.1.0, which publishes to TestPyPI then PyPI (outward-facing, irreversible).
+Note for criterion 3: its verify uses `python3 -m venv`, which fails on this machine because python3.12-venv (ensurepip) is not installed.
+⎿ commit 0ef7cbe
