@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-12 13:28
+**Last updated:** 2026-12-12 14:30
 **Where I am:** 0.1.0 published on TestPyPI and PyPI (tag v0.1.0, run 48984679510); criteria 1–3 [x]; criterion 4 (Pages docs live) waits for the repo going public
 **Next step:** when the user makes the repo public, confirm the docs.yml Pages deploy, collect the evidence, close, PR, merge
 **Last decision:** 2026-12-12 13:28: keep the SPEC open until the repo is public (user)
@@ -96,3 +96,5 @@ Annotation, non-blocking: actions/checkout, upload/download-artifact v4 and setu
 
 User (2026-12-12 13:28), answering what to do with criterion 4: "Leave the SPEC open (Recommended)". The SPEC stays active on feat/lib-docs-release. When the user makes the repo public: check that docs.yml deploys Pages, collect the manual evidence, close, then open the PR and merge. Other work proceeds on its own branches off main.
 ⎿ commit 2f3aa82
+
+## 2026-12-12 14:30 — [note] Paused: criterion 4 (docs on GitHub Pages) waits for the repo going public; PR #7 merged with the SPEC active, user chose pause (2026-12-12 14:30: "pode pausar a SPEC")

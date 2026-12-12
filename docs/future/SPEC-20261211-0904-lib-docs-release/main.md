@@ -1,12 +1,12 @@
 # SPEC-20261211-0904: lib docs release
 
-**Status:** active
+**Status:** paused
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-11 09:04
 **Activated:** 2026-12-11 17:07
 **Completed:** —
-**Paused at:** —
+**Paused at:** 2026-12-12 14:30 — criterion 4 (docs on GitHub Pages) waits for the repo going public; PR #7 merged with the SPEC active, user chose pause (2026-12-12 14:30: "pode pausar a SPEC")
 **Final commit:** —
 **Keywords:** pypi, mkdocs, github-pages, notebook, colab, readme, release, trusted-publishing
 **Features:** lib
