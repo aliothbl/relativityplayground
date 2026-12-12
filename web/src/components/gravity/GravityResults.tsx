@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Locale } from "../../lib/locales";
 import { m } from "../../paraglide/messages.js";
 import type { Combined, GravityResult } from "../../scenarios/gravity/compute";
@@ -43,10 +44,13 @@ export default function GravityResults({
   result,
   place,
   locale,
+  children,
 }: {
   result: GravityResult;
   place: string;
   locale: Locale;
+  /** Extra actions under the results (the Why? drawer). */
+  children?: ReactNode;
 }) {
   const o = { locale };
   const rows: Array<{ label: string; value: string; testId: string; seconds?: number }> = [
@@ -84,6 +88,7 @@ export default function GravityResults({
         {slowdownText(result.slowdown, result.deficit, locale)}
       </p>
       {result.combined && <CombinedBreakdown combined={result.combined} locale={locale} />}
+      {children}
     </section>
   );
 }

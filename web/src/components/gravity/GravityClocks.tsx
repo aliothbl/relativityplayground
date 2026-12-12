@@ -7,6 +7,8 @@ import { bhDistanceText, formatSpan, placeName } from "../../scenarios/gravity/l
 import { ORBIT_IDS } from "../../scenarios/gravity/presets";
 import { BH_DISTANCE, BH_STOPS, DURATION, DURATION_STOPS } from "../../scenarios/gravity/scale";
 import { DEFAULT_STATE, decodeState, encodeState, type GravityState } from "../../scenarios/gravity/state";
+import GravityExplain from "./GravityExplain";
+import GravityFacts from "./GravityFacts";
 import GravityLaunch from "./GravityLaunch";
 import GravityResults from "./GravityResults";
 import LogSlider from "./LogSlider";
@@ -40,6 +42,7 @@ export default function GravityClocks({ locale }: { locale: Locale }) {
 
   const result = useMemo(() => computeGravity(state), [state]);
   const update = (patch: Partial<GravityState>) => setState((s) => ({ ...s, ...patch }));
+  const place = placeName(state.place, locale);
   const isHole = state.place === "black-hole";
   const isOrbit = ORBIT_IDS.includes(state.place);
   const atEdge = isHole && state.bhDistance <= BH_DISTANCE.min;
@@ -95,7 +98,10 @@ export default function GravityClocks({ locale }: { locale: Locale }) {
         </label>
       )}
       <GravityLaunch result={result} locale={locale} />
-      <GravityResults result={result} place={placeName(state.place, locale)} locale={locale} />
+      <GravityResults result={result} place={place} locale={locale}>
+        <GravityExplain result={result} place={place} bhDistance={state.bhDistance} locale={locale} />
+      </GravityResults>
+      <GravityFacts locale={locale} />
     </section>
   );
 }

@@ -133,3 +133,81 @@ test.describe("gravity clocks", () => {
     await expect(page.getByTestId("duration-readout")).not.toHaveText(before ?? "");
   });
 });
+
+/** The TeX source KaTeX embeds in its MathML (<annotation encoding="application/x-tex">). */
+const tex = (page: Page, id: string) =>
+  page.getByTestId(`math-${id}`).locator('annotation[encoding="application/x-tex"]').textContent();
+const reEscape = (v: string | null) => (v ?? "∅").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+test.describe("gravity explain", () => {
+  const places = [
+    ["sea-level", "?v=1&p=sea-level&t=3600"],
+    ["everest", "?v=1&p=everest"],
+    ["iss", "?v=1&p=iss"],
+    ["gps", "?v=1&p=gps&t=86400"],
+    ["sun", "?v=1&p=sun"],
+    ["white-dwarf", "?v=1&p=white-dwarf"],
+    ["neutron-star", "?v=1&p=neutron-star"],
+    ["black-hole", "?v=1&p=black-hole&bd=1.01&t=3600"],
+  ] as const;
+
+  for (const [name, query] of places) {
+    test(`explain: three tabs and the card's numbers in the Math tab (${name})`, async ({ page }) => {
+      await open(page, query);
+      const card = {
+        you: await page.getByTestId("result-you").textContent(),
+        far: await page.getByTestId("result-far").textContent(),
+        rate: await page.getByTestId("result-rate").textContent(),
+      };
+      await page.getByTestId("why-button").click();
+      await expect(page.getByTestId("why-simple")).toContainText(card.rate ?? "∅");
+      await expect(page.getByTestId("why-simple")).toContainText(card.far ?? "∅");
+      await page.getByTestId("why-tab-curious").click();
+      await expect(page.getByTestId("why-curious-deeper")).toBeVisible();
+      await expect(page.getByTestId("why-curious-horizon")).toHaveCount(name === "black-hole" ? 1 : 0);
+      await page.getByTestId("why-tab-math").click();
+      await expect(page.getByTestId("math-steps")).toHaveAttribute("data-ready", "true");
+      expect(await tex(page, "rate")).toMatch(new RegExp(`&= \\\\text\\{${reEscape(card.rate)}\\}\\s*\\\\end\\{aligned\\}$`));
+      expect(await tex(page, "far")).toMatch(new RegExp(`&= \\\\text\\{${reEscape(card.far)}\\}\\s*\\\\end\\{aligned\\}$`));
+      expect(await tex(page, "far")).toContain(`\\text{${card.you}}}{\\text{${card.rate}}}`);
+      await expect(page.getByTestId("math-weak")).toHaveCount(name === "iss" || name === "gps" ? 1 : 0);
+    });
+  }
+
+  test("explain: KaTeX is fetched only when the drawer opens; fun facts link their sources", async ({ page }) => {
+    const urls: string[] = [];
+    page.on("request", (r) => urls.push(r.url()));
+    await open(page);
+    expect(urls.filter((u) => /katex/i.test(u))).toEqual([]);
+    await expect(page.getByTestId("gravity-fact-gps").getByRole("link")).toHaveAttribute("href", /wikipedia\.org/);
+    await expect(page.getByTestId("gravity-fact-stairs").getByRole("link")).toHaveAttribute("href", /nist\.gov/);
+    await page.getByTestId("why-button").click();
+    await page.getByTestId("why-tab-math").click();
+    await expect(page.getByTestId("math-steps")).toHaveAttribute("data-ready", "true");
+    expect(urls.some((u) => /katex/i.test(u))).toBe(true);
+  });
+
+  test("explain-a11y: focus trap, Esc closes, focus returns, no axe violations in any tab", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, "?v=1&p=gps&cm=1");
+    const trigger = page.getByTestId("why-button");
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    const drawer = page.getByTestId("why-drawer");
+    await expect(drawer).toBeVisible();
+    for (let i = 0; i < 12; i++) {
+      await page.keyboard.press("Tab");
+      expect(await drawer.evaluate((d) => d.contains(document.activeElement))).toBe(true);
+    }
+    for (const tab of ["simple", "curious", "math"] as const) {
+      await page.getByTestId(`why-tab-${tab}`).click();
+      if (tab === "math") await expect(page.getByTestId("math-steps")).toHaveAttribute("data-ready", "true");
+      const { violations } = await new AxeBuilder({ page }).include('[data-testid="why-drawer"]').analyze();
+      const bad = violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${tab}: ${v.id}`);
+      expect(bad).toEqual([]);
+    }
+    await page.keyboard.press("Escape");
+    await expect(drawer).toBeHidden();
+    await expect(trigger).toBeFocused();
+  });
+});
