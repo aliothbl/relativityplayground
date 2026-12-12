@@ -81,7 +81,18 @@ export default function ExplainDrawer({
           </section>
         </Tabs.Content>
         <Tabs.Content value="math">
-          <MathSteps steps={mathSteps(values, roundTrip)} locale={locale} />
+          <MathSteps
+            rows={(() => {
+              const steps = mathSteps(values, roundTrip);
+              return [
+                { id: "gamma", label: m.why_math_gamma({}, o), tex: steps.gamma },
+                { id: "earth", label: m.why_math_earth({}, o), tex: steps.earth },
+                { id: "traveler", label: m.why_math_traveler({}, o), tex: steps.traveler },
+              ];
+            })()}
+            intro={m.why_math_intro({}, o)}
+            locale={locale}
+          />
         </Tabs.Content>
       </Tabs.Root>
     </Drawer>

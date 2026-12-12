@@ -4,14 +4,16 @@ import { m } from "../../paraglide/messages.js";
 import { loadKatex } from "../../scenarios/space-trip/katex";
 
 type Katex = Awaited<ReturnType<typeof loadKatex>>;
-type Step = { id: "gamma" | "earth" | "traveler"; label: string; tex: string };
+export type MathStep = { id: string; label: string; tex: string };
 
 /** Math tab body: KaTeX (lazy, P-6) renders each substituted equation; MathML keeps it readable by screen readers. */
 export default function MathSteps({
-  steps,
+  rows,
+  intro,
   locale,
 }: {
-  steps: { gamma: string; earth: string; traveler: string };
+  rows: readonly MathStep[];
+  intro: string;
   locale: Locale;
 }) {
   const o = { locale };
@@ -29,15 +31,9 @@ export default function MathSteps({
     };
   }, []);
 
-  const rows: Step[] = [
-    { id: "gamma", label: m.why_math_gamma({}, o), tex: steps.gamma },
-    { id: "earth", label: m.why_math_earth({}, o), tex: steps.earth },
-    { id: "traveler", label: m.why_math_traveler({}, o), tex: steps.traveler },
-  ];
-
   return (
     <div className="space-y-3" data-testid="math-steps" data-ready={katex !== null}>
-      <p>{m.why_math_intro({}, o)}</p>
+      <p>{intro}</p>
       {!katex && !failed && <p aria-live="polite">{m.why_math_loading({}, o)}</p>}
       {rows.map((r) => (
         <section key={r.id} className="space-y-1">
