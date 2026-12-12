@@ -39,6 +39,14 @@ from .curvature import (
     schwarzschild_radius,
     seconds_lost_per_year,
 )
+from .gravity import (
+    GPS_ORBIT_RADIUS,
+    circular_orbit_speed,
+    drift_per_day,
+    gps_drift,
+    orbit_clock_rate,
+    weak_field_terms,
+)
 from .special import dilated_time, lorentz_factor, trip_times, twin_ages
 
 SCHEMA = "relativity-playground/test-vectors@1"
@@ -255,9 +263,78 @@ def _curvature_cases() -> Iterator[dict[str, Any]]:
         }
 
 
+# Gravity: orbits around Earth (ISS ~420 km up, GPS) and around a stellar black hole.
+ORBITS: tuple[tuple[str, float, float], ...] = (
+    ("iss", EARTH_MASS, EARTH_RADIUS + 420e3),
+    ("gps", EARTH_MASS, GPS_ORBIT_RADIUS),
+    ("moon", EARTH_MASS, 384_400e3),
+)
+ORBIT_RS_MULTIPLES: tuple[str, ...] = ("1.5001", "2", "3", "6", "100", "1e6")
+# (rate_a, rate_b) pairs: equal, Everest vs sea level size, GPS size, black hole edge vs far.
+DRIFT_PAIRS: tuple[tuple[str, str], ...] = (
+    ("1", "1"),
+    ("0.9999999993", "0.9999999993013"),
+    ("0.99999999983", "0.9999999993"),
+    ("0.0995", "1"),
+)
+
+
+def _gravity_cases() -> Iterator[dict[str, Any]]:
+    for label, mass, r in ORBITS:
+        v = circular_orbit_speed(r, mass=mass)
+        yield {
+            "fn": "circular_orbit_speed",
+            "input": {"body": label, "r": r, "mass": mass},
+            "expected": {"speed": v},
+        }
+        yield {
+            "fn": "orbit_clock_rate",
+            "input": {"body": label, "r": r, "mass": mass},
+            "expected": {"rate": orbit_clock_rate(r, mass=mass)},
+        }
+        for speed in (0.0, v):
+            w = weak_field_terms(r, speed, mass=mass)
+            yield {
+                "fn": "weak_field_terms",
+                "input": {"body": label, "r": r, "v": speed, "mass": mass},
+                "expected": {"gravity": w.gravity, "speed": w.speed, "total": w.total},
+            }
+    w = weak_field_terms(EARTH_RADIUS, 0.0, mass=EARTH_MASS)
+    yield {
+        "fn": "weak_field_terms",
+        "input": {"body": "sea-level", "r": EARTH_RADIUS, "v": 0.0, "mass": EARTH_MASS},
+        "expected": {"gravity": w.gravity, "speed": w.speed, "total": w.total},
+    }
+    hole = 10 * SUN_MASS
+    for x in ORBIT_RS_MULTIPLES:
+        r = float(x) * schwarzschild_radius(hole)
+        yield {
+            "fn": "orbit_clock_rate",
+            "input": {"body": "stellar-black-hole", "r": r, "mass": hole},
+            "expected": {"rate": orbit_clock_rate(r, mass=hole)},
+        }
+    for a, b in DRIFT_PAIRS:
+        yield {
+            "fn": "drift_per_day",
+            "input": {"rate_a": float(a), "rate_b": float(b)},
+            "expected": {"seconds": drift_per_day(float(a), float(b))},
+        }
+    d = gps_drift()
+    yield {
+        "fn": "gps_drift",
+        "input": {},
+        "expected": {
+            "gravity_us": d.gravity,
+            "speed_us": d.speed,
+            "net_us": d.net,
+            "position_error_m": d.position_error,
+        },
+    }
+
+
 def build() -> dict[str, Any]:
     """Return the full vector document."""
-    all_cases = [*_cases(), *_curvature_cases()]
+    all_cases = [*_cases(), *_curvature_cases(), *_gravity_cases()]
     cases = [{"id": i, **c} for i, c in enumerate(all_cases, start=1)]
     return {
         "schema": SCHEMA,

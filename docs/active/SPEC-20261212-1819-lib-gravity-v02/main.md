@@ -1,16 +1,16 @@
 # SPEC-20261212-1819: lib gravity v02
 
-**Status:** draft
+**Status:** active
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-12 18:19
-**Activated:** —
+**Activated:** 2026-12-12 18:25
 **Completed:** —
 **Paused at:** —
 **Final commit:** —
 **Keywords:** gravity, schwarzschild, clock-rate, orbit, weak-field, gps, test-vectors, pypi, v0.2
 **Features:** lib
-**Branch:** —
+**Branch:** feat/lib-gravity-v02
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** product spec `docs/product-spec.md` § Phase 2: Gravity Clocks. User, 2026-12-12 18:19: "pode criar as SPECs da Fase 2"

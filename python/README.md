@@ -5,7 +5,7 @@
 [![docs](https://img.shields.io/badge/docs-aliothbl.github.io-blue)](https://aliothbl.github.io/relativityplayground/)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aliothbl/relativityplayground/blob/main/python/notebooks/twin_paradox.ipynb)
 
-Exact special relativity formulas — Lorentz factor, trip times, the twin paradox — behind [relativityplayground.com](https://relativityplayground.com). Pure Python 3.11+, no dependencies.
+Exact relativity formulas — Lorentz factor, trip times, the twin paradox, curved spacetime and clocks in gravity (GPS) — behind [relativityplayground.com](https://relativityplayground.com). Pure Python 3.11+, no dependencies.
 
 ## Install
 
@@ -29,6 +29,23 @@ print(ages.traveler, ages.stay_at_home)  # 21.2... 28.5...
 ```
 
 Near light speed, pass `gap = 1 - beta` instead of `beta` (e.g. `gap=1e-6` for 99.9999%) to keep full precision.
+
+## Example: the GPS clock
+
+```python
+from relativity_playground import gps_drift
+
+d = gps_drift()  # a GPS satellite clock vs a clock at sea level, per day
+print(d.gravity, d.speed, d.net)  # +45.7 us (weaker gravity), -7.2 us (speed), +38.4 us
+print(d.position_error / 1e3)  # 11.5 km of position error per day if uncorrected
+```
+
+## What's inside
+
+- `special`: Lorentz factor, trip times, twin ages, time dilation.
+- `curvature`: Schwarzschild radius, the shape of space (Flamm), clock rate inside and outside a body, escape speed, light bending.
+- `gravity`: clocks on circular orbits, the weak-field split into gravity and speed, clock drift per day, the GPS decomposition.
+- `constants`: CODATA and IAU values, unit helpers.
 
 ## Learn more
 
