@@ -280,3 +280,53 @@ test.describe("gps story", () => {
     expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id)).toEqual([]);
   });
 });
+
+test.describe("black hole view", () => {
+  test("bh-view: horizon, labelled photon sphere, ship at the slider's distance; dragging moves the slider and the clock", async ({
+    page,
+  }) => {
+    await open(page, "?v=1&p=black-hole&bd=10&t=3600");
+    const view = page.getByTestId("bh-view");
+    await expect(view.getByTestId("bh-view-horizon")).toBeVisible();
+    await expect(view.getByTestId("bh-view-photon")).toBeVisible();
+    await expect(view).toContainText("Photon sphere (1.5×)");
+    await expect(page.getByTestId("bh-view-caption")).toContainText("Not to scale");
+    const ship = view.getByTestId("bh-view-ship");
+    await expect(ship).toHaveAttribute("data-distance", "10");
+    await expect(page.getByTestId("bh-view-rate")).toHaveText(`You: ${await page.getByTestId("result-rate").textContent()}`);
+
+    // Drag the ship to the edge of the horizon: the slider, the readout and the clock follow.
+    const svg = view.locator("svg");
+    await svg.scrollIntoViewIfNeeded();
+    const box = (await svg.boundingBox())!;
+    const cx = box.x + box.width / 2;
+    const cy = box.y + box.height / 2;
+    await page.mouse.move(cx + box.width * 0.3, cy);
+    await page.mouse.down();
+    await page.mouse.move(cx + box.width * 0.1, cy, { steps: 5 });
+    await page.mouse.move(cx + 1, cy, { steps: 5 }); // inside the horizon: clamps to 1.01
+    await page.mouse.up();
+    await expect(ship).toHaveAttribute("data-distance", "1.01");
+    await expect(page.getByTestId("bh-distance-readout")).toHaveText("1.01 × the horizon radius");
+    await expect(page.getByTestId("bh-distance-thumb")).toHaveAttribute("aria-valuenow", "0");
+    await expect(page.getByTestId("result-rate")).toHaveText("0.0995");
+    await expect(page.getByTestId("bh-view-rate")).toHaveText("You: 0.0995");
+    await expect(page.getByTestId("bh-horizon-note")).toBeVisible();
+    await expect.poll(() => param(page, "bd")).toBe("1.01");
+
+    // Drag outwards past the edge: clamps to 100.
+    await svg.scrollIntoViewIfNeeded();
+    const box2 = (await svg.boundingBox())!;
+    expect(box2.y).toBeCloseTo(box.y, 0);
+    await page.mouse.move(cx + box.width * 0.2, cy);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width + 40, cy, { steps: 5 });
+    await page.mouse.up();
+    await expect(ship).toHaveAttribute("data-distance", "100");
+
+    // Keyboard: the slider moves the ship (single state).
+    await page.getByTestId("bh-distance-thumb").focus();
+    await page.keyboard.press("Home");
+    await expect(ship).toHaveAttribute("data-distance", "1.01");
+  });
+});

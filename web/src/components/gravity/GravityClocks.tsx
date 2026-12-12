@@ -7,6 +7,7 @@ import { bhDistanceText, formatSpan, placeName } from "../../scenarios/gravity/l
 import { ORBIT_IDS } from "../../scenarios/gravity/presets";
 import { BH_DISTANCE, BH_STOPS, DURATION, DURATION_STOPS } from "../../scenarios/gravity/scale";
 import { DEFAULT_STATE, decodeState, encodeState, type GravityState } from "../../scenarios/gravity/state";
+import BlackHoleView from "./BlackHoleView";
 import GpsStory from "./GpsStory";
 import GravityExplain from "./GravityExplain";
 import GravityFacts from "./GravityFacts";
@@ -73,6 +74,7 @@ export default function GravityClocks({ locale }: { locale: Locale }) {
             onChange={(bhDistance) => update({ bhDistance })}
             testId="bh-distance"
           />
+          <BlackHoleView bhDistance={state.bhDistance} onChange={(bhDistance) => update({ bhDistance })} locale={locale} />
           {atEdge && (
             <p className="rounded border border-amber-400 p-3 text-sm" role="note" data-testid="bh-horizon-note">
               {m.gravity_bh_horizon_note({}, o)}
