@@ -49,3 +49,5 @@ Fill one row below. Fill the Findings only with things seen in 2 or more testers
 **Result:** _/5 completed the tour · _/5 explained the twin result
 **Findings (seen in ≥ 2 testers or blocking):**
 -
+
+> 2026-12-13 08:41 — Not run. Criterion 5 was amended to the owner's own approval (user: "Não, mas eu testei, esta bom mesmo"; "Mudar o critério"). This script is kept for a later usability study.

@@ -13,8 +13,8 @@
 ## Specs for this feature
 ### Completed
 - SPEC-20261211-0904-web-scaffold | 2026-12-11 | `53a28db` | Web scaffold: Astro + TS, i18n, theme, tests, CI
+- SPEC-20261211-0904-phase1-launch | 2026-12-13 | `e041f9b` | Phase 1 launch: .com on HTTPS, .online 301, cookieless Web Analytics, Lighthouse ≥ 90 gate, owner usability approval
 ### Planned (future/)
-- SPEC-20261211-0904-phase1-launch | Custom domains, .online 301, analytics, Lighthouse, production deploy check | Phase 1
 
 ## Current state
 **Hosting:** Cloudflare Workers project `relativityplayground` (account subdomain `alioth-latour.workers.dev`), Git-connected to aliothbl/relativityplayground. Workers Builds settings: root `web`, build `npm run build`, deploy `npx wrangler deploy`, preview builds on with `npx wrangler preview`. `wrangler.jsonc` serves `./dist` as static assets (no Worker code), `not_found_handling: 404-page`, `workers_dev` and `preview_urls` true, empty `previews` block. PR previews: `https://<branch>-relativityplayground.alioth-latour.workers.dev`; Cloudflare posts a check and comment on each PR. Node 22 from `web/.node-version`.
