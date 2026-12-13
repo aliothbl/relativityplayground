@@ -73,7 +73,7 @@ test.describe("i18n: Portuguese", () => {
   test("switcher: root sends a remembered or matching-language visitor to a public locale", async ({ browser }) => {
     // Simulate pt being public on the root page only (the detection script reads the list).
     const run = async (languages: string[], remembered: string | null) => {
-      const context = await browser.newContext({ locale: languages[0] });
+      const context = await browser.newContext({ locale: languages[0] ?? "en" });
       await context.addInitScript(
         ([langs, saved]) => {
           Object.defineProperty(navigator, "languages", { get: () => langs, configurable: true });
