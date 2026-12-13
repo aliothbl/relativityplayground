@@ -190,3 +190,68 @@ test.describe("i18n: Portuguese", () => {
     }
   });
 });
+
+test.describe("i18n: Spanish", () => {
+  const esPublic = PUBLIC_LOCALES.includes("es");
+
+  test("es-pages: every page builds in Spanish (parity guard green), noindex and out of hreflang while es is not public", async ({
+    page,
+    request,
+  }) => {
+    test.skip(esPublic, "es is public: covered by es-public");
+    for (const p of PAGES) {
+      await open(page, `/es/${p}`);
+      await expect(page.locator("html")).toHaveAttribute("lang", "es");
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+      await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute("content", "es_ES");
+      await expect(page.locator('link[rel="manifest"]')).toHaveAttribute("href", "/es/manifest.webmanifest");
+      await expect(page.locator('link[rel="alternate"]')).toHaveCount(0);
+      expect(await scrollWidth(page), `/es/${p}`).toBeLessThanOrEqual(360);
+      // Public pages never point at the non-public locale.
+      await open(page, `/en/${p}`);
+      await expect(page.locator('link[rel="alternate"][hreflang="es"]')).toHaveCount(0);
+      await expect(page.locator('#language-select option[value="es"]')).toHaveCount(0);
+    }
+    await open(page, "/es/");
+    await expect(page.locator("#language-select")).toHaveValue("es");
+    await expect(page.getByRole("heading", { level: 1 })).not.toHaveText(/How fast/);
+    const manifest = (await (await request.get("/es/manifest.webmanifest")).json()) as { start_url: string; lang: string };
+    expect(manifest).toMatchObject({ start_url: "/es/", lang: "es" });
+    expect((await request.get("/og/es/space-trip.png")).status()).toBe(200);
+    // Decimal commas in Spanish too.
+    await open(page, "/es/space-trip/?v=1&d=proxima&g=0.01&rt=1&ta=20&wa=20");
+    await expect(page.getByTestId("result-earth")).toHaveText(/^8,57 /);
+  });
+
+  // Defined only once es is public: before that `--grep es-public` finds no test and fails, so the
+  // SPEC criterion cannot pass on a skip (a skipped test counts as a pass).
+  if (esPublic) test("es-public: es is indexable, linked by hreflang, offered in the combo and picked at the root", async ({
+    page,
+    browser,
+  }) => {
+    for (const p of PAGES) {
+      await open(page, `/es/${p}`);
+      await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+      await expect(page.locator('link[rel="alternate"][hreflang="es"]')).toHaveAttribute(
+        "href",
+        `https://relativityplayground.com/es/${p}`,
+      );
+      await open(page, `/en/${p}`);
+      await expect(page.locator('link[rel="alternate"][hreflang="es"]')).toHaveAttribute(
+        "href",
+        `https://relativityplayground.com/es/${p}`,
+      );
+    }
+    await open(page, "/en/");
+    await expect(page.locator('#language-select option[value="es"]')).toHaveText("Español");
+    const context = await browser.newContext({ locale: "es-MX" });
+    await context.addInitScript(() => {
+      Object.defineProperty(navigator, "languages", { get: () => ["es-MX", "en"], configurable: true });
+    });
+    const p = await context.newPage();
+    await p.goto("/");
+    await p.waitForURL(/\/(en|pt|es)\/$/);
+    expect(new URL(p.url()).pathname).toBe("/es/");
+    await context.close();
+  });
+});
