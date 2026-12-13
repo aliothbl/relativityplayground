@@ -21,6 +21,7 @@
 - SPEC-20261211-0904-phase1-launch | 2026-12-13 | `e041f9b` | Phase 1 launch: domains, analytics, Lighthouse gate (see infra.md)
 - SPEC-20261212-1448-site-donate | 2026-12-13 | `c964095` | Ko-fi donate links in the footer and on the results card
 - SPEC-20261213-1316-i18n-pt-routing | 2026-12-13 | `da4ce11` | Language switcher row, per-locale manifest, lang/og:locale/noindex per locale in Base
+- SPEC-20261213-1316-i18n-pt-review | 2026-12-13 | `fc81cb9` | Language switcher becomes a combo (select); pt public
 ### Planned (future/)
 
 ## Current state
@@ -33,7 +34,7 @@
 - About page `/<locale>/about/` (footer link): who made it, sources (library + constants), "Spotted an error?" link to GitHub issues. The URLs are in `lib/pages.ts`.
 - PWA: `@vite-pwa/astro` 2.x (`AstroPWAIntegration`, named export) in astro.config.mjs. The manifest comes from en.json, with start_url /en/. Use the `generateSW` option, not the deprecated `workbox`. Gotcha: `injectRegister: "script"` emits /registerSW.js, but nothing injects it into Astro pages, so Base loads it. Everything except og/** is precached (~2.1 MB, 58 entries, includes the 3D chunk), with autoUpdate, clientsClaim, skipWaiting and cleanupOutdatedCaches; `experimental.directoryAndTrailingSlashHandler` maps `/en/` to index.html. Icons: `node scripts/make-icons.mjs` (one SVG → 192/512/maskable/apple-touch; outputs committed).
 - Donate (SPEC-20261212-1448-site-donate): `lib/donate.ts` holds `DONATE_URL` = https://ko-fi.com/relativityplayground (Ko-fi only; owner's account, payments via PayPal, Stripe optional and needs no site change) and `DONATE_LINK` (href, target _blank, rel "noopener noreferrer"). Footer (`footer-donate`, "Support the site on Ko-fi", after About with a "·") and Space Trip results card (`results-donate`, after the Why? drawer). Both carry an sr-only "(opens in a new tab)". Plain links only: never a popup, widget, embed or cookie (P-5). Gotcha: ko-fi.com answers every automated client (curl, headless Chromium) with a Cloudflare challenge (403 "Just a moment…"), even for missing pages, so tests check our hrefs (`donate`, `donate-live` with BASE_URL), never Ko-fi itself; the `donate` e2e routes ko-fi.com to a stub to assert the new tab opens.
-- Language switcher row and per-locale manifests: see docs/features/web/i18n.md (SPEC-20261213-1316-i18n-pt-routing). Base also sets `<html lang>` from `LANG_TAG` and `og:locale` from `OG_LOCALE`; `noindex` is automatic for non-public locales.
+- Language combo row and per-locale manifests: see docs/features/web/i18n.md (SPEC-20261213-1316-i18n-pt-routing). Base also sets `<html lang>` from `LANG_TAG` and `og:locale` from `OG_LOCALE`; `noindex` is automatic for non-public locales.
 - Tests `shell.spec.ts`: about, share (navigator.share stubbed undefined, clipboard permission, copied URL reopens the same Fabric launch), og-meta (every page, PNG header 1200×630), offline (wait for the SW controller, setOffline, reload /en/ and /en/about/), manifest.
 
 ## Active architectural decisions

@@ -57,7 +57,7 @@ Review on the deployed site after SPEC i18n-pt-routing; fixes are pt.json edits 
 
 ## Acceptance criteria
 
-- [ ] The owner reviewed every page, tab and Why? drawer in pt and signed off the checklist | evidence: manual @aliothbl
-- [ ] pt.json follows the glossary: no forbidden variant appears | verify: `cd web && npx vitest run src/i18n`
-- [ ] pt is public: switcher, hreflang on every page, root detection for pt browsers, no noindex on /pt/ | verify: `cd web && npx playwright test i18n --grep pt-public`
-- [ ] The language switcher is a combo: choosing a language keeps page and scenario, remembers the choice without a cookie, and axe reports no violations on it | verify: `cd web && npx playwright test i18n --grep combo`
+- [x] The owner reviewed every page, tab and Why? drawer in pt and signed off the checklist | evidence: manual @aliothbl (2026-12-13 14:47, commit `fc81cb9`, evidence: owner 2026-12-13 14:31: "revisão concluída" (no fixes beyond glossary choices 14:07); sign-off line in evidence/pt-review-checklist.md)
+- [x] pt.json follows the glossary: no forbidden variant appears (2026-12-13 14:47, commit `c7df3e3`, verify: exit 0) | verify: `cd web && npx vitest run src/i18n`
+- [x] pt is public: switcher, hreflang on every page, root detection for pt browsers, no noindex on /pt/ (2026-12-13 14:47, commit `c7df3e3`, verify: exit 0) | verify: `cd web && npx playwright test i18n --grep pt-public`
+- [x] The language switcher is a combo: choosing a language keeps page and scenario, remembers the choice without a cookie, and axe reports no violations on it (2026-12-13 14:47, commit `c7df3e3`, verify: exit 0) | verify: `cd web && npx playwright test i18n --grep combo`

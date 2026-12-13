@@ -2,33 +2,23 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-13 14:09
-**Where I am:** start — nothing done yet
-**Next step:** <first concrete step>
-**Last decision:** —
+**Last updated:** 2026-12-13 14:50
+**Where I am:** 4/4 criteria [x] (fc81cb9). pt public. Feature docs web/i18n + web/shell updated. Closing.
+**Next step:** close, PR, merge after CI, check production (root → /pt/ for pt browsers, hreflang, combo). Program next: SPEC i18n-es (ask who reviews Spanish at activation).
+**Last decision:** owner glossary choices (linha de mundo, Curioso; rest kept); combo amend 13:48.
 **Current blocker:** none
-**On resume, read:** this SPEC's main.md
+**On resume, read:** this SPEC's main.md; docs/features/web/i18n.md
 
 ### Phases
 | # | Description | Status | Updated |
 |---|---|---|---|
-| 1 | <phase> | pending | 2026-12-13 13:49 |
-
-### Confirmed facts / Likely inferences / Open questions
-<!-- anti-hallucination by structure: separate what is KNOWN (verified in code/tests) from what is a GUESS (inferred) from what is OPEN. Never treat an inference as a fact. -->
-- fact:
-- inference:
-- question:
+| 1 | contract amend (combo), combo + e2e | done | 2026-12-13 13:55 |
+| 2 | glossary guard, checklist, en/pt sheet | done | 2026-12-13 13:58 |
+| 3 | owner glossary choices, owner review sign-off | done | 2026-12-13 14:31 |
+| 4 | PUBLIC_LOCALES += pt, e2e pt-public | done | 2026-12-13 14:48 |
 
 ### Key user answers
-
-### Failed attempts
-
-### Files touched
-
-### Where I stopped
-
-### Sessions (max 5 lines + 1 aggregate)
+- 13:48 "Sim, inclui o combo" · 14:07 "linha de mundo, Curioso, mantém o resto como está" · 14:31 "revisão concluída"
 
 ## LOG (append-only — NEVER edit old entries)
 <!-- types: activation discovery decision attempt blocker unblock refactor note completion | new entry: specctl log -->
@@ -57,3 +47,14 @@ Owner 2026-12-13 14:07: "linha de mundo, Curioso, mantém o resto como está".
 - Kept as drafted: Tecido do Espaço-Tempo, Bolinha, Sonda, lençol elástico, ISS, IV, Por quê?.
 Checklist glossary section marked.
 ⎿ commit bdbc35c+dirty · 3 files changed, 12 insertions(+), 11 deletions(-)
+
+## 2026-12-13 14:45 — [note] Owner sign-off: "revisão concluída"
+
+Owner 2026-12-13 14:31: "revisão concluída". No wording fixes were sent beyond the glossary choices (14:07). The per-page boxes in evidence/pt-review-checklist.md were not ticked individually; the sign-off line records that the owner's statement covers the whole checklist. Criterion 1 evidence: this quote.
+⎿ commit c7df3e3+dirty · 1 file changed, 1 insertion(+), 1 deletion(-)
+
+## 2026-12-13 14:47 — [note] verify: 3/3 criteria passed (commit `c7df3e3`)
+
+- PASS: pt.json follows the glossary: no forbidden variant appears …
+- PASS: pt is public: switcher, hreflang on every page, root detect…
+- PASS: The language switcher is a combo: choosing a language keeps…

@@ -54,4 +54,4 @@ Revise em **https://relativityplayground.com/pt/** no celular (o seletor de idio
 - [ ] Planilha `pt-review-sheet.md`: textos de leitor de tela, títulos das abas do navegador, texto de compartilhamento
 - [ ] Prévia ao compartilhar um link `/pt/` (WhatsApp/LinkedIn): título, descrição e imagem
 
-**Assinatura do dono:** _(escreva aqui ou me diga "revisão concluída")_
+**Assinatura do dono:** "revisão concluída" — @aliothbl, 2026-12-13 14:31 (no chat; nenhuma correção além das decisões de glossário). Os itens por página acima não foram marcados um a um no arquivo; a assinatura cobre o checklist inteiro.
