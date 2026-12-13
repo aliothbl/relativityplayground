@@ -2,7 +2,7 @@
 
 **Owner:** @aliothbl
 
-Phase 1 (Space Trip MVP), Phase 2 (Gravity Clocks) and Phase 3 (Seeing Relativity) of `docs/product-spec.md`. Phase 4 joins as new nodes when planned.
+Phase 1 (Space Trip MVP), Phase 2 (Gravity Clocks), Phase 3 (Seeing Relativity) and Phase 4 (Portuguese and Spanish) of `docs/product-spec.md`.
 
 - SPEC-20261211-0903-lib-special-v01 | depends on: —
 - SPEC-20261211-0904-web-scaffold | depends on: —
@@ -26,3 +26,6 @@ Phase 1 (Space Trip MVP), Phase 2 (Gravity Clocks) and Phase 3 (Seeing Relativit
 - SPEC-20261212-2101-effects-doppler | depends on: SPEC-20261212-2101-effects-contraction
 - SPEC-20261212-2101-effects-aberration | depends on: SPEC-20261212-2101-effects-doppler
 - SPEC-20261212-2101-effects-spacetime-diagram | depends on: SPEC-20261212-2101-effects-contraction
+- SPEC-20261213-1316-i18n-pt-routing | depends on: SPEC-20261212-1448-site-donate, SPEC-20261212-2101-effects-spacetime-diagram
+- SPEC-20261213-1316-i18n-pt-review | depends on: SPEC-20261213-1316-i18n-pt-routing
+- SPEC-20261213-1316-i18n-es | depends on: SPEC-20261213-1316-i18n-pt-review
