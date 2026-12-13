@@ -1,16 +1,16 @@
 # SPEC-20261212-2101: effects spacetime diagram
 
-**Status:** draft
+**Status:** active
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-12 21:01
-**Activated:** —
+**Activated:** 2026-12-13 08:03
 **Completed:** —
 **Paused at:** —
 **Final commit:** —
 **Keywords:** spacetime-diagram, minkowski, worldline, light-cone, twin-paradox, d3-scale, svg, curious, optional
 **Features:** web/scenarios
-**Branch:** —
+**Branch:** feat/effects-spacetime-diagram
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** product spec `docs/product-spec.md` § Phase 3: Seeing Relativity. User, 2026-12-12 20:59: "Fase 3"
@@ -58,6 +58,6 @@ For curious users, the geometric picture of the twin paradox: the stay-at-home t
 
 ## Acceptance criteria
 
-- [ ] The Diagram tab shows both worldlines and the light cone; the end labels match the results card for Proxima at 99% round trip; one-way trips show one leg | verify: `cd web && npx playwright test space-trip --grep see-diagram`
-- [ ] Pure diagram model: light at 45°, end points equal `twinAges`, ≤ 40 ticks per worldline at every preset and speed stop | verify: `cd web && npx vitest run src/scenarios/effects/diagram`
-- [ ] The visual has a one-sentence caption and a Why? drawer with three depths; axe reports no violations with the drawer open | verify: `cd web && npx playwright test space-trip --grep see-diagram-why`
+- [x] The Diagram tab shows both worldlines and the light cone; the end labels match the results card for Proxima at 99% round trip; one-way trips show one leg (2026-12-13 08:15, commit `b2eb448`, verify: exit 0) | verify: `cd web && npx playwright test space-trip --grep see-diagram`
+- [x] Pure diagram model: light at 45°, end points equal `twinAges`, ≤ 40 ticks per worldline at every preset and speed stop (2026-12-13 08:15, commit `b2eb448`, verify: exit 0) | verify: `cd web && npx vitest run src/scenarios/effects/diagram`
+- [x] The visual has a one-sentence caption and a Why? drawer with three depths; axe reports no violations with the drawer open (2026-12-13 08:15, commit `b2eb448`, verify: exit 0) | verify: `cd web && npx playwright test space-trip --grep see-diagram-why`

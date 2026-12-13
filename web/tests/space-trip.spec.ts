@@ -809,3 +809,107 @@ test.describe("see it: stars", () => {
     await expect(trigger).toBeFocused();
   });
 });
+
+test.describe("see it: spacetime diagram", () => {
+  const points = async (page: Page) =>
+    ((await page
+      .getByTestId("diagram-traveler-line")
+      .getAttribute("points")) ?? "")
+      .trim()
+      .split(/\s+/).length;
+
+  test("see-diagram: both worldlines and the light cone; end labels match the card at Proxima 99% round trip; one way shows one leg", async ({
+    page,
+  }) => {
+    await open(page, "?v=1&d=proxima&g=0.01&rt=1&ta=20&wa=20&see=diagram");
+    await expect(page.getByTestId("see-tab-diagram")).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    await expect(page.getByTestId("see-tab-diagram")).toContainText("Curious");
+    await expect(page.getByTestId("diagram-svg")).toBeVisible();
+    // The Earth worldline is vertical (zero-width box), so check it is drawn, not "visible".
+    for (const id of [
+      "diagram-earth-line",
+      "diagram-traveler-line",
+      "diagram-cone",
+    ])
+      await expect(page.getByTestId(id)).toHaveAttribute("points", /\d/);
+    const earth = (await page.getByTestId("result-earth").textContent()) ?? "";
+    const traveler =
+      (await page.getByTestId("result-traveler").textContent()) ?? "";
+    expect(earth).toBe("8.57 years");
+    expect(traveler).toBe("1.21 years");
+    await expect(page.getByTestId("diagram-earth-label")).toHaveText(
+      `Earth: ${earth}`,
+    );
+    await expect(page.getByTestId("diagram-traveler-label")).toHaveText(
+      `Traveler: ${traveler}`,
+    );
+    expect(await points(page)).toBe(3);
+    const diagram = page.getByTestId("diagram");
+    await expect(diagram).toHaveAttribute("data-earth-ticks", "8");
+    await expect(diagram).toHaveAttribute("data-traveler-ticks", "1");
+    await expect(page.getByTestId("diagram-one-way")).toHaveCount(0);
+
+    await page.getByTestId("trip-one-way").click();
+    await expect(page.getByTestId("diagram-one-way")).toBeVisible();
+    await expect.poll(() => points(page)).toBe(2);
+    await expect(page.getByTestId("diagram-earth-label")).toHaveText(
+      `Earth: ${(await page.getByTestId("result-earth").textContent()) ?? ""}`,
+    );
+    await expect(page).toHaveURL(/see=diagram/);
+  });
+
+  test("see-diagram-why: one-sentence caption, three depths, no axe violations", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, "?v=1&d=proxima&g=0.01&rt=1&ta=20&wa=20&see=diagram");
+    const caption =
+      (await page.getByTestId("diagram-caption").textContent()) ?? "";
+    expect(
+      caption
+        .trim()
+        .split(/[.!?](\s|$)/)
+        .filter((s) => s.trim()).length,
+    ).toBe(1);
+    const { violations: svgViolations } = await new AxeBuilder({ page })
+      .include('[data-testid="diagram"]')
+      .analyze();
+    expect(
+      svgViolations
+        .filter((v) => v.impact === "serious" || v.impact === "critical")
+        .map((v) => v.id),
+    ).toEqual([]);
+    const trigger = page.getByTestId("diagram-why-button");
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    const drawer = page.getByTestId("diagram-why-drawer");
+    await expect(drawer).toBeVisible();
+    await expect(page.getByTestId("diagram-why-simple")).toContainText(
+      "8.57 years",
+    );
+    await expect(page.getByTestId("diagram-why-simple")).toContainText(
+      "1.21 years",
+    );
+    for (const tab of ["simple", "curious", "math"] as const) {
+      await page.getByTestId(`diagram-why-tab-${tab}`).click();
+      if (tab === "math")
+        await expect(page.getByTestId("math-steps")).toHaveAttribute(
+          "data-ready",
+          "true",
+        );
+      const { violations } = await new AxeBuilder({ page })
+        .include('[data-testid="diagram-why-drawer"]')
+        .analyze();
+      const bad = violations
+        .filter((v) => v.impact === "serious" || v.impact === "critical")
+        .map((v) => `${tab}: ${v.id}`);
+      expect(bad).toEqual([]);
+    }
+    await page.keyboard.press("Escape");
+    await expect(drawer).toBeHidden();
+    await expect(trigger).toBeFocused();
+  });
+});
