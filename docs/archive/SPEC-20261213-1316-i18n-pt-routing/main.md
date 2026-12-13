@@ -1,13 +1,13 @@
 # SPEC-20261213-1316: i18n pt routing
 
-**Status:** active
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-13 13:16
 **Activated:** 2026-12-13 13:20
-**Completed:** —
+**Completed:** 2026-12-13 13:34
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `33f64e8`
 **Keywords:** i18n, pt-BR, locale-routing, language-switcher, hreflang, auto-detect, paraglide, noindex, manifest, og
 **Features:** web/i18n, web/shell
 **Branch:** feat/i18n-pt-routing
