@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-13 09:18
+**Last updated:** 2026-12-13 12:47
 **Where I am:** start — nothing done yet
 **Next step:** <first concrete step>
 **Last decision:** —
@@ -42,3 +42,14 @@ Discovery: ko-fi.com answers every automated client with a Cloudflare challenge 
 Contract amend, criterion 2. Before: "Donation links resolve on the live site" (verify against production). After: "On the deployed site the footer and results-card links point to https://ko-fi.com/relativityplayground in a new tab (automated), and the owner confirms in a real browser that the Ko-fi page opens". User 09:12 chose "Teste no site + você confirma (Recommended)".
 The automated part runs against the branch's Workers Builds preview (same build that goes to production), because a SPEC must close before its PR merges (docs/active empty on main); production is re-checked after merge.
 ⎿ commit d44a043+dirty · 6 files changed, 62 insertions(+), 59 deletions(-)
+
+## 2026-12-13 12:47 — [note] verify: 2/2 criteria passed (commit `c964095`)
+
+- PASS: Donate links appear in the footer and on the results card a…
+- PASS: On the deployed site the footer and results-card links poin…
+
+## 2026-12-13 12:47 — [attempt] Criterion 2 false [x]: verify stamped it without the owner's confirmation
+
+`specctl verify` ran the automated half of criterion 2 against the branch preview (PASS: footer and results-card links point to https://ko-fi.com/relativityplayground, new tab) and marked the whole criterion [x]. The criterion also requires the owner to confirm in a real browser that the Ko-fi page opens, which has not happened. Correction: criterion 2 is back to [ ]; the automated half stays recorded here as PASS (commit c964095, preview feat-site-donate).
+User 12:47: "Estou com pendencia no paypal" — the Ko-fi page cannot take payments yet, so the owner check waits for it.
+⎿ commit c964095+dirty · 2 files changed, 7 insertions(+), 2 deletions(-)
