@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 import { PUBLIC_LOCALES } from "../src/lib/locales";
 
@@ -46,7 +47,7 @@ test.describe("i18n: Portuguese", () => {
     expect((await request.get("/og/pt/space-trip.png")).status()).toBe(200);
   });
 
-  test("switcher: keeps path and query, remembers the choice without a cookie; root picks only public locales", async ({
+  test("switcher combo: keeps path and query, remembers the choice without a cookie; root picks only public locales", async ({
     page,
     context,
   }) => {
@@ -57,7 +58,7 @@ test.describe("i18n: Portuguese", () => {
     const query = "?v=1&d=mars&g=0.1&rt=1&ta=30&wa=30&see=colors&look=back";
     await open(page, `/pt/space-trip/${query}`);
     await expect(page.getByTestId("space-trip")).toHaveAttribute("data-loaded", "true");
-    await page.getByTestId("switch-en").click();
+    await page.getByTestId("language-select").selectOption("en");
     await expect.poll(() => new URL(page.url()).pathname + new URL(page.url()).search).toBe(`/en/space-trip/${query}`);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.getByTestId("summary-destination")).toHaveText("Mars");
@@ -68,6 +69,27 @@ test.describe("i18n: Portuguese", () => {
     await page.evaluate(() => localStorage.setItem("locale", "pt"));
     await page.goto("/");
     await expect(page).toHaveURL(ptPublic ? /\/pt\/$/ : /\/en\/$/);
+  });
+
+  test("combo: a labelled select with the current language; keyboard choice keeps page and scenario; no axe violations", async ({
+    page,
+    context,
+  }) => {
+    const query = "?v=1&d=moon&g=0.5&see=contraction&look=fwd";
+    await open(page, `/pt/space-trip/${query}`);
+    await expect(page.getByTestId("space-trip")).toHaveAttribute("data-loaded", "true");
+    const select = page.getByRole("combobox", { name: "Idioma" });
+    await expect(select).toHaveValue("pt");
+    await expect(select.locator("option")).toHaveText(["English", "Português"]);
+    const { violations } = await new AxeBuilder({ page }).include('[data-testid="language-switcher"]').analyze();
+    expect(violations.map((v) => v.id)).toEqual([]);
+    // Keyboard: focus the select and pick English with the arrow key.
+    await select.focus();
+    await page.keyboard.press("ArrowUp");
+    await expect.poll(() => new URL(page.url()).pathname + new URL(page.url()).search).toBe(`/en/space-trip/${query}`);
+    await expect(page.getByTestId("summary-destination")).toHaveText("Moon");
+    expect(await page.evaluate(() => localStorage.getItem("locale"))).toBe("en");
+    expect(await context.cookies()).toEqual([]);
   });
 
   test("switcher: root sends a remembered or matching-language visitor to a public locale", async ({ browser }) => {
@@ -99,6 +121,51 @@ test.describe("i18n: Portuguese", () => {
     expect(await run(["fr-FR", "pt"], null)).toBe("/pt/");
     expect(await run(["de-DE"], null)).toBe("/en/");
     expect(await run(["pt-BR"], "en")).toBe("/en/");
+  });
+
+  test("pt-public: pt is indexable, linked by hreflang on every page, offered in the combo and picked at the root", async ({
+    page,
+    browser,
+  }) => {
+    test.skip(!ptPublic, "pt not public yet");
+    for (const p of PAGES) {
+      for (const l of ["en", "pt"] as const) {
+        await open(page, `/${l}/${p}`);
+        await expect(page.locator('meta[name="robots"]'), `/${l}/${p}`).toHaveCount(0);
+        await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute(
+          "href",
+          `https://relativityplayground.com/en/${p}`,
+        );
+        await expect(page.locator('link[rel="alternate"][hreflang="pt-BR"]')).toHaveAttribute(
+          "href",
+          `https://relativityplayground.com/pt/${p}`,
+        );
+        await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute(
+          "href",
+          "https://relativityplayground.com/",
+        );
+      }
+    }
+    await open(page, "/en/");
+    await expect(page.getByRole("combobox", { name: "Language" }).locator("option")).toHaveText([
+      "English",
+      "Português",
+    ]);
+    // Root, unmodified: a Portuguese browser lands on /pt/, others on /en/.
+    for (const [langs, want] of [
+      [["pt-BR", "en"], "/pt/"],
+      [["de-DE"], "/en/"],
+    ] as const) {
+      const context = await browser.newContext({ locale: langs[0] });
+      await context.addInitScript((l) => {
+        Object.defineProperty(navigator, "languages", { get: () => l, configurable: true });
+      }, [...langs]);
+      const p = await context.newPage();
+      await p.goto("/");
+      await p.waitForURL(/\/(en|pt)\/$/);
+      expect(new URL(p.url()).pathname).toBe(want);
+      await context.close();
+    }
   });
 
   test("pt-format: decimal commas in results, Why? Math and the diagram; no horizontal scroll at 360 px", async ({
