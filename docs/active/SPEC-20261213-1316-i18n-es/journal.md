@@ -2,15 +2,15 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-13 16:36
-**Where I am:** PAUSED (user 15:10 "pausa e faz o merge, revisão em produção") so es ships non-public and the reviewer works on production /es/. Criterion 1 [x]; 2 (native reviewer sign-off) and 3 (es public) open.
-**Next step (on resume):**
-1. `specctl resume SPEC-20261213-1316-i18n-es` on a new branch.
-2. Reviewer (to be named by the owner) goes through evidence/es-review-checklist.md on https://relativityplayground.com/es/ (noindex) and decides the regional terms first: coche vs auto/carro, horizonte de sucesos vs de eventos, viajero vs neutral. Apply fixes in es.json (+ GLOSSARY_ES if a term changes); log each batch.
-3. Sign-off quote → criterion 2. Then PUBLIC_LOCALES += "es" → `es-public` test exists and runs → criterion 3. Close, PR, merge.
-**Last decision:** es-public is defined only when es is public (a skipped test passed the verify).
-**Current blocker:** user-side (reviewer)
-**On resume, read:** main.md; this SNAPSHOT; docs/features/web/i18n.md
+**Last updated:** 2026-12-13 16:38
+**Where I am:** ACTIVE on branch feat/i18n-es-review (pushed, no PR yet). Owner stopped for the day (16:37 "vamos parar por aqui"). Criterion 1 [x]; owner = native reviewer (Cuban). Term choices applied: auto, horizonte de eventos, viajero.
+**Next step (on return):**
+1. Owner reviews the preview https://feat-i18n-es-review-relativityplayground.alioth-latour.workers.dev/es/ with evidence/es-review-checklist.md; open glossary items: línea de universo vs de mundo (pt chose "linha de mundo"), lámina elástica, Canica, Sonda, Despegar, Míralo, UAI, scenario names, ¿Por qué? + levels.
+2. Apply fixes in es.json (+ GLOSSARY_ES), log each batch.
+3. "revisión terminada" → criterion 2 (quote). PUBLIC_LOCALES += "es" → es-public test exists → verify criterion 3. Feature docs, close, PR, merge, check production.
+**Last decision:** 16:36 owner is the native reviewer.
+**Current blocker:** user-side (review)
+**On resume, read:** main.md; this SNAPSHOT
 
 ## LOG (append-only — NEVER edit old entries)
 <!-- types: activation discovery decision attempt blocker unblock refactor note completion | new entry: specctl log -->
