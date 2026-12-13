@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-13 15:23
+**Last updated:** 2026-12-13 16:03
 **Where I am:** PAUSED (user 15:10 "pausa e faz o merge, revisão em produção") so es ships non-public and the reviewer works on production /es/. Criterion 1 [x]; 2 (native reviewer sign-off) and 3 (es public) open.
 **Next step (on resume):**
 1. `specctl resume SPEC-20261213-1316-i18n-es` on a new branch.
@@ -34,3 +34,8 @@ Blocked on: a native Spanish reviewer (owner to name one).
 ⎿ commit 3d3389d+dirty · 9 files changed, 117 insertions(+), 83 deletions(-)
 
 ## 2026-12-13 15:23 — [note] Paused: User 2026-12-13 15:10: "pausa e faz o merge, revisão em produção". Ship es non-public; native reviewer (to be named) reviews production /es/; then resume to sign off and make es public.
+
+## 2026-12-13 16:03 — [decision] Owner term choice: auto (car)
+
+Owner 2026-12-13 15:55: "Prefiro usar auto" — the "car" speed stop and any car wording in es.json use "auto" (not "coche"/"carro"). To apply on resume, in the same batch as the native reviewer's fixes (the SPEC is paused; es is non-public, so nobody sees the draft meanwhile). Add "coche" to GLOSSARY_ES forbidden variants then.
+⎿ commit 11319e9
