@@ -424,5 +424,8 @@
   "diagram_why_math_formula": "Proper time along a straight piece",
   "diagram_why_math_earth": "Earth (no distance covered)",
   "diagram_why_math_round": "Traveler (two straight pieces, out and back)",
-  "diagram_why_math_one_way": "Traveler (one straight piece)"
+  "diagram_why_math_one_way": "Traveler (one straight piece)",
+  "donate_footer": "Support the site on Ko-fi",
+  "donate_results": "Enjoying the trip? Help keep the site free and ad-free: support it on Ko-fi",
+  "donate_new_tab": "(opens in a new tab)"
 }
