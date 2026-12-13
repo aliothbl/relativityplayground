@@ -1,13 +1,13 @@
 # SPEC-20261213-1316: i18n pt review
 
-**Status:** active
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-13 13:16
 **Activated:** 2026-12-13 13:49
-**Completed:** —
+**Completed:** 2026-12-13 14:47
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `eefd645`
 **Keywords:** i18n, pt-BR, review, glossary, translation, hreflang, public-locale
 **Features:** web/i18n
 **Branch:** feat/i18n-pt-review
