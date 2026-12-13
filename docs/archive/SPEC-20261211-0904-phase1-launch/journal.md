@@ -2,15 +2,11 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-12 18:11
-**Where I am:** PAUSED (user 18:10 "pode pausar a SPEC") so PR #20 can merge. 6/7 criteria [x]. Merged work: Lighthouse gate, README GIF, runbook (docs/features/infra.md), inlang plugins from node_modules + check-messages guard, Always Use HTTPS on.
-**Next step (on resume):**
-1. `specctl resume SPEC-20261211-0904-phase1-launch` on a new branch.
-2. User runs the 5 testers with evidence/tester-script.md and fills T1–T5 → mark criterion 5.
-3. Ask R.6.2 for Cloudflare Web Analytics (user 16:00 "analytics vejo depois" is NOT an acceptance): implement / new SPEC / accept gap. Token via ~/.config/cf-token, never in chat or repo.
-4. Close.
-**Last decision:** 18:10 paused (option 2). 17:52 inlang plugins vendored via npm (CDN fetch made the CF build fail).
-**Current blocker:** user-side (testers, analytics decision)
+**Last updated:** 2026-12-13 08:43
+**Where I am:** resumed 08:24; 7/7 criteria [x]. Analytics verified live and cookieless (evidence/analytics-check.md, runbook in infra.md). Criterion 5 amended to owner approval (user 08:41 "Mudar o critério") and marked.
+**Next step:** close, PR, merge after CI.
+**Last decision:** 08:42 contract amend of criterion 5 (before → after in LOG).
+**Current blocker:** none
 **On resume, read:** main.md; this SNAPSHOT
 
 ## LOG (append-only — NEVER edit old entries)
@@ -66,3 +62,25 @@ Local medians: /en/ perf 1 a11y 1; space-trip perf 0.96 a11y 1; fabric 1/1; abou
 ⎿ commit 51a8589+dirty · 1 file changed, 1 insertion(+), 1 deletion(-)
 
 ## 2026-12-12 18:11 — [note] Paused: User 2026-12-12 18:10: "pode pausar a SPEC" (option 2: pause and merge PR #20 now). Remaining: criterion 5 (5 non-physicist testers, manual, evidence/tester-script.md ready) and the Cloudflare Web Analytics scope item (user 16:00: "analytics vejo depois"; ask R.6.2 at close). Everything else done and verified.
+
+## 2026-12-13 08:25 — [unblock] Resumed (resume)
+
+## 2026-12-13 08:29 — [note] Resumed; user answers on the two open items
+
+Resumed 2026-12-13 08:24 on branch feat/phase1-launch-resume (user: "retoma a phase1-launch").
+- Criterion 5 (testers): user answered "Já testei, vou passar" — waiting for the T1–T5 notes (initials only).
+- Cloudflare Web Analytics: user answered "Implementar agora" — waiting for the user to enable it in the Cloudflare dashboard or save an API token to ~/.config/cf-token (not present now).
+⎿ commit 560cd33+dirty · 4 files changed, 1 insertion(+), 189 deletions(-)
+
+## 2026-12-13 08:33 — [completion] Cloudflare Web Analytics verified live, cookieless
+
+User pasted the dashboard (08:32): "Ja estava ligado" — automatic setup on .com (42 views) and .online since 2026-12-11. Verified: beacon injected for browsers, beacon 200 + /cdn-cgi/rum 204 per page, zero cookies (evidence/analytics-check.md). Runbook line added to docs/features/infra.md. The analytics scope item is done; only criterion 5 (tester notes from the user) remains.
+⎿ commit 560cd33+dirty · 5 files changed, 2 insertions(+), 189 deletions(-)
+
+## 2026-12-13 08:42 — [decision] Contract amend: criterion 5 from 5 testers to owner approval
+
+Before: "5 non-physicist testers completed the tour and explained the twin result" (Scope: usability check with 5 testers, anonymised notes in evidence/).
+After: "The owner tested the guided tour and the twin result on the live site and approved them".
+User quotes: 2026-12-13 08:36 "Não, mas eu testei, esta bom mesmo"; asked how to record it (accept incomplete / change the criterion / test later), answered 08:41 "Mudar o critério".
+Correction of the 08:29 note: the answer "Já testei, vou passar" meant the owner's own test, not 5 testers; no tester notes exist. evidence/tester-script.md stays as an unused script.
+⎿ commit e041f9b+dirty · 1 file changed, 2 insertions(+), 2 deletions(-)

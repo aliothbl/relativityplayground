@@ -13,8 +13,8 @@
 ## Specs for this feature
 ### Completed
 - SPEC-20261211-0904-web-scaffold | 2026-12-11 | `53a28db` | Web scaffold: Astro + TS, i18n, theme, tests, CI
+- SPEC-20261211-0904-phase1-launch | 2026-12-13 | `e041f9b` | Phase 1 launch: .com on HTTPS, .online 301, cookieless Web Analytics, Lighthouse ≥ 90 gate, owner usability approval
 ### Planned (future/)
-- SPEC-20261211-0904-phase1-launch | Custom domains, .online 301, analytics, Lighthouse, production deploy check | Phase 1
 
 ## Current state
 **Hosting:** Cloudflare Workers project `relativityplayground` (account subdomain `alioth-latour.workers.dev`), Git-connected to aliothbl/relativityplayground. Workers Builds settings: root `web`, build `npm run build`, deploy `npx wrangler deploy`, preview builds on with `npx wrangler preview`. `wrangler.jsonc` serves `./dist` as static assets (no Worker code), `not_found_handling: 404-page`, `workers_dev` and `preview_urls` true, empty `previews` block. PR previews: `https://<branch>-relativityplayground.alioth-latour.workers.dev`; Cloudflare posts a check and comment on each PR. Node 22 from `web/.node-version`.
@@ -28,6 +28,7 @@
 - *Deploy:* a push to `main` runs Workers Builds (root `web`, `npm run build`, `npx wrangler deploy`), which updates the custom domain and the workers.dev URL together. Rollback: Workers & Pages → `relativityplayground` → Deployments → pick an earlier one → Rollback.
 - *Checks after any change:* the phase1-launch acceptance commands (`.com/en/` 200 over HTTPS, the .online 301 above, no `set-cookie`, the workers.dev URL serves `/en/`).
 - *HTTPS only:* SSL/TLS → Edge Certificates → Always Use HTTPS is **on** in the .com zone (set 2026-12-12 via the API: `PATCH /zones/<zone id>/settings/always_use_https {"value":"on"}` with a short-lived token scoped to Zone Settings:Edit on this zone; no token is kept in the repo). `http://relativityplayground.com/en/?x=1` → 301 `https://relativityplayground.com/en/?x=1`.
+- *Analytics:* Cloudflare Web Analytics (cookieless), **automatic setup** for both relativityplayground.com and .online (enabled 2026-12-11; dashboard: Analytics & Logs → Web Analytics). Cloudflare's edge injects the beacon `<script src="https://static.cloudflareinsights.com/beacon.min.js/…" data-cf-beacon='{"token":…}'>` into HTML for browser requests only (a bare `curl` does not get it; send a browser User-Agent + `Accept: text/html`); no snippet in the repo. Each page view posts to `/cdn-cgi/rum` (204). Verified 2026-12-13: beacon 200, rum 204, zero cookies in the browser context and empty `document.cookie` (P-5 holds). .online only redirects, so it records 0 views.
 **CI:** `web.yml` (lint, check, unit, Playwright smoke; on web/ changes), `python.yml` (3.11–3.13), `docs-gate.yml` (lint, audits; main gate fails while a SPEC is in docs/active/ — by design, passes after close).
 
 ## Active architectural decisions
