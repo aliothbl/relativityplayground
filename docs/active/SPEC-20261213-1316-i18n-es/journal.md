@@ -2,14 +2,15 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-13 21:37
-**Where I am:** ACTIVE on branch feat/i18n-es-review (pushed, no PR yet). Owner stopped for the day (16:37 "vamos parar por aqui"). Criterion 1 [x]; owner = native reviewer (Cuban). Term choices applied: auto, horizonte de eventos, viajero.
+**Last updated:** 2026-12-13 21:38
+**Where I am:** ACTIVE on branch feat/i18n-es-review (pushed, no PR yet). Owner stopped for the day (21:38 "Por hoje deu!"). Criterion 1 [x]. All glossary decisions closed (21:13; drafts confirmed, no text change). Owner = native reviewer (Cuban).
 **Next step (on return):**
-1. Owner reviews the preview https://feat-i18n-es-review-relativityplayground.alioth-latour.workers.dev/es/ with evidence/es-review-checklist.md; open glossary items: línea de universo vs de mundo (pt chose "linha de mundo"), lámina elástica, Canica, Sonda, Despegar, Míralo, UAI, scenario names, ¿Por qué? + levels.
-2. Apply fixes in es.json (+ GLOSSARY_ES), log each batch.
+1. Owner reads the preview https://feat-i18n-es-review-relativityplayground.alioth-latour.workers.dev/es/ screen by screen with evidence/es-review-checklist.md (glossary section done; screens + es-review-sheet.md pending).
+2. Apply fixes in es.json (+ GLOSSARY_ES if a term changes), log each batch.
 3. "revisión terminada" → criterion 2 (quote). PUBLIC_LOCALES += "es" → es-public test exists → verify criterion 3. Feature docs, close, PR, merge, check production.
-**Last decision:** 16:36 owner is the native reviewer.
-**Current blocker:** user-side (review)
+4. Then SPEC-20261213-1734-i18n-en-unprefixed (blocked on this one).
+**Last decision:** 21:13 glossary drafts confirmed (línea de universo, lámina elástica/Canica/Sonda, Despegar/Míralo/UAI, names, levels).
+**Current blocker:** user-side (screen review)
 **On resume, read:** main.md; this SNAPSHOT
 
 ## LOG (append-only — NEVER edit old entries)
