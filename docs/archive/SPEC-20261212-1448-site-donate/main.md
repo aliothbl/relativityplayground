@@ -1,13 +1,13 @@
 # SPEC-20261212-1448: site donate
 
-**Status:** active
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-12 14:48
 **Activated:** 2026-12-13 09:07
-**Completed:** —
+**Completed:** 2026-12-13 13:01
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `fdb7f7e`
 **Keywords:** donate, ko-fi, github-sponsors, footer, results-card
 **Features:** web/shell
 **Branch:** feat/site-donate
