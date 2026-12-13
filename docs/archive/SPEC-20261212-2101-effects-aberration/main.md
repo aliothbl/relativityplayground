@@ -1,13 +1,13 @@
 # SPEC-20261212-2101: effects aberration
 
-**Status:** active
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-12 21:01
 **Activated:** 2026-12-12 23:17
-**Completed:** —
+**Completed:** 2026-12-12 23:42
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `32798a9`
 **Keywords:** aberration, starfield, tunnel, canvas, see-it, doppler-tint, seeded, reduced-motion, fps
 **Features:** web/scenarios
 **Branch:** feat/effects-aberration
