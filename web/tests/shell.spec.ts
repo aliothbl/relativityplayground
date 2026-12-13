@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { DONATE_URL } from "../src/lib/donate";
 
 const PAGES = ["/en/", "/en/space-trip/", "/en/spacetime-fabric/", "/en/about/"];
 
@@ -21,6 +22,50 @@ test.describe("site shell", () => {
       "https://github.com/aliothbl/relativityplayground/issues",
     );
     await expect(page.getByTestId("about-library")).toHaveAttribute("href", /aliothbl\.github\.io\/relativityplayground/);
+  });
+
+  test("donate: plain Ko-fi links in every footer and on the results card, new tab, no dialog", async ({
+    page,
+    context,
+  }) => {
+    for (const path of PAGES) {
+      await open(page, path);
+      const link = page.getByTestId("footer-donate");
+      await expect(link).toHaveAttribute("href", DONATE_URL);
+      await expect(link).toHaveAttribute("target", "_blank");
+      await expect(link).toHaveAttribute("rel", /noopener/);
+      await expect(link).toHaveAccessibleName(/Ko-fi.*opens in a new tab/);
+    }
+    await open(page, "/en/space-trip/");
+    const card = page.getByTestId("results").getByTestId("results-donate");
+    await expect(card).toHaveAttribute("href", DONATE_URL);
+    await expect(card).toHaveAttribute("target", "_blank");
+    // Clicking opens a new tab (never a popup/dialog on the page) and the page itself stays put.
+    await context.route("https://ko-fi.com/**", (r) => r.fulfill({ status: 200, body: "ko-fi" }));
+    const url = page.url();
+    const [tab] = await Promise.all([context.waitForEvent("page"), card.click()]);
+    await tab.waitForLoadState();
+    expect(tab.url()).toBe(DONATE_URL);
+    expect(page.url()).toBe(url);
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    expect(await context.cookies()).toEqual([]);
+  });
+
+  // Runs only against a deployed site (BASE_URL). Ko-fi answers automated clients with a bot
+  // challenge (403 "Just a moment…"), so the test checks our side: the deployed links point to the
+  // configured page and open a new tab; the owner confirms the Ko-fi page opens in a real browser.
+  test("donate-live: the deployed footer and results card link to the Ko-fi page in a new tab", async ({
+    page,
+  }) => {
+    test.skip(!process.env["BASE_URL"], "needs BASE_URL (a deployed site)");
+    for (const path of PAGES) {
+      await open(page, path);
+      await expect(page.getByTestId("footer-donate")).toHaveAttribute("href", DONATE_URL);
+      await expect(page.getByTestId("footer-donate")).toHaveAttribute("target", "_blank");
+    }
+    await open(page, "/en/space-trip/");
+    await expect(page.getByTestId("results-donate")).toHaveAttribute("href", DONATE_URL);
+    await expect(page.getByTestId("results-donate")).toHaveAttribute("target", "_blank");
   });
 
   test("share: copies a URL that restores the same scenario", async ({ page, context }) => {

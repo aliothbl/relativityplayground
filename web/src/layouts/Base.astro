@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import ShareButton from "../components/shell/ShareButton";
+import { DONATE_LINK } from "../lib/donate";
 import ThemeToggle from "../components/ThemeToggle";
 import type { Locale } from "../lib/locales";
 import { type PageId, ogImagePath, pageText } from "../lib/pages";
@@ -88,6 +89,10 @@ const ogAlt = m.og_alt({ title: og.title, description: og.description }, opts);
       <p>{m.footer_license({}, opts)}</p>
       <p class="mt-2">
         <a href={`/${locale}/about/`} class="underline" data-testid="footer-about">{m.footer_about({}, opts)}</a>
+        <span aria-hidden="true"> · </span>
+        <a {...DONATE_LINK} class="underline" data-testid="footer-donate"
+          >{m.donate_footer({}, opts)}<span class="sr-only"> {m.donate_new_tab({}, opts)}</span></a
+        >
       </p>
     </footer>
   </body>

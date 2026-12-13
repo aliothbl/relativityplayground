@@ -1,3 +1,4 @@
+import { DONATE_LINK } from "../../lib/donate";
 import type { Locale } from "../../lib/locales";
 import { m } from "../../paraglide/messages.js";
 import type { TripResult } from "../../scenarios/space-trip/compute";
@@ -69,6 +70,12 @@ export default function ResultsCard({
       </p>
       {result.ages && <TwinAges ages={result.ages} locale={locale} />}
       {children}
+      <p className="text-sm">
+        <a {...DONATE_LINK} className="text-accent underline dark:text-indigo-300" data-testid="results-donate">
+          {m.donate_results({}, o)}
+          <span className="sr-only"> {m.donate_new_tab({}, o)}</span>
+        </a>
+      </p>
     </section>
   );
 }

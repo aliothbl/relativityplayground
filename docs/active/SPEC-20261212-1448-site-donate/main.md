@@ -1,16 +1,16 @@
 # SPEC-20261212-1448: site donate
 
-**Status:** draft
+**Status:** active
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-12 14:48
-**Activated:** —
+**Activated:** 2026-12-13 09:07
 **Completed:** —
 **Paused at:** —
 **Final commit:** —
 **Keywords:** donate, ko-fi, github-sponsors, footer, results-card
 **Features:** web/shell
-**Branch:** —
+**Branch:** feat/site-donate
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** split out of SPEC-20261211-0904-site-share-donate-pwa. The user, 2026-12-12 14:33: "pode fazer sem a doação"
@@ -24,7 +24,7 @@ Let visitors support the site without a backend while it stays ad-free and track
 
 **IN:**
 - Donate links in the footer and on the results card. They open in a new tab and are plain links, never a popup.
-- The platform choice (Ko-fi alone, or Ko-fi plus GitHub Sponsors) is confirmed with the user at activation. The links are config values.
+- Platform: Ko-fi only (confirmed by the user 2026-12-13 09:04: "Pronto, https://ko-fi.com/relativityplayground"). The link is a config value (`web/src/lib/donate.ts`).
 
 **OUT:**
 - Paid tier / checkout
@@ -54,4 +54,4 @@ The link URLs live in one config module, and the footer (Base layout) and the re
 ## Acceptance criteria
 
 - [ ] Donate links appear in the footer and on the results card and open in a new tab, no dialog | verify: `cd web && npx playwright test shell --grep donate`
-- [ ] Donation links resolve on the live site | verify: `BASE_URL=https://relativityplayground.com npx --prefix web playwright test -c web/playwright.config.ts shell --grep donate-live`
+- [ ] On the deployed site the footer and results-card links point to https://ko-fi.com/relativityplayground in a new tab (automated), and the owner confirms in a real browser that the Ko-fi page opens (Ko-fi blocks automated clients) | verify: `BASE_URL=https://feat-site-donate-relativityplayground.alioth-latour.workers.dev npx --prefix web playwright test -c web/playwright.config.ts shell --grep donate-live`
