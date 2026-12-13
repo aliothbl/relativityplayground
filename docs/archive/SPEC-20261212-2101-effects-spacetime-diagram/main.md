@@ -1,13 +1,13 @@
 # SPEC-20261212-2101: effects spacetime diagram
 
-**Status:** active
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-12 21:01
 **Activated:** 2026-12-13 08:03
-**Completed:** —
+**Completed:** 2026-12-13 08:16
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `ec2b249`
 **Keywords:** spacetime-diagram, minkowski, worldline, light-cone, twin-paradox, d3-scale, svg, curious, optional
 **Features:** web/scenarios
 **Branch:** feat/effects-spacetime-diagram
