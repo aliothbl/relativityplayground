@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-13 16:38
+**Last updated:** 2026-12-13 21:37
 **Where I am:** ACTIVE on branch feat/i18n-es-review (pushed, no PR yet). Owner stopped for the day (16:37 "vamos parar por aqui"). Criterion 1 [x]; owner = native reviewer (Cuban). Term choices applied: auto, horizonte de eventos, viajero.
 **Next step (on return):**
 1. Owner reviews the preview https://feat-i18n-es-review-relativityplayground.alioth-latour.workers.dev/es/ with evidence/es-review-checklist.md; open glossary items: línea de universo vs de mundo (pt chose "linha de mundo"), lámina elástica, Canica, Sonda, Despegar, Míralo, UAI, scenario names, ¿Por qué? + levels.
@@ -54,3 +54,7 @@ Open: who the native reviewer is (name/initials for the sign-off).
 
 Owner 2026-12-13 16:36, asked who reviews the Spanish: "Yo, soy cubano". The owner (@aliothbl) is the native Spanish reviewer required by criterion 2 and by the product spec. The term choices of 15:55/16:04 were already theirs.
 ⎿ commit 0f77dc4
+
+## 2026-12-13 21:37 — [decision] Glossary decisions closed: drafts confirmed
+
+⎿ commit 042bb1a+dirty · 1 file changed, 5 insertions(+), 5 deletions(-)

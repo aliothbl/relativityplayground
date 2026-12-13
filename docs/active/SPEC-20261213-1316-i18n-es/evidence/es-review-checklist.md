@@ -3,14 +3,14 @@
 Revisa **/es/** en el móvil (el selector de idioma está arriba a la derecha). Marca `[x]` en cada punto leído; por cada problema, envía la página/pestaña y la corrección. Los textos invisibles (lectores de pantalla, título de la pestaña, texto para compartir) están en `es-review-sheet.md`.
 
 ## Decisiones de glosario (borrador entre paréntesis)
-- [ ] "worldline": **línea de universo** (o "línea de mundo")
+- [x] "worldline": **línea de universo** (confirmado 2026-12-13 21:13)
 - [x] "event horizon": → **horizonte de eventos** (2026-12-13 16:04, aplicado)
-- [ ] "rubber sheet": **lámina elástica** · "marble": **Canica** · "probe": **Sonda**
+- [x] "rubber sheet": **lámina elástica** · "marble": **Canica** · "probe": **Sonda** (confirmado 2026-12-13 21:13)
 - [x] "traveler": → **viajero** ("esa forma incluye los dos", 2026-12-13 16:04)
 - [x] "car" (parada de velocidad): → **auto** (2026-12-13 15:55, aplicado 16:05)
-- [ ] "Launch": **Despegar** · "See it": **Míralo** · IAU: **UAI**
-- [ ] Nombres: **Viaje Espacial**, **Relojes de la Gravedad**, **Tejido del Espacio-Tiempo**
-- [ ] "Why?": **¿Por qué?** · niveles **Simple / Curioso / Matemáticas**
+- [x] "Launch": **Despegar** · "See it": **Míralo** · IAU: **UAI** (confirmado 2026-12-13 21:13)
+- [x] Nombres: **Viaje Espacial**, **Relojes de la Gravedad**, **Tejido del Espacio-Tiempo** (confirmado 2026-12-13 21:13)
+- [x] "Why?": **¿Por qué?** · niveles **Simple / Curioso / Matemáticas** (confirmado 2026-12-13 21:13)
 
 ## Inicio `/es/`
 - [ ] Título, texto y botones de las tres secciones
