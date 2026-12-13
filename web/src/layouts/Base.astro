@@ -3,7 +3,8 @@ import "../styles/global.css";
 import ShareButton from "../components/shell/ShareButton";
 import { DONATE_LINK } from "../lib/donate";
 import ThemeToggle from "../components/ThemeToggle";
-import type { Locale } from "../lib/locales";
+import LanguageSwitcher from "../components/shell/LanguageSwitcher.astro";
+import { LANG_TAG, OG_LOCALE, PUBLIC_LOCALES, type Locale, isPublicLocale, localizedPath } from "../lib/locales";
 import { type PageId, ogImagePath, pageText } from "../lib/pages";
 import { OG_HEIGHT, OG_WIDTH } from "../lib/og-size";
 import { m } from "../paraglide/messages.js";
@@ -14,7 +15,7 @@ interface Props {
   page: PageId;
   title?: string;
   description?: string;
-  /** Keep the page out of search results (pages deployed before their launch). */
+  /** Keep the page out of search results (pages deployed before their launch). Non-public locales always are. */
   noindex?: boolean;
 }
 
@@ -26,23 +27,32 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = pageText(Astro.props.page, locale);
 const ogImage = new URL(ogImagePath(Astro.props.page, locale), Astro.site);
 const ogAlt = m.og_alt({ title: og.title, description: og.description }, opts);
+const isPublic = isPublicLocale(locale);
+const noindex = Astro.props.noindex || !isPublic;
+// hreflang only between public locales (a page in a non-public locale lists none); x-default is
+// the root, which picks the visitor's language.
+const alternates = isPublic && PUBLIC_LOCALES.length > 1
+  ? PUBLIC_LOCALES.map((l) => ({ lang: LANG_TAG[l], href: new URL(localizedPath(Astro.url.pathname, l), Astro.site) }))
+  : [];
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={LANG_TAG[locale]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {Astro.props.noindex && <meta name="robots" content="noindex" />}
+    {noindex && <meta name="robots" content="noindex" />}
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={new URL("/", Astro.site)} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={m.site_name({}, opts)} />
     <meta property="og:title" content={og.title} />
     <meta property="og:description" content={og.description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content={locale} />
+    <meta property="og:locale" content={OG_LOCALE[locale]} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content={String(OG_WIDTH)} />
@@ -55,7 +65,7 @@ const ogAlt = m.og_alt({ title: og.title, description: og.description }, opts);
     <meta name="theme-color" content="#4f46e5" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="manifest" href={`/${locale}/manifest.webmanifest`} />
     <script is:inline src="/registerSW.js" defer></script>
     <script is:inline>
       (() => {
@@ -67,6 +77,7 @@ const ogAlt = m.og_alt({ title: og.title, description: og.description }, opts);
   </head>
   <body class="flex min-h-dvh flex-col bg-paper text-ink dark:bg-ink dark:text-paper">
     <a href="#main" class="sr-only focus:not-sr-only">{m.skip_to_content({}, opts)}</a>
+    <LanguageSwitcher locale={locale} />
     <header class="flex items-center justify-between gap-4 px-4 py-3">
       <a href={`/${locale}/`} class="font-semibold">{m.site_name({}, opts)}</a>
       <div class="flex items-center gap-3">

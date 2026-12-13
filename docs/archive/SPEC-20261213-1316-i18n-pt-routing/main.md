@@ -1,16 +1,16 @@
 # SPEC-20261213-1316: i18n pt routing
 
-**Status:** draft
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-13 13:16
-**Activated:** —
-**Completed:** —
+**Activated:** 2026-12-13 13:20
+**Completed:** 2026-12-13 13:34
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `33f64e8`
 **Keywords:** i18n, pt-BR, locale-routing, language-switcher, hreflang, auto-detect, paraglide, noindex, manifest, og
 **Features:** web/i18n, web/shell
-**Branch:** —
+**Branch:** feat/i18n-pt-routing
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** product spec `docs/product-spec.md` § Phase 4. User 2026-12-13 13:15: "sim, só pt-BR, eu mesmo reviso"; 13:16 chose "Espanhol depois"
@@ -68,7 +68,7 @@ Make the site build and run in a second language end to end, so the review SPEC 
 
 ## Acceptance criteria
 
-- [ ] Every page builds under /pt/ with a Portuguese `lang`, noindex while pt is not public, and the build fails on a missing key or placeholder mismatch | verify: `cd web && npm run i18n && npx playwright test i18n --grep pt-pages`
-- [ ] The switcher moves between /en/ and /pt/ keeping path and query, remembers the choice without a cookie, and the root sends a remembered or matching-language visitor to that locale (public locales only), else to /en/ | verify: `cd web && npx playwright test i18n --grep switcher`
-- [ ] In pt the Space Trip results, Why? Math and the spacetime diagram show decimal commas, and no page scrolls horizontally at 360 px | verify: `cd web && npx playwright test i18n --grep pt-format`
-- [ ] Full suites, lint and the Lighthouse gate stay green | verify: `cd web && npm test && npm run lint && npx playwright test && npm run lighthouse`
+- [x] Every page builds under /pt/ with a Portuguese `lang`, noindex while pt is not public, and the build fails on a missing key or placeholder mismatch (2026-12-13 13:29, commit `9083b09`, verify: exit 0) | verify: `cd web && npm run i18n && npx playwright test i18n --grep pt-pages`
+- [x] The switcher moves between /en/ and /pt/ keeping path and query, remembers the choice without a cookie, and the root sends a remembered or matching-language visitor to that locale (public locales only), else to /en/ (2026-12-13 13:29, commit `9083b09`, verify: exit 0) | verify: `cd web && npx playwright test i18n --grep switcher`
+- [x] In pt the Space Trip results, Why? Math and the spacetime diagram show decimal commas, and no page scrolls horizontally at 360 px (2026-12-13 13:29, commit `9083b09`, verify: exit 0) | verify: `cd web && npx playwright test i18n --grep pt-format`
+- [x] Full suites, lint and the Lighthouse gate stay green (2026-12-13 13:32, commit `9083b09`, verify: exit 0) | verify: `cd web && npm test && npm run lint && npx playwright test && npm run lighthouse`
