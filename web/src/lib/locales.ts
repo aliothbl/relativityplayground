@@ -1,5 +1,5 @@
-/** Locales the site is built for (Phase 4: pt-BR; es later). */
-export const LOCALES = ["en", "pt"] as const;
+/** Locales the site is built for (Phase 4: pt-BR, es). */
+export const LOCALES = ["en", "pt", "es"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "en";
 
@@ -11,8 +11,8 @@ export const DEFAULT_LOCALE: Locale = "en";
 export const PUBLIC_LOCALES: readonly Locale[] = ["en", "pt"];
 
 /** BCP 47 tag for `<html lang>` and `hreflang`; `og:locale` uses the underscore form. */
-export const LANG_TAG: Readonly<Record<Locale, string>> = { en: "en", pt: "pt-BR" };
-export const OG_LOCALE: Readonly<Record<Locale, string>> = { en: "en_US", pt: "pt_BR" };
+export const LANG_TAG: Readonly<Record<Locale, string>> = { en: "en", pt: "pt-BR", es: "es" };
+export const OG_LOCALE: Readonly<Record<Locale, string>> = { en: "en_US", pt: "pt_BR", es: "es_ES" };
 
 export function isLocale(value: string | undefined | null): value is Locale {
   return (LOCALES as readonly string[]).includes(value ?? "");

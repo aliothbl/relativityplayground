@@ -5,7 +5,8 @@ describe("locales", () => {
   it("recognises only built locales", () => {
     expect(isLocale("en")).toBe(true);
     expect(isLocale("pt")).toBe(true);
-    expect(isLocale("es")).toBe(false);
+    expect(isLocale("es")).toBe(true);
+    expect(isLocale("fr")).toBe(false);
     expect(isLocale(undefined)).toBe(false);
   });
 
@@ -19,6 +20,7 @@ describe("locales", () => {
   it("offers public locales plus the current one", () => {
     expect(switcherLocales("en")).toEqual(["en", "pt"]);
     expect(switcherLocales("pt")).toEqual(["en", "pt"]);
+    expect(switcherLocales("es")).toEqual(["en", "pt", "es"]);
   });
 
   it("picks remembered public locale, then browser language, then English", () => {
