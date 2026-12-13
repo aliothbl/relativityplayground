@@ -4,10 +4,10 @@ Revisa **/es/** en el móvil (el selector de idioma está arriba a la derecha). 
 
 ## Decisiones de glosario (borrador entre paréntesis)
 - [ ] "worldline": **línea de universo** (o "línea de mundo")
-- [ ] "event horizon": **horizonte de sucesos** (o "horizonte de eventos", más común en Latinoamérica)
+- [x] "event horizon": → **horizonte de eventos** (2026-12-13 16:04, aplicado)
 - [ ] "rubber sheet": **lámina elástica** · "marble": **Canica** · "probe": **Sonda**
-- [ ] "traveler": **viajero** (masculino por defecto) o forma neutra
-- [x] "car" (parada de velocidad): → **auto** (decisión del dueño, 2026-12-13 15:55; se aplica al reanudar)
+- [x] "traveler": → **viajero** ("esa forma incluye los dos", 2026-12-13 16:04)
+- [x] "car" (parada de velocidad): → **auto** (2026-12-13 15:55, aplicado 16:05)
 - [ ] "Launch": **Despegar** · "See it": **Míralo** · IAU: **UAI**
 - [ ] Nombres: **Viaje Espacial**, **Relojes de la Gravedad**, **Tejido del Espacio-Tiempo**
 - [ ] "Why?": **¿Por qué?** · niveles **Simple / Curioso / Matemáticas**

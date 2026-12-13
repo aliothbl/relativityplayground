@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-13 16:03
+**Last updated:** 2026-12-13 16:05
 **Where I am:** PAUSED (user 15:10 "pausa e faz o merge, revisão em produção") so es ships non-public and the reviewer works on production /es/. Criterion 1 [x]; 2 (native reviewer sign-off) and 3 (es public) open.
 **Next step (on resume):**
 1. `specctl resume SPEC-20261213-1316-i18n-es` on a new branch.
@@ -39,3 +39,13 @@ Blocked on: a native Spanish reviewer (owner to name one).
 
 Owner 2026-12-13 15:55: "Prefiro usar auto" — the "car" speed stop and any car wording in es.json use "auto" (not "coche"/"carro"). To apply on resume, in the same batch as the native reviewer's fixes (the SPEC is paused; es is non-public, so nobody sees the draft meanwhile). Add "coche" to GLOSSARY_ES forbidden variants then.
 ⎿ commit 11319e9
+
+## 2026-12-13 16:05 — [unblock] Resumed (resume)
+
+## 2026-12-13 16:05 — [decision] Resumed; term choices applied (auto, horizonte de eventos, viajero)
+
+Resumed 2026-12-13 16:04 on branch feat/i18n-es-review (paused 15:10 for the production review) to apply term choices as they arrive.
+Owner 15:55: "Prefiro usar auto". 16:04 (in Spanish): "Sería horizonte de eventos, no horizonte de sucesos. Y puede ser viajero, no hay problema. En español se entiende que viajero, esa forma incluye los dos."
+Applied in es.json (8 messages): coche → auto (stop_car, aberration_why_rain_heading); horizonte de sucesos → horizonte de eventos (6). GLOSSARY_ES: event horizon = horizonte de eventos (forbidden: horizonte de sucesos); new entry car = auto (forbidden: coche, carro). "viajero" kept (inclusive in Spanish per the reviewer).
+Open: who the native reviewer is (name/initials for the sign-off).
+⎿ commit 02fc3f5+dirty · 7 files changed, 11 insertions(+), 838 deletions(-)
