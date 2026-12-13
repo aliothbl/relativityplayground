@@ -1,0 +1,57 @@
+---
+import { LANG_TAG, type Locale, localizedPath, switcherLocales } from "../../lib/locales";
+import { m } from "../../paraglide/messages.js";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const offered = switcherLocales(locale);
+---
+
+{
+  offered.length > 1 && (
+    <nav aria-label={m.language_label({}, { locale })} class="px-4 pt-2" data-testid="language-switcher">
+      <ul class="flex justify-end gap-3 text-sm">
+        {offered.map((l) =>
+          l === locale ? (
+            <li>
+              <span aria-current="true" class="font-semibold" lang={LANG_TAG[l]}>
+                {m.locale_name({}, { locale: l })}
+              </span>
+            </li>
+          ) : (
+            <li>
+              <a
+                href={localizedPath(Astro.url.pathname, l)}
+                hreflang={LANG_TAG[l]}
+                lang={LANG_TAG[l]}
+                class="underline"
+                data-locale-link={l}
+                data-testid={`switch-${l}`}
+              >
+                {m.locale_name({}, { locale: l })}
+              </a>
+            </li>
+          ),
+        )}
+      </ul>
+    </nav>
+  )
+}
+
+<script is:inline>
+  // Keep the scenario (query) and remember the choice; localStorage only, never a cookie (P-5).
+  document.addEventListener("click", (e) => {
+    const a = e.target instanceof Element ? e.target.closest("a[data-locale-link]") : null;
+    if (!a) return;
+    const to = a.getAttribute("data-locale-link");
+    try {
+      localStorage.setItem("locale", to);
+    } catch {
+      /* storage blocked: the link still works */
+    }
+    const rest = location.pathname.replace(/^\/[a-z]{2}(?=\/|$)/, "");
+    a.setAttribute("href", "/" + to + (rest.startsWith("/") ? rest : "/" + rest) + location.search + location.hash);
+  });
+</script>

@@ -1,0 +1,125 @@
+import { expect, type Page, test } from "@playwright/test";
+import { PUBLIC_LOCALES } from "../src/lib/locales";
+
+const PAGES = ["", "space-trip/", "gravity-clocks/", "spacetime-fabric/", "about/"];
+const ptPublic = PUBLIC_LOCALES.includes("pt");
+
+async function open(page: Page, path: string) {
+  await page.goto(path);
+  await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
+}
+
+const scrollWidth = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth);
+
+test.describe("i18n: Portuguese", () => {
+  test("pt-pages: every page builds in Portuguese, noindex and out of hreflang while pt is not public", async ({
+    page,
+    request,
+  }) => {
+    test.skip(ptPublic, "pt is public: covered by pt-public (SPEC i18n-pt-review)");
+    for (const p of PAGES) {
+      await open(page, `/pt/${p}`);
+      await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+      await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute("content", "pt_BR");
+      await expect(page.locator('link[rel="manifest"]')).toHaveAttribute("href", "/pt/manifest.webmanifest");
+      await expect(page.locator('link[rel="alternate"]')).toHaveCount(0);
+      // The English page of the same path has no hreflang and stays indexable.
+      await open(page, `/en/${p}`);
+      await expect(page.locator('link[rel="alternate"][hreflang="pt-BR"]')).toHaveCount(0);
+      await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    }
+    await open(page, "/pt/");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Quão rápido você precisaria ir para pular um aniversário?",
+    );
+    const manifest = (await (await request.get("/pt/manifest.webmanifest")).json()) as {
+      start_url: string;
+      lang: string;
+      description: string;
+    };
+    expect(manifest.start_url).toBe("/pt/");
+    expect(manifest.lang).toBe("pt-BR");
+    expect(manifest.description).not.toBe(
+      ((await (await request.get("/en/manifest.webmanifest")).json()) as { description: string }).description,
+    );
+    expect((await request.get("/og/pt/space-trip.png")).status()).toBe(200);
+  });
+
+  test("switcher: keeps path and query, remembers the choice without a cookie; root picks only public locales", async ({
+    page,
+    context,
+  }) => {
+    // Visitors on English pages see no switcher while English is the only public locale.
+    await open(page, "/en/");
+    await expect(page.getByTestId("language-switcher")).toHaveCount(ptPublic ? 1 : 0);
+
+    const query = "?v=1&d=mars&g=0.1&rt=1&ta=30&wa=30&see=colors&look=back";
+    await open(page, `/pt/space-trip/${query}`);
+    await expect(page.getByTestId("space-trip")).toHaveAttribute("data-loaded", "true");
+    await page.getByTestId("switch-en").click();
+    await expect.poll(() => new URL(page.url()).pathname + new URL(page.url()).search).toBe(`/en/space-trip/${query}`);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.getByTestId("summary-destination")).toHaveText("Mars");
+    expect(await page.evaluate(() => localStorage.getItem("locale"))).toBe("en");
+    expect(await context.cookies()).toEqual([]);
+
+    // Root: a remembered non-public locale and a Portuguese browser still land on English.
+    await page.evaluate(() => localStorage.setItem("locale", "pt"));
+    await page.goto("/");
+    await expect(page).toHaveURL(ptPublic ? /\/pt\/$/ : /\/en\/$/);
+  });
+
+  test("switcher: root sends a remembered or matching-language visitor to a public locale", async ({ browser }) => {
+    // Simulate pt being public on the root page only (the detection script reads the list).
+    const run = async (languages: string[], remembered: string | null) => {
+      const context = await browser.newContext({ locale: languages[0] });
+      await context.addInitScript(
+        ([langs, saved]) => {
+          Object.defineProperty(navigator, "languages", { get: () => langs, configurable: true });
+          if (saved) localStorage.setItem("locale", saved);
+        },
+        [languages, remembered] as const,
+      );
+      await context.route(/\/$/, async (route) => {
+        const url = new URL(route.request().url());
+        if (url.pathname !== "/") return route.continue();
+        const res = await route.fetch();
+        const body = (await res.text()).replace(/const locales = \[[^\]]*\];/, 'const locales = ["en","pt"];');
+        await route.fulfill({ response: res, body });
+      });
+      const page = await context.newPage();
+      await page.goto("/");
+      await page.waitForURL(/\/(en|pt)\/$/);
+      const path = new URL(page.url()).pathname;
+      await context.close();
+      return path;
+    };
+    expect(await run(["pt-BR", "en"], null)).toBe("/pt/");
+    expect(await run(["fr-FR", "pt"], null)).toBe("/pt/");
+    expect(await run(["de-DE"], null)).toBe("/en/");
+    expect(await run(["pt-BR"], "en")).toBe("/en/");
+  });
+
+  test("pt-format: decimal commas in results, Why? Math and the diagram; no horizontal scroll at 360 px", async ({
+    page,
+  }) => {
+    await open(page, "/pt/space-trip/?v=1&d=proxima&g=0.01&rt=1&ta=20&wa=20&see=diagram");
+    await expect(page.getByTestId("space-trip")).toHaveAttribute("data-loaded", "true");
+    await expect(page.getByTestId("result-earth")).toHaveText("8,57 anos");
+    await expect(page.getByTestId("result-traveler")).toHaveText("1,21 ano");
+    await expect(page.getByTestId("diagram-earth-label")).toContainText("8,57 anos");
+    await page.getByTestId("why-button").click();
+    await page.getByTestId("why-tab-math").click();
+    await expect(page.getByTestId("math-steps")).toHaveAttribute("data-ready", "true");
+    const math = (await page.getByTestId("math-steps").textContent()) ?? "";
+    expect(math).toMatch(/\d,\d/);
+    expect(math).not.toMatch(/\d\.\d/);
+    await page.keyboard.press("Escape");
+
+    for (const p of PAGES) {
+      await open(page, `/pt/${p}`);
+      expect(await scrollWidth(page), `/pt/${p}`).toBeLessThanOrEqual(360);
+    }
+  });
+});

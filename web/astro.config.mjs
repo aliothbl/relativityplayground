@@ -3,7 +3,6 @@ import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
 import { AstroPWAIntegration } from "@vite-pwa/astro";
 import { defineConfig } from "astro/config";
-import en from "./src/i18n/en.json" with { type: "json" };
 
 export default defineConfig({
   site: "https://relativityplayground.com",
@@ -16,24 +15,10 @@ export default defineConfig({
     AstroPWAIntegration({
       registerType: "autoUpdate",
       injectRegister: "script", // emits /registerSW.js; Base.astro loads it
-      manifest: {
-        name: en.site_name,
-        short_name: en.site_name,
-        description: en.site_description,
-        lang: "en",
-        start_url: "/en/",
-        scope: "/",
-        display: "standalone",
-        background_color: "#0f172a",
-        theme_color: "#4f46e5",
-        icons: [
-          { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
-          { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
-          { src: "/icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
-        ],
-      },
+      // Manifests are per locale: src/pages/[locale]/manifest.webmanifest.ts (+ /manifest.webmanifest = en).
+      manifest: false,
       generateSW: {
-        globPatterns: ["**/*.{html,js,css,svg,png,woff2}"],
+        globPatterns: ["**/*.{html,js,css,svg,png,woff2,webmanifest}"],
         globIgnores: ["og/**"],
         navigateFallback: null,
         cleanupOutdatedCaches: true,
@@ -44,7 +29,7 @@ export default defineConfig({
     }),
   ],
   i18n: {
-    locales: ["en"],
+    locales: ["en", "pt"],
     defaultLocale: "en",
     routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false },
   },
