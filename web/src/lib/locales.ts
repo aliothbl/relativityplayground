@@ -8,7 +8,7 @@ export const DEFAULT_LOCALE: Locale = "en";
  * detection. A built locale that is not public is `noindex` and reachable only by direct URL, so it
  * can be reviewed on the real site before launch (SPEC i18n-pt-routing → i18n-pt-review).
  */
-export const PUBLIC_LOCALES: readonly Locale[] = ["en"];
+export const PUBLIC_LOCALES: readonly Locale[] = ["en", "pt"];
 
 /** BCP 47 tag for `<html lang>` and `hreflang`; `og:locale` uses the underscore form. */
 export const LANG_TAG: Readonly<Record<Locale, string>> = { en: "en", pt: "pt-BR" };

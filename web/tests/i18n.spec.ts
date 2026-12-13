@@ -123,6 +123,51 @@ test.describe("i18n: Portuguese", () => {
     expect(await run(["pt-BR"], "en")).toBe("/en/");
   });
 
+  test("pt-public: pt is indexable, linked by hreflang on every page, offered in the combo and picked at the root", async ({
+    page,
+    browser,
+  }) => {
+    test.skip(!ptPublic, "pt not public yet");
+    for (const p of PAGES) {
+      for (const l of ["en", "pt"] as const) {
+        await open(page, `/${l}/${p}`);
+        await expect(page.locator('meta[name="robots"]'), `/${l}/${p}`).toHaveCount(0);
+        await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute(
+          "href",
+          `https://relativityplayground.com/en/${p}`,
+        );
+        await expect(page.locator('link[rel="alternate"][hreflang="pt-BR"]')).toHaveAttribute(
+          "href",
+          `https://relativityplayground.com/pt/${p}`,
+        );
+        await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute(
+          "href",
+          "https://relativityplayground.com/",
+        );
+      }
+    }
+    await open(page, "/en/");
+    await expect(page.getByRole("combobox", { name: "Language" }).locator("option")).toHaveText([
+      "English",
+      "Português",
+    ]);
+    // Root, unmodified: a Portuguese browser lands on /pt/, others on /en/.
+    for (const [langs, want] of [
+      [["pt-BR", "en"], "/pt/"],
+      [["de-DE"], "/en/"],
+    ] as const) {
+      const context = await browser.newContext({ locale: langs[0] });
+      await context.addInitScript((l) => {
+        Object.defineProperty(navigator, "languages", { get: () => l, configurable: true });
+      }, [...langs]);
+      const p = await context.newPage();
+      await p.goto("/");
+      await p.waitForURL(/\/(en|pt)\/$/);
+      expect(new URL(p.url()).pathname).toBe(want);
+      await context.close();
+    }
+  });
+
   test("pt-format: decimal commas in results, Why? Math and the diagram; no horizontal scroll at 360 px", async ({
     page,
   }) => {
