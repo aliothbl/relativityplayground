@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-13 16:05
+**Last updated:** 2026-12-13 16:36
 **Where I am:** PAUSED (user 15:10 "pausa e faz o merge, revisão em produção") so es ships non-public and the reviewer works on production /es/. Criterion 1 [x]; 2 (native reviewer sign-off) and 3 (es public) open.
 **Next step (on resume):**
 1. `specctl resume SPEC-20261213-1316-i18n-es` on a new branch.
@@ -49,3 +49,8 @@ Owner 15:55: "Prefiro usar auto". 16:04 (in Spanish): "Sería horizonte de event
 Applied in es.json (8 messages): coche → auto (stop_car, aberration_why_rain_heading); horizonte de sucesos → horizonte de eventos (6). GLOSSARY_ES: event horizon = horizonte de eventos (forbidden: horizonte de sucesos); new entry car = auto (forbidden: coche, carro). "viajero" kept (inclusive in Spanish per the reviewer).
 Open: who the native reviewer is (name/initials for the sign-off).
 ⎿ commit 02fc3f5+dirty · 7 files changed, 11 insertions(+), 838 deletions(-)
+
+## 2026-12-13 16:36 — [note] Native reviewer: the owner (Cuban)
+
+Owner 2026-12-13 16:36, asked who reviews the Spanish: "Yo, soy cubano". The owner (@aliothbl) is the native Spanish reviewer required by criterion 2 and by the product spec. The term choices of 15:55/16:04 were already theirs.
+⎿ commit 0f77dc4

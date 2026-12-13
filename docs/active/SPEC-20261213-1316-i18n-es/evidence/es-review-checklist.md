@@ -52,4 +52,4 @@ Revisa **/es/** en el móvil (el selector de idioma está arriba a la derecha). 
 - [ ] Hoja `es-review-sheet.md` (textos invisibles)
 - [ ] Vista previa al compartir un enlace `/es/`
 
-**Revisor/a:** _(nombre o iniciales)_ · **Firma:** _(escribe aquí o di "revisión terminada")_
+**Revisor/a:** @aliothbl (dueño, hablante nativo, cubano — 2026-12-13 16:36) · **Firma:** _(escribe aquí o di "revisión terminada")_
