@@ -722,3 +722,90 @@ test.describe("see it: colors", () => {
     await expect(trigger).toBeFocused();
   });
 });
+
+test.describe("see it: stars", () => {
+  const share = async (page: Page) => {
+    const el = page.getByTestId("aberration");
+    return (
+      Number(await el.getAttribute("data-in-cone")) /
+      Number(await el.getAttribute("data-total"))
+    );
+  };
+
+  test("see-aberration: about 6.7% within 30° at rest, over 90% at 99%, readout follows the slider", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, "?v=1&d=proxima&g=0.5&see=stars");
+    await expect(page.getByTestId("see-tab-stars")).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    await expect(page.getByTestId("aberration-view")).toHaveAttribute(
+      "data-frames",
+      "1",
+    );
+    const readout = page.getByTestId("aberration-readout");
+    await page.getByTestId("speed-thumb").focus();
+    await page.keyboard.press("Home");
+    await expect.poll(() => share(page)).toBeLessThan(0.067 + 0.02);
+    expect(await share(page)).toBeGreaterThan(0.067 - 0.02);
+    const restText = await readout.textContent();
+    expect(restText).toMatch(
+      /^Stars within 30° of straight ahead: \d+ of 1,500 \(\d+%\)$/,
+    );
+    await page.getByTestId("stop-ninety-nine").click();
+    await expect.poll(() => share(page)).toBeGreaterThan(0.9);
+    await expect(readout).not.toHaveText(restText ?? "");
+    const count = await page
+      .getByTestId("aberration")
+      .getAttribute("data-in-cone");
+    await expect(readout).toContainText(
+      `${Number(count).toLocaleString("en")} of 1,500`,
+    );
+  });
+
+  test("see-aberration-why: one-sentence caption, three depths, no axe violations", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, "?v=1&d=proxima&g=0.01&see=stars");
+    const caption =
+      (await page.getByTestId("aberration-caption").textContent()) ?? "";
+    expect(
+      caption
+        .trim()
+        .split(/[.!?](\s|$)/)
+        .filter((s) => s.trim()).length,
+    ).toBe(1);
+    const count = Number(
+      await page.getByTestId("aberration").getAttribute("data-in-cone"),
+    );
+    const trigger = page.getByTestId("aberration-why-button");
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    const drawer = page.getByTestId("aberration-why-drawer");
+    await expect(drawer).toBeVisible();
+    await expect(page.getByTestId("aberration-why-simple")).toContainText(
+      `${count.toLocaleString("en")} of 1,500`,
+    );
+    for (const tab of ["simple", "curious", "math"] as const) {
+      await page.getByTestId(`aberration-why-tab-${tab}`).click();
+      if (tab === "math")
+        await expect(page.getByTestId("math-steps")).toHaveAttribute(
+          "data-ready",
+          "true",
+        );
+      const { violations } = await new AxeBuilder({ page })
+        .include('[data-testid="aberration-why-drawer"]')
+        .analyze();
+      const bad = violations
+        .filter((v) => v.impact === "serious" || v.impact === "critical")
+        .map((v) => `${tab}: ${v.id}`);
+      expect(bad).toEqual([]);
+    }
+    await page.keyboard.press("Escape");
+    await expect(drawer).toBeHidden();
+    await expect(trigger).toBeFocused();
+  });
+});

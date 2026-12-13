@@ -97,4 +97,47 @@ test.describe("frame rate (×4 CPU throttling)", () => {
     expect(await duration()).toBe("0s");
     await expect(page.getByTestId("doppler-behind")).toContainText("866 nm");
   });
+
+  test("aberration: the rolling starfield holds 55+ fps", async ({ page }) => {
+    await openTrip(page, "?v=1&d=proxima&g=0.01&see=stars");
+    const view = page.getByTestId("aberration-view");
+    await view.scrollIntoViewIfNeeded();
+    await expect(view).toHaveAttribute("data-running", "true");
+    const before = Number(await view.getAttribute("data-frames"));
+    const { median, frames } = await measureFps(page, async () => {});
+    console.log(
+      `aberration: median ${median.toFixed(1)} fps over ${frames} frames`,
+    );
+    expect(median).toBeGreaterThanOrEqual(55);
+    // The canvas itself redrew on (almost) every frame, not just the empty rAF probe.
+    expect(
+      Number(await view.getAttribute("data-frames")) - before,
+    ).toBeGreaterThan(frames * 0.9);
+  });
+
+  test("aberration: reduced motion draws one static frame", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await openTrip(page, "?v=1&d=proxima&g=0.01&see=stars");
+    const view = page.getByTestId("aberration-view");
+    await view.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1000);
+    await expect(view).toHaveAttribute("data-frames", "1");
+    await expect(view).toHaveAttribute("data-running", "false");
+  });
+
+  test("aberration: the loop stops when the panel is off screen", async ({
+    page,
+  }) => {
+    await openTrip(page, "?v=1&d=proxima&g=0.01&see=stars");
+    const view = page.getByTestId("aberration-view");
+    await view.scrollIntoViewIfNeeded();
+    await expect(view).toHaveAttribute("data-running", "true");
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(view).toHaveAttribute("data-running", "false");
+    const frames = await view.getAttribute("data-frames");
+    await page.waitForTimeout(500);
+    await expect(view).toHaveAttribute("data-frames", frames ?? "");
+  });
 });

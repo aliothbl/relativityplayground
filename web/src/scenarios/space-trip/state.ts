@@ -9,7 +9,7 @@ export type Destination =
   | { kind: "custom"; value: number; unit: DistanceUnit };
 
 /** Tabs of the "See it" panel (Phase 3 visuals); one value per visual. */
-export const SEE_IDS = ["contraction", "colors"] as const;
+export const SEE_IDS = ["contraction", "colors", "stars"] as const;
 export type SeeId = (typeof SEE_IDS)[number];
 export const isSeeId = (s: string | null): s is SeeId => (SEE_IDS as readonly (string | null)[]).includes(s);
 

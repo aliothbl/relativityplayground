@@ -8,6 +8,7 @@ import {
 } from "../../scenarios/space-trip/state";
 import ContractionVisual from "./ContractionVisual";
 import DopplerVisual from "./DopplerVisual";
+import StarfieldView from "./StarfieldView";
 
 const tab =
   "rounded-full border border-slate-300 px-3 py-1.5 text-sm data-[state=active]:border-accent data-[state=active]:bg-accent data-[state=active]:text-white";
@@ -72,6 +73,13 @@ export default function SeeIt({
           >
             {m.see_tab_doppler({}, o)}
           </Tabs.Trigger>
+          <Tabs.Trigger
+            value="stars"
+            className={tab}
+            data-testid="see-tab-stars"
+          >
+            {m.see_tab_aberration({}, o)}
+          </Tabs.Trigger>
         </Tabs.List>
         <Tabs.Content value="contraction">
           <ContractionVisual
@@ -91,6 +99,9 @@ export default function SeeIt({
             speed={speed}
             locale={locale}
           />
+        </Tabs.Content>
+        <Tabs.Content value="stars">
+          <StarfieldView gap={gap} speed={speed} locale={locale} />
         </Tabs.Content>
       </Tabs.Root>
     </section>

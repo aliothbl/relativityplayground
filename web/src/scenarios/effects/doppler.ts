@@ -6,6 +6,7 @@
 import { formatNumber } from "../../lib/format";
 import type { Locale } from "../../lib/locales";
 import { observedWavelength } from "../../physics";
+import { mulberry32 } from "./random";
 import {
   type Band,
   type ColorName,
@@ -75,16 +76,9 @@ export interface WindowStar {
   r: number;
 }
 
-/** Deterministic star positions for the window (mulberry32), so a URL always draws the same sky. */
+/** Deterministic star positions for the window, so a URL always draws the same sky. */
 export function windowStars(count = 36, seed = 7): WindowStar[] {
-  let a = seed >>> 0;
-  const rand = () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
+  const rand = mulberry32(seed);
   return Array.from({ length: count }, () => ({
     x: rand(),
     y: rand(),
