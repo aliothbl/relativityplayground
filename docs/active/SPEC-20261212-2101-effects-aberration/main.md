@@ -60,7 +60,7 @@ The third Phase 3 visual: near light speed the whole sky crowds into a bright ci
 
 ## Acceptance criteria
 
-- [ ] The Stars tab draws the starfield; at 0% about 6.7% of stars lie within 30° of ahead (the solid-angle share, (1 − cos 30°)/2) and at 99% more than 90% do; the readout updates with the slider | verify: `cd web && npx playwright test space-trip --grep see-aberration`
-- [ ] The sky model is deterministic for a seed, the aberrated angle never exceeds the rest angle, and the cone count matches the analytic solid-angle fraction within 2% at 0% | verify: `cd web && npx vitest run src/scenarios/effects/sky`
-- [ ] The visual has a one-sentence caption and a Why? drawer with three depths; axe reports no violations with the drawer open | verify: `cd web && npx playwright test space-trip --grep see-aberration-why`
-- [ ] The animated starfield holds ≥ 55 fps median under ×4 CPU throttling; reduced motion draws one static frame; the loop stops when the panel is off screen | verify: `cd web && npx playwright test fps --grep aberration`
+- [x] The Stars tab draws the starfield; at 0% about 6.7% of stars lie within 30° of ahead (the solid-angle share, (1 − cos 30°)/2) and at 99% more than 90% do; the readout updates with the slider (2026-12-12 23:36, commit `f1990da`, verify: exit 0) | verify: `cd web && npx playwright test space-trip --grep see-aberration`
+- [x] The sky model is deterministic for a seed, the aberrated angle never exceeds the rest angle, and the cone count matches the analytic solid-angle fraction within 2% at 0% (2026-12-12 23:36, commit `f1990da`, verify: exit 0) | verify: `cd web && npx vitest run src/scenarios/effects/sky`
+- [x] The visual has a one-sentence caption and a Why? drawer with three depths; axe reports no violations with the drawer open (2026-12-12 23:36, commit `f1990da`, verify: exit 0) | verify: `cd web && npx playwright test space-trip --grep see-aberration-why`
+- [x] The animated starfield holds ≥ 55 fps median under ×4 CPU throttling; reduced motion draws one static frame; the loop stops when the panel is off screen (2026-12-12 23:37, commit `f1990da`, verify: exit 0) | verify: `cd web && npx playwright test fps --grep aberration`
