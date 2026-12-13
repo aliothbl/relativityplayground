@@ -1,16 +1,17 @@
 # SPEC-20261211-0904: phase1 launch
 
-**Status:** paused
+**Status:** active
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-11 09:04
 **Activated:** 2026-12-12 15:25
 **Completed:** —
 **Paused at:** 2026-12-12 18:11 — User 2026-12-12 18:10: "pode pausar a SPEC" (option 2: pause and merge PR #20 now). Remaining: criterion 5 (5 non-physicist testers, manual, evidence/tester-script.md ready) and the Cloudflare Web Analytics scope item (user 16:00: "analytics vejo depois"; ask R.6.2 at close). Everything else done and verified.
+**Resumed at:** 2026-12-13 08:25
 **Final commit:** —
 **Keywords:** launch, domains, dns, https, redirect, analytics, lighthouse, usability-test, readme-gif
 **Features:** infra, web/shell
-**Branch:** feat/phase1-launch
+**Branch:** feat/phase1-launch-resume
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** product spec `docs/product-spec.md` § Phase 1 (2026-12-11)
