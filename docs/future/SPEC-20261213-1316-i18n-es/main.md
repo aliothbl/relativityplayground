@@ -1,12 +1,12 @@
 # SPEC-20261213-1316: i18n es
 
-**Status:** active
+**Status:** paused
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-13 13:16
 **Activated:** 2026-12-13 14:57
 **Completed:** —
-**Paused at:** —
+**Paused at:** 2026-12-13 15:23 — User 2026-12-13 15:10: "pausa e faz o merge, revisão em produção". Ship es non-public; native reviewer (to be named) reviews production /es/; then resume to sign off and make es public.
 **Final commit:** —
 **Keywords:** i18n, es, spanish, glossary, translation, review, public-locale
 **Features:** web/i18n
