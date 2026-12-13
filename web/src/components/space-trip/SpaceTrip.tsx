@@ -68,6 +68,7 @@ export default function SpaceTrip({ locale }: { locale: Locale }) {
         gap={state.gap}
         distanceM={result.distanceM}
         gamma={result.gamma}
+        roundTrip={state.roundTrip}
         destination={destination}
         speed={speed}
         locale={locale}

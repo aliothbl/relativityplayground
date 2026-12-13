@@ -8,6 +8,7 @@ import {
 } from "../../scenarios/space-trip/state";
 import ContractionVisual from "./ContractionVisual";
 import DopplerVisual from "./DopplerVisual";
+import SpacetimeDiagram from "./SpacetimeDiagram";
 import StarfieldView from "./StarfieldView";
 
 const tab =
@@ -25,6 +26,7 @@ export default function SeeIt({
   gap,
   distanceM,
   gamma,
+  roundTrip,
   destination,
   speed,
   locale,
@@ -36,6 +38,7 @@ export default function SeeIt({
   gap: number;
   distanceM: number;
   gamma: number;
+  roundTrip: boolean;
   destination: string;
   speed: string;
   locale: Locale;
@@ -80,6 +83,16 @@ export default function SeeIt({
           >
             {m.see_tab_aberration({}, o)}
           </Tabs.Trigger>
+          <Tabs.Trigger
+            value="diagram"
+            className={tab}
+            data-testid="see-tab-diagram"
+          >
+            {m.see_tab_diagram({}, o)}{" "}
+            <span className="ml-1 rounded-full border border-current px-1.5 text-xs opacity-80">
+              {m.diagram_level({}, o)}
+            </span>
+          </Tabs.Trigger>
         </Tabs.List>
         <Tabs.Content value="contraction">
           <ContractionVisual
@@ -102,6 +115,15 @@ export default function SeeIt({
         </Tabs.Content>
         <Tabs.Content value="stars">
           <StarfieldView gap={gap} speed={speed} locale={locale} />
+        </Tabs.Content>
+        <Tabs.Content value="diagram">
+          <SpacetimeDiagram
+            gap={gap}
+            distanceM={distanceM}
+            roundTrip={roundTrip}
+            destination={destination}
+            locale={locale}
+          />
         </Tabs.Content>
       </Tabs.Root>
     </section>
