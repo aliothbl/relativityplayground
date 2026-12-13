@@ -3,14 +3,14 @@
 Revise em **https://relativityplayground.com/pt/** no celular (o seletor de idioma fica no topo, à direita). Marque `[x]` em cada item lido; para cada problema, me mande a página/aba e a correção (ou print). Textos invisíveis (leitor de tela, títulos de aba do navegador, texto de compartilhamento) estão na planilha `pt-review-sheet.md`.
 
 ## Decisões de glossário (responda antes ou durante a revisão)
-- [ ] "worldline": **linha de universo** (rascunho) ou **linha de mundo**?
-- [ ] Aba/nível "Curious": **Curioso** (rascunho), "Para curiosos" ou "Intermediário"?
-- [ ] Nome do cenário "Spacetime Fabric": **Tecido do Espaço-Tempo** (rascunho) ou outro (ex.: "Malha do Espaço-Tempo")?
-- [ ] "marble": **Bolinha** (rascunho) ou "Bola de gude"? · "probe": **Sonda**?
-- [ ] "rubber sheet": **lençol elástico** (rascunho) ou "cama elástica"/"membrana de borracha"?
-- [ ] "ISS": manter **ISS** ou usar **EEI** (Estação Espacial Internacional)?
-- [ ] Infravermelho na barra de cores: **IV** (rascunho) ou manter "IR"?
-- [ ] "Why?": **Por quê?** (rascunho) — ok?
+- [x] "worldline": **linha de universo** (rascunho) ou **linha de mundo**? → **linha de mundo** (dono, 2026-12-13 14:07)
+- [x] Aba/nível "Curious": **Curioso** (rascunho), "Para curiosos" ou "Intermediário"? → **Curioso** (dono)
+- [x] Nome do cenário "Spacetime Fabric": **Tecido do Espaço-Tempo** (rascunho) ou outro (ex.: "Malha do Espaço-Tempo")? → mantido (dono: "mantém o resto como está")
+- [x] "marble": **Bolinha** (rascunho) ou "Bola de gude"? · "probe": **Sonda**? → mantido (dono: "mantém o resto como está")
+- [x] "rubber sheet": **lençol elástico** (rascunho) ou "cama elástica"/"membrana de borracha"? → mantido (dono: "mantém o resto como está")
+- [x] "ISS": manter **ISS** ou usar **EEI** (Estação Espacial Internacional)? → mantido (dono: "mantém o resto como está")
+- [x] Infravermelho na barra de cores: **IV** (rascunho) ou manter "IR"? → mantido (dono: "mantém o resto como está")
+- [x] "Why?": **Por quê?** (rascunho) — ok? → mantido (dono: "mantém o resto como está")
 
 ## Início `/pt/`
 - [ ] Título, texto e botões das três seções

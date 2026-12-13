@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-13 13:58
+**Last updated:** 2026-12-13 14:09
 **Where I am:** start — nothing done yet
 **Next step:** <first concrete step>
 **Last decision:** —
@@ -48,3 +48,12 @@ User quotes: 2026-12-13 13:40 asked for "uma espécie de combo onde eu escolho i
 - Glossary: web/src/i18n/glossary.ts (18 concepts, canonical pt + forbidden variants) enforced by glossary.test.ts (pt.json clean today). Open owner choices listed at the top of the checklist (worldline, Curious, Fabric name, marble/probe, rubber sheet, ISS/EEI, IV/IR, Por quê?).
 - evidence/pt-review-checklist.md (visual, by page/tab/drawer) and evidence/pt-review-sheet.md (all 432 keys, en | pt, grouped; *_label = screen reader).
 ⎿ commit b477f28+dirty · 4 files changed, 70 insertions(+), 97 deletions(-)
+
+## 2026-12-13 14:09 — [decision] Glossary: owner choices
+
+Owner 2026-12-13 14:07: "linha de mundo, Curioso, mantém o resto como está".
+- worldline: "linha de universo" → "linha de mundo" (2 strings: diagram_why_proper, diagram_why_straight); glossary flipped (forbidden: linha de universo).
+- Curious: "Curioso" kept; added to the glossary (forbidden: para curiosos, intermediário).
+- Kept as drafted: Tecido do Espaço-Tempo, Bolinha, Sonda, lençol elástico, ISS, IV, Por quê?.
+Checklist glossary section marked.
+⎿ commit bdbc35c+dirty · 3 files changed, 12 insertions(+), 11 deletions(-)
