@@ -7,51 +7,63 @@ interface Props {
 }
 const { locale } = Astro.props;
 const offered = switcherLocales(locale);
+const id = "language-select";
 ---
 
 {
   offered.length > 1 && (
-    <nav aria-label={m.language_label({}, { locale })} class="px-4 pt-2" data-testid="language-switcher">
-      <ul class="flex justify-end gap-3 text-sm">
-        {offered.map((l) =>
-          l === locale ? (
-            <li>
-              <span aria-current="true" class="font-semibold" lang={LANG_TAG[l]}>
-                {m.locale_name({}, { locale: l })}
-              </span>
-            </li>
-          ) : (
-            <li>
-              <a
-                href={localizedPath(Astro.url.pathname, l)}
-                hreflang={LANG_TAG[l]}
-                lang={LANG_TAG[l]}
-                class="underline"
-                data-locale-link={l}
-                data-testid={`switch-${l}`}
-              >
-                {m.locale_name({}, { locale: l })}
-              </a>
-            </li>
-          ),
-        )}
-      </ul>
-    </nav>
+    <div class="flex justify-end px-4 pt-2 text-sm" data-testid="language-switcher">
+      <label for={id} class="sr-only">
+        {m.language_label({}, { locale })}
+      </label>
+      <select
+        id={id}
+        class="rounded border border-slate-300 bg-transparent px-2 py-1 dark:border-slate-600"
+        data-testid="language-select"
+        data-current={locale}
+      >
+        {offered.map((l) => (
+          <option
+            value={l}
+            selected={l === locale}
+            lang={LANG_TAG[l]}
+            class="text-ink"
+          >
+            {m.locale_name({}, { locale: l })}
+          </option>
+        ))}
+      </select>
+      <noscript>
+        <ul class="ml-3 flex gap-3">
+          {offered
+            .filter((l) => l !== locale)
+            .map((l) => (
+              <li>
+                <a href={localizedPath(Astro.url.pathname, l)} hreflang={LANG_TAG[l]} lang={LANG_TAG[l]} class="underline">
+                  {m.locale_name({}, { locale: l })}
+                </a>
+              </li>
+            ))}
+        </ul>
+      </noscript>
+    </div>
   )
 }
 
 <script is:inline>
-  // Keep the scenario (query) and remember the choice; localStorage only, never a cookie (P-5).
-  document.addEventListener("click", (e) => {
-    const a = e.target instanceof Element ? e.target.closest("a[data-locale-link]") : null;
-    if (!a) return;
-    const to = a.getAttribute("data-locale-link");
+  // Combo: go to the same page and scenario (query) in the chosen language and remember it;
+  // localStorage only, never a cookie (P-5).
+  document.addEventListener("change", (e) => {
+    const sel = e.target;
+    if (!(sel instanceof HTMLSelectElement) || sel.id !== "language-select") return;
+    const to = sel.value;
+    if (to === sel.dataset.current) return;
     try {
       localStorage.setItem("locale", to);
     } catch {
-      /* storage blocked: the link still works */
+      /* storage blocked: still navigate */
     }
     const rest = location.pathname.replace(/^\/[a-z]{2}(?=\/|$)/, "");
-    a.setAttribute("href", "/" + to + (rest.startsWith("/") ? rest : "/" + rest) + location.search + location.hash);
+    location.assign("/" + to + (rest.startsWith("/") ? rest : "/" + rest) + location.search + location.hash);
   });
 </script>

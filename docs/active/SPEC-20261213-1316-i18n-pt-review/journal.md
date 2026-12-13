@@ -1,0 +1,50 @@
+# Journal — SPEC-20261213-1316
+
+## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
+
+**Last updated:** 2026-12-13 13:58
+**Where I am:** start — nothing done yet
+**Next step:** <first concrete step>
+**Last decision:** —
+**Current blocker:** none
+**On resume, read:** this SPEC's main.md
+
+### Phases
+| # | Description | Status | Updated |
+|---|---|---|---|
+| 1 | <phase> | pending | 2026-12-13 13:49 |
+
+### Confirmed facts / Likely inferences / Open questions
+<!-- anti-hallucination by structure: separate what is KNOWN (verified in code/tests) from what is a GUESS (inferred) from what is OPEN. Never treat an inference as a fact. -->
+- fact:
+- inference:
+- question:
+
+### Key user answers
+
+### Failed attempts
+
+### Files touched
+
+### Where I stopped
+
+### Sessions (max 5 lines + 1 aggregate)
+
+## LOG (append-only — NEVER edit old entries)
+<!-- types: activation discovery decision attempt blocker unblock refactor note completion | new entry: specctl log -->
+
+## 2026-12-13 13:49 — [activation] SPEC activated (branch feat/i18n-pt-review, base main)
+
+## 2026-12-13 13:51 — [decision] Contract amend: language switcher becomes a combo
+
+Before: Scope had no switcher change (the two-link switcher "English · Português" from i18n-pt-routing stays).
+After: Scope adds "the language switcher becomes a combo (native <select>) … keeps page and scenario, remembers the choice, keyboard and screen reader"; new criterion 4 (e2e `combo`).
+User quotes: 2026-12-13 13:40 asked for "uma espécie de combo onde eu escolho idioma"; 13:42 chose option "a" (merge PR #38, combo in this SPEC); 13:48 approved the amend: "Sim, inclui o combo". Language stays in the URL (explained SEO/hreflang/previews; user agreed with "a").
+⎿ commit b477f28+dirty · 2 files changed, 1 insertion(+), 62 deletions(-)
+
+## 2026-12-13 13:58 — [completion] Combo, glossary guard, review checklist and sheet ready
+
+- Language switcher is now a native <select> (sr-only label "Idioma"/"Language", options with lang, current selected, noscript links). Change → same path+query in the other locale, localStorage, no cookie. e2e `combo` (keyboard ArrowUp, axe clean) + existing switcher test moved to selectOption. i18n e2e 5/5.
+- Glossary: web/src/i18n/glossary.ts (18 concepts, canonical pt + forbidden variants) enforced by glossary.test.ts (pt.json clean today). Open owner choices listed at the top of the checklist (worldline, Curious, Fabric name, marble/probe, rubber sheet, ISS/EEI, IV/IR, Por quê?).
+- evidence/pt-review-checklist.md (visual, by page/tab/drawer) and evidence/pt-review-sheet.md (all 432 keys, en | pt, grouped; *_label = screen reader).
+⎿ commit b477f28+dirty · 4 files changed, 70 insertions(+), 97 deletions(-)

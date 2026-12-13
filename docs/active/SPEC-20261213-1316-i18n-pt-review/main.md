@@ -1,16 +1,16 @@
 # SPEC-20261213-1316: i18n pt review
 
-**Status:** draft
+**Status:** active
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-13 13:16
-**Activated:** —
+**Activated:** 2026-12-13 13:49
 **Completed:** —
 **Paused at:** —
 **Final commit:** —
 **Keywords:** i18n, pt-BR, review, glossary, translation, hreflang, public-locale
 **Features:** web/i18n
-**Branch:** —
+**Branch:** feat/i18n-pt-review
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** product spec `docs/product-spec.md` § Phase 4. User 2026-12-13 13:15: "sim, só pt-BR, eu mesmo reviso"; 13:16 chose "Espanhol depois"
@@ -25,6 +25,7 @@ Ship Portuguese that reads as if written in Portuguese, with consistent physics 
 **IN:**
 - A pt-BR glossary in the web/i18n feature doc: the fixed term for each physics and UI concept (dilatação do tempo, contração do comprimento, fator de Lorentz, linha de mundo, tempo próprio, cone de luz…), applied across pt.json.
 - A review checklist in `evidence/` listing every page, tab and drawer to read on production /pt/; the owner marks each one and reports wording fixes; Claude applies them and logs each batch.
+- The language switcher becomes a combo (a native `<select>`) showing the current language and listing the public locales (+ the current one); choosing one goes to the same page and scenario (path + query) in that language and remembers it in localStorage; usable by keyboard and screen reader (amended 2026-12-13 13:48, user: "Sim, inclui o combo").
 - After review: `PUBLIC_LOCALES` = `["en", "pt"]`: pt in the switcher, `hreflang` alternates on every page, root detection sends Portuguese browsers to /pt/, noindex removed.
 
 **OUT:**
@@ -59,3 +60,4 @@ Review on the deployed site after SPEC i18n-pt-routing; fixes are pt.json edits 
 - [ ] The owner reviewed every page, tab and Why? drawer in pt and signed off the checklist | evidence: manual @aliothbl
 - [ ] pt.json follows the glossary: no forbidden variant appears | verify: `cd web && npx vitest run src/i18n`
 - [ ] pt is public: switcher, hreflang on every page, root detection for pt browsers, no noindex on /pt/ | verify: `cd web && npx playwright test i18n --grep pt-public`
+- [ ] The language switcher is a combo: choosing a language keeps page and scenario, remembers the choice without a cookie, and axe reports no violations on it | verify: `cd web && npx playwright test i18n --grep combo`
