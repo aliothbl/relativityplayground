@@ -29,3 +29,4 @@ Phase 1 (Space Trip MVP), Phase 2 (Gravity Clocks), Phase 3 (Seeing Relativity) 
 - SPEC-20261213-1316-i18n-pt-routing | depends on: SPEC-20261212-1448-site-donate, SPEC-20261212-2101-effects-spacetime-diagram
 - SPEC-20261213-1316-i18n-pt-review | depends on: SPEC-20261213-1316-i18n-pt-routing
 - SPEC-20261213-1316-i18n-es | depends on: SPEC-20261213-1316-i18n-pt-review
+- SPEC-20261213-1734-i18n-en-unprefixed | depends on: SPEC-20261213-1316-i18n-es
