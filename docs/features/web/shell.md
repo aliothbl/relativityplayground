@@ -20,6 +20,7 @@
 - SPEC-20261211-0904-web-scaffold | 2026-12-11 | `53a28db` | Web scaffold: Astro + TS, i18n, theme, tests, CI
 - SPEC-20261211-0904-phase1-launch | 2026-12-13 | `e041f9b` | Phase 1 launch: domains, analytics, Lighthouse gate (see infra.md)
 - SPEC-20261212-1448-site-donate | 2026-12-13 | `c964095` | Ko-fi donate links in the footer and on the results card
+- SPEC-20261213-1316-i18n-pt-routing | 2026-12-13 | `da4ce11` | Language switcher row, per-locale manifest, lang/og:locale/noindex per locale in Base
 ### Planned (future/)
 
 ## Current state
