@@ -4,7 +4,7 @@
 **Main files:**
   - web/src/scenarios/space-trip/{presets,scale,state,duration,compute,labels,ages,launch}.ts
   - web/src/components/space-trip/{SpaceTrip,DestinationPicker,SpeedSlider,TripModeToggle,ResultsCard,TwinAges,Avatar,LaunchView,Clock}.tsx
-  - web/src/pages/[locale]/space-trip/index.astro
+  - web/src/pages/[...locale]/space-trip/index.astro
   - web/src/scenarios/effects/contraction.ts, web/src/components/effects/{SeeIt,ContractionVisual,ContractionExplain}.tsx, useAnimatedValue.ts
   - web/tests/fps.ts, web/tests/fps.spec.ts
   - web/src/scenarios/effects/{sky,random}.ts, web/src/components/effects/{StarfieldView,AberrationExplain}.tsx
@@ -14,7 +14,7 @@
   - web/src/scenarios/gravity/{presets,scale,state,compute,labels,explain,gps,bhview}.ts, web/src/components/gravity/{GravityClocks,PlacePicker,LogSlider,GravityLaunch,GravityResults,GravityExplain,GravityFacts,GpsStory,BlackHoleView}.tsx, web/src/pages/[locale]/gravity-clocks/index.astro, web/tests/gravity.spec.ts
   - web/src/scenarios/fabric/{presets,state,view,color,probe,labels,analogy,launch}.ts
   - web/src/components/fabric/{SpacetimeFabric,FabricScene,FabricCrossSection,ViewToggle,AnalogyControls,AnalogyMap,ObjectPicker,CompressSlider,ExaggerationSlider,ProbePanel,LaunchPanel,Legend,FabricWhy,SceneBoundary}.tsx, web/src/components/Drawer.tsx
-  - web/src/pages/[locale]/spacetime-fabric/index.astro
+  - web/src/pages/[...locale]/spacetime-fabric/index.astro
   - web/tests/fabric.spec.ts, web/tests/fabric-3d.spec.ts, web/tests/fabric-analogy.spec.ts, web/tests/fabric-launch.spec.ts
 **Summary:** Interactive scenarios. Phase 1 ships Space Trip at `/<locale>/space-trip/`: pick a destination and a speed (up to 99.9999% of c), see Earth vs traveler time, γ, a relatable comparison and, on round trips, both twins' ages with aged avatars; Launch animates two clocks. Phase 2 adds Spacetime Fabric at `/<locale>/spacetime-fabric/` (linked from home): the real Schwarzschild shape of space around a chosen object, compressible into a black hole, with a probe that reads clock rate, time lost per year, escape speed and distance to the horizon; an Analogy view draws the labelled rubber sheet with up to 3 draggable objects to compare; a "Light and orbits" panel launches a light ray (bending angle, 1.75″ at the Sun) or a marble (orbit, escape, hit, fall in).
 

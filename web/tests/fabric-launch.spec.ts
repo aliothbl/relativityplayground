@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
 async function open(page: Page, query = "") {
-  await page.goto(`/en/spacetime-fabric/${query}`);
+  await page.goto(`/spacetime-fabric/${query}`);
   await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
   await expect(page.getByTestId("fabric")).toHaveAttribute("data-loaded", "true");
 }

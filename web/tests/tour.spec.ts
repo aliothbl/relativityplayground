@@ -1,7 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 
 async function open(page: Page) {
-  await page.goto("/en/space-trip/");
+  await page.goto("/space-trip/");
   await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
   await expect(page.getByTestId("space-trip")).toHaveAttribute("data-loaded", "true");
 }

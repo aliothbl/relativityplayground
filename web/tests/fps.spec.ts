@@ -2,7 +2,7 @@ import { expect, type Page, test } from "@playwright/test";
 import { measureFps, recordAttribute } from "./fps";
 
 async function openTrip(page: Page, query: string) {
-  await page.goto(`/en/space-trip/${query}`);
+  await page.goto(`/space-trip/${query}`);
   await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
   await expect(page.getByTestId("space-trip")).toHaveAttribute(
     "data-loaded",

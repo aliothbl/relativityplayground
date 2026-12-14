@@ -19,7 +19,7 @@ const vectors = JSON.parse(
 
 /** Islands are inert until hydrated; the scenario also marks when it has read the URL. */
 async function open(page: Page, query = "") {
-  await page.goto(`/en/space-trip/${query}`);
+  await page.goto(`/space-trip/${query}`);
   await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
   await expect(page.getByTestId("space-trip")).toHaveAttribute(
     "data-loaded",
@@ -487,9 +487,9 @@ test.describe("space trip", () => {
   }
 
   test("home links to the Space Trip", async ({ page }) => {
-    await page.goto("/en/");
+    await page.goto("/");
     await page.getByRole("link", { name: "Start the Space Trip" }).click();
-    await expect(page).toHaveURL(/\/en\/space-trip\//);
+    await expect(page).toHaveURL(/:\/\/[^/]+\/space-trip\//);
   });
 });
 

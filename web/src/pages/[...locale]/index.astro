@@ -1,0 +1,62 @@
+---
+import Base from "../../layouts/Base.astro";
+import { DEFAULT_LOCALE, type Locale, PUBLIC_LOCALES, localeHref, localeStaticPaths } from "../../lib/locales";
+import { m } from "../../paraglide/messages.js";
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const opts = { locale };
+---
+
+<Base locale={locale} page="home">
+  {
+    locale === DEFAULT_LOCALE && (
+      <script is:inline slot="head" define:vars={{ locales: PUBLIC_LOCALES, fallback: DEFAULT_LOCALE }}>
+        // Root = English home (SPEC i18n-en-unprefixed). Same rule as `pickLocale` in lib/locales.ts:
+        // the remembered public locale, else the first public browser language, else English; leave
+        // only when the pick is another language (remembered English stays here).
+        (() => {
+          let saved = null;
+          try {
+            saved = localStorage.getItem("locale");
+          } catch {
+            /* storage blocked */
+          }
+          let pick = saved && locales.includes(saved) ? saved : null;
+          if (!pick) {
+            for (const lang of navigator.languages || [navigator.language || ""]) {
+              const primary = String(lang).toLowerCase().split("-")[0];
+              if (locales.includes(primary)) {
+                pick = primary;
+                break;
+              }
+            }
+          }
+          if (pick && pick !== fallback) location.replace("/" + pick + "/" + location.search + location.hash);
+        })();
+      </script>
+    )
+  }
+  <h1 class="text-2xl font-bold text-balance">{m.home_heading({}, opts)}</h1>
+  <p class="mt-4">{m.home_intro({}, opts)}</p>
+  <a
+    href={localeHref(locale, "/space-trip/")}
+    class="mt-6 inline-block rounded-lg bg-accent px-4 py-2 font-semibold text-white"
+    >{m.home_cta({}, opts)}</a
+  >
+  <h2 class="mt-12 text-xl font-bold text-balance">{m.home_gravity_heading({}, opts)}</h2>
+  <p class="mt-4">{m.home_gravity_intro({}, opts)}</p>
+  <a
+    href={localeHref(locale, "/gravity-clocks/")}
+    class="mt-6 inline-block rounded-lg bg-accent px-4 py-2 font-semibold text-white"
+    data-testid="home-gravity-link">{m.home_gravity_cta({}, opts)}</a
+  >
+  <h2 class="mt-12 text-xl font-bold text-balance">{m.home_fabric_heading({}, opts)}</h2>
+  <p class="mt-4">{m.home_fabric_intro({}, opts)}</p>
+  <a
+    href={localeHref(locale, "/spacetime-fabric/")}
+    class="mt-6 inline-block rounded-lg bg-accent px-4 py-2 font-semibold text-white"
+    data-testid="home-fabric-link">{m.home_fabric_cta({}, opts)}</a
+  >
+</Base>

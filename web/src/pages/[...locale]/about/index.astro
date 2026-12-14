@@ -1,14 +1,12 @@
 ---
 import Base from "../../../layouts/Base.astro";
-import { LOCALES, type Locale } from "../../../lib/locales";
+import { type Locale, localeStaticPaths } from "../../../lib/locales";
 import { ISSUES_URL, LIBRARY_DOCS_URL, REPO_URL } from "../../../lib/pages";
 import { m } from "../../../paraglide/messages.js";
 
-export function getStaticPaths() {
-  return LOCALES.map((locale) => ({ params: { locale } }));
-}
+export const getStaticPaths = localeStaticPaths;
 
-const locale = Astro.params.locale as Locale;
+const { locale } = Astro.props as { locale: Locale };
 const opts = { locale };
 const link = "text-accent underline dark:text-indigo-300";
 ---

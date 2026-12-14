@@ -27,6 +27,7 @@ const id = "language-select";
             value={l}
             selected={l === locale}
             lang={LANG_TAG[l]}
+            data-href={localizedPath(Astro.url.pathname, l)}
             class="text-ink"
           >
             {m.locale_name({}, { locale: l })}
@@ -63,7 +64,8 @@ const id = "language-select";
     } catch {
       /* storage blocked: still navigate */
     }
-    const rest = location.pathname.replace(/^\/[a-z]{2}(?=\/|$)/, "");
-    location.assign("/" + to + (rest.startsWith("/") ? rest : "/" + rest) + location.search + location.hash);
+    // The target path is computed at build time (English unprefixed, SPEC i18n-en-unprefixed).
+    const href = sel.selectedOptions[0]?.dataset.href;
+    if (href) location.assign(href + location.search + location.hash);
   });
 </script>

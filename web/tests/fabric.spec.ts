@@ -5,7 +5,7 @@ import { stateForPreset } from "../src/scenarios/fabric/state";
 import { bodyOf, depthAt, effectiveExaggeration, viewExtent } from "../src/scenarios/fabric/view";
 
 async function open(page: Page, query = "") {
-  await page.goto(`/en/spacetime-fabric/${query}`);
+  await page.goto(`/spacetime-fabric/${query}`);
   await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
   await expect(page.getByTestId("fabric")).toHaveAttribute("data-loaded", "true");
 }
@@ -212,9 +212,9 @@ test.describe("fabric", () => {
   }
 
   test("release: the home page links the Spacetime Fabric and the page is indexable", async ({ page }) => {
-    await page.goto("/en/");
+    await page.goto("/");
     await page.getByTestId("home-fabric-link").click();
-    await expect(page).toHaveURL(/\/en\/spacetime-fabric\/$/);
+    await expect(page).toHaveURL(/:\/\/[^/]+\/spacetime-fabric\/$/);
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     await expect(page.getByTestId("fabric")).toHaveAttribute("data-loaded", "true");
   });
