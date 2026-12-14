@@ -1,6 +1,6 @@
 # Feature: web/physics
 
-**Keywords:** typescript, physics, constants, lorentz-factor, trip-times, twin-ages, dilated-time, test-vectors, mirror, gravity, orbit, weak-field, gps, length-contraction, doppler, aberration
+**Keywords:** typescript, physics, constants, lorentz-factor, trip-times, twin-ages, dilated-time, test-vectors, mirror, gravity, orbit, weak-field, gps, length-contraction, doppler, aberration, kinematics, velocity-addition, light-clock, lorentz-transform, simultaneity, beaming
 **Main files:**
   - web/src/physics/constants.ts
   - web/src/physics/special.ts
@@ -18,6 +18,7 @@
 - SPEC-20261211-1832-web-curvature-mirror | 2026-12-11 | `85f077d` | TypeScript curvature mirror + grid helper
 - SPEC-20261212-1819-web-gravity-mirror | 2026-12-12 | `a70dc3c` | TypeScript gravity mirror (orbit clocks, weak-field split, GPS drift)
 - SPEC-20261212-2101-web-effects-mirror | 2026-12-12 | `27c303f` | TypeScript mirror of length contraction, Doppler, aberration (lib 0.3.0)
+- SPEC-20261214-1115-web-kinematics-mirror | 2026-12-14 | (merge commit) | TypeScript mirror of the kinematics module (lib 0.4.0) for the Didactic Lab
 ### Planned (future/)
 - SPEC-20261211-0904-space-trip-scenario | Space Trip UI built on this module | Phase 1
 
@@ -27,6 +28,8 @@
 Visual effects in `special.ts` (SPEC-20261212-2101-web-effects-mirror), op-for-op with lib 0.3.0: `contractedLength(length, speed)` = L·√(gap(2−gap)); `dopplerFactor(theta, speed)` (θ in radians, OBSERVER frame, 0 = ahead; denominator 2 sin²(θ/2) + gap·cos θ; > 1 = blueshift); `observedWavelength(wavelength, theta, speed)` = λ/D; `aberrationAngle(theta, speed)` (θ rest frame → θ' ≤ θ, half-angle form, θ = π returned exactly). Note: unlike Python, `theta` is positional and required (no default 0). Angles outside [0, π] throw PhysicsInputError. All 790 vectors run (no PENDING_MIRROR left).
 
 `gravity.ts` (SPEC-20261212-1819-web-gravity-mirror), op-for-op with `gravity.py`: `GPS_ORBIT_RADIUS`, `orbitClockRate(r, {mass})` √(1 − 1.5 r_s/r) (PhysicsInputError at r ≤ 1.5 r_s), `circularOrbitSpeed(r, {mass})`, `weakFieldTerms(r, v, {mass})` → `{gravity, speed, total}` shifts (negative = slower), `driftPerDay(rateA, rateB)` s/day, `gpsDrift()` → `{gravity, speed, net}` µs/day + `positionError` m/day (+45.65 / −7.21 / +38.44, 11.52 km). All 538 vectors have a runner (no PENDING_MIRROR).
+
+`kinematics.ts` (SPEC-20261214-1115-web-kinematics-mirror), op-for-op with `kinematics.py` of lib 0.4.0, exported from `physics/index.ts`: `addVelocities(u, v)` / `newtonShortfall(u, v)` (SIGNED betas, plain numbers — not a `Speed`; u ∈ [−1, 1], light stays exactly ±1), `lightClock(mirrorDistance, speed)` → `{properTick, observedTick, gamma, restLeg, travelLeg, path}`, `lorentzEvent(x, t, speed)` → `[x', t']`, `simultaneityOffset(properLength, speed)` = βL/c, `spacetimeInterval(dx, dt)` (factored), `intervalClass` → `"timelike" | "lightlike" | "spacelike"`, `orderCanFlip`, `beaming(theta, speed)` = D⁴ (theta required, as in dopplerFactor). Its own `betaAndGap` copy (special's is private). `kinematics.test.ts` = the lab spec's reference cases. All 1053 vectors have a runner (PENDING_MIRROR removed again).
 
 ## Active architectural decisions
 - DEC-20261211-1400-op-for-op [active] (SPEC-20261211-0904-web-physics-mirror) — the TS code repeats the Python operations in the same order (gap from beta, (1 − g)·c, gap·(2 − gap)), so most vectors match bit for bit, not just within 1e-9.
