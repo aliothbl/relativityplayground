@@ -59,5 +59,5 @@ Same mechanics as i18n-pt-routing and i18n-pt-review: add `es` to `LOCALES`, gen
 ## Acceptance criteria
 
 - [x] /es/ builds every page from es.json with the parity guard green (2026-12-13 15:03, commit `3d3389d`, verify: exit 0) | verify: `cd web && npm run i18n && npx playwright test i18n --grep es-pages`
-- [ ] A native Spanish reviewer signed off the checklist for every page, tab and drawer | evidence: manual @aliothbl
-- [ ] es is public: switcher, hreflang, root detection for es browsers, no noindex on /es/ | verify: `cd web && npx playwright test i18n --grep es-public`
+- [x] A native Spanish reviewer signed off the checklist for every page, tab and drawer | evidence: manual @aliothbl (2026-12-14 05:39, commit `5f65ec4`, evidence: manual @aliothbl: owner (native Cuban) 2026-12-14 05:38 "Ya revise, todo esta bien con el español" — checklist in evidence/es-review-checklist.md)
+- [x] es is public: switcher, hreflang, root detection for es browsers, no noindex on /es/ (2026-12-14 06:05, commit `5f65ec4`, verify: exit 0) | verify: `cd web && npx playwright test i18n --grep es-public`

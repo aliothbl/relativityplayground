@@ -18,8 +18,8 @@ describe("locales", () => {
   });
 
   it("offers public locales plus the current one", () => {
-    expect(switcherLocales("en")).toEqual(["en", "pt"]);
-    expect(switcherLocales("pt")).toEqual(["en", "pt"]);
+    expect(switcherLocales("en")).toEqual(["en", "pt", "es"]);
+    expect(switcherLocales("pt")).toEqual(["en", "pt", "es"]);
     expect(switcherLocales("es")).toEqual(["en", "pt", "es"]);
   });
 

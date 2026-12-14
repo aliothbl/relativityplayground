@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-13 21:38
+**Last updated:** 2026-12-14 06:05
 **Where I am:** ACTIVE on branch feat/i18n-es-review (pushed, no PR yet). Owner stopped for the day (21:38 "Por hoje deu!"). Criterion 1 [x]. All glossary decisions closed (21:13; drafts confirmed, no text change). Owner = native reviewer (Cuban).
 **Next step (on return):**
 1. Owner reads the preview https://feat-i18n-es-review-relativityplayground.alioth-latour.workers.dev/es/ screen by screen with evidence/es-review-checklist.md (glossary section done; screens + es-review-sheet.md pending).
@@ -59,3 +59,14 @@ Owner 2026-12-13 16:36, asked who reviews the Spanish: "Yo, soy cubano". The own
 ## 2026-12-13 21:37 — [decision] Glossary decisions closed: drafts confirmed
 
 ⎿ commit 042bb1a+dirty · 1 file changed, 5 insertions(+), 5 deletions(-)
+
+## 2026-12-14 06:05 — [note] verify: 1/1 criteria passed (commit `5f65ec4`)
+
+- PASS: es is public: switcher, hreflang, root detection for es bro…
+
+## 2026-12-14 06:05 — [completion] Owner sign-off; es public
+
+Owner (native reviewer, Cuban) 2026-12-14 05:38: "Ya revise, todo esta bien con el español" — the screen review is done, no wording fixes. Criterion 2 [x] with that quote; every checklist item marked.
+PUBLIC_LOCALES += "es" (web/src/lib/locales.ts). Tests that hardcoded the public set updated: locales.test.ts switcherLocales, i18n.spec.ts pt combo + pt-public option lists now include "Español". es-public defined and passing → criterion 3 [x] via specctl verify. es-pages now skips by design (its noindex/no-hreflang checks only apply while es is non-public, same as pt-routing); criterion 1 was verified on 2026-12-13 15:03 before the flip.
+Vitest 1106/1106, Playwright 126 passed + 3 skipped, astro check 0 errors, lint clean, build ok. Feature doc web/i18n updated (es public, GLOSSARY_ES, owner term choices).
+⎿ commit 5f65ec4+dirty · 7 files changed, 47 insertions(+), 42 deletions(-)
