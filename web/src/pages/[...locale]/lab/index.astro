@@ -1,0 +1,55 @@
+---
+import LabDemo from "../../../components/lab/LabDemo";
+import Base from "../../../layouts/Base.astro";
+import { LAB_MODULES } from "../../../lab/modules";
+import { type Locale, localeHref, localeStaticPaths } from "../../../lib/locales";
+import { m } from "../../../paraglide/messages.js";
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const opts = { locale };
+const shipped = LAB_MODULES.filter((mod) => mod.shipped);
+const titles = {
+  "train-light": m.lab_module_train_light,
+  "light-clock": m.lab_module_light_clock,
+  simultaneity: m.lab_module_simultaneity,
+  "twins-live": m.lab_module_twins_live,
+  minkowski: m.lab_module_minkowski,
+  starflight: m.lab_module_starflight,
+  "general-relativity": m.lab_module_general_relativity,
+} as const;
+// The trail stays out of search and out of the home page until delivery 3A ships
+// (SPEC lab-3a-launch signs it off).
+---
+
+<Base
+  locale={locale}
+  page="lab"
+  title={`${m.lab_title({}, opts)} · ${m.site_name({}, opts)}`}
+  description={m.lab_description({}, opts)}
+  noindex
+>
+  <h1 class="text-2xl font-bold text-balance">{m.lab_title({}, opts)}</h1>
+  <p class="mt-2">{m.lab_intro({}, opts)}</p>
+
+  <h2 class="mt-8 text-xl font-bold">{m.lab_trail_heading({}, opts)}</h2>
+  {
+    shipped.length === 0 ? (
+      <p class="mt-2" data-testid="lab-trail-empty">{m.lab_trail_empty({}, opts)}</p>
+    ) : (
+      <ol class="mt-2 space-y-2" data-testid="lab-trail">
+        {shipped.map((mod) => (
+          <li>
+            <a href={localeHref(locale, `/lab/${mod.id}/`)} class="underline" data-testid={`lab-trail-${mod.id}`}>
+              {m.lab_module_number({ n: mod.n }, opts)}: {titles[mod.id]({}, opts)}
+            </a>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+
+  <h2 class="mt-8 text-xl font-bold">{m.lab_demo_heading({}, opts)}</h2>
+  <LabDemo client:visible locale={locale} />
+</Base>
