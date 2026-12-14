@@ -6,4 +6,6 @@
 
 ::: relativity_playground.gravity
 
+::: relativity_playground.kinematics
+
 ::: relativity_playground.constants

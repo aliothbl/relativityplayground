@@ -26,6 +26,7 @@ from .constants import (
     EARTH_RADIUS,
     KILOMETER,
     LIGHT_YEAR,
+    SPEED_OF_LIGHT,
     SUN_MASS,
     SUN_RADIUS,
 )
@@ -46,6 +47,15 @@ from .gravity import (
     gps_drift,
     orbit_clock_rate,
     weak_field_terms,
+)
+from .kinematics import (
+    add_velocities,
+    beaming,
+    light_clock,
+    lorentz_event,
+    newton_shortfall,
+    simultaneity_offset,
+    spacetime_interval,
 )
 from .special import (
     aberration_angle,
@@ -400,9 +410,77 @@ def _effects_cases() -> Iterator[dict[str, Any]]:
                 }
 
 
+ADDENDS = ("-1", "-0.9", "-0.5", "0", "1e-7", "0.1", "0.5", "0.8", "0.99", "0.999999", "1")
+FRAME_SPEEDS = ("-0.6", "0", "1e-7", "0.1", "0.5", "0.8", "0.99", "0.999999")
+CLOCK_SPEEDS = (("beta", "0"), ("beta", "0.3"), ("beta", "0.6"), ("beta", "0.99"), ("gap", "1e-6"))
+MIRROR_DISTANCES_M = ("0.15", "1", "1000")
+EVENTS = (("0", "0"), ("200", "0"), ("-200", "0"), ("100", "1e-6"), ("1000", "1e-6"), ("-3e8", "2"))
+TRAIN_LENGTHS_M = ("0", "400", "1e6")
+
+
+def _kinematics_cases() -> Iterator[dict[str, Any]]:
+    kmh = 1000.0 / 3600.0
+    pairs = [(float(u), float(v)) for u in ADDENDS for v in FRAME_SPEEDS if abs(float(v)) < 1]
+    # The spec's low-speed case: a ball at 100 km/h on a train at 300 km/h.
+    pairs.append((100.0 * kmh / SPEED_OF_LIGHT, 300.0 * kmh / SPEED_OF_LIGHT))
+    for u, v in pairs:
+        yield {
+            "fn": "add_velocities",
+            "input": {"u": u, "v": v},
+            "expected": {"w": add_velocities(u, v), "shortfall": newton_shortfall(u, v)},
+        }
+    for kind, s in CLOCK_SPEEDS:
+        for d in MIRROR_DISTANCES_M:
+            clock = light_clock(float(d), **_speed(kind, s))
+            yield {
+                "fn": "light_clock",
+                "input": {"mirror_distance": float(d), **_speed(kind, s)},
+                "expected": {
+                    "proper_tick": clock.proper_tick,
+                    "observed_tick": clock.observed_tick,
+                    "gamma": clock.gamma,
+                    "rest_leg": clock.rest_leg,
+                    "travel_leg": clock.travel_leg,
+                    "path": clock.path,
+                },
+            }
+    for kind, s in EFFECT_SPEEDS:
+        for x, t in EVENTS:
+            xp, tp = lorentz_event(float(x), float(t), **_speed(kind, s))
+            yield {
+                "fn": "lorentz_event",
+                "input": {"x": float(x), "t": float(t), **_speed(kind, s)},
+                "expected": {"x": xp, "t": tp},
+            }
+        for length in TRAIN_LENGTHS_M:
+            yield {
+                "fn": "simultaneity_offset",
+                "input": {"proper_length": float(length), **_speed(kind, s)},
+                "expected": {"dt": simultaneity_offset(float(length), **_speed(kind, s))},
+            }
+        for a in EFFECT_ANGLES:
+            yield {
+                "fn": "beaming",
+                "input": {"theta": float(a), **_speed(kind, s)},
+                "expected": {"boost": beaming(float(a), **_speed(kind, s))},
+            }
+    for x, t in EVENTS:
+        yield {
+            "fn": "spacetime_interval",
+            "input": {"dx": float(x), "dt": float(t)},
+            "expected": {"interval": spacetime_interval(float(x), float(t))},
+        }
+
+
 def build() -> dict[str, Any]:
     """Return the full vector document."""
-    all_cases = [*_cases(), *_curvature_cases(), *_gravity_cases(), *_effects_cases()]
+    all_cases = [
+        *_cases(),
+        *_curvature_cases(),
+        *_gravity_cases(),
+        *_effects_cases(),
+        *_kinematics_cases(),
+    ]
     cases = [{"id": i, **c} for i, c in enumerate(all_cases, start=1)]
     return {
         "schema": SCHEMA,

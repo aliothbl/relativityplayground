@@ -1,16 +1,16 @@
 # SPEC-20261214-1115: lib kinematics v04
 
-**Status:** draft
+**Status:** active
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-14 11:15
-**Activated:** —
+**Activated:** 2026-12-14 11:22
 **Completed:** —
 **Paused at:** —
 **Final commit:** —
 **Keywords:** lib, kinematics, velocity-addition, light-clock, lorentz-transform, simultaneity, causality, beaming, v0.4
 **Features:** lib
-**Branch:** —
+**Branch:** feat/lib-kinematics-v04
 **Program:** didactic-lab
 **Workspace:** —
 **Origin:** User 2026-12-14 11:13 pasted "Fase 3 — Laboratório didático" (recorded as docs/didactic-lab-spec.md); 11:14 chose deliveries 3A 1-2 · 3B 3-5 · 3C 6-7, Spanish alongside with owner review, clean science-book style, owner reviews for now
@@ -58,5 +58,5 @@ New `python/src/relativity_playground/kinematics.py`, vectors added to the share
 
 ## Acceptance criteria
 
-- [ ] Every reference case and property test passes | verify: `cd python && uv run pytest -q tests/test_kinematics.py`
-- [ ] Full library suite, Ruff and mypy stay green; version is 0.4.0 | verify: `cd python && uv run pytest -q && uv run ruff check && uv run mypy src && grep -q '^version = "0.4.0"' pyproject.toml`
+- [x] Every reference case and property test passes (2026-12-14 11:26, commit `7501f38`, verify: exit 0) | verify: `cd python && uv run pytest -q tests/test_kinematics.py`
+- [x] Full library suite, Ruff and mypy stay green; version is 0.4.0 (2026-12-14 11:26, commit `7501f38`, verify: exit 0) | verify: `cd python && uv run pytest -q && uv run ruff check && uv run mypy src && grep -q '^version = "0.4.0"' pyproject.toml`

@@ -26,6 +26,7 @@ nav:
   - Curvature (general relativity): curvature.md
   - Clocks in gravity: gravity.md
   - What a traveler sees: effects.md
+  - "Kinematics: why relativity works": kinematics.md
   - API reference: api.md
 
 plugins:

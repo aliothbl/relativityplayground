@@ -2,6 +2,18 @@
 
 All notable changes to `relativity-playground`. Versions follow [SemVer](https://semver.org/).
 
+## 0.4.0 — 2026-12-14
+
+### Added
+- `kinematics` module, the formulas behind the Didactic Lab:
+  - `add_velocities`: light stays exactly c;
+  - `newton_shortfall`: computed without cancellation;
+  - `light_clock` and its Pythagoras triangle (`LightClock`);
+  - `lorentz_event`, `simultaneity_offset`;
+  - `spacetime_interval`, `interval_class`, `order_can_flip`;
+  - `beaming` (D⁴).
+- Test vectors for every new function (1053 cases in all); docs page "Kinematics: why relativity works".
+
 ## 0.3.0 — 2026-12-12
 
 ### Added

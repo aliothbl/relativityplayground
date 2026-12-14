@@ -1,6 +1,6 @@
 """relativity-playground: exact relativity formulas behind relativityplayground.com."""
 
-from . import constants, curvature, gravity, special
+from . import constants, curvature, gravity, kinematics, special
 from .curvature import (
     buchdahl_radius,
     clock_rate,
@@ -21,6 +21,18 @@ from .gravity import (
     orbit_clock_rate,
     weak_field_terms,
 )
+from .kinematics import (
+    LightClock,
+    add_velocities,
+    beaming,
+    interval_class,
+    light_clock,
+    lorentz_event,
+    newton_shortfall,
+    order_can_flip,
+    simultaneity_offset,
+    spacetime_interval,
+)
 from .special import (
     TripTimes,
     TwinAges,
@@ -34,16 +46,19 @@ from .special import (
     twin_ages,
 )
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 __all__ = [
     "GPS_ORBIT_RADIUS",
     "GpsDrift",
+    "LightClock",
     "TripTimes",
     "TwinAges",
     "WeakField",
     "__version__",
     "aberration_angle",
+    "add_velocities",
+    "beaming",
     "buchdahl_radius",
     "circular_orbit_speed",
     "clock_rate",
@@ -58,12 +73,20 @@ __all__ = [
     "flamm_slope",
     "gps_drift",
     "gravity",
+    "interval_class",
+    "kinematics",
     "light_bending",
+    "light_clock",
+    "lorentz_event",
     "lorentz_factor",
+    "newton_shortfall",
     "observed_wavelength",
     "orbit_clock_rate",
+    "order_can_flip",
     "schwarzschild_radius",
     "seconds_lost_per_year",
+    "simultaneity_offset",
+    "spacetime_interval",
     "special",
     "trip_times",
     "twin_ages",
