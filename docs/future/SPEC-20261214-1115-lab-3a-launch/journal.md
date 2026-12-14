@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-14 17:39
+**Last updated:** 2026-12-14 17:41
 **Where I am:** criteria 1–2 [x]; 3–4 wait for the owner's review (kit in evidence/); 5 needs production after merge.
 **Next step:** owner reviews with evidence/review-kit.md + strings-3A.md → apply fixes → sign-off quotes on 3 and 4 → merge (publishes) → pause/resume pattern for 5 (verify against production) → close.
 **Last decision:** publication (noindex lift + home link) is on the branch but merges only after sign-off (invariant).
@@ -52,3 +52,15 @@ fps: tests "3A-fps" (×4 CPU throttling) — train-light and light-clock median 
 
 Owner (2026-12-14 17:38, screenshot of the lab's "Animation speed" combo): "Ao abrir esta combo o fundo fica preto e não da para ver o numero"; then "O mesmo com a combo do idiomma". Cause: every <select> is bg-transparent, so the native option list had no explicit colors in the dark theme. Fix in web/src/styles/global.css: `select option` gets paper/ink, swapped under html[data-theme="dark"] — covers every select on the site (lab rate, language, unit pickers). e2e "3A dark-select" checks computed option colors in dark for lab-rate and language-select.
 ⎿ commit c0c2ff0+dirty · 2 files changed, 33 insertions(+)
+
+## 2026-12-14 17:40 — [decision] Owner signed off physics and texts (criterion 3)
+
+Owner 2026-12-14 17:39: "Aprovo física e textos em en/pt/es". Review produced one fix (dark-theme select popups, logged 17:38); no text or physics changes requested. Criterion 3 [x]. Remaining: usability approval (criterion 4), then merge → production shared-link check (criterion 5).
+⎿ commit 6f28d87+dirty · 1 file changed, 1 insertion(+), 1 deletion(-)
+
+## 2026-12-14 17:41 — [decision] Owner approved usability (criterion 4); pausing to merge for the production check
+
+Owner 2026-12-14 17:41: "Aprovo a usabilidade". Criterion 4 [x]. Criterion 5 needs the merged build on production (shared links + hydration fix), but main cannot hold an active SPEC (R.2): same sequence as i18n-en-unprefixed — pause on this branch → merge PR #52 (publishes the lab) → verify against production → resume on a close/ branch → close.
+⎿ commit 6f28d87+dirty · 2 files changed, 8 insertions(+), 3 deletions(-)
+
+## 2026-12-14 17:41 — [note] Paused: merge PR #52 to production so criterion 5 (shared links on production) can be verified; resume on close/lab-3a-launch
