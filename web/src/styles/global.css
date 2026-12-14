@@ -14,3 +14,14 @@ html {
 html[data-theme="dark"] {
   color-scheme: dark;
 }
+
+/* Native <select> popups: the selects are transparent, so give their options the page colors
+   explicitly — otherwise some browsers draw the dark-theme list black on black. */
+select option {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+html[data-theme="dark"] select option {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}

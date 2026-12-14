@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
-import { decodeLab, encodeLab } from "../../lab/engine/codec";
+import { useState } from "react";
 import { exploreUnlocked, type FlowState } from "../../lab/engine/flow";
 import { blend } from "../../lab/engine/frames";
+import { useLabUrl } from "../../lab/engine/useLabUrl";
 import {
   prefersReducedMotion,
   useSimClock,
@@ -98,45 +98,13 @@ function Clock({
 /** Lab module 2 (SPEC lab-light-clock): a light clock on the train and one on the platform. */
 export default function LightClock({ locale }: { locale: Locale }) {
   const o = { locale };
-  const initial = useMemo(
-    () =>
-      decodeLab<Params>(
-        typeof location === "undefined" ? "" : location.search,
-        SPECS,
-        FRAMES,
-      ),
-    [],
-  );
-  const [flow, setFlow] = useState<FlowState>(initial.flow);
-  const [params, setParams] = useState<Params>(initial.params);
-  const [frame, setFrame] = useState(initial.frame);
-  const [from, setFrom] = useState(initial.frame);
   const [k, setK] = useState(1);
-  const c = useSimClock(DURATION, { rate: initial.rate, t: initial.t ?? 0 });
+  const c = useSimClock(DURATION);
+  const { flow, setFlow, params, setParams, frame, setFrame, from, setFrom } =
+    useLabUrl<Params>(SPECS, FRAMES, c);
   const unlocked = exploreUnlocked(flow);
   // Until the reveal the scene is the question's: the train at 60%.
   const p: Params = unlocked ? params : { ...params, tv: PREDICTION.trainBeta };
-
-  useEffect(() => {
-    const q = encodeLab<Params>(
-      {
-        flow,
-        frame,
-        rate: c.clock.rate,
-        t: c.clock.playing ? null : c.clock.t,
-        params,
-      },
-      SPECS,
-    );
-    history.replaceState(null, "", location.pathname + q + location.hash);
-  }, [
-    flow,
-    frame,
-    params,
-    c.clock.rate,
-    c.clock.playing,
-    c.clock.playing ? 0 : c.clock.t,
-  ]);
 
   function switchTo(next: number) {
     if (next === frame) return;

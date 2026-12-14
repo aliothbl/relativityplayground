@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { decodeLab, encodeLab } from "../../lab/engine/codec";
+import { useRef, useState } from "react";
 import { exploreUnlocked, type FlowState } from "../../lab/engine/flow";
 import { blend, positionInFrame } from "../../lab/engine/frames";
+import { useLabUrl } from "../../lab/engine/useLabUrl";
 import {
   prefersReducedMotion,
   useSimClock,
@@ -56,46 +56,14 @@ function view(f: number, tau: number) {
 
 export default function LabDemo({ locale }: { locale: Locale }) {
   const o = { locale };
-  const initial = useMemo(
-    () =>
-      decodeLab(
-        typeof location === "undefined" ? "" : location.search,
-        SPECS,
-        2,
-      ),
-    [],
-  );
-  const [flow, setFlow] = useState<FlowState>(initial.flow);
-  const [frame, setFrame] = useState(initial.frame);
-  const [from, setFrom] = useState(initial.frame);
   const [k, setK] = useState(1);
-  const c = useSimClock(DURATION, {
-    rate: initial.rate,
-    t: initial.t ?? 0,
-    loop: true,
-  });
+  const c = useSimClock(DURATION, { loop: true });
+  const { flow, setFlow, frame, setFrame, from, setFrom } = useLabUrl(
+    SPECS,
+    2,
+    c,
+  );
   const raf = useRef(0);
-
-  // Keep the URL in step with the scene (shareable link, no cookie).
-  useEffect(() => {
-    const q = encodeLab(
-      {
-        flow,
-        frame,
-        rate: c.clock.rate,
-        t: c.clock.playing ? null : c.clock.t,
-        params: {},
-      },
-      SPECS,
-    );
-    history.replaceState(null, "", location.pathname + q + location.hash);
-  }, [
-    flow,
-    frame,
-    c.clock.rate,
-    c.clock.playing,
-    c.clock.playing ? 0 : c.clock.t,
-  ]);
 
   function switchTo(next: number) {
     if (next === frame) return;

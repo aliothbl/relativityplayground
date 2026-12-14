@@ -533,5 +533,8 @@
   "lab_lc_math_intro": "Medio tic (de un espejo al otro), con tus números:",
   "lab_lc_math_pythagoras": "Pitágoras en el triángulo",
   "lab_lc_math_solve": "Despejando t",
-  "lab_lc_math_numbers": "Tus números"
+  "lab_lc_math_numbers": "Tus números",
+  "home_lab_heading": "¿Quieres entender por qué?",
+  "home_lab_intro": "El Laboratorio didáctico arma la relatividad paso a paso: predice qué pasa, míralo pasar y luego cambia a la vista del otro observador.",
+  "home_lab_cta": "Abrir el Laboratorio didáctico"
 }

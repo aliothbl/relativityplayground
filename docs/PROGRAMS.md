@@ -3,8 +3,8 @@
 > GENERATED — specctl index — DO NOT EDIT
 
 ## didactic-lab — open · 5/13 · owner @aliothbl
-- ready: SPEC-20261214-1115-lab-3a-launch
 - blocked: SPEC-20261214-1115-lab-simultaneity (waits on SPEC-20261214-1115-lab-3a-launch), SPEC-20261214-1115-lab-twins-live (waits on SPEC-20261214-1115-lab-3a-launch), SPEC-20261214-1115-lab-minkowski (waits on SPEC-20261214-1115-lab-simultaneity, SPEC-20261214-1115-lab-twins-live), SPEC-20261214-1115-lab-3b-launch (waits on SPEC-20261214-1115-lab-simultaneity, SPEC-20261214-1115-lab-twins-live, SPEC-20261214-1115-lab-minkowski), SPEC-20261214-1115-lab-starflight (waits on SPEC-20261214-1115-lab-3b-launch), SPEC-20261214-1115-lab-general-relativity (waits on SPEC-20261214-1115-lab-3b-launch), SPEC-20261214-1115-lab-3c-launch (waits on SPEC-20261214-1115-lab-starflight, SPEC-20261214-1115-lab-general-relativity)
+- paused: SPEC-20261214-1115-lab-3a-launch (resume: specctl resume)
 - done: SPEC-20261214-1115-lib-kinematics-v04, SPEC-20261214-1115-web-kinematics-mirror, SPEC-20261214-1115-lab-engine, SPEC-20261214-1115-lab-train-light, SPEC-20261214-1115-lab-light-clock
 
 ## relativity-playground — done · 26/26 · owner @aliothbl

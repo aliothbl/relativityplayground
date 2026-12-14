@@ -59,4 +59,11 @@ const opts = { locale };
     class="mt-6 inline-block rounded-lg bg-accent px-4 py-2 font-semibold text-white"
     data-testid="home-fabric-link">{m.home_fabric_cta({}, opts)}</a
   >
+  <h2 class="mt-12 text-xl font-bold text-balance">{m.home_lab_heading({}, opts)}</h2>
+  <p class="mt-4">{m.home_lab_intro({}, opts)}</p>
+  <a
+    href={localeHref(locale, "/lab/")}
+    class="mt-6 inline-block rounded-lg bg-accent px-4 py-2 font-semibold text-white"
+    data-testid="home-lab-link">{m.home_lab_cta({}, opts)}</a
+  >
 </Base>
