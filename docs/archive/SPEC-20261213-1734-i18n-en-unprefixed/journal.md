@@ -2,33 +2,33 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-14 10:59
-**Where I am:** start — nothing done yet
-**Next step:** <first concrete step>
-**Last decision:** —
+**Last updated:** 2026-12-14 11:09
+**Where I am:** DONE — 4/4 criteria [x]. Code merged (PR #44, 1f932a8) and live; closing on branch close/i18n-en-unprefixed.
+**Next step:** close → PR → merge. Program relativity-playground: `specctl next`.
+**Last decision:** one `[...locale]` route tree, English unprefixed (DEC-20261214-en-unprefixed); paused 10:5x only to deploy, resumed 11:07 to verify production.
 **Current blocker:** none
-**On resume, read:** this SPEC's main.md
+**On resume, read:** digest.md
 
 ### Phases
 | # | Description | Status | Updated |
 |---|---|---|---|
-| 1 | <phase> | pending | 2026-12-14 09:47 |
+| 1 | Routes: [...locale], localeHref, Base, switcher, manifest, root detection in en home | done | 2026-12-14 10:20 |
+| 2 | Tests (en-unprefixed, root-detect, all specs unprefixed), docs | done | 2026-12-14 10:30 |
+| 3 | Preview check, merge PR #44, production 301 verified | done | 2026-12-14 11:08 |
 
 ### Confirmed facts / Likely inferences / Open questions
-<!-- anti-hallucination by structure: separate what is KNOWN (verified in code/tests) from what is a GUESS (inferred) from what is OPEN. Never treat an inference as a fact. -->
-- fact:
-- inference:
-- question:
+- fact: production /en/space-trip/?v=1&d=mars → 301 Location /space-trip/?v=1&d=mars; /en/ and /en → /; /og/en/*.png untouched (verified 2026-12-14 11:08).
+- fact: BASE_URL=https://relativityplayground.com playwright i18n+smoke: 10 passed.
+- fact: Workers static assets `_redirects` keeps the query on a splat 301.
+- inference: search engines will swap /en/ URLs for the unprefixed ones over the next weeks (301 + canonical).
+- question: none.
 
 ### Key user answers
+- 2026-12-13 17:33 "faz o meio-termo, inglês sem prefixo depois do espanhol" (origin).
+- 2026-12-14 09:41 "Sí, activa el i18n-en-unprefixed".
 
 ### Failed attempts
-
-### Files touched
-
-### Where I stopped
-
-### Sessions (max 5 lines + 1 aggregate)
+- First BASE_URL run against the preview hit test timeouts (network page loads); fixed with test.setTimeout, behaviour unchanged.
 
 ## LOG (append-only — NEVER edit old entries)
 <!-- types: activation discovery decision attempt blocker unblock refactor note completion | new entry: specctl log -->
@@ -59,3 +59,14 @@ Branch preview (feat-i18n-en-unprefixed…workers.dev): /en/space-trip/?v=1&d=ma
 ⎿ commit d104171+dirty · 3 files changed, 16 insertions(+), 5 deletions(-)
 
 ## 2026-12-14 10:59 — [note] Paused: Merge to deploy: criterion 2 (production 301 for /en/ URLs) can only be verified after the code is live; already proven on the branch preview. Resume right after the deploy to verify it and close (same sequence as SPEC i18n-es).
+
+## 2026-12-14 11:07 — [unblock] Resumed (resume)
+
+## 2026-12-14 11:07 — [note] verify: 1/1 criteria passed (commit `1f932a8`)
+
+- PASS: Every old /en/ URL (with a query) answers 301 to the same p…
+
+## 2026-12-14 11:09 — [completion] Production verified; 4/4 criteria
+
+Resumed 11:07 after PR #44 merged (1f932a8) and deployed. Criterion 2 verify PASS on production (301 Location /space-trip/?v=1&d=mars). BASE_URL=https://relativityplayground.com playwright i18n+smoke: 10 passed. Completed entries added to web/i18n, web/shell, infra.
+⎿ commit 1f932a8+dirty · 6 files changed, 4 insertions(+), 130 deletions(-)
