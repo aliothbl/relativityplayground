@@ -22,6 +22,7 @@
 - SPEC-20261212-1448-site-donate | 2026-12-13 | `c964095` | Ko-fi donate links in the footer and on the results card
 - SPEC-20261213-1316-i18n-pt-routing | 2026-12-13 | `da4ce11` | Language switcher row, per-locale manifest, lang/og:locale/noindex per locale in Base
 - SPEC-20261213-1316-i18n-pt-review | 2026-12-13 | `fc81cb9` | Language switcher becomes a combo (select); pt public
+- SPEC-20261213-1734-i18n-en-unprefixed | 2026-12-14 | `1f932a8` | English at unprefixed URLs (one [...locale] tree), old /en/ URLs 301 with query, root = English home with first-visit detection
 ### Planned (future/)
 
 ## Current state

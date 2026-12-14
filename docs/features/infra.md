@@ -14,6 +14,7 @@
 ### Completed
 - SPEC-20261211-0904-web-scaffold | 2026-12-11 | `53a28db` | Web scaffold: Astro + TS, i18n, theme, tests, CI
 - SPEC-20261211-0904-phase1-launch | 2026-12-13 | `e041f9b` | Phase 1 launch: .com on HTTPS, .online 301, cookieless Web Analytics, Lighthouse ≥ 90 gate, owner usability approval
+- SPEC-20261213-1734-i18n-en-unprefixed | 2026-12-14 | `1f932a8` | English at unprefixed URLs (one [...locale] tree), old /en/ URLs 301 with query, root = English home with first-visit detection
 ### Planned (future/)
 
 ## Current state

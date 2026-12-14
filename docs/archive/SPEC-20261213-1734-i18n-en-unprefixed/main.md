@@ -1,16 +1,17 @@
 # SPEC-20261213-1734: i18n en unprefixed
 
-**Status:** paused
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-13 17:34
 **Activated:** 2026-12-14 09:47
-**Completed:** —
+**Completed:** 2026-12-14 11:09
 **Paused at:** 2026-12-14 10:59 — Merge to deploy: criterion 2 (production 301 for /en/ URLs) can only be verified after the code is live; already proven on the branch preview. Resume right after the deploy to verify it and close (same sequence as SPEC i18n-es).
-**Final commit:** —
+**Resumed at:** 2026-12-14 11:07
+**Final commit:** `1f932a8`
 **Keywords:** i18n, url, prefix, prefixDefaultLocale, redirect, 301, hreflang, canonical, root-detection
 **Features:** web/i18n, web/shell, infra
-**Branch:** feat/i18n-en-unprefixed
+**Branch:** close/i18n-en-unprefixed
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** User 2026-12-13 17:32 asked "Mas precisamos do idioma na url?"; offered (1) keep /en/, (2) no locale in URLs, (3) English unprefixed; 17:33: "faz o meio-termo, inglês sem prefixo depois do espanhol"
@@ -63,6 +64,6 @@ Decide at activation between `prefixDefaultLocale: false` with an optional local
 ## Acceptance criteria
 
 - [x] English pages answer at unprefixed paths with canonical/og:url/hreflang en pointing there, /pt/ and /es/ unchanged, and the combo keeps page and query across all three (2026-12-14 10:37, commit `d104171`, verify: exit 0) | verify: `cd web && npx playwright test i18n --grep en-unprefixed`
-- [ ] Every old /en/ URL (with a query) answers 301 to the same path without /en on production | verify: `curl -sI 'https://relativityplayground.com/en/space-trip/?v=1&d=mars' | grep -iqE '^location: (https://relativityplayground.com)?/space-trip/\?v=1&d=mars'`
+- [x] Every old /en/ URL (with a query) answers 301 to the same path without /en on production (2026-12-14 11:07, commit `1f932a8`, verify: exit 0) | verify: `curl -sI 'https://relativityplayground.com/en/space-trip/?v=1&d=mars' | grep -iqE '^location: (https://relativityplayground.com)?/space-trip/\?v=1&d=mars'`
 - [x] The root sends a first-time Portuguese or Spanish browser to /pt/ or /es/, keeps English and remembered-English visitors at / (2026-12-14 10:37, commit `d104171`, verify: exit 0) | verify: `cd web && npx playwright test i18n --grep root-detect`
 - [x] Full suites, lint and the Lighthouse gate stay green (2026-12-14 10:40, commit `d104171`, verify: exit 0) | verify: `cd web && npm test && npm run lint && npx playwright test && npm run lighthouse`
