@@ -3,8 +3,16 @@
  * shapes, thin lines, the site palette. Coordinates are scene metres (x right, y down).
  */
 
-/** A platform from x0 to x1 with a post at each end; the ground line is y = 20. */
-export function Platform({ x0, x1 }: { x0: number; x1: number }) {
+/** A platform from x0 to x1 with a post at each end; its surface is at y (default 20). */
+export function Platform({
+  x0,
+  x1,
+  y = 20,
+}: {
+  x0: number;
+  x1: number;
+  y?: number;
+}) {
   return (
     <g
       data-testid="lab-platform"
@@ -13,24 +21,24 @@ export function Platform({ x0, x1 }: { x0: number; x1: number }) {
     >
       <rect
         x={x0}
-        y={20}
+        y={y}
         width={Math.max(x1 - x0, 0)}
         height={10}
         className="fill-slate-300 dark:fill-slate-600"
       />
       <line
         x1={x0}
-        y1={20}
+        y1={y}
         x2={x0}
-        y2={-10}
+        y2={y - 30}
         className="stroke-slate-500"
         strokeWidth={2}
       />
       <line
         x1={x1}
-        y1={20}
+        y1={y}
         x2={x1}
-        y2={-10}
+        y2={y - 30}
         className="stroke-slate-500"
         strokeWidth={2}
       />
@@ -38,30 +46,41 @@ export function Platform({ x0, x1 }: { x0: number; x1: number }) {
   );
 }
 
-/** A train car from x0 (back) to x1 (front), wheels on y = 20. */
-export function Train({ x0, x1 }: { x0: number; x1: number }) {
+/** A train car from x0 (back) to x1 (front), roof at y = top (default −22), wheels on y = 20. */
+export function Train({
+  x0,
+  x1,
+  top = -22,
+  windows = true,
+}: {
+  x0: number;
+  x1: number;
+  top?: number;
+  windows?: boolean;
+}) {
   const w = Math.max(x1 - x0, 0);
   return (
     <g data-testid="lab-train" data-x0={x0.toFixed(1)} data-x1={x1.toFixed(1)}>
       <rect
         x={x0}
-        y={-22}
+        y={top}
         width={w}
-        height={34}
+        height={12 - top}
         rx={6}
         className="fill-indigo-500 dark:fill-indigo-400"
       />
-      {Array.from({ length: 4 }, (_, i) => (
-        <rect
-          key={i}
-          x={x0 + (w * (i + 0.25)) / 4}
-          y={-16}
-          width={w / 8}
-          height={12}
-          rx={2}
-          className="fill-indigo-100 dark:fill-indigo-900"
-        />
-      ))}
+      {windows &&
+        Array.from({ length: 4 }, (_, i) => (
+          <rect
+            key={i}
+            x={x0 + (w * (i + 0.25)) / 4}
+            y={-16}
+            width={w / 8}
+            height={12}
+            rx={2}
+            className="fill-indigo-100 dark:fill-indigo-900"
+          />
+        ))}
       <circle
         cx={x0 + w * 0.15}
         cy={16}

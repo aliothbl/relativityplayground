@@ -28,10 +28,13 @@ test.describe("lab engine", () => {
         "content",
         "noindex",
       );
-      // Shipped modules are listed in trail order (module 1 since SPEC lab-train-light).
+      // Shipped modules are listed in trail order (modules 1–2 since SPEC lab-light-clock).
       await expect(
         page.getByTestId("lab-trail").locator("a").first(),
       ).toHaveAttribute("href", `${prefix}/lab/train-light/`);
+      await expect(
+        page.getByTestId("lab-trail").locator("a").nth(1),
+      ).toHaveAttribute("href", `${prefix}/lab/light-clock/`);
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(360);
@@ -403,5 +406,205 @@ test.describe("lab module 1: train and light", () => {
         Number(await page.getByTestId("lab-photon").getAttribute("data-x")),
       )
       .toBeGreaterThan(300);
+  });
+});
+
+test.describe("lab module 2: light clock", () => {
+  const ticks = async (page: Page) => [
+    await page.getByTestId("lc-train-ticks").textContent(),
+    await page.getByTestId("lc-platform-ticks").textContent(),
+  ];
+
+  test("light-clock-scene: prediction, 0.6c → γ 1.25 and 4 train ticks per 5, zigzag from the platform, straight from the train, mirror distance does not change the ratio", async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    await open(page, "/lab/light-clock/");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      "noindex",
+    );
+    // Locked until the reveal; the train clock's count and γ are hidden.
+    await expect(page.getByTestId("lc-tv")).toBeDisabled();
+    await expect(page.getByTestId("lc-train-ticks")).toHaveText("?");
+    await expect(page.getByTestId("lc-gamma")).toContainText("?");
+    await page.getByTestId("lab-predict").click();
+    await page.getByTestId("lab-option-2").check(); // "both the same"
+    await page.getByTestId("lab-reveal").click();
+    await expect(page.getByTestId("lab-verdict")).toHaveAttribute(
+      "data-correct",
+      "false",
+    );
+    await expect(page.getByTestId("lab-verdict")).toContainText("zigzag");
+    await page.getByTestId("lab-explore").click();
+    await expect(page.getByTestId("lc-gamma")).toContainText("1.25");
+    await expect(page.getByTestId("lc-bridge")).toHaveAttribute(
+      "href",
+      /\/space-trip\/\?v=1&d=proxima&g=0\.4&/,
+    );
+
+    // The end of the run, platform frame: 4 train ticks per 5, the triangle on the zigzag.
+    await open(page, "/lab/light-clock/?v=1&s=explore&a=0&t=5.2");
+    await expect.poll(() => ticks(page)).toEqual(["4", "5"]);
+    await expect(page.getByTestId("lc-triangle")).toBeVisible();
+    const trainX = async () => num(page, "lc-train-clock", "data-x");
+    const platformX = async () => num(page, "lc-platform-clock", "data-x");
+    // From the platform the train clock moves (zigzag) and the platform clock stays put.
+    const p0 = await platformX();
+    const t0 = await trainX();
+    await page.getByTestId("lab-step-back").click();
+    await expect.poll(trainX).toBeLessThan(t0);
+    expect(await platformX()).toBeCloseTo(p0, 1);
+
+    // From the train: its photon goes straight up and down, the platform clock is the slow one.
+    await page.getByTestId("lab-restart").click();
+    await page.getByTestId("lab-frame-1").click();
+    await expect(page.getByTestId("lab-description")).toContainText(
+      "straight up and down",
+    );
+    await expect(page.getByTestId("lc-triangle")).toHaveCount(0);
+    await open(page, "/lab/light-clock/?v=1&s=explore&a=0&f=1&t=5.2");
+    await expect.poll(() => ticks(page)).toEqual(["5", "4"]);
+    const x0 = await trainX();
+    await page.getByTestId("lab-step-back").click();
+    await expect.poll(() => num(page, "lc-train-clock", "data-h")).not.toBe(0);
+    expect(await trainX()).toBeCloseTo(x0, 1);
+
+    // Mirror distance: ticks shorter, same ratio.
+    await open(page, "/lab/light-clock/?v=1&s=explore&a=0&t=5.2");
+    await page.getByTestId("lc-d-stop-15").click();
+    await expect.poll(() => ticks(page)).toEqual(["8", "10"]);
+    await expect(page.getByTestId("lc-gamma")).toContainText("1.25");
+    // γ follows the speed: 86.6% → 2.
+    await page.getByTestId("lc-tv-stop-87").click();
+    await expect(page.getByTestId("lc-gamma")).toContainText("2");
+    await expect.poll(() => ticks(page)).toEqual(["5", "10"]);
+  });
+
+  test("light-clock-url: every state round-trips and a shared link reopens the same scene and step", async ({
+    page,
+  }) => {
+    await open(page, "/lab/light-clock/");
+    await page.getByTestId("lab-predict").click();
+    await page.getByTestId("lab-option-0").check();
+    await page.getByTestId("lab-reveal").click();
+    await page.getByTestId("lab-explore").click();
+    await page.getByTestId("lc-tv-stop-99").click();
+    await page.getByTestId("lc-d-stop-45").click();
+    await page.getByTestId("lab-frame-1").click();
+    await page.getByTestId("lab-rate").selectOption("0.25");
+    await page.getByTestId("lab-restart").click();
+    for (let i = 0; i < 3; i++)
+      await page.getByTestId("lab-step-forward").click();
+    await expect
+      .poll(() => new URL(page.url()).searchParams.get("t"))
+      .toBe("0.05");
+    const url = new URL(page.url());
+    expect(Object.fromEntries(url.searchParams)).toMatchObject({
+      v: "1",
+      s: "explore",
+      a: "0",
+      f: "1",
+      r: "0.25",
+      tv: "0.99",
+      d: "45",
+    });
+    await open(page, url.pathname + url.search);
+    await expect(page.getByTestId("light-clock")).toHaveAttribute(
+      "data-step",
+      "explore",
+    );
+    await expect(page.getByTestId("light-clock")).toHaveAttribute(
+      "data-frame",
+      "1",
+    );
+    await expect(page.getByTestId("lab-rate")).toHaveValue("0.25");
+    await expect(page.getByTestId("lc-tv-value")).toHaveText("99% of c");
+    await expect(page.getByTestId("lc-d-value")).toHaveText("45 m");
+    await expect(page.getByTestId("lc-gamma")).toContainText("7.089");
+    // Same paused instant: from the train the platform clock has slid back 0.99 · 3 m from its
+    // start, which in this frame sits at −155 + 0.99 · 312 m.
+    await expect
+      .poll(() => num(page, "lc-platform-clock", "data-x"))
+      .toBeCloseTo(-155 + 0.99 * 312 - 0.99 * 3, 0);
+    // The bridge carries the same speed to Space Trip.
+    await page.getByTestId("lc-bridge").click();
+    await expect(page).toHaveURL(/\/space-trip\/\?.*g=0\.01/);
+    // A reveal link keeps the answer; one without an answer reopens at the prediction.
+    await open(page, "/lab/light-clock/?v=1&s=reveal&a=0");
+    await expect(page.getByTestId("lab-verdict")).toHaveAttribute(
+      "data-correct",
+      "true",
+    );
+    await open(page, "/lab/light-clock/?v=1&s=reveal");
+    await expect(page.getByTestId("light-clock")).toHaveAttribute(
+      "data-step",
+      "predict",
+    );
+  });
+
+  test("light-clock-a11y: Why? three depths with step-by-step math, text description, reduce-motion, axe and 360 px in en/pt/es", async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    for (const [prefix, curious, gamma] of [
+      ["", "muon", "1.25"],
+      ["/pt", "múon", "1,25"],
+      ["/es", "muon", "1,25"],
+    ] as const) {
+      await open(page, `${prefix}/lab/light-clock/?v=1&s=explore&a=0`);
+      await expect(page.getByTestId("lc-gamma")).toContainText(gamma);
+      await expect(page.getByTestId("lab-scene")).toHaveAttribute(
+        "aria-label",
+        /.+/,
+      );
+      await expect(page.getByTestId("lab-description")).not.toBeEmpty();
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+        prefix,
+      ).toBeLessThanOrEqual(360);
+      const scan = await new AxeBuilder({ page })
+        .include('[data-testid="light-clock"]')
+        .analyze();
+      expect(
+        scan.violations
+          .filter((v) => ["serious", "critical"].includes(v.impact ?? ""))
+          .map((v) => v.id),
+      ).toEqual([]);
+      await page.getByTestId("why-button").click();
+      await expect(page.getByTestId("why-simple")).not.toBeEmpty();
+      await page.getByTestId("why-tab-curious").click();
+      await expect(page.getByTestId("why-curious")).toContainText(
+        new RegExp(curious, "i"),
+      );
+      await page.getByTestId("why-tab-math").click();
+      await expect(page.getByTestId("math-steps")).toHaveAttribute(
+        "data-ready",
+        "true",
+      );
+      await expect(page.getByTestId("math-pythagoras")).toBeVisible();
+      await page.getByTestId("why-next-step").click();
+      await expect(page.getByTestId("math-solve")).toBeVisible();
+      await page.getByTestId("why-next-step").click();
+      await expect(page.getByTestId("math-numbers")).toBeVisible();
+      const drawer = await new AxeBuilder({ page })
+        .include('[data-testid="why-drawer"]')
+        .analyze();
+      expect(
+        drawer.violations
+          .filter((v) => ["serious", "critical"].includes(v.impact ?? ""))
+          .map((v) => v.id),
+      ).toEqual([]);
+      await page.keyboard.press("Escape");
+    }
+    // Reduce motion: play jumps to the last key frame — the full count, 4 train ticks per 5.
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, "/lab/light-clock/?v=1&s=explore&a=0");
+    await page.getByTestId("lab-play").click();
+    await expect(page.getByTestId("lab-play")).toHaveAttribute(
+      "data-playing",
+      "false",
+    );
+    await expect.poll(() => ticks(page)).toEqual(["4", "5"]);
   });
 });

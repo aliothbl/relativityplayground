@@ -42,11 +42,12 @@ test.describe("site shell", () => {
     await expect(card).toHaveAttribute("target", "_blank");
     // Clicking opens a new tab (never a popup/dialog on the page) and the page itself stays put.
     await context.route("https://ko-fi.com/**", (r) => r.fulfill({ status: 200, body: "ko-fi" }));
-    const url = page.url();
+    const path = new URL(page.url()).pathname;
     const [tab] = await Promise.all([context.waitForEvent("page"), card.click()]);
     await tab.waitForLoadState();
     expect(tab.url()).toBe(DONATE_URL);
-    expect(page.url()).toBe(url);
+    // The page itself stays put (its query may still be normalized by replaceState).
+    expect(new URL(page.url()).pathname).toBe(path);
     await expect(page.getByRole("dialog")).toHaveCount(0);
     expect(await context.cookies()).toEqual([]);
   });
@@ -78,7 +79,9 @@ test.describe("site shell", () => {
     await page.getByTestId("share").click();
     await expect(page.getByTestId("share-status")).toHaveText("Link copied");
     const copied = await page.evaluate(() => navigator.clipboard.readText());
-    expect(copied).toBe(page.url());
+    // The page may still be normalizing its query (replaceState after hydration): compare the
+    // page itself; the restore below checks the scenario.
+    expect(new URL(copied).pathname).toBe(new URL(page.url()).pathname);
     const other = await context.newPage();
     await open(other, copied);
     await expect(other.getByTestId("launch")).toHaveAttribute("data-kind", "marble");

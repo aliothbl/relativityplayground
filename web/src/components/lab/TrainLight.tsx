@@ -8,7 +8,6 @@ import {
 } from "../../lab/engine/useSimClock";
 import {
   BALL_STOPS,
-  betaToKilometersPerHour,
   chart,
   DURATION,
   FRAMES,
@@ -28,6 +27,7 @@ import FrameSwitch from "./FrameSwitch";
 import LabControls from "./LabControls";
 import LabWhy from "./LabWhy";
 import PredictReveal from "./PredictReveal";
+import { speedText, tex } from "./speedText";
 import { Person, Photon, Platform, Radar, Train } from "./primitives";
 
 const SWITCH_MS = 600;
@@ -35,24 +35,6 @@ const TRAIN: keyof Params = "tv";
 const BALL: keyof Params = "bv";
 const stopBtn =
   "min-h-11 rounded-full border border-slate-300 px-3 text-sm data-[on=true]:border-accent data-[on=true]:bg-accent data-[on=true]:text-white disabled:opacity-50 dark:border-slate-600";
-
-/** A speed as people read it: km/h below 0.01% of c, otherwise a percentage of c. */
-export function speedText(beta: number, locale: Locale): string {
-  const o = { locale };
-  if (beta > 0 && beta < 1e-4) {
-    return m.lab_kmh(
-      {
-        value: formatNumber(Math.round(betaToKilometersPerHour(beta)), locale),
-      },
-      o,
-    );
-  }
-  const pct = formatNumber(beta, locale, {
-    style: "percent",
-    maximumFractionDigits: 1,
-  });
-  return m.lab_percent_c({ value: pct }, o);
-}
 
 /** Lab module 1 (SPEC lab-train-light): the train, the ball, the flashlight and the platform radar. */
 export default function TrainLight({ locale }: { locale: Locale }) {
@@ -424,10 +406,4 @@ export default function TrainLight({ locale }: { locale: Locale }) {
       <span hidden data-testid="tl-ball-view" data-beta={ballView} />
     </div>
   );
-}
-
-/** A fraction of c for KaTeX, in the page's number format ({,} keeps a decimal comma tight). */
-function tex(beta: number, locale: Locale): string {
-  const s = formatNumber(beta, locale, { maximumSignificantDigits: 4 });
-  return s.replace(",", "{,}");
 }
