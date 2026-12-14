@@ -15,7 +15,7 @@ export default defineConfig({
     : {
         webServer: {
           command: "npm run build && npx astro preview --port 4329 --ignore-lock",
-          url: "http://localhost:4329/en/",
+          url: "http://localhost:4329/",
           reuseExistingServer: !process.env["CI"],
           timeout: 120_000,
         },

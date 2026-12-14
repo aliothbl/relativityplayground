@@ -25,10 +25,30 @@ export function switcherLocales(current: Locale): Locale[] {
   return LOCALES.filter((l) => isPublicLocale(l) || l === current);
 }
 
-/** The same page in another locale: swaps the leading `/<locale>/` segment, keeps the rest. */
+/**
+ * URL prefix of a locale: the default locale (English) is unprefixed, the others live under
+ * `/<locale>` (SPEC i18n-en-unprefixed).
+ */
+export const localePrefix = (l: Locale): string => (l === DEFAULT_LOCALE ? "" : `/${l}`);
+
+/** A path in a locale: `localeHref("pt", "/about/")` → `/pt/about/`, `localeHref("en", "/")` → `/`. */
+export const localeHref = (l: Locale, path = "/"): string => `${localePrefix(l)}${path}`;
+
+/** Static paths over every locale for a `[...locale]` route: English gets no segment. */
+export const localeStaticPaths = () =>
+  LOCALES.map((locale) => ({
+    params: { locale: locale === DEFAULT_LOCALE ? undefined : locale },
+    props: { locale },
+  }));
+
+/**
+ * The same page in another locale: drops a leading locale segment (also a legacy `/en`), then
+ * adds the target's prefix; the rest of the path is kept.
+ */
 export function localizedPath(pathname: string, to: Locale): string {
-  const rest = pathname.replace(/^\/[a-z]{2}(?=\/|$)/, "");
-  return `/${to}${rest.startsWith("/") ? rest : `/${rest}`}`;
+  const first = pathname.split("/")[1] ?? "";
+  const rest = isLocale(first) ? pathname.slice(first.length + 1) : pathname;
+  return localeHref(to, rest.startsWith("/") ? rest : `/${rest}`);
 }
 
 /**

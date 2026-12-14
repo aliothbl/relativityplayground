@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isLocale, localizedPath, pickLocale, switcherLocales } from "./locales";
+import { isLocale, localeHref, localeStaticPaths, localizedPath, pickLocale, switcherLocales } from "./locales";
 
 describe("locales", () => {
   it("recognises only built locales", () => {
@@ -10,11 +10,30 @@ describe("locales", () => {
     expect(isLocale(undefined)).toBe(false);
   });
 
-  it("swaps only the leading locale segment", () => {
+  it("keeps English unprefixed and swaps only a leading locale segment", () => {
+    expect(localizedPath("/space-trip/", "pt")).toBe("/pt/space-trip/");
+    expect(localizedPath("/space-trip/", "en")).toBe("/space-trip/");
+    expect(localizedPath("/pt/space-trip/", "es")).toBe("/es/space-trip/");
+    expect(localizedPath("/pt/", "en")).toBe("/");
+    expect(localizedPath("/es", "en")).toBe("/");
+    expect(localizedPath("/", "es")).toBe("/es/");
+    expect(localizedPath("/pt/about/pt/", "en")).toBe("/about/pt/");
+    // legacy /en/ paths map to the new scheme
     expect(localizedPath("/en/space-trip/", "pt")).toBe("/pt/space-trip/");
-    expect(localizedPath("/pt/", "en")).toBe("/en/");
-    expect(localizedPath("/en", "pt")).toBe("/pt/");
-    expect(localizedPath("/en/about/en/", "pt")).toBe("/pt/about/en/");
+    expect(localizedPath("/en/about/", "en")).toBe("/about/");
+    // a two-letter first segment that is not a locale stays
+    expect(localizedPath("/og/x/", "pt")).toBe("/pt/og/x/");
+  });
+
+  it("builds hrefs and static paths with English at the root", () => {
+    expect(localeHref("en")).toBe("/");
+    expect(localeHref("en", "/about/")).toBe("/about/");
+    expect(localeHref("es", "/about/")).toBe("/es/about/");
+    expect(localeStaticPaths()).toEqual([
+      { params: { locale: undefined }, props: { locale: "en" } },
+      { params: { locale: "pt" }, props: { locale: "pt" } },
+      { params: { locale: "es" }, props: { locale: "es" } },
+    ]);
   });
 
   it("offers public locales plus the current one", () => {

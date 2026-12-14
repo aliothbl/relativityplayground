@@ -4,11 +4,11 @@
       "staticDistDir": "./dist",
       "numberOfRuns": 3,
       "url": [
-        "http://localhost/en/",
-        "http://localhost/en/space-trip/",
-        "http://localhost/en/gravity-clocks/",
-        "http://localhost/en/spacetime-fabric/",
-        "http://localhost/en/about/"
+        "http://localhost/",
+        "http://localhost/space-trip/",
+        "http://localhost/gravity-clocks/",
+        "http://localhost/spacetime-fabric/",
+        "http://localhost/about/"
       ],
       "settings": { "chromeFlags": "--no-sandbox --headless=new" }
     },

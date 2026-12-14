@@ -1,14 +1,14 @@
 import { expect, test } from "@playwright/test";
 
-test("smoke: root redirects to /en/", async ({ page }) => {
+test("smoke: the root is the English home", async ({ page }) => {
   await page.goto("/");
-  await expect(page).toHaveURL(/\/en\/$/);
+  await expect(page).toHaveURL(/:\/\/[^/]+\/$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
 test("smoke: no horizontal scroll at 360 px", async ({ page }) => {
-  await page.goto("/en/");
+  await page.goto("/");
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );
@@ -17,7 +17,7 @@ test("smoke: no horizontal scroll at 360 px", async ({ page }) => {
 
 test("smoke: theme toggle switches and persists across reload", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
-  await page.goto("/en/");
+  await page.goto("/");
   const html = page.locator("html");
   await expect(html).toHaveAttribute("data-theme", "light");
   // Islands are inert until hydrated; on a real network that takes a moment.
@@ -30,6 +30,6 @@ test("smoke: theme toggle switches and persists across reload", async ({ page })
 });
 
 test("smoke: sets no cookies", async ({ page, context }) => {
-  await page.goto("/en/");
+  await page.goto("/");
   expect(await context.cookies()).toEqual([]);
 });

@@ -4,7 +4,7 @@ import ShareButton from "../components/shell/ShareButton";
 import { DONATE_LINK } from "../lib/donate";
 import ThemeToggle from "../components/ThemeToggle";
 import LanguageSwitcher from "../components/shell/LanguageSwitcher.astro";
-import { LANG_TAG, OG_LOCALE, PUBLIC_LOCALES, type Locale, isPublicLocale, localizedPath } from "../lib/locales";
+import { DEFAULT_LOCALE, LANG_TAG, OG_LOCALE, PUBLIC_LOCALES, type Locale, isPublicLocale, localeHref, localizedPath } from "../lib/locales";
 import { type PageId, ogImagePath, pageText } from "../lib/pages";
 import { OG_HEIGHT, OG_WIDTH } from "../lib/og-size";
 import { m } from "../paraglide/messages.js";
@@ -30,7 +30,7 @@ const ogAlt = m.og_alt({ title: og.title, description: og.description }, opts);
 const isPublic = isPublicLocale(locale);
 const noindex = Astro.props.noindex || !isPublic;
 // hreflang only between public locales (a page in a non-public locale lists none); x-default is
-// the root, which picks the visitor's language.
+// the English page (unprefixed), and the root home also picks the visitor's language.
 const alternates = isPublic && PUBLIC_LOCALES.length > 1
   ? PUBLIC_LOCALES.map((l) => ({ lang: LANG_TAG[l], href: new URL(localizedPath(Astro.url.pathname, l), Astro.site) }))
   : [];
@@ -46,7 +46,7 @@ const alternates = isPublic && PUBLIC_LOCALES.length > 1
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
     {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
-    {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={new URL("/", Astro.site)} />}
+    {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={new URL(localizedPath(Astro.url.pathname, DEFAULT_LOCALE), Astro.site)} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={m.site_name({}, opts)} />
     <meta property="og:title" content={og.title} />
@@ -65,7 +65,8 @@ const alternates = isPublic && PUBLIC_LOCALES.length > 1
     <meta name="theme-color" content="#4f46e5" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-    <link rel="manifest" href={`/${locale}/manifest.webmanifest`} />
+    <link rel="manifest" href={localeHref(locale, "/manifest.webmanifest")} />
+    <slot name="head" />
     <script is:inline src="/registerSW.js" defer></script>
     <script is:inline>
       (() => {
@@ -79,7 +80,7 @@ const alternates = isPublic && PUBLIC_LOCALES.length > 1
     <a href="#main" class="sr-only focus:not-sr-only">{m.skip_to_content({}, opts)}</a>
     <LanguageSwitcher locale={locale} />
     <header class="flex items-center justify-between gap-4 px-4 py-3">
-      <a href={`/${locale}/`} class="font-semibold">{m.site_name({}, opts)}</a>
+      <a href={localeHref(locale)} class="font-semibold">{m.site_name({}, opts)}</a>
       <div class="flex items-center gap-3">
         <ShareButton
           client:load
@@ -99,7 +100,7 @@ const alternates = isPublic && PUBLIC_LOCALES.length > 1
       <slot name="footer" />
       <p>{m.footer_license({}, opts)}</p>
       <p class="mt-2">
-        <a href={`/${locale}/about/`} class="underline" data-testid="footer-about">{m.footer_about({}, opts)}</a>
+        <a href={localeHref(locale, "/about/")} class="underline" data-testid="footer-about">{m.footer_about({}, opts)}</a>
         <span aria-hidden="true"> · </span>
         <a {...DONATE_LINK} class="underline" data-testid="footer-donate"
           >{m.donate_footer({}, opts)}<span class="sr-only"> {m.donate_new_tab({}, opts)}</span></a

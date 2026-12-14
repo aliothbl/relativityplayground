@@ -3,7 +3,7 @@ import { expect, type Page, test } from "@playwright/test";
 
 /** Islands are inert until hydrated; the scenario also marks when it has read the URL. */
 async function open(page: Page, query = "") {
-  await page.goto(`/en/gravity-clocks/${query}`);
+  await page.goto(`/gravity-clocks/${query}`);
   await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
   await expect(page.getByTestId("gravity")).toHaveAttribute("data-loaded", "true");
 }
@@ -12,9 +12,9 @@ const param = (page: Page, name: string) => new URL(page.url()).searchParams.get
 
 test.describe("gravity clocks", () => {
   test("home links to Gravity Clocks", async ({ page }) => {
-    await page.goto("/en/");
+    await page.goto("/");
     await page.getByTestId("home-gravity-link").click();
-    await expect(page).toHaveURL(/\/en\/gravity-clocks\/$/);
+    await expect(page).toHaveURL(/:\/\/[^/]+\/gravity-clocks\/$/);
   });
 
   test("url-state: a shared link restores the place, distance and stay", async ({ page }) => {

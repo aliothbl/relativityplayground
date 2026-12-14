@@ -53,12 +53,12 @@ async function hasWebGL(page: Page): Promise<boolean> {
 test.describe("fabric 3D", () => {
   test("lazy: the 3D code is not loaded on other pages", async ({ page }) => {
     const urls = recordScripts(page);
-    for (const path of ["/en/", "/en/space-trip/"]) {
+    for (const path of ["/", "/space-trip/"]) {
       await page.goto(path);
       await page.waitForLoadState("networkidle");
     }
     expect(urls.filter((u) => THREE_CHUNK.test(u))).toEqual([]);
-    for (const path of ["/en/", "/en/space-trip/"]) {
+    for (const path of ["/", "/space-trip/"]) {
       const html = await (await page.request.get(path)).text();
       expect(html).not.toMatch(THREE_CHUNK);
     }
@@ -67,12 +67,12 @@ test.describe("fabric 3D", () => {
   test("lazy: the SVG fallback never downloads the 3D code", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     const urls = recordScripts(page);
-    await page.goto("/en/spacetime-fabric/");
+    await page.goto("/spacetime-fabric/");
     await expect(page.getByTestId("fabric")).toHaveAttribute("data-loaded", "true");
     await page.waitForLoadState("networkidle");
     await expect(page.getByTestId("fabric")).toHaveAttribute("data-renderer", "svg");
     expect(urls.filter((u) => THREE_CHUNK.test(u))).toEqual([]);
-    const html = await (await page.request.get("/en/spacetime-fabric/")).text();
+    const html = await (await page.request.get("/spacetime-fabric/")).text();
     expect(html).not.toMatch(/FabricScene|three\.module/i);
   });
 
@@ -90,7 +90,7 @@ test.describe("fabric 3D", () => {
 
   test("lazy: with WebGL the 3D chunk loads and the scene draws and follows the object", async ({ page }) => {
     const urls = recordScripts(page);
-    await page.goto("/en/spacetime-fabric/?v=1&o=black-hole&p=0.4");
+    await page.goto("/spacetime-fabric/?v=1&o=black-hole&p=0.4");
     test.skip(!(await hasWebGL(page)), "no WebGL in this browser");
     await expect(page.getByTestId("fabric")).toHaveAttribute("data-renderer", "3d");
     const scene = page.getByTestId("scene");
@@ -108,7 +108,7 @@ test.describe("fabric 3D", () => {
   });
 
   test("collapse: in 3D the horizon appears when the star is compressed past 9/8 r_s", async ({ page }) => {
-    await page.goto("/en/spacetime-fabric/?v=1&o=neutron-star");
+    await page.goto("/spacetime-fabric/?v=1&o=neutron-star");
     test.skip(!(await hasWebGL(page)), "no WebGL in this browser");
     const scene = page.getByTestId("scene");
     await expect(scene).toHaveAttribute("data-ready", "true", { timeout: 15_000 });
@@ -120,7 +120,7 @@ test.describe("fabric 3D", () => {
   });
 
   test("probe: tapping the 3D grid moves the probe", async ({ page }) => {
-    await page.goto("/en/spacetime-fabric/?v=1&o=neutron-star&p=0.5");
+    await page.goto("/spacetime-fabric/?v=1&o=neutron-star&p=0.5");
     test.skip(!(await hasWebGL(page)), "no WebGL in this browser");
     const scene = page.getByTestId("scene");
     await expect(scene).toHaveAttribute("data-ready", "true", { timeout: 15_000 });
@@ -134,9 +134,9 @@ test.describe("fabric 3D", () => {
   });
 
   for (const [name, url, thumb] of [
-    ["probe", "/en/spacetime-fabric/?v=1&o=neutron-star&p=0.5", "probe-thumb"],
-    ["exaggeration", "/en/spacetime-fabric/?v=1&o=sun", "exaggeration-thumb"],
-    ["compress", "/en/spacetime-fabric/?v=1&o=sun", "compress-thumb"],
+    ["probe", "/spacetime-fabric/?v=1&o=neutron-star&p=0.5", "probe-thumb"],
+    ["exaggeration", "/spacetime-fabric/?v=1&o=sun", "exaggeration-thumb"],
+    ["compress", "/spacetime-fabric/?v=1&o=sun", "compress-thumb"],
   ] as const) {
     test(`memory: moving the ${name} slider does not pile up GPU buffers`, async ({ page }) => {
       await countGlBuffers(page);

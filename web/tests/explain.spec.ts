@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
 async function open(page: Page, query = "") {
-  await page.goto(`/en/space-trip/${query}`);
+  await page.goto(`/space-trip/${query}`);
   await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
   await expect(page.getByTestId("space-trip")).toHaveAttribute("data-loaded", "true");
 }
@@ -70,7 +70,7 @@ test.describe("explain", () => {
     page.on("request", (r) => urls.push(r.url()));
     await open(page);
     expect(urls.filter((u) => /katex/i.test(u))).toEqual([]);
-    const html = await (await page.request.get("/en/space-trip/")).text();
+    const html = await (await page.request.get("/space-trip/")).text();
     expect(html).not.toMatch(/katex/i);
     await page.getByTestId("why-button").click();
     await page.getByTestId("why-tab-math").click();

@@ -1,9 +1,25 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, type Page, test } from "@playwright/test";
+import { type Browser, expect, type Page, test } from "@playwright/test";
 import { PUBLIC_LOCALES } from "../src/lib/locales";
 
 const PAGES = ["", "space-trip/", "gravity-clocks/", "spacetime-fabric/", "about/"];
 const ptPublic = PUBLIC_LOCALES.includes("pt");
+const SITE = "https://relativityplayground.com";
+/** Path + query of the current page. */
+const where = (page: Page) => new URL(page.url()).pathname + new URL(page.url()).search;
+
+/** A browser context whose navigator.languages (and optionally a remembered locale) are set. */
+async function visitor(browser: Browser, languages: string[], remembered: string | null = null) {
+  const context = await browser.newContext({ locale: languages[0] ?? "en" });
+  await context.addInitScript(
+    ([langs, saved]) => {
+      Object.defineProperty(navigator, "languages", { get: () => langs, configurable: true });
+      if (saved) localStorage.setItem("locale", saved);
+    },
+    [languages, remembered] as const,
+  );
+  return context;
+}
 
 async function open(page: Page, path: string) {
   await page.goto(path);
@@ -26,7 +42,7 @@ test.describe("i18n: Portuguese", () => {
       await expect(page.locator('link[rel="manifest"]')).toHaveAttribute("href", "/pt/manifest.webmanifest");
       await expect(page.locator('link[rel="alternate"]')).toHaveCount(0);
       // The English page of the same path has no hreflang and stays indexable.
-      await open(page, `/en/${p}`);
+      await open(page, `/${p}`);
       await expect(page.locator('link[rel="alternate"][hreflang="pt-BR"]')).toHaveCount(0);
       await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     }
@@ -42,7 +58,7 @@ test.describe("i18n: Portuguese", () => {
     expect(manifest.start_url).toBe("/pt/");
     expect(manifest.lang).toBe("pt-BR");
     expect(manifest.description).not.toBe(
-      ((await (await request.get("/en/manifest.webmanifest")).json()) as { description: string }).description,
+      ((await (await request.get("/manifest.webmanifest")).json()) as { description: string }).description,
     );
     expect((await request.get("/og/pt/space-trip.png")).status()).toBe(200);
   });
@@ -52,23 +68,23 @@ test.describe("i18n: Portuguese", () => {
     context,
   }) => {
     // Visitors on English pages see no switcher while English is the only public locale.
-    await open(page, "/en/");
+    await open(page, "/");
     await expect(page.getByTestId("language-switcher")).toHaveCount(ptPublic ? 1 : 0);
 
     const query = "?v=1&d=mars&g=0.1&rt=1&ta=30&wa=30&see=colors&look=back";
     await open(page, `/pt/space-trip/${query}`);
     await expect(page.getByTestId("space-trip")).toHaveAttribute("data-loaded", "true");
     await page.getByTestId("language-select").selectOption("en");
-    await expect.poll(() => new URL(page.url()).pathname + new URL(page.url()).search).toBe(`/en/space-trip/${query}`);
+    await expect.poll(() => new URL(page.url()).pathname + new URL(page.url()).search).toBe(`/space-trip/${query}`);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.getByTestId("summary-destination")).toHaveText("Mars");
     expect(await page.evaluate(() => localStorage.getItem("locale"))).toBe("en");
     expect(await context.cookies()).toEqual([]);
 
-    // Root: a remembered non-public locale and a Portuguese browser still land on English.
+    // Root: a remembered public locale wins.
     await page.evaluate(() => localStorage.setItem("locale", "pt"));
     await page.goto("/");
-    await expect(page).toHaveURL(ptPublic ? /\/pt\/$/ : /\/en\/$/);
+    await expect(page).toHaveURL(ptPublic ? /\/pt\/$/ : /:\/\/[^/]+\/$/);
   });
 
   test("combo: a labelled select with the current language; keyboard choice keeps page and scenario; no axe violations", async ({
@@ -86,87 +102,62 @@ test.describe("i18n: Portuguese", () => {
     // Keyboard: focus the select and pick English with the arrow key.
     await select.focus();
     await page.keyboard.press("ArrowUp");
-    await expect.poll(() => new URL(page.url()).pathname + new URL(page.url()).search).toBe(`/en/space-trip/${query}`);
+    await expect.poll(() => new URL(page.url()).pathname + new URL(page.url()).search).toBe(`/space-trip/${query}`);
     await expect(page.getByTestId("summary-destination")).toHaveText("Moon");
     expect(await page.evaluate(() => localStorage.getItem("locale"))).toBe("en");
     expect(await context.cookies()).toEqual([]);
   });
 
-  test("switcher: root sends a remembered or matching-language visitor to a public locale", async ({ browser }) => {
-    // Simulate pt being public on the root page only (the detection script reads the list).
-    const run = async (languages: string[], remembered: string | null) => {
-      const context = await browser.newContext({ locale: languages[0] ?? "en" });
-      await context.addInitScript(
-        ([langs, saved]) => {
-          Object.defineProperty(navigator, "languages", { get: () => langs, configurable: true });
-          if (saved) localStorage.setItem("locale", saved);
-        },
-        [languages, remembered] as const,
-      );
-      await context.route(/\/$/, async (route) => {
-        const url = new URL(route.request().url());
-        if (url.pathname !== "/") return route.continue();
-        const res = await route.fetch();
-        const body = (await res.text()).replace(/const locales = \[[^\]]*\];/, 'const locales = ["en","pt"];');
-        await route.fulfill({ response: res, body });
-      });
+  test("root-detect: the root is the English home; a first-time pt/es browser goes to /pt/ or /es/, a remembered choice wins", async ({
+    browser,
+  }) => {
+    const land = async (languages: string[], remembered: string | null, path = "/") => {
+      const context = await visitor(browser, languages, remembered);
       const page = await context.newPage();
-      await page.goto("/");
-      await page.waitForURL(/\/(en|pt)\/$/);
-      const path = new URL(page.url()).pathname;
+      await page.goto(path);
+      // Islands hydrate only on the page that stays: a redirect from the head script never gets here.
+      await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
+      const at = where(page);
       await context.close();
-      return path;
+      return at;
     };
-    expect(await run(["pt-BR", "en"], null)).toBe("/pt/");
-    expect(await run(["fr-FR", "pt"], null)).toBe("/pt/");
-    expect(await run(["de-DE"], null)).toBe("/en/");
-    expect(await run(["pt-BR"], "en")).toBe("/en/");
+    expect(await land(["pt-BR", "en"], null)).toBe("/pt/");
+    expect(await land(["fr-FR", "pt"], null)).toBe("/pt/");
+    expect(await land(["es-MX", "en"], null)).toBe("/es/");
+    expect(await land(["de-DE"], null)).toBe("/");
+    expect(await land(["en-US"], null)).toBe("/");
+    // A remembered choice always wins, English included.
+    expect(await land(["pt-BR"], "en")).toBe("/");
+    expect(await land(["en-US"], "es")).toBe("/es/");
+    expect(await land(["es-ES"], "pt")).toBe("/pt/");
+    // The query is kept, and detection runs at the root only.
+    expect(await land(["pt-BR"], null, "/?v=1")).toBe("/pt/?v=1");
+    expect(await land(["pt-BR"], null, "/space-trip/")).toBe("/space-trip/");
   });
 
   test("pt-public: pt is indexable, linked by hreflang on every page, offered in the combo and picked at the root", async ({
     page,
-    browser,
   }) => {
     test.skip(!ptPublic, "pt not public yet");
     for (const p of PAGES) {
-      for (const l of ["en", "pt"] as const) {
-        await open(page, `/${l}/${p}`);
-        await expect(page.locator('meta[name="robots"]'), `/${l}/${p}`).toHaveCount(0);
-        await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute(
-          "href",
-          `https://relativityplayground.com/en/${p}`,
-        );
+      for (const prefix of ["", "/pt"]) {
+        await open(page, `${prefix}/${p}`);
+        await expect(page.locator('meta[name="robots"]'), `${prefix}/${p}`).toHaveCount(0);
+        await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute("href", `${SITE}/${p}`);
         await expect(page.locator('link[rel="alternate"][hreflang="pt-BR"]')).toHaveAttribute(
           "href",
           `https://relativityplayground.com/pt/${p}`,
         );
-        await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute(
-          "href",
-          "https://relativityplayground.com/",
-        );
+        await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute("href", `${SITE}/${p}`);
       }
     }
-    await open(page, "/en/");
+    await open(page, "/");
     await expect(page.getByRole("combobox", { name: "Language" }).locator("option")).toHaveText([
       "English",
       "Português",
       "Español",
     ]);
-    // Root, unmodified: a Portuguese browser lands on /pt/, others on /en/.
-    for (const [langs, want] of [
-      [["pt-BR", "en"], "/pt/"],
-      [["de-DE"], "/en/"],
-    ] as const) {
-      const context = await browser.newContext({ locale: langs[0] });
-      await context.addInitScript((l) => {
-        Object.defineProperty(navigator, "languages", { get: () => l, configurable: true });
-      }, [...langs]);
-      const p = await context.newPage();
-      await p.goto("/");
-      await p.waitForURL(/\/(en|pt)\/$/);
-      expect(new URL(p.url()).pathname).toBe(want);
-      await context.close();
-    }
+    // Root detection for Portuguese browsers: root-detect.
   });
 
   test("pt-format: decimal commas in results, Why? Math and the diagram; no horizontal scroll at 360 px", async ({
@@ -209,7 +200,7 @@ test.describe("i18n: Spanish", () => {
       await expect(page.locator('link[rel="alternate"]')).toHaveCount(0);
       expect(await scrollWidth(page), `/es/${p}`).toBeLessThanOrEqual(360);
       // Public pages never point at the non-public locale.
-      await open(page, `/en/${p}`);
+      await open(page, `/${p}`);
       await expect(page.locator('link[rel="alternate"][hreflang="es"]')).toHaveCount(0);
       await expect(page.locator('#language-select option[value="es"]')).toHaveCount(0);
     }
@@ -237,22 +228,58 @@ test.describe("i18n: Spanish", () => {
         "href",
         `https://relativityplayground.com/es/${p}`,
       );
-      await open(page, `/en/${p}`);
+      await open(page, `/${p}`);
       await expect(page.locator('link[rel="alternate"][hreflang="es"]')).toHaveAttribute(
         "href",
         `https://relativityplayground.com/es/${p}`,
       );
     }
-    await open(page, "/en/");
+    await open(page, "/");
     await expect(page.locator('#language-select option[value="es"]')).toHaveText("Español");
-    const context = await browser.newContext({ locale: "es-MX" });
-    await context.addInitScript(() => {
-      Object.defineProperty(navigator, "languages", { get: () => ["es-MX", "en"], configurable: true });
-    });
+    const context = await visitor(browser, ["es-MX", "en"]);
     const p = await context.newPage();
     await p.goto("/");
-    await p.waitForURL(/\/(en|pt|es)\/$/);
-    expect(new URL(p.url()).pathname).toBe("/es/");
+    await p.waitForURL(/\/es\/$/);
     await context.close();
+  });
+});
+
+test.describe("i18n: English unprefixed", () => {
+  test("en-unprefixed: English at /<page>/ with canonical, og:url and hreflang there; /pt/ and /es/ unchanged; the combo keeps page and query", async ({
+    page,
+    request,
+  }) => {
+    for (const p of PAGES) {
+      for (const [prefix, lang] of [["", "en"], ["/pt", "pt-BR"], ["/es", "es"]] as const) {
+        const path = `${prefix}/${p}`;
+        await open(page, path);
+        await expect(page.locator("html"), path).toHaveAttribute("lang", lang);
+        await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${SITE}${path}`);
+        await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", `${SITE}${path}`);
+        await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute("href", `${SITE}/${p}`);
+        await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute("href", `${SITE}/${p}`);
+        // No link anywhere still points at the old /en/ prefix.
+        await expect(page.locator('a[href^="/en/"], a[href="/en"], link[href^="/en/"]'), path).toHaveCount(0);
+      }
+      // One URL per page: the old prefixed English page is not built; deployed (BASE_URL), the
+      // public/_redirects rule 301s it to the unprefixed page with the query.
+      const old = await request.get(`/en/${p}?v=1`, { maxRedirects: 0 });
+      expect([301, 404], `/en/${p}`).toContain(old.status());
+      if (old.status() === 301) expect(old.headers()["location"]).toMatch(new RegExp(`^(${SITE}|https?://[^/]+)?/${p}\\?v=1$`));
+    }
+    await open(page, "/");
+    await expect(page.locator('link[rel="manifest"]')).toHaveAttribute("href", "/manifest.webmanifest");
+    expect(((await (await request.get("/manifest.webmanifest")).json()) as { start_url: string }).start_url).toBe("/");
+    await expect(page.getByTestId("footer-about")).toHaveAttribute("href", "/about/");
+
+    // The combo across the three languages keeps the page and the scenario.
+    const query = "?v=1&d=mars&g=0.1&rt=1&ta=30&wa=30&see=colors&look=back";
+    await open(page, `/space-trip/${query}`);
+    for (const [to, want] of [["es", "/es"], ["pt", "/pt"], ["en", ""]] as const) {
+      await expect(page.getByTestId("space-trip")).toHaveAttribute("data-loaded", "true");
+      await page.getByTestId("language-select").selectOption(to);
+      await expect.poll(() => where(page)).toBe(`${want}/space-trip/${query}`);
+      await expect(page.getByTestId("summary-destination")).toBeVisible();
+    }
   });
 });

@@ -1,7 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import { DONATE_URL } from "../src/lib/donate";
 
-const PAGES = ["/en/", "/en/space-trip/", "/en/spacetime-fabric/", "/en/about/"];
+const PAGES = ["/", "/space-trip/", "/spacetime-fabric/", "/about/"];
 
 async function open(page: Page, path: string) {
   await page.goto(path);
@@ -13,9 +13,9 @@ const meta = (page: Page, key: string) =>
 
 test.describe("site shell", () => {
   test("about: the page renders and links to GitHub issues, reachable from the footer", async ({ page }) => {
-    await open(page, "/en/");
+    await open(page, "/");
     await page.getByTestId("footer-about").click();
-    await expect(page).toHaveURL(/\/en\/about\/$/);
+    await expect(page).toHaveURL(/:\/\/[^/]+\/about\/$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("About Relativity Playground");
     await expect(page.getByTestId("about-issues")).toHaveAttribute(
       "href",
@@ -36,7 +36,7 @@ test.describe("site shell", () => {
       await expect(link).toHaveAttribute("rel", /noopener/);
       await expect(link).toHaveAccessibleName(/Ko-fi.*opens in a new tab/);
     }
-    await open(page, "/en/space-trip/");
+    await open(page, "/space-trip/");
     const card = page.getByTestId("results").getByTestId("results-donate");
     await expect(card).toHaveAttribute("href", DONATE_URL);
     await expect(card).toHaveAttribute("target", "_blank");
@@ -63,7 +63,7 @@ test.describe("site shell", () => {
       await expect(page.getByTestId("footer-donate")).toHaveAttribute("href", DONATE_URL);
       await expect(page.getByTestId("footer-donate")).toHaveAttribute("target", "_blank");
     }
-    await open(page, "/en/space-trip/");
+    await open(page, "/space-trip/");
     await expect(page.getByTestId("results-donate")).toHaveAttribute("href", DONATE_URL);
     await expect(page.getByTestId("results-donate")).toHaveAttribute("target", "_blank");
   });
@@ -74,7 +74,7 @@ test.describe("site shell", () => {
     await page.addInitScript(() => {
       Object.defineProperty(navigator, "share", { value: undefined, configurable: true });
     });
-    await open(page, "/en/spacetime-fabric/?v=1&o=sun&l=marble&ld=0.5&lf=1.2");
+    await open(page, "/spacetime-fabric/?v=1&o=sun&l=marble&ld=0.5&lf=1.2");
     await page.getByTestId("share").click();
     await expect(page.getByTestId("share-status")).toHaveText("Link copied");
     const copied = await page.evaluate(() => navigator.clipboard.readText());
@@ -104,8 +104,8 @@ test.describe("site shell", () => {
     }
   });
 
-  test("offline: after one visit, reloading /en/ works without a network", async ({ page, context }) => {
-    await open(page, "/en/");
+  test("offline: after one visit, reloading / works without a network", async ({ page, context }) => {
+    await open(page, "/");
     await page.evaluate(async () => {
       await navigator.serviceWorker.ready;
     });
@@ -113,7 +113,7 @@ test.describe("site shell", () => {
     await context.setOffline(true);
     await page.reload();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("How fast would you need to go to skip a birthday?");
-    await page.goto("/en/about/");
+    await page.goto("/about/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("About Relativity Playground");
     await context.setOffline(false);
   });
@@ -123,7 +123,7 @@ test.describe("site shell", () => {
     expect(res.status()).toBe(200);
     const manifest = (await res.json()) as { name: string; start_url: string; icons: { sizes: string }[] };
     expect(manifest.name).toBe("Relativity Playground");
-    expect(manifest.start_url).toBe("/en/");
+    expect(manifest.start_url).toBe("/");
     expect(manifest.icons.map((i) => i.sizes)).toEqual(expect.arrayContaining(["192x192", "512x512"]));
   });
 });

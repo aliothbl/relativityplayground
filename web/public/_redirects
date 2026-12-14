@@ -1,0 +1,3 @@
+# Old English URLs (before SPEC i18n-en-unprefixed): /en/<page>/ → /<page>/, query kept.
+/en / 301
+/en/* /:splat 301

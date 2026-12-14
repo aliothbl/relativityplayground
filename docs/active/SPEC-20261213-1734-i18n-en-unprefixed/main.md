@@ -1,16 +1,16 @@
 # SPEC-20261213-1734: i18n en unprefixed
 
-**Status:** draft
+**Status:** active
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-13 17:34
-**Activated:** —
+**Activated:** 2026-12-14 09:47
 **Completed:** —
 **Paused at:** —
 **Final commit:** —
 **Keywords:** i18n, url, prefix, prefixDefaultLocale, redirect, 301, hreflang, canonical, root-detection
 **Features:** web/i18n, web/shell, infra
-**Branch:** —
+**Branch:** feat/i18n-en-unprefixed
 **Program:** relativity-playground
 **Workspace:** —
 **Origin:** User 2026-12-13 17:32 asked "Mas precisamos do idioma na url?"; offered (1) keep /en/, (2) no locale in URLs, (3) English unprefixed; 17:33: "faz o meio-termo, inglês sem prefixo depois do espanhol"
