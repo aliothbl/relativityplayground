@@ -1,16 +1,17 @@
 # SPEC-20261214-1115: lab 3a launch
 
-**Status:** paused
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-14 11:15
 **Activated:** 2026-12-14 16:58
-**Completed:** —
+**Completed:** 2026-12-14 17:55
 **Paused at:** 2026-12-14 17:41 — merge PR #52 to production so criterion 5 (shared links on production) can be verified; resume on close/lab-3a-launch
-**Final commit:** —
+**Resumed at:** 2026-12-14 17:54
+**Final commit:** `11c2996`
 **Keywords:** lab, delivery-3A, launch, review, fps, usability
 **Features:** web/scenarios, web/i18n
-**Branch:** feat/lab-3a-launch
+**Branch:** close/lab-3a-launch
 **Program:** didactic-lab
 **Workspace:** —
 **Origin:** User 2026-12-14 11:13 pasted "Fase 3 — Laboratório didático" (recorded as docs/didactic-lab-spec.md); 11:14 chose deliveries 3A 1-2 · 3B 3-5 · 3C 6-7, Spanish alongside with owner review, clean science-book style, owner reviews for now
@@ -61,4 +62,4 @@ Same mechanics as i18n-pt-review / i18n-es: review kit in evidence/, owner sign-
 - [x] 60 fps on the mid-range Android profile and reduce-motion works on every module of the delivery (2026-12-14 17:21, commit `478ef50`, verify: exit 0) | verify: `cd web && npx playwright test fps lab --grep "3A-fps|reduced-motion"`
 - [x] The owner signed off physics and texts in en, pt and es for every screen of the delivery | evidence: manual @aliothbl (2026-12-14 17:40, commit `6f28d87`, evidence: manual @aliothbl 2026-12-14 17:39: "Aprovo física e textos em en/pt/es")
 - [x] The owner approved usability (completes each module and can explain the result) | evidence: manual @aliothbl (2026-12-14 17:41, commit `6f28d87`, evidence: manual @aliothbl 2026-12-14 17:41: "Aprovo a usabilidade")
-- [ ] Every scene of the delivery opens correctly from a shared link on production | verify: `cd web && BASE_URL=https://relativityplayground.com npx playwright test lab --grep url`
+- [x] Every scene of the delivery opens correctly from a shared link on production (2026-12-14 17:54, commit `11c2996`, verify: exit 0) | verify: `cd web && BASE_URL=https://relativityplayground.com npx playwright test lab --grep url`

@@ -2,30 +2,32 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-14 17:41
-**Where I am:** criteria 1–2 [x]; 3–4 wait for the owner's review (kit in evidence/); 5 needs production after merge.
-**Next step:** owner reviews with evidence/review-kit.md + strings-3A.md → apply fixes → sign-off quotes on 3 and 4 → merge (publishes) → pause/resume pattern for 5 (verify against production) → close.
-**Last decision:** publication (noindex lift + home link) is on the branch but merges only after sign-off (invariant).
-**Current blocker:** owner review (manual gate)
-**On resume, read:** evidence/review-kit.md; LOG entries of 2026-12-14
+**Last updated:** 2026-12-14 17:55
+**Where I am:** DONE — 5/5 criteria [x]; delivery 3A is public on production. Closing on close/lab-3a-launch.
+**Next step:** next program node SPEC-20261214-1115-lab-simultaneity (delivery 3B, module 3).
+**Last decision:** pause → merge #52 → production verify → resume → close (R.2).
+**Current blocker:** none
+**On resume, read:** digest.md; docs/features/web/scenarios.md (delivery 3A paragraph)
 
 ### Phases
 | # | Description | Status | Updated |
 |---|---|---|---|
 | 1 | fps + reduced-motion tests, hydration fix | done | 2026-12-14 17:15 |
 | 2 | review kit, publication prepared | done | 2026-12-14 17:25 |
-| 3 | owner review + fixes + sign-off | waiting | 2026-12-14 17:25 |
-| 4 | merge, production check, close | todo | — |
+| 3 | owner review + fix + sign-off | done | 2026-12-14 17:41 |
+| 4 | merge, production check, close | done | 2026-12-14 17:55 |
 
 ### Confirmed facts / Likely inferences / Open questions
-- fact: 59.9 fps median on both modules at ×4 throttling; no hydration errors after useLabUrl.
-- question: owner's verdict on texts/physics (en/pt/es) and usability.
+- fact: production shared-link e2e (4) pass; option CSS served; owner confirmed the combo is readable.
+- question: none.
 
 ### Key user answers
-- 2026-12-14 16:57 "Sim, ativa o lab-3a-launch".
+- 2026-12-14 17:39 "Aprovo física e textos em en/pt/es".
+- 2026-12-14 17:41 "Aprovo a usabilidade".
+- 2026-12-14 17:53 "Ya funciona, puedes cerrar el SPEC".
 
 ### Failed attempts
-- fps test scrolled the island before hydration settled (detached node) → root cause was the hydration mismatch.
+- Owner checked the combo before the deploy finished ("La combo sigue con el fondo negro") → fine after deploy.
 
 ## LOG (append-only — NEVER edit old entries)
 <!-- types: activation discovery decision attempt blocker unblock refactor note completion | new entry: specctl log -->
@@ -64,3 +66,14 @@ Owner 2026-12-14 17:41: "Aprovo a usabilidade". Criterion 4 [x]. Criterion 5 nee
 ⎿ commit 6f28d87+dirty · 2 files changed, 8 insertions(+), 3 deletions(-)
 
 ## 2026-12-14 17:41 — [note] Paused: merge PR #52 to production so criterion 5 (shared links on production) can be verified; resume on close/lab-3a-launch
+
+## 2026-12-14 17:54 — [unblock] Resumed (resume)
+
+## 2026-12-14 17:54 — [note] verify: 1/1 criteria passed (commit `11c2996`)
+
+- PASS: Every scene of the delivery opens correctly from a shared l…
+
+## 2026-12-14 17:55 — [completion] Delivery 3A public; owner confirmed the select fix
+
+PR #52 merged (11c2996) and deployed: lab trail and modules 1–2 indexed, home links to the lab. Owner 17:48 "La combo sigue con el fondo negro" was before the deploy finished; after deploy the option CSS is served and the owner confirmed 17:53: "Ya funciona, puedes cerrar el SPEC". Criterion 5: BASE_URL=production lab --grep url → 4 passed (incl. 3A-url-hydration). Feature docs updated (web/scenarios delivery 3A paragraph, web/i18n).
+⎿ commit 11c2996+dirty · 7 files changed, 5 insertions(+), 348 deletions(-)
