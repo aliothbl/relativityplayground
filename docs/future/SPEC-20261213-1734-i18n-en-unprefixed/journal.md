@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-14 10:58
+**Last updated:** 2026-12-14 10:59
 **Where I am:** start — nothing done yet
 **Next step:** <first concrete step>
 **Last decision:** —
@@ -57,3 +57,5 @@ Criterion 2 (production 301) can only pass after merge + deploy.
 
 Branch preview (feat-i18n-en-unprefixed…workers.dev): /en/space-trip/?v=1&d=mars → 301 Location /space-trip/?v=1&d=mars; /en/ and /en → /; /en/manifest.webmanifest → /manifest.webmanifest; /og/en/space-trip.png still 200. BASE_URL=<preview> playwright i18n+smoke: first run hit test timeouts only (en-unprefixed 15 network page loads > 30 s; root-detect /space-trip/ hydration > 5 s; es-public 10 pages); raised test.setTimeout to 120 s on the three loop tests and 20 s on the root-detect hydration wait — then 9 passed remote, 127 passed local, lint 0. Behaviour unchanged.
 ⎿ commit d104171+dirty · 3 files changed, 16 insertions(+), 5 deletions(-)
+
+## 2026-12-14 10:59 — [note] Paused: Merge to deploy: criterion 2 (production 301 for /en/ URLs) can only be verified after the code is live; already proven on the branch preview. Resume right after the deploy to verify it and close (same sequence as SPEC i18n-es).

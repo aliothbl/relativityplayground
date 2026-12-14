@@ -1,12 +1,12 @@
 # SPEC-20261213-1734: i18n en unprefixed
 
-**Status:** active
+**Status:** paused
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-13 17:34
 **Activated:** 2026-12-14 09:47
 **Completed:** —
-**Paused at:** —
+**Paused at:** 2026-12-14 10:59 — Merge to deploy: criterion 2 (production 301 for /en/ URLs) can only be verified after the code is live; already proven on the branch preview. Resume right after the deploy to verify it and close (same sequence as SPEC i18n-es).
 **Final commit:** —
 **Keywords:** i18n, url, prefix, prefixDefaultLocale, redirect, 301, hreflang, canonical, root-detection
 **Features:** web/i18n, web/shell, infra
