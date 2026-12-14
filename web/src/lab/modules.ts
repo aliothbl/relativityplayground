@@ -23,7 +23,7 @@ export interface LabModule {
 }
 
 /** Flip `shipped` in the module's own SPEC. */
-const SHIPPED: ReadonlySet<LabModuleId> = new Set<LabModuleId>([]);
+const SHIPPED: ReadonlySet<LabModuleId> = new Set<LabModuleId>(["train-light"]);
 
 export const LAB_MODULES: readonly LabModule[] = LAB_MODULE_IDS.map(
   (id, i) => ({

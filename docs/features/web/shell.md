@@ -24,6 +24,7 @@
 - SPEC-20261213-1316-i18n-pt-review | 2026-12-13 | `fc81cb9` | Language switcher becomes a combo (select); pt public
 - SPEC-20261213-1734-i18n-en-unprefixed | 2026-12-14 | `1f932a8` | English at unprefixed URLs (one [...locale] tree), old /en/ URLs 301 with query, root = English home with first-visit detection
 - SPEC-20261214-1115-lab-engine | 2026-12-14 | (merge commit) | PageId "lab" (OG image + meta) for the noindex /lab/ trail page
+- SPEC-20261214-1115-lab-train-light | 2026-12-14 | (merge commit) | PageId "lab-train-light" (OG image + meta)
 ### Planned (future/)
 
 ## Current state
