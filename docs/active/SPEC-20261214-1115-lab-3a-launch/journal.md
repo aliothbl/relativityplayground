@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-14 17:25
+**Last updated:** 2026-12-14 17:39
 **Where I am:** criteria 1–2 [x]; 3–4 wait for the owner's review (kit in evidence/); 5 needs production after merge.
 **Next step:** owner reviews with evidence/review-kit.md + strings-3A.md → apply fixes → sign-off quotes on 3 and 4 → merge (publishes) → pause/resume pattern for 5 (verify against production) → close.
 **Last decision:** publication (noindex lift + home link) is on the branch but merges only after sign-off (invariant).
@@ -47,3 +47,8 @@ Opening /lab/train-light/ or /lab/light-clock/ with a state query logged Minifie
 
 fps: tests "3A-fps" (×4 CPU throttling) — train-light and light-clock median 59.9 fps. "3A reduced-motion" covers both modules. Reference cases: pytest test_kinematics 51 passed, vitest kinematics 31 passed. Publication prepared on the branch (merge only after owner sign-off): noindex removed from /lab/, /lab/train-light/, /lab/light-clock/; home section "Want to understand why?" + home-lab-link (home_lab_* in en/pt/es); e2e "3A-public". Review kit: evidence/review-kit.md (checklist per screen, physics table) and evidence/strings-3A.md (127 strings en|pt|es).
 ⎿ commit 478ef50+dirty · 19 files changed, 487 insertions(+), 143 deletions(-)
+
+## 2026-12-14 17:39 — [decision] Review fix 1: dark-theme select popups unreadable
+
+Owner (2026-12-14 17:38, screenshot of the lab's "Animation speed" combo): "Ao abrir esta combo o fundo fica preto e não da para ver o numero"; then "O mesmo com a combo do idiomma". Cause: every <select> is bg-transparent, so the native option list had no explicit colors in the dark theme. Fix in web/src/styles/global.css: `select option` gets paper/ink, swapped under html[data-theme="dark"] — covers every select on the site (lab rate, language, unit pickers). e2e "3A dark-select" checks computed option colors in dark for lab-rate and language-select.
+⎿ commit c0c2ff0+dirty · 2 files changed, 33 insertions(+)

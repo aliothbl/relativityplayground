@@ -666,3 +666,25 @@ test.describe("lab delivery 3A: public", () => {
     expect(errors).toEqual([]);
   });
 });
+
+test.describe("lab delivery 3A: review fixes", () => {
+  test("3A dark-select: in the dark theme every select's options are light text on the dark page color", async ({
+    page,
+  }) => {
+    await page.addInitScript(() => localStorage.setItem("theme", "dark"));
+    await open(page, "/lab/light-clock/?v=1&s=explore&a=0");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    for (const id of ["lab-rate", "language-select"]) {
+      const [color, background] = await page
+        .getByTestId(id)
+        .locator("option")
+        .first()
+        .evaluate((o) => {
+          const s = getComputedStyle(o);
+          return [s.color, s.backgroundColor];
+        });
+      expect(color, id).toBe("rgb(248, 250, 252)");
+      expect(background, id).toBe("rgb(15, 23, 42)");
+    }
+  });
+});
