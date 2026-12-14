@@ -234,3 +234,37 @@ export function Photon({
     </g>
   );
 }
+
+/** A lightning bolt from the sky (y = top) down to (x, y). */
+export function Bolt({
+  x,
+  y,
+  top = -95,
+  testId,
+}: {
+  x: number;
+  y: number;
+  top?: number;
+  testId?: string;
+}) {
+  const h = y - top;
+  const d = [
+    [x - 6, top],
+    [x + 4, top + h * 0.35],
+    [x - 4, top + h * 0.45],
+    [x + 6, top + h * 0.8],
+    [x, y],
+  ]
+    .map(([px, py], i) => `${i === 0 ? "M" : "L"} ${px} ${py}`)
+    .join(" ");
+  return (
+    <path
+      d={d}
+      data-testid={testId}
+      className="stroke-amber-400"
+      strokeWidth={3}
+      fill="none"
+      strokeLinejoin="round"
+    />
+  );
+}

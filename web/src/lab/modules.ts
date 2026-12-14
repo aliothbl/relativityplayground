@@ -22,10 +22,11 @@ export interface LabModule {
   shipped: boolean;
 }
 
-/** Flip `shipped` in the module's own SPEC. */
+/** A module joins the public trail in its delivery's launch SPEC (from 3B on; 3A modules in their own). */
 const SHIPPED: ReadonlySet<LabModuleId> = new Set<LabModuleId>([
   "train-light",
   "light-clock",
+  // "simultaneity" is built but joins the public trail with delivery 3B (SPEC lab-3b-launch).
 ]);
 
 export const LAB_MODULES: readonly LabModule[] = LAB_MODULE_IDS.map(

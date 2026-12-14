@@ -1,0 +1,25 @@
+---
+import Simultaneity from "../../../../components/lab/Simultaneity";
+import Base from "../../../../layouts/Base.astro";
+import { type Locale, localeHref, localeStaticPaths } from "../../../../lib/locales";
+import { m } from "../../../../paraglide/messages.js";
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const opts = { locale };
+// noindex and off the trail until delivery 3B ships (SPEC lab-3b-launch).
+---
+
+<Base
+  locale={locale}
+  page="lab-simultaneity"
+  title={`${m.lab_module_simultaneity({}, opts)} · ${m.lab_title({}, opts)}`}
+  description={m.lab_sim_description({}, opts)}
+  noindex
+>
+  <p class="text-sm"><a href={localeHref(locale, "/lab/")} class="underline" data-testid="lab-back">{m.lab_title({}, opts)}</a> · {m.lab_module_number({ n: 3 }, opts)}</p>
+  <h1 class="mt-1 text-2xl font-bold text-balance">{m.lab_module_simultaneity({}, opts)}</h1>
+  <p class="mt-2">{m.lab_sim_intro({}, opts)}</p>
+  <Simultaneity client:load locale={locale} />
+</Base>

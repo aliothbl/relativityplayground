@@ -1,16 +1,16 @@
 # SPEC-20261214-1115: lab simultaneity
 
-**Status:** draft
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-14 11:15
-**Activated:** —
-**Completed:** —
+**Activated:** 2026-12-14 19:37
+**Completed:** 2026-12-14 20:44
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `6b1f393`
 **Keywords:** lab, module-3, simultaneity, predict-reveal, frame-switch
 **Features:** web/scenarios, web/i18n
-**Branch:** —
+**Branch:** feat/lab-simultaneity
 **Program:** didactic-lab
 **Workspace:** —
 **Origin:** User 2026-12-14 11:13 pasted "Fase 3 — Laboratório didático" (recorded as docs/didactic-lab-spec.md); 11:14 chose deliveries 3A 1-2 · 3B 3-5 · 3C 6-7, Spanish alongside with owner review, clean science-book style, owner reviews for now
@@ -23,7 +23,7 @@ Module 3 of docs/didactic-lab-spec.md on the shared lab engine: question → pre
 ## Scope
 
 **IN:**
-- Page /lab/simultaneity/ (and /pt/, /es/) on the lab engine, listed on the trail page
+- Page /lab/simultaneity/ (and /pt/, /es/) on the lab engine, reachable by direct link, noindex and not listed on the trail; lab-3b-launch lists it and lifts noindex (changed 2026-12-14 20:45 — owner: "Hidden until 3B (Recommended)", because the trail is public since 3A)
 - Scene: two lightning bolts strike both ends of the train; one person mid-train and one mid-platform, aligned at the strikes
 - Shows: from the platform both light fronts reach the platform person together
 - Shows: the train person meets the front light first
@@ -65,7 +65,7 @@ Scene module `web/src/lab/simultaneity/` (pure scene functions + presets + URL c
 
 ## Acceptance criteria
 
-- [ ] The scene, prediction flow and frame switch match the spec's numbers in both frames | verify: `cd web && npx playwright test lab --grep simultaneity-scene`
-- [ ] Every state of module 3 round-trips through the URL and a shared link reopens the same scene and step | verify: `cd web && npx playwright test lab --grep simultaneity-url`
-- [ ] Why? with three depths, text description, reduce-motion, no serious axe violations and no horizontal scroll at 360 px in en/pt/es | verify: `cd web && npx playwright test lab --grep simultaneity-a11y`
-- [ ] Full suites and lint stay green | verify: `cd web && npm test && npm run lint && npx playwright test`
+- [x] The scene, prediction flow and frame switch match the spec's numbers in both frames (2026-12-14 20:42, commit `6b1f393`, verify: exit 0) | verify: `cd web && npx playwright test lab --grep simultaneity-scene`
+- [x] Every state of module 3 round-trips through the URL and a shared link reopens the same scene and step (2026-12-14 20:42, commit `6b1f393`, verify: exit 0) | verify: `cd web && npx playwright test lab --grep simultaneity-url`
+- [x] Why? with three depths, text description, reduce-motion, no serious axe violations and no horizontal scroll at 360 px in en/pt/es (2026-12-14 20:42, commit `6b1f393`, verify: exit 0) | verify: `cd web && npx playwright test lab --grep simultaneity-a11y`
+- [x] Full suites and lint stay green (2026-12-14 20:44, commit `6b1f393`, verify: exit 0) | verify: `cd web && npm test && npm run lint && npx playwright test`
