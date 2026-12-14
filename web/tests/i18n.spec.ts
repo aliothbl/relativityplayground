@@ -111,12 +111,14 @@ test.describe("i18n: Portuguese", () => {
   test("root-detect: the root is the English home; a first-time pt/es browser goes to /pt/ or /es/, a remembered choice wins", async ({
     browser,
   }) => {
+    test.setTimeout(120_000); // ten fresh browser contexts
     const land = async (languages: string[], remembered: string | null, path = "/") => {
       const context = await visitor(browser, languages, remembered);
       const page = await context.newPage();
       await page.goto(path);
       // Islands hydrate only on the page that stays: a redirect from the head script never gets here.
-      await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
+      // (Generous timeout: against a deployed site, BASE_URL, hydration waits on the network.)
+      await expect(page.locator("astro-island[ssr]")).toHaveCount(0, { timeout: 20_000 });
       const at = where(page);
       await context.close();
       return at;
@@ -221,6 +223,7 @@ test.describe("i18n: Spanish", () => {
     page,
     browser,
   }) => {
+    test.setTimeout(120_000); // 10 pages; against BASE_URL each is a network load
     for (const p of PAGES) {
       await open(page, `/es/${p}`);
       await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
@@ -249,6 +252,7 @@ test.describe("i18n: English unprefixed", () => {
     page,
     request,
   }) => {
+    test.setTimeout(120_000); // 15 pages + 5 redirect probes; against BASE_URL each is a network load
     for (const p of PAGES) {
       for (const [prefix, lang] of [["", "en"], ["/pt", "pt-BR"], ["/es", "es"]] as const) {
         const path = `${prefix}/${p}`;

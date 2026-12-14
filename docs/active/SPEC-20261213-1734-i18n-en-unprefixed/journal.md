@@ -2,7 +2,7 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-14 10:37
+**Last updated:** 2026-12-14 10:58
 **Where I am:** start — nothing done yet
 **Next step:** <first concrete step>
 **Last decision:** —
@@ -45,3 +45,15 @@ Implementation choice left open by the contract ("decide at activation"): one re
 lib/locales.ts: localePrefix, localeHref, localeStaticPaths; localizedPath only strips a real locale segment (legacy /en too). Base: canonical/og:url own path, hreflang en + x-default → unprefixed English page, links via localeHref. Tests: every /en/ path in specs + playwright webServer url + lighthouserc moved to unprefixed; new e2e en-unprefixed (criterion 1: canonical/og:url/hreflang ×3 languages, no /en links, /en/x not built locally or 301 with Location+query when BASE_URL, manifest, combo en→es→pt→en keeps page+query) and root-detect (criterion 3: pt/es first visit, de/en stay, remembered en/es/pt win, query kept, detection only at /). Vitest 1107, Playwright 127 + 3 skipped, astro check 0 errors, lint 0, Lighthouse gate pass. Feature docs i18n/shell/scenarios/infra + web/README updated; DEC-20261214-en-unprefixed amends DEC-20261213-1445-language-in-url.
 Criterion 2 (production 301) can only pass after merge + deploy.
 ⎿ commit 5f320ec+dirty · 43 files changed, 369 insertions(+), 289 deletions(-)
+
+## 2026-12-14 10:40 — [note] verify: 3/4 criteria passed (commit `d104171`)
+
+- PASS: English pages answer at unprefixed paths with canonical/og:…
+- FAIL: Every old /en/ URL (with a query) answers 301 to the same p…
+- PASS: The root sends a first-time Portuguese or Spanish browser t…
+- PASS: Full suites, lint and the Lighthouse gate stay green | veri…
+
+## 2026-12-14 10:58 — [note] Preview check: 301s work; e2e green against BASE_URL
+
+Branch preview (feat-i18n-en-unprefixed…workers.dev): /en/space-trip/?v=1&d=mars → 301 Location /space-trip/?v=1&d=mars; /en/ and /en → /; /en/manifest.webmanifest → /manifest.webmanifest; /og/en/space-trip.png still 200. BASE_URL=<preview> playwright i18n+smoke: first run hit test timeouts only (en-unprefixed 15 network page loads > 30 s; root-detect /space-trip/ hydration > 5 s; es-public 10 pages); raised test.setTimeout to 120 s on the three loop tests and 20 s on the root-detect hydration wait — then 9 passed remote, 127 passed local, lint 0. Behaviour unchanged.
+⎿ commit d104171+dirty · 3 files changed, 16 insertions(+), 5 deletions(-)

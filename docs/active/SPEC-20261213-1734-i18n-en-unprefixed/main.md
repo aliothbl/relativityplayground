@@ -62,7 +62,7 @@ Decide at activation between `prefixDefaultLocale: false` with an optional local
 
 ## Acceptance criteria
 
-- [ ] English pages answer at unprefixed paths with canonical/og:url/hreflang en pointing there, /pt/ and /es/ unchanged, and the combo keeps page and query across all three | verify: `cd web && npx playwright test i18n --grep en-unprefixed`
+- [x] English pages answer at unprefixed paths with canonical/og:url/hreflang en pointing there, /pt/ and /es/ unchanged, and the combo keeps page and query across all three (2026-12-14 10:37, commit `d104171`, verify: exit 0) | verify: `cd web && npx playwright test i18n --grep en-unprefixed`
 - [ ] Every old /en/ URL (with a query) answers 301 to the same path without /en on production | verify: `curl -sI 'https://relativityplayground.com/en/space-trip/?v=1&d=mars' | grep -iqE '^location: (https://relativityplayground.com)?/space-trip/\?v=1&d=mars'`
-- [ ] The root sends a first-time Portuguese or Spanish browser to /pt/ or /es/, keeps English and remembered-English visitors at / | verify: `cd web && npx playwright test i18n --grep root-detect`
-- [ ] Full suites, lint and the Lighthouse gate stay green | verify: `cd web && npm test && npm run lint && npx playwright test && npm run lighthouse`
+- [x] The root sends a first-time Portuguese or Spanish browser to /pt/ or /es/, keeps English and remembered-English visitors at / (2026-12-14 10:37, commit `d104171`, verify: exit 0) | verify: `cd web && npx playwright test i18n --grep root-detect`
+- [x] Full suites, lint and the Lighthouse gate stay green (2026-12-14 10:40, commit `d104171`, verify: exit 0) | verify: `cd web && npm test && npm run lint && npx playwright test && npm run lighthouse`
