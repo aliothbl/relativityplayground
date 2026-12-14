@@ -141,3 +141,33 @@ test.describe("frame rate (×4 CPU throttling)", () => {
     await expect(view).toHaveAttribute("data-frames", frames ?? "");
   });
 });
+
+test.describe("frame rate, Didactic Lab delivery 3A (×4 CPU throttling)", () => {
+  for (const [module, root, moving] of [
+    ["train-light", "train-light", "lab-photon"],
+    ["light-clock", "light-clock", "lc-train-clock"],
+  ] as const) {
+    test(`3A-fps: ${module} animation holds 55+ fps`, async ({ page }) => {
+      await page.goto(`/lab/${module}/?v=1&s=explore&a=1`);
+      await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
+      // Re-query after hydration settles (the island may re-render from the URL state).
+      await expect(page.getByTestId(root)).toHaveAttribute(
+        "data-step",
+        "explore",
+      );
+      await page.getByTestId("lab-scene").scrollIntoViewIfNeeded();
+      const x0 = await page.getByTestId(moving).getAttribute("data-x");
+      const { median, frames } = await measureFps(page, async () => {
+        await page.getByTestId("lab-play").click();
+      });
+      console.log(
+        `${module}: median ${median.toFixed(1)} fps over ${frames} frames`,
+      );
+      expect(median).toBeGreaterThanOrEqual(55);
+      // It really animated.
+      expect(await page.getByTestId(moving).getAttribute("data-x")).not.toBe(
+        x0,
+      );
+    });
+  }
+});

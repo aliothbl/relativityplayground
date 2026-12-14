@@ -533,5 +533,8 @@
   "lab_lc_math_intro": "Meio tique (de um espelho ao outro), com os seus números:",
   "lab_lc_math_pythagoras": "Pitágoras no triângulo",
   "lab_lc_math_solve": "Isolando t",
-  "lab_lc_math_numbers": "Os seus números"
+  "lab_lc_math_numbers": "Os seus números",
+  "home_lab_heading": "Quer entender o porquê?",
+  "home_lab_intro": "O Laboratório didático monta a relatividade passo a passo: preveja o que acontece, veja acontecer e depois troque para a vista do outro observador.",
+  "home_lab_cta": "Abrir o Laboratório didático"
 }

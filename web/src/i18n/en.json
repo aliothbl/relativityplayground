@@ -533,5 +533,8 @@
   "lab_lc_math_intro": "Half a tick (one mirror to the other), with your numbers:",
   "lab_lc_math_pythagoras": "Pythagoras on the triangle",
   "lab_lc_math_solve": "Solve for t",
-  "lab_lc_math_numbers": "Your numbers"
+  "lab_lc_math_numbers": "Your numbers",
+  "home_lab_heading": "Want to understand why?",
+  "home_lab_intro": "The Didactic Lab builds relativity step by step: predict what happens, watch it, then switch to the other observer's view.",
+  "home_lab_cta": "Open the Didactic Lab"
 }

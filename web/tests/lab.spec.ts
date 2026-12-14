@@ -23,11 +23,8 @@ test.describe("lab engine", () => {
     for (const [prefix, title] of LOCALES) {
       await open(page, `${prefix}/lab/`);
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
-      // Not public until delivery 3A: noindex.
-      await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-        "content",
-        "noindex",
-      );
+      // Public since delivery 3A: indexable.
+      await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
       // Shipped modules are listed in trail order (modules 1–2 since SPEC lab-light-clock).
       await expect(
         page.getByTestId("lab-trail").locator("a").first(),
@@ -207,10 +204,7 @@ test.describe("lab module 1: train and light", () => {
   }) => {
     test.setTimeout(60_000);
     await open(page, "/lab/train-light/");
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-      "content",
-      "noindex",
-    );
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     // Locked until the reveal; the question's train runs at 80% and the light reading is hidden.
     await expect(page.getByTestId("tl-tv")).toBeDisabled();
     await expect(page.getByTestId("tl-light-measured")).toHaveText("?");
@@ -420,10 +414,7 @@ test.describe("lab module 2: light clock", () => {
   }) => {
     test.setTimeout(60_000);
     await open(page, "/lab/light-clock/");
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-      "content",
-      "noindex",
-    );
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     // Locked until the reveal; the train clock's count and γ are hidden.
     await expect(page.getByTestId("lc-tv")).toBeDisabled();
     await expect(page.getByTestId("lc-train-ticks")).toHaveText("?");
@@ -606,5 +597,72 @@ test.describe("lab module 2: light clock", () => {
       "false",
     );
     await expect.poll(() => ticks(page)).toEqual(["4", "5"]);
+  });
+});
+
+test.describe("lab delivery 3A: reduced motion", () => {
+  test("3A reduced-motion: both modules show the last key frame on play instead of animating", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    // Module 1: the light has left the view.
+    await open(page, "/lab/train-light/?v=1&s=explore&a=1");
+    await page.getByTestId("lab-play").click();
+    await expect(page.getByTestId("lab-play")).toHaveAttribute(
+      "data-playing",
+      "false",
+    );
+    await expect
+      .poll(() => num(page, "lab-photon", "data-x"))
+      .toBeGreaterThan(300);
+    // Module 2: the full count at once, 4 train ticks per 5, and the triangle is drawn.
+    await open(page, "/lab/light-clock/?v=1&s=explore&a=0");
+    await page.getByTestId("lab-play").click();
+    await expect(page.getByTestId("lab-play")).toHaveAttribute(
+      "data-playing",
+      "false",
+    );
+    await expect(page.getByTestId("lc-train-ticks")).toHaveText("4");
+    await expect(page.getByTestId("lc-platform-ticks")).toHaveText("5");
+    await expect(page.getByTestId("lc-triangle")).toBeVisible();
+    // The frame switch jumps too (no blend frames).
+    await page.getByTestId("lab-frame-1").click();
+    await expect(page.getByTestId("lc-train-ticks")).toHaveText("5");
+  });
+});
+
+test.describe("lab delivery 3A: public", () => {
+  test("3A-public: the home page links to the lab in en/pt/es and both modules are indexable with hreflang", async ({
+    page,
+  }) => {
+    for (const [prefix] of LOCALES) {
+      await open(page, `${prefix}/`);
+      await page.getByTestId("home-lab-link").click();
+      await expect(page).toHaveURL(new RegExp(`${prefix}/lab/$`));
+      for (const mod of ["train-light", "light-clock"]) {
+        await open(page, `${prefix}/lab/${mod}/`);
+        await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+        await expect(
+          page.locator('link[rel="alternate"][hreflang="es"]'),
+        ).toHaveAttribute("href", new RegExp(`/es/lab/${mod}/$`));
+      }
+    }
+  });
+
+  test("3A-url-hydration: shared links open each module's scene without a hydration error", async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await open(page, "/lab/train-light/?v=1&s=explore&a=1&tv=0.5");
+    await expect(page.getByTestId("tl-tv-value")).toHaveText("50% of c");
+    await open(page, "/lab/light-clock/?v=1&s=explore&a=0&f=1&t=5.2");
+    await expect(page.getByTestId("lc-train-ticks")).toHaveText("5");
+    await open(page, "/lab/?v=1&s=explore&a=1&f=1");
+    await expect(page.getByTestId("lab-demo")).toHaveAttribute(
+      "data-frame",
+      "1",
+    );
+    expect(errors).toEqual([]);
   });
 });

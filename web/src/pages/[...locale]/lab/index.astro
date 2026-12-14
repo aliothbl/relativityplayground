@@ -19,8 +19,7 @@ const titles = {
   starflight: m.lab_module_starflight,
   "general-relativity": m.lab_module_general_relativity,
 } as const;
-// The trail stays out of search and out of the home page until delivery 3A ships
-// (SPEC lab-3a-launch signs it off).
+// Public since delivery 3A (SPEC lab-3a-launch): indexed and linked from the home page.
 ---
 
 <Base
@@ -28,7 +27,6 @@ const titles = {
   page="lab"
   title={`${m.lab_title({}, opts)} · ${m.site_name({}, opts)}`}
   description={m.lab_description({}, opts)}
-  noindex
 >
   <h1 class="text-2xl font-bold text-balance">{m.lab_title({}, opts)}</h1>
   <p class="mt-2">{m.lab_intro({}, opts)}</p>
