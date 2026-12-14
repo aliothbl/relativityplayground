@@ -1,16 +1,16 @@
 # SPEC-20261214-1115: lab train light
 
-**Status:** draft
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-14 11:15
-**Activated:** —
-**Completed:** —
+**Activated:** 2026-12-14 15:21
+**Completed:** 2026-12-14 15:36
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `b9ce19e`
 **Keywords:** lab, module-1, train-light, predict-reveal, frame-switch
 **Features:** web/scenarios, web/i18n
-**Branch:** —
+**Branch:** feat/lab-train-light
 **Program:** didactic-lab
 **Workspace:** —
 **Origin:** User 2026-12-14 11:13 pasted "Fase 3 — Laboratório didático" (recorded as docs/didactic-lab-spec.md); 11:14 chose deliveries 3A 1-2 · 3B 3-5 · 3C 6-7, Spanish alongside with owner review, clean science-book style, owner reviews for now
@@ -65,7 +65,7 @@ Scene module `web/src/lab/train-light/` (pure scene functions + presets + URL co
 
 ## Acceptance criteria
 
-- [ ] The scene, prediction flow and frame switch match the spec's numbers in both frames | verify: `cd web && npx playwright test lab --grep train-light-scene`
-- [ ] Every state of module 1 round-trips through the URL and a shared link reopens the same scene and step | verify: `cd web && npx playwright test lab --grep train-light-url`
-- [ ] Why? with three depths, text description, reduce-motion, no serious axe violations and no horizontal scroll at 360 px in en/pt/es | verify: `cd web && npx playwright test lab --grep train-light-a11y`
-- [ ] Full suites and lint stay green | verify: `cd web && npm test && npm run lint && npx playwright test`
+- [x] The scene, prediction flow and frame switch match the spec's numbers in both frames (2026-12-14 15:31, commit `b9ce19e`, verify: exit 0) | verify: `cd web && npx playwright test lab --grep train-light-scene`
+- [x] Every state of module 1 round-trips through the URL and a shared link reopens the same scene and step (2026-12-14 15:31, commit `b9ce19e`, verify: exit 0) | verify: `cd web && npx playwright test lab --grep train-light-url`
+- [x] Why? with three depths, text description, reduce-motion, no serious axe violations and no horizontal scroll at 360 px in en/pt/es (2026-12-14 15:31, commit `b9ce19e`, verify: exit 0) | verify: `cd web && npx playwright test lab --grep train-light-a11y`
+- [x] Full suites and lint stay green (2026-12-14 15:32, commit `b9ce19e`, verify: exit 0) | verify: `cd web && npm test && npm run lint && npx playwright test`

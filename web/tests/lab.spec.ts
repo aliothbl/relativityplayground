@@ -23,12 +23,15 @@ test.describe("lab engine", () => {
     for (const [prefix, title] of LOCALES) {
       await open(page, `${prefix}/lab/`);
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
-      // Not public until delivery 3A: noindex, and no module listed yet.
+      // Not public until delivery 3A: noindex.
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
         "content",
         "noindex",
       );
-      await expect(page.getByTestId("lab-trail-empty")).toBeVisible();
+      // Shipped modules are listed in trail order (module 1 since SPEC lab-train-light).
+      await expect(
+        page.getByTestId("lab-trail").locator("a").first(),
+      ).toHaveAttribute("href", `${prefix}/lab/train-light/`);
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(360);
@@ -192,5 +195,213 @@ test.describe("lab engine", () => {
     await expect
       .poll(() => num(page, "lab-train", "data-x0"))
       .toBeGreaterThan(0);
+  });
+});
+
+test.describe("lab module 1: train and light", () => {
+  test("train-light-scene: prediction at 80%, light is always c, 0.8 ⊕ 0.5 = 92.9%, bullet train ≈ Newton, both frames", async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    await open(page, "/lab/train-light/");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      "noindex",
+    );
+    // Locked until the reveal; the question's train runs at 80% and the light reading is hidden.
+    await expect(page.getByTestId("tl-tv")).toBeDisabled();
+    await expect(page.getByTestId("tl-light-measured")).toHaveText("?");
+    await page.getByTestId("lab-predict").click();
+    await expect(page.getByTestId("lab-option-0")).toBeVisible();
+    await expect(page.getByTestId("lab-flow")).toContainText("180% of c");
+    await page.getByTestId("lab-option-0").check(); // Newton's answer
+    await page.getByTestId("lab-reveal").click();
+    await expect(page.getByTestId("lab-verdict")).toHaveAttribute(
+      "data-correct",
+      "false",
+    );
+    await expect(page.getByTestId("lab-verdict")).toContainText("Newton");
+    await expect(page.getByTestId("tl-light-measured")).toHaveText("100% of c");
+    await expect(page.getByTestId("tl-newton-light")).toHaveText("180% of c");
+    await page.getByTestId("lab-explore").click();
+
+    // Ball 50% on a train at 80%: Newton 130%, measured 92.9%.
+    await expect(page.getByTestId("tl-newton-ball")).toHaveText("130% of c");
+    await expect(page.getByTestId("tl-ball-measured")).toHaveText("92.9% of c");
+    // The light stays c at every stop.
+    for (const id of ["bullet", "10", "50", "99"]) {
+      await page.getByTestId(`tl-tv-stop-${id}`).click();
+      await expect(page.getByTestId("tl-light-measured")).toHaveText(
+        "100% of c",
+      );
+    }
+    // Bullet train 300 km/h + thrown ball 100 km/h: 400 km/h, as Newton says.
+    await page.getByTestId("tl-tv-stop-bullet").click();
+    await page.getByTestId("tl-bv-stop-throw").click();
+    await expect(page.getByTestId("tl-ball-measured")).toHaveText("400 km/h");
+    await expect(page.getByTestId("tl-newton-ball")).toHaveText("400 km/h");
+    // The chart's real curve never passes c.
+    await page.getByTestId("tl-bv-stop-90").click();
+    await page.getByTestId("tl-tv-stop-99").click();
+    await expect(page.getByTestId("tl-ball-measured")).toHaveText("99.9% of c");
+
+    // Frames: from the train the train has its rest length (200 m) and the ball moves at 90%.
+    await page.getByTestId("tl-tv-stop-80").click();
+    await page.getByTestId("lab-restart").click();
+    await page.getByTestId("lab-frame-1").click();
+    await expect(page.getByTestId("train-light")).toHaveAttribute(
+      "data-frame",
+      "1",
+    );
+    await expect
+      .poll(async () => {
+        const g = page.getByTestId("lab-train");
+        return (
+          Number(await g.getAttribute("data-x1")) -
+          Number(await g.getAttribute("data-x0"))
+        );
+      })
+      .toBeCloseTo(200, 0);
+    await expect(page.getByTestId("lab-description")).toContainText(
+      "the train is still",
+    );
+    await page.getByTestId("lab-frame-0").click();
+    await expect
+      .poll(async () => {
+        const g = page.getByTestId("lab-train");
+        return (
+          Number(await g.getAttribute("data-x1")) -
+          Number(await g.getAttribute("data-x0"))
+        );
+      })
+      .toBeCloseTo(120, 0);
+  });
+
+  test("train-light-url: every state round-trips and a shared link reopens the same scene and step", async ({
+    page,
+  }) => {
+    await open(page, "/lab/train-light/");
+    await page.getByTestId("lab-predict").click();
+    await page.getByTestId("lab-option-1").check();
+    await page.getByTestId("lab-reveal").click();
+    await page.getByTestId("lab-explore").click();
+    await page.getByTestId("tl-tv-stop-50").click();
+    await page.getByTestId("tl-bv-stop-90").click();
+    await page.getByTestId("lab-frame-1").click();
+    await page.getByTestId("lab-rate").selectOption("0.5");
+    await page.getByTestId("lab-restart").click();
+    for (let i = 0; i < 3; i++)
+      await page.getByTestId("lab-step-forward").click(); // paused at t = 3/60 s
+    await expect
+      .poll(() => new URL(page.url()).searchParams.get("t"))
+      .toBe("0.05");
+    const url = new URL(page.url());
+    expect(Object.fromEntries(url.searchParams)).toMatchObject({
+      v: "1",
+      s: "explore",
+      a: "1",
+      f: "1",
+      r: "0.5",
+      tv: "0.5",
+      bv: "0.9",
+    });
+    const x = await page.getByTestId("tl-ball").getAttribute("data-x");
+    await open(page, url.pathname + url.search);
+    await expect(page.getByTestId("train-light")).toHaveAttribute(
+      "data-step",
+      "explore",
+    );
+    await expect(page.getByTestId("train-light")).toHaveAttribute(
+      "data-frame",
+      "1",
+    );
+    await expect(page.getByTestId("lab-rate")).toHaveValue("0.5");
+    await expect(page.getByTestId("tl-tv-value")).toHaveText("50% of c");
+    await expect(page.getByTestId("tl-bv-value")).toHaveText("90% of c");
+    await expect(page.getByTestId("tl-ball-measured")).toHaveText("96.6% of c");
+    // Same paused instant (within the 600 ms frame-switch blend that may still run).
+    await expect
+      .poll(async () =>
+        Number(await page.getByTestId("tl-ball").getAttribute("data-x")),
+      )
+      .toBeCloseTo(Number(x), 0);
+    // A reveal link keeps the answer; one without an answer reopens at the prediction.
+    await open(page, "/lab/train-light/?v=1&s=reveal&a=2");
+    await expect(page.getByTestId("lab-verdict")).toHaveAttribute(
+      "data-correct",
+      "false",
+    );
+    await open(page, "/lab/train-light/?v=1&s=reveal");
+    await expect(page.getByTestId("train-light")).toHaveAttribute(
+      "data-step",
+      "predict",
+    );
+  });
+
+  test("train-light-a11y: Why? three depths with step-by-step math, text description, reduce-motion, axe and 360 px in en/pt/es", async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    for (const [prefix, curious, measured] of [
+      ["", "Michelson", "92.9% of c"],
+      ["/pt", "Michelson", "92,9% de c"],
+      ["/es", "Michelson", "92,9 % de c"],
+    ] as const) {
+      await open(page, `${prefix}/lab/train-light/?v=1&s=explore&a=1`);
+      await expect(page.getByTestId("tl-ball-measured")).toHaveText(measured);
+      await expect(page.getByTestId("lab-scene")).toHaveAttribute(
+        "aria-label",
+        /.+/,
+      );
+      await expect(page.getByTestId("lab-description")).not.toBeEmpty();
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+        prefix,
+      ).toBeLessThanOrEqual(360);
+      const scan = await new AxeBuilder({ page })
+        .include('[data-testid="train-light"]')
+        .analyze();
+      expect(
+        scan.violations
+          .filter((v) => ["serious", "critical"].includes(v.impact ?? ""))
+          .map((v) => v.id),
+      ).toEqual([]);
+      await page.getByTestId("why-button").click();
+      await expect(page.getByTestId("why-simple")).not.toBeEmpty();
+      await page.getByTestId("why-tab-curious").click();
+      await expect(page.getByTestId("why-curious")).toContainText(curious);
+      await page.getByTestId("why-tab-math").click();
+      await expect(page.getByTestId("math-steps")).toHaveAttribute(
+        "data-ready",
+        "true",
+      );
+      await expect(page.getByTestId("math-newton")).toBeVisible();
+      await page.getByTestId("why-next-step").click();
+      await expect(page.getByTestId("math-relativity")).toBeVisible();
+      await page.getByTestId("why-next-step").click();
+      await expect(page.getByTestId("math-light")).toBeVisible();
+      const drawer = await new AxeBuilder({ page })
+        .include('[data-testid="why-drawer"]')
+        .analyze();
+      expect(
+        drawer.violations
+          .filter((v) => ["serious", "critical"].includes(v.impact ?? ""))
+          .map((v) => v.id),
+      ).toEqual([]);
+      await page.keyboard.press("Escape");
+    }
+    // Reduce motion: play jumps to the last key frame (the light has left the view).
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, "/lab/train-light/?v=1&s=explore&a=1");
+    await page.getByTestId("lab-play").click();
+    await expect(page.getByTestId("lab-play")).toHaveAttribute(
+      "data-playing",
+      "false",
+    );
+    await expect
+      .poll(async () =>
+        Number(await page.getByTestId("lab-photon").getAttribute("data-x")),
+      )
+      .toBeGreaterThan(300);
   });
 });
