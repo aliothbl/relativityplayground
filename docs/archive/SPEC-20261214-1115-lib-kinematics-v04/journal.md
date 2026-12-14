@@ -2,33 +2,30 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2026-12-14 11:27
-**Where I am:** start — nothing done yet
-**Next step:** <first concrete step>
-**Last decision:** —
+**Last updated:** 2026-12-14 12:05
+**Where I am:** DONE — 2/2 criteria [x]; 0.4.0 on PyPI (run 49287200478). Closing on feat/lib-kinematics-v04.
+**Next step:** close → PR → merge; next node SPEC-20261214-1115-web-kinematics-mirror (empties PENDING_MIRROR in web/src/physics/vectors.test.ts).
+**Last decision:** simultaneity_offset takes the train REST length (βL/c); owner go-ahead for the v0.4.0 tag.
 **Current blocker:** none
-**On resume, read:** this SPEC's main.md
+**On resume, read:** digest.md
 
 ### Phases
 | # | Description | Status | Updated |
 |---|---|---|---|
-| 1 | <phase> | pending | 2026-12-14 11:22 |
+| 1 | kinematics.py + tests + vectors + docs | done | 2026-12-14 11:50 |
+| 2 | PyPI release v0.4.0 | done | 2026-12-14 12:03 |
 
 ### Confirmed facts / Likely inferences / Open questions
-<!-- anti-hallucination by structure: separate what is KNOWN (verified in code/tests) from what is a GUESS (inferred) from what is OPEN. Never treat an inference as a fact. -->
-- fact:
-- inference:
-- question:
+- fact: pytest 227, ruff/format/mypy clean, mkdocs --strict ok, web vitest 1107; vectors 1053.
+- fact: 300 ⊕ 100 km/h falls short of Newton by 2.9e-12 m/s (real physics, not rounding).
+- inference: the TS mirror can reuse the same factored forms and pass at 1e-9.
+- question: none.
 
 ### Key user answers
+- 2026-12-14 11:20 "Sim, ativa o lib-kinematics-v04"; PyPI: "Publicar agora".
 
 ### Failed attempts
-
-### Files touched
-
-### Where I stopped
-
-### Sessions (max 5 lines + 1 aggregate)
+- Low-speed test at rel 1e-15 vs 400 km/h failed by the true shortfall; bound changed to the spec's < 1 nm/s.
 
 ## LOG (append-only — NEVER edit old entries)
 <!-- types: activation discovery decision attempt blocker unblock refactor note completion | new entry: specctl log -->
@@ -48,3 +45,8 @@ Vectors 790 → 1053 (kinematics section); test_vectors lists the new fns; web/s
 Docs page kinematics.md (nav + API), CHANGELOG 0.4.0, mkdocs --strict ok. pytest 227, ruff, format, mypy clean; web vitest 1107. Criteria 1–2 verify PASS. Feature lib.md updated.
 Open: PyPI release v0.4.0 (tag needs the owner's go-ahead, in scope).
 ⎿ commit 7501f38+dirty · 18 files changed, 3838 insertions(+), 33 deletions(-)
+
+## 2026-12-14 11:37 — [completion] 0.4.0 published to PyPI
+
+Owner go-ahead 2026-12-14 (question "Posso publicar relativity-playground 0.4.0 no PyPI?" → "Publicar agora"). Tag v0.4.0 on 5d3a456; release run 49287200478: build, testpypi, pypi success. Clean uv venv: pip install relativity-playground==0.4.0 → __version__ 0.4.0, add_velocities(0.5, 0.8) = 0.929, add_velocities(1.0, 0.8) = 1.0.
+⎿ commit 5d3a456

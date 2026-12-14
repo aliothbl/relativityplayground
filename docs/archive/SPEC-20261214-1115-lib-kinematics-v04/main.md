@@ -1,13 +1,13 @@
 # SPEC-20261214-1115: lib kinematics v04
 
-**Status:** active
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-14 11:15
 **Activated:** 2026-12-14 11:22
-**Completed:** —
+**Completed:** 2026-12-14 11:37
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `5d3a456`
 **Keywords:** lib, kinematics, velocity-addition, light-clock, lorentz-transform, simultaneity, causality, beaming, v0.4
 **Features:** lib
 **Branch:** feat/lib-kinematics-v04
