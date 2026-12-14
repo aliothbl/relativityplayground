@@ -80,7 +80,7 @@ test.describe("i18n: Portuguese", () => {
     await expect(page.getByTestId("space-trip")).toHaveAttribute("data-loaded", "true");
     const select = page.getByRole("combobox", { name: "Idioma" });
     await expect(select).toHaveValue("pt");
-    await expect(select.locator("option")).toHaveText(["English", "Português"]);
+    await expect(select.locator("option")).toHaveText(["English", "Português", "Español"]);
     const { violations } = await new AxeBuilder({ page }).include('[data-testid="language-switcher"]').analyze();
     expect(violations.map((v) => v.id)).toEqual([]);
     // Keyboard: focus the select and pick English with the arrow key.
@@ -150,6 +150,7 @@ test.describe("i18n: Portuguese", () => {
     await expect(page.getByRole("combobox", { name: "Language" }).locator("option")).toHaveText([
       "English",
       "Português",
+      "Español",
     ]);
     // Root, unmodified: a Portuguese browser lands on /pt/, others on /en/.
     for (const [langs, want] of [

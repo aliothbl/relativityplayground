@@ -42,7 +42,7 @@ export const GLOSSARY_ES: readonly GlossaryEntry[] = [
   { en: "worldline", pt: "línea de universo", forbidden: ["línea de mundo", "línea del mundo", "línea-mundo"] },
   { en: "light cone", pt: "cono de luz", forbidden: ["cono luminoso", "cono de la luz"] },
   { en: "spacetime", pt: "espacio-tiempo", forbidden: ["espaciotiempo", "espacio tiempo"] },
-  { en: "event horizon", pt: "horizonte de sucesos", forbidden: ["horizonte de eventos"] },
+  { en: "event horizon", pt: "horizonte de eventos", forbidden: ["horizonte de sucesos"] }, // owner 2026-12-13
   { en: "photon sphere", pt: "esfera de fotones", forbidden: ["esfera fotónica"] },
   { en: "black hole", pt: "agujero negro", forbidden: ["hoyo negro"] },
   { en: "twin paradox", pt: "paradoja de los gemelos", forbidden: ["paradoja del gemelo", "paradoja de gemelos"] },
@@ -50,4 +50,5 @@ export const GLOSSARY_ES: readonly GlossaryEntry[] = [
   { en: "Space Trip", pt: "Viaje Espacial", forbidden: ["viaje por el espacio"] },
   { en: "Gravity Clocks", pt: "Relojes de la Gravedad", forbidden: ["relojes gravitacionales"] },
   { en: "Spacetime Fabric", pt: "Tejido del Espacio-Tiempo", forbidden: ["malla del espacio-tiempo"] },
+  { en: "car", pt: "auto", forbidden: ["coche", "carro"] }, // owner 2026-12-13
 ];
