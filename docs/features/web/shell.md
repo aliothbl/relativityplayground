@@ -26,6 +26,7 @@
 - SPEC-20261214-1115-lab-engine | 2026-12-14 | (merge commit) | PageId "lab" (OG image + meta) for the noindex /lab/ trail page
 - SPEC-20261214-1115-lab-train-light | 2026-12-14 | (merge commit) | PageId "lab-train-light" (OG image + meta)
 - SPEC-20261214-1115-lab-light-clock | 2026-12-14 | (merge commit) | PageId "lab-light-clock"; shell.spec share/donate compare URL paths (replaceState race under full-suite load)
+- SPEC-20261214-1115-lab-simultaneity | 2026-12-14 | (merge commit) | PageId "lab-simultaneity" (noindex until lab-3b-launch)
 ### Planned (future/)
 
 ## Current state

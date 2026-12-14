@@ -688,3 +688,226 @@ test.describe("lab delivery 3A: review fixes", () => {
     }
   });
 });
+
+test.describe("lab module 3: simultaneity", () => {
+  const seen = async (page: Page) =>
+    Object.fromEntries(
+      await page
+        .locator('[data-testid^="sim-"][data-seen]')
+        .evaluateAll((els) =>
+          els.map((e) => [
+            (e.getAttribute("data-testid") ?? "").slice(4),
+            e.getAttribute("data-seen") === "true",
+          ]),
+        ),
+    );
+
+  test("simultaneity-scene: prediction, platform sees both flashes together, train person sees the front first, front strike 0.667 µs earlier on the train", async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    // Hidden until delivery 3B: noindex and not on the public trail.
+    await open(page, "/lab/");
+    await expect(
+      page.getByTestId("lab-trail").locator('a[href$="/lab/simultaneity/"]'),
+    ).toHaveCount(0);
+    await open(page, "/lab/simultaneity/");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      "noindex",
+    );
+    await expect(page.getByTestId("sim-tv")).toBeDisabled();
+    await expect(page.getByTestId("sim-timeline")).toHaveCount(0);
+    await page.getByTestId("lab-predict").click();
+    await page.getByTestId("lab-option-2").check(); // "both"
+    await page.getByTestId("lab-reveal").click();
+    await expect(page.getByTestId("lab-verdict")).toHaveAttribute(
+      "data-correct",
+      "false",
+    );
+    await expect(page.getByTestId("lab-verdict")).toContainText("front flash");
+    await page.getByTestId("lab-explore").click();
+    await expect(page.getByTestId("sim-dt-platform")).toHaveText(
+      "at the same moment",
+    );
+    await expect(page.getByTestId("sim-dt-train")).toHaveText(
+      "front 0.667 µs earlier",
+    );
+
+    // Platform frame: the train person meets the front flash first...
+    await open(page, "/lab/simultaneity/?v=1&s=explore&a=0&t=3.2");
+    await expect
+      .poll(() => seen(page))
+      .toEqual({
+        "platform-front": false,
+        "platform-back": false,
+        "train-front": true,
+        "train-back": false,
+      });
+    // ...and both flashes reach the platform person together.
+    await open(page, "/lab/simultaneity/?v=1&s=explore&a=0&t=4");
+    await expect
+      .poll(() => seen(page))
+      .toEqual({
+        "platform-front": true,
+        "platform-back": true,
+        "train-front": true,
+        "train-back": false,
+      });
+    // On the platform both strikes leave their marks at once.
+    for (const t of ["0.5", "1.6", "2"]) {
+      await open(page, `/lab/simultaneity/?v=1&s=explore&a=0&t=${t}`);
+      expect(await page.locator('[data-testid^="sim-mark-"]').count()).not.toBe(
+        1,
+      );
+    }
+
+    // Train frame: the front strike happens first (its mark exists, the back one does not yet).
+    await open(page, "/lab/simultaneity/?v=1&s=explore&a=0&f=1&t=1.5");
+    await expect(page.getByTestId("sim-mark-front")).toHaveCount(1);
+    await expect(page.getByTestId("sim-mark-back")).toHaveCount(0);
+    await expect(page.getByTestId("lab-description")).toContainText(
+      "really happens 0.667 µs before",
+    );
+    // The train keeps its rest length there, and the train person stays in the middle.
+    const train = page.getByTestId("lab-train");
+    expect(
+      Number(await train.getAttribute("data-x1")) -
+        Number(await train.getAttribute("data-x0")),
+    ).toBeCloseTo(400, 0);
+    expect(await num(page, "lab-person-train", "data-x")).toBeCloseTo(0, 0);
+
+    // Train length: Δt scales with it (100 m → 0.167 µs).
+    await page.getByTestId("sim-len-stop-100").click();
+    await expect(page.getByTestId("sim-dt-train")).toHaveText(
+      "front 0.167 µs earlier",
+    );
+  });
+
+  test("simultaneity-url: every state round-trips and a shared link reopens the same scene and step", async ({
+    page,
+  }) => {
+    await open(page, "/lab/simultaneity/");
+    await page.getByTestId("lab-predict").click();
+    await page.getByTestId("lab-option-0").check();
+    await page.getByTestId("lab-reveal").click();
+    await page.getByTestId("lab-explore").click();
+    await page.getByTestId("sim-tv-stop-80").click();
+    await page.getByTestId("sim-len-stop-200").click();
+    await page.getByTestId("lab-frame-1").click();
+    await page.getByTestId("lab-rate").selectOption("0.5");
+    await page.getByTestId("lab-restart").click();
+    for (let i = 0; i < 3; i++)
+      await page.getByTestId("lab-step-forward").click();
+    await expect
+      .poll(() => new URL(page.url()).searchParams.get("t"))
+      .toBe("0.05");
+    const url = new URL(page.url());
+    expect(Object.fromEntries(url.searchParams)).toMatchObject({
+      v: "1",
+      s: "explore",
+      a: "0",
+      f: "1",
+      r: "0.5",
+      tv: "0.8",
+      len: "200",
+    });
+    await open(page, url.pathname + url.search);
+    await expect(page.getByTestId("simultaneity")).toHaveAttribute(
+      "data-step",
+      "explore",
+    );
+    await expect(page.getByTestId("simultaneity")).toHaveAttribute(
+      "data-frame",
+      "1",
+    );
+    await expect(page.getByTestId("lab-rate")).toHaveValue("0.5");
+    await expect(page.getByTestId("sim-tv-value")).toHaveText("80% of c");
+    await expect(page.getByTestId("sim-len-value")).toHaveText("200 m");
+    await expect(page.getByTestId("sim-dt-train")).toHaveText(
+      "front 0.534 µs earlier",
+    );
+    // Same paused instant: nothing has struck yet in the train frame at t = 0.05.
+    await expect(page.locator('[data-testid^="sim-mark-"]')).toHaveCount(0);
+    await open(page, "/lab/simultaneity/?v=1&s=reveal&a=1");
+    await expect(page.getByTestId("lab-verdict")).toHaveAttribute(
+      "data-correct",
+      "false",
+    );
+    await open(page, "/lab/simultaneity/?v=1&s=reveal");
+    await expect(page.getByTestId("simultaneity")).toHaveAttribute(
+      "data-step",
+      "predict",
+    );
+  });
+
+  test("simultaneity-a11y: Why? three depths with step-by-step math, text description, reduce-motion, axe and 360 px in en/pt/es", async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    for (const [prefix, curious, dt] of [
+      ["", "twin", "0.667 µs"],
+      ["/pt", "gêmeos", "0,667 µs"],
+      ["/es", "gemelos", "0,667 µs"],
+    ] as const) {
+      await open(page, `${prefix}/lab/simultaneity/?v=1&s=explore&a=0`);
+      await expect(page.getByTestId("sim-dt-train")).toContainText(dt);
+      await expect(page.getByTestId("lab-scene")).toHaveAttribute(
+        "aria-label",
+        /.+/,
+      );
+      await expect(page.getByTestId("lab-description")).not.toBeEmpty();
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+        prefix,
+      ).toBeLessThanOrEqual(360);
+      const scan = await new AxeBuilder({ page })
+        .include('[data-testid="simultaneity"]')
+        .analyze();
+      expect(
+        scan.violations
+          .filter((v) => ["serious", "critical"].includes(v.impact ?? ""))
+          .map((v) => v.id),
+      ).toEqual([]);
+      await page.getByTestId("why-button").click();
+      await expect(page.getByTestId("why-simple")).not.toBeEmpty();
+      await page.getByTestId("why-tab-curious").click();
+      await expect(page.getByTestId("why-curious")).toContainText(curious);
+      await page.getByTestId("why-tab-math").click();
+      await expect(page.getByTestId("math-steps")).toHaveAttribute(
+        "data-ready",
+        "true",
+      );
+      await expect(page.getByTestId("math-lorentz")).toBeVisible();
+      await page.getByTestId("why-next-step").click();
+      await expect(page.getByTestId("math-events")).toBeVisible();
+      await page.getByTestId("why-next-step").click();
+      await expect(page.getByTestId("math-offset")).toBeVisible();
+      const drawer = await new AxeBuilder({ page })
+        .include('[data-testid="why-drawer"]')
+        .analyze();
+      expect(
+        drawer.violations
+          .filter((v) => ["serious", "critical"].includes(v.impact ?? ""))
+          .map((v) => v.id),
+      ).toEqual([]);
+      await page.keyboard.press("Escape");
+    }
+    // Reduce motion: play jumps to the last key frame — every flash has been seen.
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, "/lab/simultaneity/?v=1&s=explore&a=0");
+    await page.getByTestId("lab-play").click();
+    await expect(page.getByTestId("lab-play")).toHaveAttribute(
+      "data-playing",
+      "false",
+    );
+    await expect
+      .poll(() => seen(page))
+      .toEqual({
+        "platform-front": true,
+        "platform-back": true,
+        "train-front": true,
+        "train-back": true,
+      });
+  });
+});
