@@ -1,16 +1,16 @@
 # SPEC-20261214-1115: web kinematics mirror
 
-**Status:** draft
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-14 11:15
-**Activated:** —
-**Completed:** —
+**Activated:** 2026-12-14 12:02
+**Completed:** 2026-12-14 13:12
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `1029119`
 **Keywords:** web/physics, kinematics, mirror, test-vectors
 **Features:** web/physics
-**Branch:** —
+**Branch:** feat/web-kinematics-mirror
 **Program:** didactic-lab
 **Workspace:** —
 **Origin:** User 2026-12-14 11:13 pasted "Fase 3 — Laboratório didático" (recorded as docs/didactic-lab-spec.md); 11:14 chose deliveries 3A 1-2 · 3B 3-5 · 3C 6-7, Spanish alongside with owner review, clean science-book style, owner reviews for now
@@ -54,5 +54,5 @@ Same pattern as web-physics-mirror / web-effects-mirror / web-curvature-mirror.
 
 ## Acceptance criteria
 
-- [ ] Every kinematics vector and reference case passes in TypeScript | verify: `cd web && npx vitest run src/physics/kinematics.test.ts`
-- [ ] Suites, typecheck and lint stay green | verify: `cd web && npm test && npm run check && npm run lint`
+- [x] Every kinematics vector and reference case passes in TypeScript (2026-12-14 13:09, commit `1029119`, verify: exit 0) | verify: `cd web && npx vitest run src/physics/kinematics.test.ts`
+- [x] Suites, typecheck and lint stay green (2026-12-14 13:09, commit `1029119`, verify: exit 0) | verify: `cd web && npm test && npm run check && npm run lint`

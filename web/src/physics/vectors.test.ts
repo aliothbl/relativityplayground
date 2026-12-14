@@ -14,6 +14,15 @@ import {
   secondsLostPerYear,
 } from "./curvature";
 import {
+  addVelocities,
+  beaming,
+  lightClock,
+  lorentzEvent,
+  newtonShortfall,
+  simultaneityOffset,
+  spacetimeInterval,
+} from "./kinematics";
+import {
   circularOrbitSpeed,
   driftPerDay,
   gpsDrift,
@@ -132,6 +141,32 @@ const RUNNERS: Record<string, (i: Input) => Record<string, number>> = {
       speedOf(i),
     ),
   }),
+  add_velocities: (i) => ({
+    w: addVelocities(i["u"] as number, i["v"] as number),
+    shortfall: newtonShortfall(i["u"] as number, i["v"] as number),
+  }),
+  light_clock: (i) => {
+    const k = lightClock(i["mirror_distance"] as number, speedOf(i));
+    return {
+      proper_tick: k.properTick,
+      observed_tick: k.observedTick,
+      gamma: k.gamma,
+      rest_leg: k.restLeg,
+      travel_leg: k.travelLeg,
+      path: k.path,
+    };
+  },
+  lorentz_event: (i) => {
+    const [x, t] = lorentzEvent(i["x"] as number, i["t"] as number, speedOf(i));
+    return { x, t };
+  },
+  simultaneity_offset: (i) => ({
+    dt: simultaneityOffset(i["proper_length"] as number, speedOf(i)),
+  }),
+  beaming: (i) => ({ boost: beaming(i["theta"] as number, speedOf(i)) }),
+  spacetime_interval: (i) => ({
+    interval: spacetimeInterval(i["dx"] as number, i["dt"] as number),
+  }),
   aberration_angle: (i) => ({
     theta: aberrationAngle(i["theta"] as number, speedOf(i)),
   }),
@@ -146,19 +181,6 @@ const RUNNERS: Record<string, (i: Input) => Record<string, number>> = {
   },
 };
 
-/**
- * Library functions whose TypeScript mirror is not built yet. Listing them is explicit and
- * temporary: SPEC-20261214-1115-web-kinematics-mirror adds runners and empties this set.
- */
-const PENDING_MIRROR = new Set([
-  "add_velocities",
-  "light_clock",
-  "lorentz_event",
-  "simultaneity_offset",
-  "beaming",
-  "spacetime_interval",
-]);
-
 function relErr(actual: number, expected: number): number {
   if (actual === expected) return 0;
   return (
@@ -171,25 +193,24 @@ describe("test vectors", () => {
     expect(doc.schema).toBe("relativity-playground/test-vectors@1");
     expect(doc.cases.length).toBeGreaterThanOrEqual(200);
     expect(new Set(doc.cases.map((c) => c.fn))).toEqual(
-      new Set([...Object.keys(RUNNERS), ...PENDING_MIRROR]),
+      new Set(Object.keys(RUNNERS)),
     );
   });
 
-  it.each(
-    doc.cases
-      .filter((c) => !PENDING_MIRROR.has(c.fn))
-      .map((c) => [c.id, c.fn, c] as const),
-  )("case %i %s", (_id, fn, c) => {
-    const run = RUNNERS[fn];
-    if (!run) throw new Error(`no TypeScript mirror for ${fn}`);
-    const actual = run(c.input);
-    for (const [key, expected] of Object.entries(c.expected)) {
-      const got = actual[key];
-      expect(got, key).toBeTypeOf("number");
-      expect(
-        relErr(got as number, expected),
-        `${key}: got ${got}, expected ${expected}`,
-      ).toBeLessThanOrEqual(tol);
-    }
-  });
+  it.each(doc.cases.map((c) => [c.id, c.fn, c] as const))(
+    "case %i %s",
+    (_id, fn, c) => {
+      const run = RUNNERS[fn];
+      if (!run) throw new Error(`no TypeScript mirror for ${fn}`);
+      const actual = run(c.input);
+      for (const [key, expected] of Object.entries(c.expected)) {
+        const got = actual[key];
+        expect(got, key).toBeTypeOf("number");
+        expect(
+          relErr(got as number, expected),
+          `${key}: got ${got}, expected ${expected}`,
+        ).toBeLessThanOrEqual(tol);
+      }
+    },
+  );
 });
