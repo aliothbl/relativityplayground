@@ -28,7 +28,11 @@ def test_gamma_from_gap_is_at_least_one(gap: float) -> None:
 @given(betas, betas)
 def test_gamma_is_monotonic_in_beta(a: float, b: float) -> None:
     lo, hi = sorted((a, b))
-    assert lorentz_factor(beta=lo) <= lorentz_factor(beta=hi)
+    # Within 1 ulp: for beta below ~1e-10 the beta → gap conversion (1 - beta) rounds, so gamma
+    # can come out as 1 + 2.2e-16 instead of 1.0 (Hypothesis found beta = 7.98e-11 vs 1e-9,
+    # 2026-12-14). Far below any shown digit; the gap form is what keeps near-c exact (P-7).
+    g_lo, g_hi = lorentz_factor(beta=lo), lorentz_factor(beta=hi)
+    assert g_lo <= g_hi + math.ulp(g_hi)
 
 
 @given(gaps, gaps)

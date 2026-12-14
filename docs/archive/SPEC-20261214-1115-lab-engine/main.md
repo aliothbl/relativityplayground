@@ -1,16 +1,16 @@
 # SPEC-20261214-1115: lab engine
 
-**Status:** draft
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-14 11:15
-**Activated:** —
-**Completed:** —
+**Activated:** 2026-12-14 13:45
+**Completed:** 2026-12-14 15:11
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `7057e39`
 **Keywords:** lab, simulation-clock, frame-switch, predict-reveal, trail, playback, url-state, reduced-motion
 **Features:** web/scenarios, web/shell, web/i18n
-**Branch:** —
+**Branch:** feat/lab-engine
 **Program:** didactic-lab
 **Workspace:** —
 **Origin:** User 2026-12-14 11:13 pasted "Fase 3 — Laboratório didático" (recorded as docs/didactic-lab-spec.md); 11:14 chose deliveries 3A 1-2 · 3B 3-5 · 3C 6-7, Spanish alongside with owner review, clean science-book style, owner reviews for now
@@ -64,6 +64,6 @@ Delivery 3A builds what every module reuses, so modules 1–7 are only scenes an
 
 ## Acceptance criteria
 
-- [ ] Clock, codec and flow state machine pass their unit tests (pause/rate/step, round-trip, locked explore) | verify: `cd web && npx vitest run src/lab/engine`
-- [ ] The trail page lists the shipped modules in order in en/pt/es and the controls work by keyboard and touch with no serious axe violations at 360 px | verify: `cd web && npx playwright test lab --grep lab-engine`
-- [ ] Full suites and lint stay green | verify: `cd web && npm test && npm run lint && npx playwright test`
+- [x] Clock, codec and flow state machine pass their unit tests (pause/rate/step, round-trip, locked explore) (2026-12-14 15:07, commit `7057e39`, verify: exit 0) | verify: `cd web && npx vitest run src/lab/engine`
+- [x] The trail page lists the shipped modules in order in en/pt/es and the controls work by keyboard and touch with no serious axe violations at 360 px (2026-12-14 15:07, commit `7057e39`, verify: exit 0) | verify: `cd web && npx playwright test lab --grep lab-engine`
+- [x] Full suites and lint stay green (2026-12-14 15:09, commit `7057e39`, verify: exit 0) | verify: `cd web && npm test && npm run lint && npx playwright test`
