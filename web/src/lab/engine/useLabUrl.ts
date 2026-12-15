@@ -3,11 +3,14 @@ import { decodeLab, encodeLab, type ParamSpec } from "./codec";
 import type { FlowState } from "./flow";
 import type { ClockControls } from "./useSimClock";
 
+/** Quiet time before the URL is written, ms: Safari throws past ~100 replaceState calls in 30 s. */
+const WRITE_MS = 150;
+
 /**
  * A lab scene's URL state (SPEC lab-engine; hydration fix in SPEC lab-3a-launch). The island
  * first renders the defaults — exactly what the server rendered, so hydration matches — then
  * reads the shared link after mounting (like the scenarios), and only from then on writes the
- * scene back into the URL (`replaceState`, never a cookie).
+ * scene back into the URL (`replaceState`, never a cookie), once a drag or slide pauses.
  */
 export function useLabUrl<P extends Record<string, number>>(
   specs: Record<keyof P & string, ParamSpec>,
@@ -44,7 +47,12 @@ export function useLabUrl<P extends Record<string, number>>(
       },
       specs,
     );
-    history.replaceState(null, "", location.pathname + q + location.hash);
+    const id = setTimeout(
+      () =>
+        history.replaceState(null, "", location.pathname + q + location.hash),
+      WRITE_MS,
+    );
+    return () => clearTimeout(id);
   }, [
     ready,
     flow,
