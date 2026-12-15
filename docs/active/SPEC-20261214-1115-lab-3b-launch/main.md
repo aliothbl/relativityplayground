@@ -1,16 +1,16 @@
 # SPEC-20261214-1115: lab 3b launch
 
-**Status:** draft
+**Status:** active
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-14 11:15
-**Activated:** —
+**Activated:** 2026-12-15 19:51
 **Completed:** —
 **Paused at:** —
 **Final commit:** —
 **Keywords:** lab, delivery-3B, launch, review, fps, usability
 **Features:** web/scenarios, web/i18n
-**Branch:** —
+**Branch:** feat/lab-3b-launch
 **Program:** didactic-lab
 **Workspace:** —
 **Origin:** User 2026-12-14 11:13 pasted "Fase 3 — Laboratório didático" (recorded as docs/didactic-lab-spec.md); 11:14 chose deliveries 3A 1-2 · 3B 3-5 · 3C 6-7, Spanish alongside with owner review, clean science-book style, owner reviews for now
