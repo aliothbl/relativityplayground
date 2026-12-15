@@ -1,16 +1,16 @@
 # SPEC-20261214-1115: lab minkowski
 
-**Status:** draft
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-14 11:15
-**Activated:** —
-**Completed:** —
+**Activated:** 2026-12-15 17:37
+**Completed:** 2026-12-15 18:45
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `4a950f8`
 **Keywords:** lab, module-5, minkowski, predict-reveal, frame-switch
 **Features:** web/scenarios, web/i18n
-**Branch:** —
+**Branch:** feat/lab-minkowski
 **Program:** didactic-lab
 **Workspace:** —
 **Origin:** User 2026-12-14 11:13 pasted "Fase 3 — Laboratório didático" (recorded as docs/didactic-lab-spec.md); 11:14 chose deliveries 3A 1-2 · 3B 3-5 · 3C 6-7, Spanish alongside with owner review, clean science-book style, owner reviews for now
@@ -23,7 +23,7 @@ Module 5 of docs/didactic-lab-spec.md on the shared lab engine: question → pre
 ## Scope
 
 **IN:**
-- Page /lab/minkowski/ (and /pt/, /es/) on the lab engine, listed on the trail page
+- Page /lab/minkowski/ (and /pt/, /es/) on the lab engine, reachable by direct link, noindex and not listed on the trail; lab-3b-launch lists it and lifts noindex (changed 2026-12-15 17:50 — same standing decision as modules 3 and 4, owner 2026-12-14: "Hidden until 3B (Recommended)"; lab-3b-launch invariant "NEVER a delivery public before the owner signs off")
 - Scene: a sandbox spacetime diagram: the user places events and drags a speed slider; a second observer's axes tilt like scissors
 - Shows: each event's coordinates in both systems
 - Shows: light cones splitting past / future / elsewhere; outside-cone pairs can swap order, inside never (causality safe)
@@ -66,7 +66,7 @@ Scene module `web/src/lab/minkowski/` (pure scene functions + presets + URL code
 
 ## Acceptance criteria
 
-- [ ] The scene, prediction flow and frame switch match the spec's numbers in both frames | verify: `cd web && npx playwright test lab --grep minkowski-scene`
-- [ ] Every state of module 5 round-trips through the URL and a shared link reopens the same scene and step | verify: `cd web && npx playwright test lab --grep minkowski-url`
-- [ ] Why? with three depths, text description, reduce-motion, no serious axe violations and no horizontal scroll at 360 px in en/pt/es | verify: `cd web && npx playwright test lab --grep minkowski-a11y`
-- [ ] Full suites and lint stay green | verify: `cd web && npm test && npm run lint && npx playwright test`
+- [x] The scene, prediction flow and frame switch match the spec's numbers in both frames (2026-12-15 17:50, commit `4a950f8`, verify: exit 0) | verify: `cd web && npx playwright test lab --grep minkowski-scene`
+- [x] Every state of module 5 round-trips through the URL and a shared link reopens the same scene and step (2026-12-15 17:50, commit `4a950f8`, verify: exit 0) | verify: `cd web && npx playwright test lab --grep minkowski-url`
+- [x] Why? with three depths, text description, reduce-motion, no serious axe violations and no horizontal scroll at 360 px in en/pt/es (2026-12-15 17:51, commit `4a950f8`, verify: exit 0) | verify: `cd web && npx playwright test lab --grep minkowski-a11y`
+- [x] Full suites and lint stay green (2026-12-15 18:32, commit `4a950f8`, verify: exit 0) | verify: `cd web && npm test && npm run lint && npx playwright test`

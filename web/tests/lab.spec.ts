@@ -125,7 +125,10 @@ test.describe("lab engine", () => {
       "platform is still",
     );
 
-    // The URL carries the scene; a shared link reopens it.
+    // The URL carries the scene (written once changes pause); a shared link reopens it.
+    await expect
+      .poll(() => new URL(page.url()).searchParams.get("r"))
+      .toBe("0.25");
     const url = new URL(page.url());
     expect(url.searchParams.get("s")).toBe("explore");
     expect(url.searchParams.get("a")).toBe("0");
@@ -1127,5 +1130,324 @@ test.describe("lab module 4: twins live", () => {
       "data-year",
       "1.80",
     );
+  });
+});
+
+test.describe("lab module 5: minkowski", () => {
+  const URL0 = "/lab/minkowski/?v=1&s=explore&a=0";
+  const textOf = (page: Page, id: string) => page.getByTestId(id);
+
+  /** Drags event `slot` by (dx, dy) diagram units in your view (10 units across the free diagram). */
+  async function dragBy(page: Page, slot: number, dx: number, dy: number) {
+    const point = page.getByTestId(`mk-point-${slot}`);
+    await point.scrollIntoViewIfNeeded();
+    const box = (await page.getByTestId("mk-plot").boundingBox())!;
+    const svg = (await page.getByTestId("lab-scene").boundingBox())!;
+    const scale = svg.width / 320;
+    const x = svg.x + Number(await point.getAttribute("data-x")) * scale;
+    const y = svg.y + Number(await point.getAttribute("data-y")) * scale;
+    const unit = box.width / 10;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + (dx * unit) / 2, y - (dy * unit) / 2);
+    await page.mouse.move(x + dx * unit, y - dy * unit);
+    await page.mouse.up();
+  }
+
+  test("minkowski-scene: prediction, order swaps at 0.6c, cones, drag/add/remove, presets of modules 3 and 4", async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    // Hidden until delivery 3B: noindex and not on the public trail.
+    await open(page, "/lab/");
+    await expect(
+      page.getByTestId("lab-trail").locator('a[href$="/lab/minkowski/"]'),
+    ).toHaveCount(0);
+    await open(page, "/lab/minkowski/");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      "noindex",
+    );
+    // Nothing gives the answer away before the prediction.
+    await expect(page.getByTestId("mk-ob")).toBeDisabled();
+    for (const id of ["mk-order-other", "mk-axes-other", "mk-future"])
+      await expect(page.getByTestId(id)).toHaveCount(0);
+    await page.getByTestId("lab-predict").click();
+    await page.getByTestId("lab-option-2").check();
+    await page.getByTestId("lab-reveal").click();
+    await expect(page.getByTestId("lab-verdict")).toHaveAttribute(
+      "data-correct",
+      "false",
+    );
+    await expect(textOf(page, "mk-order-you")).toHaveText("A, then B");
+    await expect(textOf(page, "mk-order-other")).toHaveText("B, then A");
+    await page.getByTestId("lab-explore").click();
+    await expect(textOf(page, "mk-other-2")).toContainText(
+      "distance 3, time -1",
+    );
+    await expect(textOf(page, "mk-relation-2")).toHaveAttribute(
+      "data-kind",
+      "elsewhere",
+    );
+    await expect(textOf(page, "mk-relation-2")).toContainText("33.3% of c");
+
+    // At the threshold's other side the order is yours again.
+    await page.getByTestId("mk-ob").fill("30");
+    await expect(textOf(page, "mk-order-other")).toHaveText("A, then B");
+    // Inside the cone no speed swaps the order.
+    await page.getByTestId("mk-preset-cause").click();
+    await expect(textOf(page, "mk-relation-2")).toHaveAttribute(
+      "data-kind",
+      "future",
+    );
+    for (const v of ["-90", "0", "90"]) {
+      await page.getByTestId("mk-ob").fill(v);
+      await expect(textOf(page, "mk-order-other")).toHaveText("A, then B");
+    }
+
+    // The sweep: the other observer's "now" meets B first, then A.
+    for (const f of [0, 1]) {
+      await open(page, `${URL0}&t=3&f=${f}`);
+      await expect(page.getByTestId("minkowski")).toHaveAttribute(
+        "data-frame",
+        String(f),
+      );
+      await expect(page.getByTestId("mk-done-other-2")).toHaveCount(1);
+      await expect(page.getByTestId("mk-done-you-2")).toHaveCount(0);
+      await expect(page.getByTestId("mk-done-other-1")).toHaveCount(0);
+    }
+    // In the other observer's view B really sits below A.
+    expect(await num(page, "mk-point-2", "data-y")).toBeGreaterThan(
+      await num(page, "mk-point-1", "data-y"),
+    );
+    // Dragging works there too: the event stays under the pointer.
+    const half = await num(page, "lab-scene", "data-half");
+    expect(half).toBe(5);
+    await dragBy(page, 2, 0, 1);
+    await expect(textOf(page, "mk-other-2")).toContainText("time 0");
+
+    // Drag in your view: snaps, selects the event and shows its cone.
+    await open(page, URL0);
+    await dragBy(page, 2, -2, 2);
+    await expect(page.getByTestId("mk-x-2")).toHaveValue("1");
+    await expect(page.getByTestId("mk-t-2")).toHaveValue("3");
+    await expect(page.getByTestId("mk-select-2")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await expect(page.getByTestId("mk-future")).toHaveCount(1);
+    // Tap an empty spot to add an event; the button adds more, up to five.
+    await page.getByTestId("lab-scene").scrollIntoViewIfNeeded();
+    const plot = (await page.getByTestId("mk-plot").boundingBox())!;
+    await page.mouse.click(
+      plot.x + plot.width * 0.2,
+      plot.y + plot.height * 0.7,
+    );
+    await expect(page.getByTestId("mk-x-3")).toHaveValue("-3");
+    await expect(page.getByTestId("mk-t-3")).toHaveValue("-2");
+    await page.getByTestId("mk-add").click();
+    await page.getByTestId("mk-add").click();
+    await expect(page.getByTestId("mk-add")).toBeDisabled();
+    await page.getByTestId("mk-remove-1").click();
+    await expect(page.getByTestId("mk-events").locator("li")).toHaveCount(4);
+    await expect(page.getByTestId("mk-x-1")).toHaveValue("1");
+
+    // Hyperbolas: the other observer's first tick falls at γ on your clock.
+    await page.getByTestId("mk-hy").check();
+    await expect(page.getByTestId("mk-hyperbolas")).toHaveCount(1);
+    await expect(textOf(page, "mk-hy-hint")).toContainText("1.25 ticks");
+
+    // Module 3: simultaneous on the platform, the front strike 0.67 µs earlier on the train.
+    await page.getByTestId("mk-preset-strikes").click();
+    await expect(textOf(page, "mk-order-you")).toHaveText(
+      "A and B at the same time",
+    );
+    await expect(textOf(page, "mk-order-other")).toHaveText("B, then A");
+    await expect(textOf(page, "mk-other-1")).toContainText("time 0.33");
+    await expect(textOf(page, "mk-other-2")).toContainText("time -0.33");
+    await expect(textOf(page, "mk-units")).toContainText("microseconds");
+    // Module 4: 10 years on Earth, 6 for the traveler.
+    await page.getByTestId("mk-preset-trip").click();
+    await expect(page.getByTestId("mk-traveler-line")).toHaveCount(1);
+    await expect(textOf(page, "mk-ages")).toContainText(/10 years.*6 years/);
+    await expect(textOf(page, "mk-order-other")).toHaveText(
+      "A, then B, then C",
+    );
+  });
+
+  test("minkowski-url: every state round-trips and a shared link reopens the same scene and step", async ({
+    page,
+  }) => {
+    await open(page, "/lab/minkowski/");
+    await page.getByTestId("lab-predict").click();
+    await page.getByTestId("lab-option-0").check();
+    await page.getByTestId("lab-reveal").click();
+    await expect(page.getByTestId("lab-verdict")).toHaveAttribute(
+      "data-correct",
+      "true",
+    );
+    await page.getByTestId("lab-explore").click();
+    await page.getByTestId("mk-preset-trip").click();
+    await page.getByTestId("mk-ob").fill("-45");
+    await page.getByTestId("mk-hy").check();
+    await page.getByTestId("mk-x-2").fill("3.5");
+    await page.getByTestId("mk-select-2").click();
+    await page.getByTestId("lab-frame-1").click();
+    await page.getByTestId("lab-rate").selectOption("0.5");
+    await page.getByTestId("lab-step-forward").click();
+    const query = () => Object.fromEntries(new URL(page.url()).searchParams);
+    await expect.poll(query).toEqual({
+      v: "1",
+      s: "explore",
+      a: "0",
+      f: "1",
+      r: "0.5",
+      t: "0.0166666667",
+      n: "3",
+      ob: "-0.45",
+      set: "2",
+      sel: "2",
+      hy: "1",
+      x2: "3.5",
+      t2: "5",
+      x3: "0",
+      t3: "10",
+    });
+    const state = async () => ({
+      description: await page.getByTestId("lab-description").textContent(),
+      events: await page.getByTestId("mk-events").textContent(),
+      now: await page.getByTestId("mk-now-you").getAttribute("data-now"),
+      axes: await page.getByTestId("mk-axes-you").getAttribute("d"),
+    });
+    await expect
+      .poll(async () => {
+        const one = await state();
+        await page.waitForTimeout(100);
+        return JSON.stringify(one) === JSON.stringify(await state());
+      })
+      .toBe(true);
+    const before = await state();
+    await open(page, new URL(page.url()).pathname + new URL(page.url()).search);
+    const root = page.getByTestId("minkowski");
+    await expect(root).toHaveAttribute("data-step", "explore");
+    await expect(root).toHaveAttribute("data-frame", "1");
+    await expect(page.getByTestId("mk-x-2")).toHaveValue("3.5");
+    await expect(page.getByTestId("mk-hy")).toBeChecked();
+    await expect(page.getByTestId("lab-rate")).toHaveValue("0.5");
+    expect(await state()).toEqual(before);
+
+    await open(page, "/lab/minkowski/?v=1&s=reveal&a=1");
+    await expect(page.getByTestId("lab-verdict")).toHaveAttribute(
+      "data-correct",
+      "false",
+    );
+    await open(page, "/lab/minkowski/?v=1&s=reveal");
+    await expect(root).toHaveAttribute("data-step", "predict");
+
+    // A long drag writes the link once it pauses (Safari refuses more than ~100 writes in 30 s).
+    await open(page, URL0);
+    await page.waitForTimeout(400);
+    await page.evaluate(() => {
+      const w = window as unknown as { writes: number };
+      const write = history.replaceState.bind(history);
+      w.writes = 0;
+      history.replaceState = (...args) => {
+        w.writes++;
+        write(...args);
+      };
+    });
+    const point = page.getByTestId("mk-point-2");
+    await point.scrollIntoViewIfNeeded();
+    const box = (await point.boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x - 100, box.y + 60, { steps: 120 });
+    await page.mouse.up();
+    await expect.poll(() => query()["x2"]).toBeTruthy();
+    expect(
+      await page.evaluate(
+        () => (window as unknown as { writes: number }).writes,
+      ),
+    ).toBeLessThan(20);
+  });
+
+  test("minkowski-a11y: Why? three depths with step-by-step math, text description, keyboard events, reduce-motion, axe and 360 px in en/pt/es", async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    const bad = async (selector: string) =>
+      (await new AxeBuilder({ page }).include(selector).analyze()).violations
+        .filter((v) => ["serious", "critical"].includes(v.impact ?? ""))
+        .map((v) => v.id);
+    for (const [prefix, curious, order] of [
+      ["", "light cone", "B, then A"],
+      ["/pt", "cone de luz", "B, depois A"],
+      ["/es", "cono de luz", "B, luego A"],
+    ] as const) {
+      await open(page, `${prefix}${URL0}&hy=1&t=4`);
+      await expect(page.getByTestId("mk-order-other")).toHaveText(order);
+      const presets = ["strikes", "trip", "cause", "swap"];
+      for (const id of presets) {
+        await page.getByTestId(`mk-preset-${id}`).click();
+        for (const f of [1, 0]) {
+          await page.getByTestId(`lab-frame-${f}`).click();
+          const text = await page.getByTestId("lab-description").textContent();
+          expect(text).toBeTruthy();
+          await expect(page.getByTestId("lab-scene")).toHaveAttribute(
+            "aria-label",
+            text ?? "",
+          );
+          expect(
+            await page.evaluate(() => document.documentElement.scrollWidth),
+            `${prefix} ${id}`,
+          ).toBeLessThanOrEqual(360);
+        }
+      }
+      expect(await bad('[data-testid="minkowski"]')).toEqual([]);
+      await page.getByTestId("why-button").click();
+      await expect(page.getByTestId("why-simple")).not.toBeEmpty();
+      await page.getByTestId("why-tab-curious").click();
+      await expect(page.getByTestId("why-curious")).toContainText(curious);
+      await page.getByTestId("why-tab-math").click();
+      await expect(page.getByTestId("math-steps")).toHaveAttribute(
+        "data-ready",
+        "true",
+      );
+      await expect(page.getByTestId("math-lorentz")).toBeVisible();
+      for (const id of ["time", "distance", "interval"]) {
+        await page.getByTestId("why-next-step").click();
+        await expect(page.getByTestId(`math-${id}`)).toBeVisible();
+      }
+      await expect(page.locator(".katex-error")).toHaveCount(0);
+      expect(await bad('[data-testid="why-drawer"]')).toEqual([]);
+      await page.keyboard.press("Escape");
+    }
+
+    // Keyboard only: type a coordinate, nudge it, add and remove an event.
+    await open(page, URL0);
+    await page.getByTestId("mk-t-2").focus();
+    await page.keyboard.press("ControlOrMeta+a");
+    await page.keyboard.type("-2.5");
+    await expect(page.getByTestId("mk-order-you")).toHaveText("B, then A");
+    await page.keyboard.press("ArrowUp");
+    await expect(page.getByTestId("mk-t-2")).toHaveValue("-2.4");
+    await page.getByTestId("mk-add").focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByTestId("mk-events").locator("li")).toHaveCount(3);
+    await page.getByTestId("mk-remove-3").focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByTestId("mk-events").locator("li")).toHaveCount(2);
+
+    // Reduce motion: play jumps to the end, where every event has happened for both.
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, URL0);
+    await expect(page.getByTestId("mk-done-you-2")).toHaveCount(0);
+    await page.getByTestId("lab-play").click();
+    await expect(page.getByTestId("lab-play")).toHaveAttribute(
+      "data-playing",
+      "false",
+    );
+    for (const id of ["you-1", "you-2", "other-1", "other-2"])
+      await expect(page.getByTestId(`mk-done-${id}`)).toHaveCount(1);
   });
 });
