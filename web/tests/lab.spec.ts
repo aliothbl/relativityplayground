@@ -911,3 +911,221 @@ test.describe("lab module 3: simultaneity", () => {
       });
   });
 });
+
+test.describe("lab module 4: twins live", () => {
+  const AXE_BAD = ["serious", "critical"];
+  const URL0 = "/lab/twins-live/?v=1&s=explore&a=1";
+  const counts = (page: Page) =>
+    page
+      .locator('[data-testid="tw-counts"] td[data-testid]')
+      .allTextContents()
+      .then((c) => c.map(Number));
+
+  test("twins-live-scene: prediction, 10 vs 6 birthdays, signals 1 out + 9 back, now swings 1.8 → 8.2, three frames", async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    // Hidden until delivery 3B: noindex and not on the public trail.
+    await open(page, "/lab/");
+    await expect(
+      page.getByTestId("lab-trail").locator('a[href$="/lab/twins-live/"]'),
+    ).toHaveCount(0);
+    await open(page, "/lab/twins-live/");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      "noindex",
+    );
+    // Nothing gives the answer away before the prediction.
+    await expect(page.getByTestId("tw-sv")).toBeDisabled();
+    await expect(page.getByTestId("tw-counts")).toHaveCount(0);
+    await expect(page.getByTestId("tw-signals")).toHaveCount(0);
+    await page.getByTestId("lab-predict").click();
+    await page.getByTestId("lab-option-2").check(); // "it evens out"
+    await page.getByTestId("lab-reveal").click();
+    await expect(page.getByTestId("lab-verdict")).toHaveAttribute(
+      "data-correct",
+      "false",
+    );
+    await expect(page.getByTestId("lab-verdict")).toContainText(
+      "changed frames",
+    );
+    await page.getByTestId("lab-explore").click();
+    await expect(page.getByTestId("tw-legs")).toContainText(
+      "1 on the way out, 9 on the way back",
+    );
+    await expect(page.getByTestId("tw-swing")).toContainText(
+      "from year 1.8 to year 8.2",
+    );
+
+    // Table cells: birthdays (Earth, traveler), signals received (Earth, traveler).
+    await page.getByTestId("tw-moment-before").click();
+    await expect(page.getByTestId("tw-now")).toHaveAttribute(
+      "data-year",
+      "1.80",
+    );
+    await expect(page.getByTestId("tw-wedge")).toHaveCount(0);
+    expect(await counts(page)).toEqual([5, 3, 1, 1]);
+    const ship = await num(page, "tw-ship", "data-x");
+    await page.getByTestId("tw-moment-after").click();
+    await expect(page.getByTestId("tw-now")).toHaveAttribute(
+      "data-year",
+      "8.20",
+    );
+    await expect(page.getByTestId("tw-wedge")).toHaveCount(1);
+    await expect(page.getByTestId("tw-ship")).toHaveAttribute(
+      "data-heading",
+      "-1",
+    );
+    expect(await num(page, "tw-ship", "data-x")).toBe(ship);
+    expect(await counts(page)).toEqual([5, 3, 1, 1]);
+
+    // From the outbound ship, only 1.8 years have passed on Earth at the turnaround.
+    await page.getByTestId("lab-frame-1").click();
+    await expect.poll(() => counts(page)).toEqual([1, 3, 0, 1]);
+    // From the returning ship, 8.2 already have.
+    await page.getByTestId("lab-frame-2").click();
+    await expect.poll(() => counts(page)).toEqual([8, 3, 2, 1]);
+    // At the reunion every point of view agrees.
+    await page.getByTestId("tw-moment-reunion").click();
+    for (const f of [0, 1, 2]) {
+      await page.getByTestId(`lab-frame-${f}`).click();
+      await expect.poll(() => counts(page)).toEqual([10, 6, 6, 10]);
+      await expect(page.getByTestId("lab-description")).toContainText(
+        /10 years.*6 years/,
+      );
+    }
+
+    // The ship stands still on screen during its own leg.
+    for (const [f, ts] of [
+      [1, [1, 4]],
+      [2, [8, 11]],
+    ] as const) {
+      const xs: number[] = [];
+      for (const t of ts) {
+        await open(page, `${URL0}&f=${f}&t=${t}`);
+        await expect(page.getByTestId("twins-live")).toHaveAttribute(
+          "data-frame",
+          String(f),
+        );
+        xs.push(await num(page, "tw-ship", "data-x"));
+      }
+      expect(xs[0]).toBeCloseTo(xs[1] as number, 1);
+    }
+  });
+
+  test("twins-live-url: every state round-trips and a shared link reopens the same scene and step", async ({
+    page,
+  }) => {
+    await open(page, "/lab/twins-live/");
+    await page.getByTestId("lab-predict").click();
+    await page.getByTestId("lab-option-1").check();
+    await page.getByTestId("lab-reveal").click();
+    await expect(page.getByTestId("lab-verdict")).toHaveAttribute(
+      "data-correct",
+      "true",
+    );
+    await page.getByTestId("lab-explore").click();
+    await page.getByTestId("tw-sv-stop-95").click();
+    await page.getByTestId("tw-d-stop-6").click();
+    await page.getByTestId("lab-frame-2").click();
+    await page.getByTestId("lab-rate").selectOption("0.5");
+    await page.getByTestId("tw-moment-after").click();
+    await expect
+      .poll(() => new URL(page.url()).searchParams.get("t"))
+      .toBe("7");
+    const url = new URL(page.url());
+    expect(Object.fromEntries(url.searchParams)).toEqual({
+      v: "1",
+      s: "explore",
+      a: "1",
+      f: "2",
+      r: "0.5",
+      t: "7",
+      d: "6",
+      sv: "0.95",
+    });
+    const now = await page.getByTestId("tw-now").getAttribute("data-year");
+    await open(page, url.pathname + url.search);
+    const root = page.getByTestId("twins-live");
+    await expect(root).toHaveAttribute("data-step", "explore");
+    await expect(root).toHaveAttribute("data-frame", "2");
+    await expect(page.getByTestId("lab-rate")).toHaveValue("0.5");
+    await expect(page.getByTestId("tw-sv-value")).toHaveText("95% of c");
+    await expect(page.getByTestId("tw-d-value")).toHaveText("6 light-years");
+    await expect(page.getByTestId("tw-now")).toHaveAttribute(
+      "data-year",
+      now ?? "",
+    );
+    await open(page, "/lab/twins-live/?v=1&s=reveal&a=0");
+    await expect(page.getByTestId("lab-verdict")).toHaveAttribute(
+      "data-correct",
+      "false",
+    );
+    await open(page, "/lab/twins-live/?v=1&s=reveal");
+    await expect(root).toHaveAttribute("data-step", "predict");
+  });
+
+  test("twins-live-a11y: Why? three depths with step-by-step math, text description, reduce-motion, axe and 360 px in en/pt/es", async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    const bad = async (selector: string) =>
+      (await new AxeBuilder({ page }).include(selector).analyze()).violations
+        .filter((v) => AXE_BAD.includes(v.impact ?? ""))
+        .map((v) => v.id);
+    for (const [prefix, curious, swing] of [
+      ["", "Doppler effect", "1.8"],
+      ["/pt", "efeito Doppler", "1,8"],
+      ["/es", "efecto Doppler", "1,8"],
+    ] as const) {
+      await open(page, `${prefix}${URL0}&t=12`);
+      await expect(page.getByTestId("tw-swing")).toContainText(swing);
+      for (const f of [0, 1, 2]) {
+        await page.getByTestId(`lab-frame-${f}`).click();
+        const text = await page.getByTestId("lab-description").textContent();
+        expect(text).toBeTruthy();
+        await expect(page.getByTestId("lab-scene")).toHaveAttribute(
+          "aria-label",
+          text ?? "",
+        );
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth),
+          prefix,
+        ).toBeLessThanOrEqual(360);
+      }
+      expect(await bad('[data-testid="twins-live"]')).toEqual([]);
+      await page.getByTestId("why-button").click();
+      await expect(page.getByTestId("why-simple")).not.toBeEmpty();
+      await page.getByTestId("why-tab-curious").click();
+      await expect(page.getByTestId("why-curious")).toContainText(curious);
+      await expect(page.getByTestId("why-curious")).toContainText(swing);
+      await page.getByTestId("why-tab-math").click();
+      await expect(page.getByTestId("math-steps")).toHaveAttribute(
+        "data-ready",
+        "true",
+      );
+      await expect(page.getByTestId("math-proper")).toBeVisible();
+      for (const id of ["earth", "traveler", "now"]) {
+        await page.getByTestId("why-next-step").click();
+        await expect(page.getByTestId(`math-${id}`)).toBeVisible();
+      }
+      await expect(page.locator(".katex-error")).toHaveCount(0);
+      expect(await bad('[data-testid="why-drawer"]')).toEqual([]);
+      await page.keyboard.press("Escape");
+    }
+    // Reduce motion: play jumps to the reunion, and the key moments are still pictures.
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, URL0);
+    await page.getByTestId("lab-play").click();
+    await expect(page.getByTestId("lab-play")).toHaveAttribute(
+      "data-playing",
+      "false",
+    );
+    await expect.poll(() => counts(page)).toEqual([10, 6, 6, 10]);
+    await page.getByTestId("tw-moment-before").click();
+    await expect(page.getByTestId("tw-now")).toHaveAttribute(
+      "data-year",
+      "1.80",
+    );
+  });
+});

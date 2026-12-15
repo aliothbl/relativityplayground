@@ -1,16 +1,16 @@
 # SPEC-20261214-1115: lab twins live
 
-**Status:** draft
+**Status:** done
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-14 11:15
-**Activated:** —
-**Completed:** —
+**Activated:** 2026-12-15 07:43
+**Completed:** 2026-12-15 12:26
 **Paused at:** —
-**Final commit:** —
+**Final commit:** `c3869a1`
 **Keywords:** lab, module-4, twins-live, predict-reveal, frame-switch
 **Features:** web/scenarios, web/i18n
-**Branch:** —
+**Branch:** feat/lab-twins-live
 **Program:** didactic-lab
 **Workspace:** —
 **Origin:** User 2026-12-14 11:13 pasted "Fase 3 — Laboratório didático" (recorded as docs/didactic-lab-spec.md); 11:14 chose deliveries 3A 1-2 · 3B 3-5 · 3C 6-7, Spanish alongside with owner review, clean science-book style, owner reviews for now
@@ -23,7 +23,7 @@ Module 4 of docs/didactic-lab-spec.md on the shared lab engine: question → pre
 ## Scope
 
 **IN:**
-- Page /lab/twins-live/ (and /pt/, /es/) on the lab engine, listed on the trail page
+- Page /lab/twins-live/ (and /pt/, /es/) on the lab engine, reachable by direct link, noindex and not listed on the trail; lab-3b-launch lists it and lifts noindex (changed 2026-12-15 07:45 — same standing decision as module 3, owner 2026-12-14: "Hidden until 3B (Recommended)"; lab-3b-launch invariant "NEVER a delivery public before the owner signs off")
 - Scene: split screen — the ship going to a star and back above, a live spacetime diagram below (Earth twin straight line, traveler "V")
 - Shows: birthday marks on both lines, fewer on the "V"
 - Shows: yearly light signals as 45° lines: received slowly on the way out, in quick succession after the turnaround
@@ -66,7 +66,7 @@ Scene module `web/src/lab/twins-live/` (pure scene functions + presets + URL cod
 
 ## Acceptance criteria
 
-- [ ] The scene, prediction flow and frame switch match the spec's numbers in both frames | verify: `cd web && npx playwright test lab --grep twins-live-scene`
-- [ ] Every state of module 4 round-trips through the URL and a shared link reopens the same scene and step | verify: `cd web && npx playwright test lab --grep twins-live-url`
-- [ ] Why? with three depths, text description, reduce-motion, no serious axe violations and no horizontal scroll at 360 px in en/pt/es | verify: `cd web && npx playwright test lab --grep twins-live-a11y`
-- [ ] Full suites and lint stay green | verify: `cd web && npm test && npm run lint && npx playwright test`
+- [x] The scene, prediction flow and frame switch match the spec's numbers in both frames (2026-12-15 12:24, commit `c3869a1`, verify: exit 0) | verify: `cd web && npx playwright test lab --grep twins-live-scene`
+- [x] Every state of module 4 round-trips through the URL and a shared link reopens the same scene and step (2026-12-15 12:24, commit `c3869a1`, verify: exit 0) | verify: `cd web && npx playwright test lab --grep twins-live-url`
+- [x] Why? with three depths, text description, reduce-motion, no serious axe violations and no horizontal scroll at 360 px in en/pt/es (2026-12-15 12:24, commit `c3869a1`, verify: exit 0) | verify: `cd web && npx playwright test lab --grep twins-live-a11y`
+- [x] Full suites and lint stay green (2026-12-15 12:26, commit `c3869a1`, verify: exit 0) | verify: `cd web && npm test && npm run lint && npx playwright test`
