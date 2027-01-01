@@ -171,3 +171,37 @@ test.describe("frame rate, Didactic Lab delivery 3A (×4 CPU throttling)", () =>
     });
   }
 });
+
+test.describe("frame rate, Didactic Lab delivery 3B (×4 CPU throttling)", () => {
+  // The heaviest picture of each module: fastest/longest trip, five events with cone and hyperbolas.
+  for (const [module, query, moving, attr] of [
+    ["simultaneity", "a=0", "lab-person-train", "data-x"],
+    ["twins-live", "a=1&d=6&sv=0.95", "tw-ship", "data-x"],
+    [
+      "minkowski",
+      "a=0&hy=1&sel=2&n=5&x3=-2&t3=2&x4=2&t4=-2&x5=-3&t5=-1",
+      "mk-now-you",
+      "data-now",
+    ],
+  ] as const) {
+    test(`3B-fps: ${module} animation holds 55+ fps`, async ({ page }) => {
+      await page.goto(`/lab/${module}/?v=1&s=explore&${query}`);
+      await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
+      await expect(page.getByTestId(module)).toHaveAttribute(
+        "data-step",
+        "explore",
+      );
+      await page.getByTestId("lab-scene").scrollIntoViewIfNeeded();
+      const x0 = await page.getByTestId(moving).getAttribute(attr);
+      const { median, frames } = await measureFps(page, async () => {
+        await page.getByTestId("lab-play").click();
+      });
+      console.log(
+        `${module}: median ${median.toFixed(1)} fps over ${frames} frames`,
+      );
+      expect(median).toBeGreaterThanOrEqual(55);
+      // It really animated.
+      expect(await page.getByTestId(moving).getAttribute(attr)).not.toBe(x0);
+    });
+  }
+});
