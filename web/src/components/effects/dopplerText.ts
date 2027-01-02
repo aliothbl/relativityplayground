@@ -16,6 +16,14 @@ const COLOR: Record<ColorName, (i: object, o: { locale: Locale }) => string> = {
 export const nmText = (nm: number, locale: Locale): string =>
   m.doppler_nm({ value: formatNm(nm, locale) }, { locale });
 
+/** Name of the light on its own: a color, or the invisible band it falls in. */
+export function lightName(s: Shift, locale: Locale): string {
+  const o = { locale };
+  if (s.color) return COLOR[s.color]({}, o);
+  if (s.band === "infrared") return m.lab_sf_infrared({}, o);
+  return s.nm < XRAY_MAX_NM ? m.lab_sf_xrays({}, o) : m.lab_sf_ultraviolet({}, o);
+}
+
 /** "Ahead: 289 nm, ultraviolet — its brightest light is invisible to your eyes" (never color alone). */
 export function readout(s: Shift, direction: string, locale: Locale): string {
   const o = { locale };

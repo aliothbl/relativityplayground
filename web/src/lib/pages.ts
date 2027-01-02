@@ -14,6 +14,7 @@ export const PAGE_IDS = [
   "lab-simultaneity",
   "lab-twins-live",
   "lab-minkowski",
+  "lab-starflight",
 ] as const;
 export type PageId = (typeof PAGE_IDS)[number];
 
@@ -21,6 +22,11 @@ export const REPO_URL = "https://github.com/aliothbl/relativityplayground";
 export const ISSUES_URL = `${REPO_URL}/issues`;
 export const LIBRARY_DOCS_URL =
   "https://aliothbl.github.io/relativityplayground/";
+
+/** Star catalogue of lab module 6 (src/lab/starflight/stars.json) and its licence. */
+export const STARS_URL = "https://github.com/astronexus/HYG-Database";
+export const STARS_LICENCE_URL =
+  "https://creativecommons.org/licenses/by-sa/4.0/";
 
 /** Title and description shown in the page meta and drawn on its preview image (all from en.json). */
 export function pageText(
@@ -83,6 +89,11 @@ export function pageText(
       return {
         title: m.lab_module_minkowski({}, o),
         description: m.lab_mk_description({}, o),
+      };
+    case "lab-starflight":
+      return {
+        title: m.lab_module_starflight({}, o),
+        description: m.lab_sf_description({}, o),
       };
   }
 }

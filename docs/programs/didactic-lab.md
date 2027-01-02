@@ -6,7 +6,7 @@ Didactic Lab, from `docs/didactic-lab-spec.md` (owner's "Fase 3 — Laboratório
 
 <!-- sdd:programa: lista refeita pelo specctl; escreva fora das marcas -->
 
-- [ ] lab-starflight
+- [x] lab-starflight · SPEC-20270102-1641
   lab starflight: Lab module 6, What the universe looks like near c: a first-person flight through a real star …
 - [ ] lab-general-relativity
   lab general relativity: Lab module 7, General relativity: Einstein's elevator: a person in a closed elevator …
