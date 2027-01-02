@@ -2,9 +2,9 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2027-01-02 08:17
+**Last updated:** 2027-01-02 09:58
 **Where I am:** 3B tests pass, the 3A reduced-motion failure is explained and fixed (test race), review kit written. Publication prepared on this branch only (do NOT merge before the owner signs off). No criterion marked yet.
-**Next step:** owner reviews evidence/review-kit.md (physics, texts, 4 points to decide, usability); then fixes in a batch, mark criteria 1-4, pause → merge → verify on production → resume on a close/ branch
+**Next step:** owner reviews evidence/review-kit.md (physics, texts, usability; the 4 points are decided); then fixes in a batch, mark criteria 1-4, pause → merge → verify on production → resume on a close/ branch
 **Last decision:** —
 **Current blocker:** owner review
 **On resume, read:** this SPEC's main.md; docs/archive/SPEC-20261214-1115-lab-3a-launch/ (evidence/review-kit.md format; LOG 17:41 = pause → merge → verify on production → resume on a close/ branch)
@@ -24,6 +24,7 @@
 - question:
 
 ### Key user answers
+- 2027-01-02 "ok nos textos, pode aplicar os ajustes" = the three wording suggestions (points 2-4 of the kit); not the sign-off of criterion 3. Point 1: "aceito o módulo 4 assim" (95% of c stays).
 
 ### Failed attempts
 
@@ -55,3 +56,14 @@ Fix: the six lab islands expose data-loaded (the scenarios' pattern) and open() 
 Checks: eslint clean, vitest passed, astro check 0 errors, pytest test_kinematics 51 passed, e2e without fps 145 passed and 3 skipped, fps alone 12 passed (3A and 3B modules median 59.9).
 evidence/review-kit.md written from production readings: physics table, checklist per screen, 4 points for the owner to decide. The 12 production links answer 200.
 ⎿ commit 18248df+dirty · 8 files changed, 94 insertions(+), 21 deletions(-)
+
+## 2027-01-02 09:56 — [decision] Review wording fixes applied (kit points 2-4)
+
+Owner: "ok nos textos, pode aplicar os ajustes". Module 5 says "happens" instead of "sees" for the order on clocks (5 strings, en/pt/es); pt lightning note uses "de trás / da frente"; es module 4 uses "media vuelta" for the noun (4 strings).
+vitest 1449 passed, eslint clean, astro check 0 errors, e2e lab + i18n 32 passed and 2 skipped. Still open: point 1 of the kit (module 4 at 95% of c) and the owner review (criteria 3 and 4).
+⎿ commit 234ac18+dirty · 6 files changed, 36 insertions(+), 35 deletions(-)
+
+## 2027-01-02 09:58 — [decision] Module 4 at 95% of c accepted as is (kit point 1)
+
+Owner: "aceito o módulo 4 assim". The lines nearly overlap at 95% of c in the ship frames; the physics is right, no change. All 4 points of the kit are decided. Still open: the owner review on the phone (criteria 3 and 4).
+⎿ commit 234ac18+dirty · 6 files changed, 45 insertions(+), 38 deletions(-)

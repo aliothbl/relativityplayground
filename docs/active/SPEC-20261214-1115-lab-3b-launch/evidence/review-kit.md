@@ -64,12 +64,12 @@ The trail page on production still lists only modules 1–2; it gains 3–5 when
 
 ## Points that need your decision
 
-Nothing below was changed. Write "ok" or the change you want.
+Points 2–4 were decided by the owner on 2027-01-02 ("ok nos textos, pode aplicar os ajustes") and applied on the branch; production shows the old words until the merge. Point 1 was accepted as is the same day.
 
-1. **M4 at 95% of c, ship frames.** The two lines nearly overlap and are hard to tell apart. The physics is right (both move at almost the speed of light there). Accept, or limit the speed stop? →
-2. **M5 "see" (en/pt/es).** Module 3 uses "see" for light reaching the eyes. Module 5 uses it for the order on each observer's clocks ("can another observer see B happen before A?", "everyone sees A first"). Keep the simple word, or write "for another observer, can B happen before A?" →
-3. **pt, M5 lightning note.** It says "na traseira / na dianteira"; module 3 says "de trás / da frente". Use module 3's words? →
-4. **es, M4 turnaround.** "Antes de la vuelta" and "la luz de la vuelta" can also mean the trip back; module 5 says "media vuelta". Use "media vuelta" in module 4 too? →
+1. **M4 at 95% of c, ship frames.** The two lines nearly overlap and are hard to tell apart. The physics is right (both move at almost the speed of light there). Accept, or limit the speed stop? → accepted as is (owner, 2027-01-02)
+2. **M5 "see" (en/pt/es).** Module 3 uses "see" for light reaching the eyes. Module 5 uses it for the order on each observer's clocks ("can another observer see B happen before A?", "everyone sees A first"). Keep the simple word, or write "for another observer, can B happen before A?" → applied: "happens" in en/pt/es
+3. **pt, M5 lightning note.** It says "na traseira / na dianteira"; module 3 says "de trás / da frente". Use module 3's words? → applied: "de trás / da frente"
+4. **es, M4 turnaround.** "Antes de la vuelta" and "la luz de la vuelta" can also mean the trip back; module 5 says "media vuelta". Use "media vuelta" in module 4 too? → applied where "vuelta" was the noun; "dar la vuelta" stays
 
 ## Usability (in place of 5 external testers)
 - [ ] I completed module 3 and can explain why the two people disagree about "at the same time"
