@@ -58,7 +58,7 @@ export default function LabDemo({ locale }: { locale: Locale }) {
   const o = { locale };
   const [k, setK] = useState(1);
   const c = useSimClock(DURATION, { loop: true });
-  const { flow, setFlow, frame, setFrame, from, setFrom } = useLabUrl(
+  const { flow, setFlow, frame, setFrame, from, setFrom, ready } = useLabUrl(
     SPECS,
     2,
     c,
@@ -103,7 +103,7 @@ export default function LabDemo({ locale }: { locale: Locale }) {
       : m.lab_demo_description_train({}, o);
 
   return (
-    <div data-testid="lab-demo" data-frame={frame}>
+    <div data-testid="lab-demo" data-loaded={ready} data-frame={frame}>
       <PredictReveal
         flow={flow}
         onFlow={onFlow}

@@ -69,8 +69,17 @@ export default function TwinsLive({ locale }: { locale: Locale }) {
   const o = { locale };
   const [k, setK] = useState(1);
   const c = useSimClock(DURATION);
-  const { flow, setFlow, params, setParams, frame, setFrame, from, setFrom } =
-    useLabUrl<Params>(SPECS, FRAMES, c);
+  const {
+    flow,
+    setFlow,
+    params,
+    setParams,
+    frame,
+    setFrame,
+    from,
+    setFrom,
+    ready,
+  } = useLabUrl<Params>(SPECS, FRAMES, c);
   const unlocked = exploreUnlocked(flow);
   const revealed = flow.step === "reveal" || unlocked;
   // Until the reveal the trip is the question's: 4 light-years at 80% of c.
@@ -182,7 +191,12 @@ export default function TwinsLive({ locale }: { locale: Locale }) {
   const half = r.earth / 2;
 
   return (
-    <div data-testid="twins-live" data-frame={frame} data-step={flow.step}>
+    <div
+      data-testid="twins-live"
+      data-loaded={ready}
+      data-frame={frame}
+      data-step={flow.step}
+    >
       <PredictReveal
         flow={flow}
         onFlow={onFlow}

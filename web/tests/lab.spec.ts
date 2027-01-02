@@ -11,6 +11,9 @@ const LOCALES = [
 async function open(page: Page, path: string) {
   await page.goto(path);
   await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
+  // A shared link's state is applied just after hydration and moves the controls: a click before
+  // that misses them on a busy machine.
+  await expect(page.locator('[data-loaded="false"]')).toHaveCount(0);
 }
 
 const num = async (page: Page, testId: string, attr: string) =>

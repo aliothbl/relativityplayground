@@ -92,8 +92,17 @@ export default function Minkowski({ locale }: { locale: Locale }) {
   const [k, setK] = useState(1);
   const [drag, setDrag] = useState<Drag | null>(null);
   const c = useSimClock(DURATION);
-  const { flow, setFlow, params, setParams, frame, setFrame, from, setFrom } =
-    useLabUrl<Params>(SPECS, FRAMES, c);
+  const {
+    flow,
+    setFlow,
+    params,
+    setParams,
+    frame,
+    setFrame,
+    from,
+    setFrom,
+    ready,
+  } = useLabUrl<Params>(SPECS, FRAMES, c);
   const unlocked = exploreUnlocked(flow);
   const revealed = flow.step === "reveal" || unlocked;
   const p = unlocked ? params : PREDICTION.params;
@@ -233,7 +242,12 @@ export default function Minkowski({ locale }: { locale: Locale }) {
     `${tex(r.gamma, locale)}\\,[${tex(first, locale)} - ${t2(p.ob)} \\times ${t2(second)}] = ${tex(result, locale)}`;
 
   return (
-    <div data-testid="minkowski" data-frame={frame} data-step={flow.step}>
+    <div
+      data-testid="minkowski"
+      data-loaded={ready}
+      data-frame={frame}
+      data-step={flow.step}
+    >
       <PredictReveal
         flow={flow}
         onFlow={onFlow}
