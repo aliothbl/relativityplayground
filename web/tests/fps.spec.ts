@@ -205,3 +205,29 @@ test.describe("frame rate, Didactic Lab delivery 3B (×4 CPU throttling)", () =>
     });
   }
 });
+
+test.describe("frame rate, Didactic Lab delivery 3C (×4 CPU throttling)", () => {
+  // web/scenarios/starflight-renderer: fewer stars on a slow device, and the readings keep them all.
+  test("3C-fps: starflight keeps flying and never draws under 1,500 stars", async ({
+    page,
+  }) => {
+    await page.goto("/lab/starflight/?v=1&s=explore&a=1&f=1");
+    const root = page.getByTestId("starflight");
+    await expect(root).toHaveAttribute("data-loaded", "true");
+    await page.getByTestId("lab-scene").scrollIntoViewIfNeeded();
+    const { median, frames } = await measureFps(page, async () => {
+      await page.getByTestId("lab-play").click();
+    }, 6000);
+    const drawn = Number(await root.getAttribute("data-drawn"));
+    console.log(
+      `starflight: median ${median.toFixed(1)} fps over ${frames} frames, ${drawn} stars`,
+    );
+    expect(drawn).toBeGreaterThanOrEqual(1500);
+    expect(drawn).toBeLessThanOrEqual(8920);
+    await expect(page.getByTestId("lab-description")).toContainText("8,920");
+    expect(
+      Number(await page.getByTestId("sf-flown").getAttribute("data-ly")),
+    ).toBeGreaterThan(0);
+    expect(median).toBeGreaterThanOrEqual(55);
+  });
+});

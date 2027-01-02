@@ -1,0 +1,25 @@
+---
+import Starflight from "../../../../components/lab/Starflight";
+import Base from "../../../../layouts/Base.astro";
+import { type Locale, localeHref, localeStaticPaths } from "../../../../lib/locales";
+import { m } from "../../../../paraglide/messages.js";
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const opts = { locale };
+// Hidden until delivery 3C (lab-3c-launch): noindex and off the trail.
+---
+
+<Base
+  locale={locale}
+  page="lab-starflight"
+  noindex
+  title={`${m.lab_module_starflight({}, opts)} · ${m.lab_title({}, opts)}`}
+  description={m.lab_sf_description({}, opts)}
+>
+  <p class="text-sm"><a href={localeHref(locale, "/lab/")} class="underline" data-testid="lab-back">{m.lab_title({}, opts)}</a> · {m.lab_module_number({ n: 6 }, opts)}</p>
+  <h1 class="mt-1 text-2xl font-bold text-balance">{m.lab_module_starflight({}, opts)}</h1>
+  <p class="mt-2">{m.lab_sf_intro({}, opts)}</p>
+  <Starflight client:load locale={locale} />
+</Base>

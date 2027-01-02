@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "../../lib/locales";
+import { canUse3d } from "../../lib/webgl";
 import { m } from "../../paraglide/messages.js";
 import { schwarzschildRadius } from "../../physics";
 import { formatDistance, massText, objectLabel } from "../../scenarios/fabric/labels";
@@ -38,20 +39,6 @@ const URL_THROTTLE_MS = 400;
 
 // The 3D code is its own chunk, fetched only when this page decides to draw in 3D (P-6, AC-6).
 const FabricScene = lazy(() => import("./FabricScene"));
-
-/** 3D only with a WebGL context and without a reduced-motion preference (AC-4). */
-function canUse3d(): boolean {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-  try {
-    const c = document.createElement("canvas");
-    const gl = c.getContext("webgl2") ?? c.getContext("webgl");
-    // Browsers cap live WebGL contexts: release the probe one now instead of waiting for GC.
-    gl?.getExtension("WEBGL_lose_context")?.loseContext();
-    return !!gl;
-  } catch {
-    return false;
-  }
-}
 
 /** Spacetime Fabric island: owns FabricState and mirrors it into the URL (P-4), techspec § Architecture. */
 export default function SpacetimeFabric({ locale }: { locale: Locale }) {

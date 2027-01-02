@@ -3,8 +3,8 @@ import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { expect, type Page, test } from "@playwright/test";
 
-/** The 3D chunk: the lazy FabricScene module and three.js / react-three. */
-const THREE_CHUNK = /FabricScene|three|react-three/i;
+/** The 3D code: the lazy scenes (Fabric, lab module 6) and the three.js / react-three chunk they share. */
+const THREE_CHUNK = /FabricScene|StarflightGl|three|react-three/i;
 
 function recordScripts(page: Page): string[] {
   const urls: string[] = [];
@@ -40,7 +40,7 @@ const liveBuffers = (page: Page): Promise<number> =>
     return gl.created - gl.deleted;
   });
 
-/** FabricScene gzip budget (techspec Build Order 3): 246 kB at three r187 + r3f 9 + drei 10. */
+/** Gzip budget of all the 3D code one page loads (techspec Build Order 3): 246 kB at three r187 + r3f 9 + drei 10. */
 const SCENE_GZIP_BUDGET = 260_000;
 
 async function hasWebGL(page: Page): Promise<boolean> {
@@ -76,16 +76,32 @@ test.describe("fabric 3D", () => {
     expect(html).not.toMatch(/FabricScene|three\.module/i);
   });
 
-  test("lazy: the 3D chunk stays the only home of three.js and within its gzip budget", () => {
+  test("lazy: module 6 without WebGL never downloads the 3D code", async ({ page }) => {
+    // web/scenarios/starflight-renderer
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const urls = recordScripts(page);
+    await page.goto("/lab/starflight/");
+    await expect(page.getByTestId("starflight")).toHaveAttribute("data-loaded", "true");
+    await page.waitForLoadState("networkidle");
+    expect(urls.filter((u) => THREE_CHUNK.test(u))).toEqual([]);
+  });
+
+  test("lazy: three.js lives in one chunk and each scene stays within the 3D gzip budget", () => {
+    // web/scenarios/starflight-renderer: both scenes share three.js, so neither page pays for it twice.
     test.skip(!!process.env["BASE_URL"], "reads the local build in dist/");
     const dir = join(process.cwd(), "dist", "_astro");
     const chunks = readdirSync(dir).filter((f) => f.endsWith(".js"));
-    const scene = chunks.filter((f) => f.startsWith("FabricScene"));
-    expect(scene).toHaveLength(1);
+    const text = (f: string) => readFileSync(join(dir, f), "utf8");
     // A build-level AC-6 guard that does not depend on chunk names: three's renderer is in one chunk.
-    const withRenderer = chunks.filter((f) => readFileSync(join(dir, f), "utf8").includes("isWebGLRenderer"));
-    expect(withRenderer).toEqual(scene);
-    expect(gzipSync(readFileSync(join(dir, scene[0] as string))).length).toBeLessThanOrEqual(SCENE_GZIP_BUDGET);
+    const withRenderer = chunks.filter((f) => text(f).includes("isWebGLRenderer"));
+    expect(withRenderer).toHaveLength(1);
+    const gzip = (f: string) => gzipSync(readFileSync(join(dir, f))).length;
+    for (const name of ["FabricScene", "StarflightGl"]) {
+      const scene = chunks.filter((f) => f.startsWith(`${name}.`));
+      expect(scene, name).toHaveLength(1);
+      const size = [...new Set([...scene, ...withRenderer])].reduce((sum, f) => sum + gzip(f), 0);
+      expect(size, name).toBeLessThanOrEqual(SCENE_GZIP_BUDGET);
+    }
   });
 
   test("lazy: with WebGL the 3D chunk loads and the scene draws and follows the object", async ({ page }) => {
