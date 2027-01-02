@@ -23,6 +23,7 @@
 
 - **error-1042-workers-dev-worker** — Error 1042 on workers.dev = Worker not enabled there: `workers_dev` in wrangler.jsonc only applies on a production `wrangler deploy`; the first time, enable workers.dev and Preview URLs by hand in Settings → Domains & Routes. (SPEC-20261211-0904-web-scaffold)
 - **wrangler-preview-fails-without-previews** — wrangler preview fails without a previews block in wrangler.jsonc: keep `"previews": {}`. (SPEC-20261211-0904-web-scaffold)
+- **gate-antes-do-merge** — docs-gate refuses a PR whose SPEC is still open, so a proof that only exists after the merge (a check on production) blocks the PR that would publish it; agree with the owner on how to prove it before writing it in the contract (SPEC-20270102-1728)
 
 ## Alternativas consideradas e rejeitadas
 

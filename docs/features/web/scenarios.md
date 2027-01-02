@@ -37,12 +37,11 @@
 - **starflight-flight** — the simulation clock moves the ship through the real star positions, 1 s = 5 years of star time over 12 s, so nearby stars drift and brighten by the inverse square; both frames look from the same point (SPEC-20270102-1641)
 - **starflight-renderer** — WebGL (react-three-fiber, one shader for the three effects, its own chunk) with Canvas 2D from the same formulas when WebGL is missing, fails or motion is reduced; while playing under 50 fps the star count falls by a quarter at a time, faintest first, never under 1,500, and readings keep using the whole catalogue (SPEC-20270102-1641)
 - **starflight-access** — module 6 keeps its whole state in the URL, describes the picture in text, jumps to the last still on play with reduced motion, has Why? in three depths, no serious axe violation and no horizontal scroll at 360 px in en/pt/es (SPEC-20270102-1641)
-- **starflight-hidden** — module 6 is noindex and off the trail until lab-3c-launch, like modules 3 to 5 were until 3B (SPEC-20270102-1641)
 - **general-relativity-elevator** — /lab/general-relativity/ asks what a level light beam does inside a closed cabin at rest on Earth (answer: it bends down) and then shows two cabins side by side, at rest on a planet and accelerating in space, with the same beam; controls: both, planet only or space only, acceleration 1 to 20 m/s² with Moon, Mars and Earth stops, and the frames "from inside" (bent beam, still cabin) and "floating outside" (straight beam, rising cabin) (SPEC-20270102-1708)
 - **general-relativity-enlarged** — the cabin is 3 m wide and the drop is drawn 10¹⁵ times larger, as the page says next to the real value (0.49 × 10⁻¹⁵ m on Earth) (SPEC-20270102-1708)
 - **general-relativity-stations** — after the reveal come two more questions, each with its own prediction, verdict and links: how much light bends at the Sun's edge compared with the elevator alone (twice: 1.75″), opening the Spacetime Fabric with the Sun's curved grid, that light ray and an orbit; and how far off GPS would be per day without relativity (10 m, 1 km or 10 km; the real value is 11.5 km), opening the GPS story with the correction off (SPEC-20270102-1708)
 - **general-relativity-access** — module 7 keeps its whole state in the URL, the two extra questions included, describes the picture in text, jumps to the last still on play with reduced motion, has Why? in three depths, holds 55+ fps on the throttled phone profile, has no serious axe violation and no horizontal scroll at 360 px in en/pt/es (SPEC-20270102-1708)
-- **general-relativity-hidden** — module 7 is noindex and off the trail until lab-3c-launch (SPEC-20270102-1708)
+- **lab-3c-public** — /lab/starflight/ and /lab/general-relativity/ (+/pt/, /es/) are in `SHIPPED`, so the trail lists the seven modules in order, and both are indexable with hreflang (SPEC-20270102-1728)
 
 ## Decisões arquiteturais ativas
 
@@ -94,6 +93,7 @@
 - **three-shared-chunk** — with two lazy scenes the bundler moves three.js to a shared react-three-fiber chunk; the gzip budget test adds the scene and the shared chunk (SPEC-20270102-1641)
 - **starflight-catalogue-licence** — src/lab/starflight/stars.json is CC BY-SA 4.0, not MIT like the rest; its source, licence and changes travel inside the file (SPEC-20270102-1641)
 - **predict-reveal-test-ids** — PredictReveal takes a testId prefix (default "lab"); a second question on the same page needs its own, or its test ids collide (SPEC-20270102-1708)
+- **hidratacao-pos-deploy** — a production e2e run right after a deploy can fail once on islands not hydrated in 5 s; repeat the test and measure the pages before treating it as a defect (SPEC-20270102-1728)
 
 ## Alternativas consideradas e rejeitadas
 
