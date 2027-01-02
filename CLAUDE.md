@@ -1,56 +1,56 @@
-# CLAUDE.md — relativityplayground
+# relativityplayground
 
-> Hard placement rule: this imperative block ALWAYS stays at the TOP, before any other section. `specctl entrypoints` enforces this on regeneration/merge.
+<!-- sdd:inicio -->
+## Como se trabalha aqui
 
-## HARD BANS (TIER-0) — apply to EVERY answer
+Os MDs de `docs/` são a fonte da verdade: o que o sistema faz, por que faz assim e o que já deu errado. O código os cumpre. Se os dois discordam, conte ao usuário; não escolha em silêncio.
 
-1. **R.6.2** — only the USER accepts incomplete delivery, defers or postpones (any "leave it for later", at ANY moment) — NEVER the AI on its own. ASK item by item (implement now / new SPEC / accept the gap), with the user's quote.
-2. **Append-only LOG** — NEVER edit old entries in the journal.md `## LOG`; a correction = a new entry.
-3. **`docs/active/` EMPTY on `main`** — an active SPEC lives only on a branch (CI blocks).
-4. **Temp files in the SPEC folder** — `tmp/` (disposable) or `evidence/` (persistent); no SPEC → `.scratch/`. Never at the root.
-5. **FORBIDDEN to sweep `scripts/specctl.mjs` or re-read `docs/rules/*` just to "ensure compliance"** — the gates say what is missing (`close <id> --dry`). Reading the rule FOR THE TASK at the moment of use is the right path and does not violate this ban.
+Toda mudança de comportamento passa por uma SPEC, com `node scripts/specctl.mjs` (abaixo, `specctl`). Cada saída dele termina no próximo passo, e `specctl help <comando>` traz o formato e tudo o que ele confere. **Não abra o código do `specctl`**: custa caro e não responde nada a mais. As skills `/spec-*` são atalhos do usuário para estas mesmas etapas: não precisa abri-las.
 
-**Core (R.1–R.17), always loaded:** @docs/RULES.md
+| Etapa | Comando | O que acontece |
+|---|---|---|
+| Abertura | `specctl open "<título>" --size P\|M\|G --areas a,b` | cria branch e SPEC, mostra as regras das áreas |
+| Levantamento | `specctl contract - <<'FIM'` | o contrato, uma linha por regra que nasce, muda ou morre, fica lacrado |
+| Desenvolvimento | código e testes juntos | se houver `## Tarefas`, subagentes em ondas (`specctl task <n>`) |
+| Teste | `specctl test` | roda só o que a mudança afeta e diz o que falta provar |
+| Fechamento | `specctl close - <<'FIM'` | suíte completa uma vez, memória das áreas, arquivo e commit |
 
-**R.9 — 1st line of EVERY answer = classification:** `[continuation: SPEC-x]` (work on an existing SPEC) | `[new]` (request that changes product behavior/code → requires a SPEC) | `[free]` (question, analysis, reading, tool config, harness bump — nothing that changes the product; no SPEC). Ambiguous? ASK. `/spec` opens the guided flows (`/spec close | status | pause | resume | import`).
+**Porte.** P: um comportamento, uma área. M: várias regras ou contrato novo. G: módulo novo, várias áreas ou mudança difícil de desfazer. Na dúvida, o menor. Escritos o código e os testes, vá direto ao `close`: ele testa tudo, diz de uma vez o que falta e não grava nada se recusar. O `test` é para o fim de cada onda e para quando você precisar olhar no meio.
 
-## docs/ structure
+**Uma viagem só.** Nos portes P e M, já leu as regras e sabe o contrato? Mande as linhas dele junto no `open`. São poucas, e ele não precisa nascer completo: o que aparecer enquanto você escreve o código entra depois, com `contract`.
 
-- `docs/RULES.md` — process core (R.1–R.17); situational detail in `docs/rules/*`
-- `docs/features/<area>.md` — living memory per area · `docs/INDEX.md` — map (GENERATED)
-- `docs/active|future|archive|discard/SPEC-<ts>-<slug>/` — main.md (contract) + journal.md (SNAPSHOT + LOG)
-- `docs/claims/` — in-flight work visible on main · `docs/programs/` — SPEC DAGs · `docs/PROGRAMS.md` (GENERATED) + `docs/ROADMAP.md` — what to pick up next (`specctl next`) · `docs/DEFERRED.md` (GENERATED) — R.6.2 deferrals
-- `docs/TAXONOMY.md` — canonical areas · `docs/ARCHITECTURE.md` — region→feature map
-- `docs/CONSTITUTION.md` — principles · manifest: `docs/.spec-system.json`
+**Projeto grande.** O seu contexto tem limite: quando enche, vira resumo, e você relê o que já tinha lido. No porte G, ou quando o `open` avisar que o código não cabe, abra a SPEC antes de ler código, mande subagentes lerem os módulos em paralelo (`specctl map <módulo> --read <arquivos>` monta o pedido de cada um) e abra você mesmo só o trecho que vai mudar, na hora de mudá-lo. Voltou de um resumo? `specctl status` e `specctl map`, e siga dali sem reler arquivo.
+
+**Decida e siga.** Lidos o pedido, as regras e o código, escreva. Entre duas saídas razoáveis, fique com a mais simples, marque `(suposto)` e só volte a ela se aparecer fato novo. Não ensaie código nem teste na cabeça: o rascunho custa o mesmo que o arquivo, e os testes mostram o que errou. Escrito tudo, feche: o `close` confere o diff e diz se falta teste, e aparência que o lint do projeto não cobra não vale outra rodada.
+
+**Código.** A menor mudança, com o que já existe. Entrada que falta ou vem com outro tipo é recusada antes de tudo. Função que não cabe numa tela se divide: conferir, calcular, aplicar.
+
+**Sem SPEC.** Pergunta, análise e mudança que não altera comportamento (texto, formatação, renomeação interna). Nesse caso, `specctl test` e um commit com a linha `Spec: livre, <motivo>`.
+
+### Regras
+
+1. Só o usuário reduz, adia ou aceita pela metade o que está no contrato. Faltou algo, termine; se não der, pergunte e use a resposta dele: `specctl postpone <regra> --quote "<o que ele escreveu>"`.
+2. Regra tem chave, `area/nome`. O teste que a prova cita a chave no título ou num comentário. Regra nova ou mudada sem teste não fecha; regra antiga que se aplica, cumpra e cite no teste.
+3. Escreva testes e código do contrato inteiro antes de rodar qualquer teste. Não rode a cada edição nem repita o que já passou; a suíte completa é do `close`. Quer ver algo funcionando? Escreva como teste: roteiro avulso custa o mesmo e se perde.
+4. O que você decidir sem o usuário vai para o contrato com `(suposto)` no fim da linha. Pergunte só o que sai caro errar, tudo de uma vez.
+5. O que o código não mostra (decisão, armadilha, caminho rejeitado) vai no `close`. Escolheu um caminho, algo não deu certo ou uma descoberta mudou o rumo? Anote na hora, junto do próximo comando: `specctl note "decisão: <o quê, e por quê>"`. O journal da SPEC guarda essa história; o que o usuário diz e o que muda no contrato entram sozinhos.
+6. Leia em camadas: o mapa de áreas do início da sessão (não apareceu? `specctl brief`); as regras das áreas tocadas, que o `open` já mostra (sem SPEC, `specctl context <área>`); e só então a SPEC encerrada, a que uma regra cita ou a que o `open` aponta, nas linhas indicadas. Vai mudar uma regra e não sabe por que ela é assim? `specctl why <area/regra>`. O que faltar, `specctl search <termos>` acha em todo o `docs/`, com arquivo e linhas. Nunca `docs/` inteiro. No código, o mesmo: primeiro `grep -n` das assinaturas, depois o trecho; arquivo de mil linhas, nunca de ponta a ponta.
+7. Merge, push e pull request, só com o ok do usuário.
+<!-- sdd:fim -->
 
 ## Commands
 
-- (define the labels in docs/.spec-system.json → commands)
+Run each from the repository root. `docs/.spec-system.json` (`comandos`) holds the ones `specctl` runs.
 
-Labels `test/typecheck/lint/dev/e2e` are mirrored in `docs/.spec-system.json` — hooks, CI and `verify:` read them from there; do not hardcode.
+- All unit tests: `cd python && uv run pytest -q && cd ../web && npm test`
+- Some test files, any runner: `node scripts/test-files.mjs <files>`
+- Types: `cd python && uv run mypy src tests && cd ../web && npm run check`
+- Lint: `cd python && uv run ruff check . && uv run ruff format --check . && cd ../web && npm run lint`
+- Site: `cd web && npm run dev`
+- End to end (Playwright, port 4329): `cd web && npm run e2e`. Not part of the SPEC close; the `web` workflow runs it on every PR that touches `web/`. Run it before the PR when the change touches the interface.
 
-## Skills and when to trigger them
-
-| Situation | Skill |
-|---|---|
-| Implementing against an external lib/framework/API whose current API you do not know well | **Context7 MCP** — confirm signature/version before coding (if unavailable: vendor docs / WebSearch) |
-| UI / frontend / styling | frontend-design (if installed) |
-| Size L — PRD phase (if the pipeline is installed) | sdd-create-prd |
-| Next phases (if installed) | sdd-create-techspec → sdd-create-tasks → sdd-run-task → sdd-run-qa / sdd-review-feature / sdd-fix-bugs |
-
-## Reference map — read ONLY at the moment of use
-
-`docs/rules/`: formats (create/edit artifact) · lifecycle (lifecycle transitions) · programs (SPEC DAG) · interop (external workspace / prd pipeline) · context (compaction/budgets) · retrieval (L3 archive) · verification (`verify:` and gates) · team (claims/multi-dev/onboarding) · ci (CI gates).
-
-<!-- project:start -->
 ## Project
 
 Relativity Playground is a free, mobile-first website (relativityplayground.com) where anyone can play with Einstein's relativity, plus the open-source Python library `relativity-playground` that is its reference physics engine. Product spec: `docs/product-spec.md` (4 phases; work tracked in program `docs/programs/relativity-playground.md`).
 
 **Stack:** Website: Astro + TypeScript, React islands, Tailwind, Radix UI, Paraglide JS, Motion, KaTeX, Vitest, Playwright, @vite-pwa/astro, Satori; Cloudflare static hosting. Library: Python 3.11+, uv, pytest + Hypothesis, Ruff, mypy, MkDocs Material. One repo: `python/` and `web/`, MIT.
-
-**Commands:** none yet — fill `commands` in `docs/.spec-system.json` as the scaffolds land.
-<!-- project:end -->
-
----
-GENERATED by `specctl entrypoints` — edit only the project block (between markers).

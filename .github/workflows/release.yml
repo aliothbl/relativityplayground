@@ -1,7 +1,7 @@
 name: release
 
 # Tag v<version> (matching python/pyproject.toml) to publish relativity-playground.
-# Trusted publishing only: no PyPI token anywhere (R.15). TestPyPI first, then PyPI.
+# Trusted publishing only: no PyPI token anywhere. TestPyPI first, then PyPI.
 
 on:
   push:

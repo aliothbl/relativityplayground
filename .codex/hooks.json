@@ -1,0 +1,38 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const p=require('path'),f='scripts/specctl.mjs';let d=process.cwd();while(!require('fs').existsSync(p.join(d,f))){if(d===p.dirname(d))process.exit(0);d=p.dirname(d)}process.exit(require('child_process').spawnSync(process.execPath,[p.join(d,f),'brief'],{stdio:'inherit',cwd:d}).status||0)\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const p=require('path'),f='scripts/specctl.mjs';let d=process.cwd();while(!require('fs').existsSync(p.join(d,f))){if(d===p.dirname(d))process.exit(0);d=p.dirname(d)}process.exit(require('child_process').spawnSync(process.execPath,[p.join(d,f),'ouvir'],{stdio:'inherit',cwd:d}).status||0)\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const p=require('path'),f='scripts/specctl.mjs';let d=process.cwd();while(!require('fs').existsSync(p.join(d,f))){if(d===p.dirname(d))process.exit(0);d=p.dirname(d)}process.exit(require('child_process').spawnSync(process.execPath,[p.join(d,f),'guarda'],{stdio:'inherit',cwd:d}).status||0)\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
