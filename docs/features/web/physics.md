@@ -6,6 +6,8 @@
 
 ## Regras vigentes
 
+- **elevator-mirror** — `elevatorLightDrop(width, acceleration)` and `STANDARD_GRAVITY` mirror the library and pass its vectors at 1e-9, with the same refusals (SPEC-20270102-1708)
+
 ## Decisões arquiteturais ativas
 
 - **op-for-op** — the TS code repeats the Python operations in the same order (gap from beta, (1 − g)·c, gap·(2 − gap)), so most vectors match bit for bit, not just within 1e-9. (SPEC-20261211-0904-web-physics-mirror)

@@ -140,3 +140,24 @@ export function orderCanFlip(dx: number, dt: number): boolean {
 export function beaming(theta: number, speed: Speed): number {
   return dopplerFactor(theta, speed) ** 4;
 }
+
+/**
+ * Einstein's elevator: how far a level light beam drops, m, crossing a cabin `width` m wide with a
+ * constant `acceleration` (m/s²). Exact (constant proper acceleration), without cancellation;
+ * ½at² in everyday cases. The same holds at rest where gravity is `acceleration`.
+ */
+export function elevatorLightDrop(width: number, acceleration: number): number {
+  for (const [name, value] of [
+    ["width", width],
+    ["acceleration", acceleration],
+  ] as const) {
+    if (!(Number.isFinite(value) && value >= 0)) {
+      throw new PhysicsInputError(
+        `${name} must be finite and >= 0, got ${value}`,
+      );
+    }
+  }
+  // x = at/c, and at² = x · width: no square to overflow (see the Python reference).
+  const x = (acceleration / SPEED_OF_LIGHT) * (width / SPEED_OF_LIGHT);
+  return x === Infinity ? width : width * (x / (1 + Math.hypot(1, x)));
+}

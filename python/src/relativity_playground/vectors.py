@@ -27,6 +27,7 @@ from .constants import (
     KILOMETER,
     LIGHT_YEAR,
     SPEED_OF_LIGHT,
+    STANDARD_GRAVITY,
     SUN_MASS,
     SUN_RADIUS,
 )
@@ -51,6 +52,7 @@ from .gravity import (
 from .kinematics import (
     add_velocities,
     beaming,
+    elevator_light_drop,
     light_clock,
     lorentz_event,
     newton_shortfall,
@@ -469,6 +471,19 @@ def _kinematics_cases() -> Iterator[dict[str, Any]]:
             "fn": "spacetime_interval",
             "input": {"dx": float(x), "dt": float(t)},
             "expected": {"interval": spacetime_interval(float(x), float(t))},
+        }
+    for width in (0.0, 3.0, 1e3, LIGHT_YEAR):
+        for acceleration in (0.0, 1.62, STANDARD_GRAVITY, 1e12, 1e18):
+            yield {
+                "fn": "elevator_light_drop",
+                "input": {"width": width, "acceleration": acceleration},
+                "expected": {"drop": elevator_light_drop(width, acceleration)},
+            }
+    for width, acceleration in ((1e160, 1e10), (1e200, 1e200)):
+        yield {
+            "fn": "elevator_light_drop",
+            "input": {"width": width, "acceleration": acceleration},
+            "expected": {"drop": elevator_light_drop(width, acceleration)},
         }
 
 

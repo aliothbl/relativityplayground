@@ -90,3 +90,14 @@ from relativity_playground import beaming
 beaming(0.0, beta=0.5)  # 9.0: straight ahead, D = √3
 beaming(3.141592653589793, beta=0.5)  # 0.111: straight behind
 ```
+
+## Einstein's elevator
+
+A cabin accelerates upward while a light beam crosses it. Seen from outside, the light goes straight and the floor rises to meet it; seen from inside, the beam drops. Inside a closed cabin, resting on a planet feels the same, so light drops there too:
+
+```python
+from relativity_playground import elevator_light_drop
+from relativity_playground.constants import STANDARD_GRAVITY
+
+elevator_light_drop(3.0, STANDARD_GRAVITY)  # 4.9e-16 m: smaller than a proton
+```

@@ -1,9 +1,10 @@
 /** Reference cases of docs/didactic-lab-spec.md (§ Physics and tests) on the TypeScript mirror. */
 import { describe, expect, it } from "vitest";
-import { SPEED_OF_LIGHT as C } from "./constants";
+import { LIGHT_YEAR, SPEED_OF_LIGHT as C, STANDARD_GRAVITY } from "./constants";
 import {
   addVelocities,
   beaming,
+  elevatorLightDrop,
   intervalClass,
   lightClock,
   lorentzEvent,
@@ -99,7 +100,20 @@ describe("kinematics: reference cases", () => {
     ).toBeCloseTo(1, 14);
   });
 
+  it("web/physics/elevator-mirror: ½at² in a cabin, never faster than light over a light-year", () => {
+    expect(STANDARD_GRAVITY).toBe(9.80665);
+    const drop = elevatorLightDrop(3, STANDARD_GRAVITY);
+    expect(drop / (0.5 * STANDARD_GRAVITY * (3 / C) ** 2)).toBeCloseTo(1, 14);
+    expect(elevatorLightDrop(0, 9.8)).toBe(0);
+    expect(elevatorLightDrop(3, 0)).toBe(0);
+    expect(elevatorLightDrop(LIGHT_YEAR, 1e18)).toBeLessThanOrEqual(LIGHT_YEAR);
+  });
+
   it.each([
+    () => elevatorLightDrop(-1, 9.8),
+    () => elevatorLightDrop(Infinity, 9.8),
+    () => elevatorLightDrop(3, -1),
+    () => elevatorLightDrop(3, Number.NaN),
     () => addVelocities(1.1, 0),
     () => addVelocities(0, 1),
     () => addVelocities(Number.NaN, 0),

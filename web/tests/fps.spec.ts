@@ -230,4 +230,26 @@ test.describe("frame rate, Didactic Lab delivery 3C (×4 CPU throttling)", () =>
     ).toBeGreaterThan(0);
     expect(median).toBeGreaterThanOrEqual(55);
   });
+
+  // web/scenarios/general-relativity-access
+  test("3C-fps: general-relativity animation holds 55+ fps", async ({
+    page,
+  }) => {
+    await page.goto("/lab/general-relativity/?v=1&s=explore&a=1&f=1&ac=20");
+    await expect(page.getByTestId("general-relativity")).toHaveAttribute(
+      "data-loaded",
+      "true",
+    );
+    await page.getByTestId("lab-scene").scrollIntoViewIfNeeded();
+    const { median, frames } = await measureFps(page, async () => {
+      await page.getByTestId("lab-play").click();
+    });
+    console.log(
+      `general-relativity: median ${median.toFixed(1)} fps over ${frames} frames`,
+    );
+    expect(median).toBeGreaterThanOrEqual(55);
+    expect(
+      Number(await page.getByTestId("gr-space-light").getAttribute("data-x")),
+    ).toBeGreaterThan(0);
+  });
 });
