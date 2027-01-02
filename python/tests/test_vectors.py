@@ -43,6 +43,7 @@ def test_vectors_have_enough_unique_cases() -> None:
         "lorentz_event",
         "simultaneity_offset",
         "beaming",
+        "elevator_light_drop",
         "spacetime_interval",
     }
     assert {c["fn"] for c in cases} == special | curvature | gravity | effects | kinematics

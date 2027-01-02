@@ -15,6 +15,7 @@ export const PAGE_IDS = [
   "lab-twins-live",
   "lab-minkowski",
   "lab-starflight",
+  "lab-general-relativity",
 ] as const;
 export type PageId = (typeof PAGE_IDS)[number];
 
@@ -94,6 +95,11 @@ export function pageText(
       return {
         title: m.lab_module_starflight({}, o),
         description: m.lab_sf_description({}, o),
+      };
+    case "lab-general-relativity":
+      return {
+        title: m.lab_module_general_relativity({}, o),
+        description: m.lab_gr_description({}, o),
       };
   }
 }

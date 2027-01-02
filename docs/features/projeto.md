@@ -15,3 +15,5 @@
 - **store-gap-near-c** — (P-7) Near light speed, store the gap 1 − β and compute 1 − β² as (1 − β)(1 + β); never subtract β² from 1 directly (product spec, 2026-12-11)
 
 ## Decisões arquiteturais ativas
+
+- **fluxo-lab-to-scenarios** — lab module 7 → Spacetime Fabric and Gravity Clocks through links built with their own encodeState; if a scenario changes its URL format, the links follow and the module's test checks what they open (SPEC-20270102-1708)

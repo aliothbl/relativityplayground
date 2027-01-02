@@ -25,6 +25,7 @@ export default function PredictReveal({
   correct,
   mistake,
   locale,
+  testId = "lab",
 }: {
   flow: FlowState;
   onFlow: (f: FlowState) => void;
@@ -34,6 +35,8 @@ export default function PredictReveal({
   /** One line about the most common wrong answer, shown when the prediction was wrong. */
   mistake: string;
   locale: Locale;
+  /** Prefix of the test ids, for a page with more than one question. */
+  testId?: string;
 }) {
   const o = { locale };
   const name = useId();
@@ -42,10 +45,10 @@ export default function PredictReveal({
   return (
     <section
       className="mt-4 rounded-lg border border-slate-300 p-4 dark:border-slate-600"
-      data-testid="lab-flow"
+      data-testid={`${testId}-flow`}
       data-step={flow.step}
     >
-      <p className="font-semibold text-balance" data-testid="lab-question">
+      <p className="font-semibold text-balance" data-testid={`${testId}-question`}>
         {question}
       </p>
       {flow.step === "question" && (
@@ -53,7 +56,7 @@ export default function PredictReveal({
           type="button"
           className={primary}
           onClick={() => onFlow(ask(flow))}
-          data-testid="lab-predict"
+          data-testid={`${testId}-predict`}
         >
           {m.lab_next({}, o)}
         </button>
@@ -68,7 +71,7 @@ export default function PredictReveal({
                 name={name}
                 checked={flow.answer === i}
                 onChange={() => onFlow(choose(flow, i))}
-                data-testid={`lab-option-${i}`}
+                data-testid={`${testId}-option-${i}`}
               />
               <span
                 className={revealed && i === correct ? "font-semibold" : ""}
@@ -85,7 +88,7 @@ export default function PredictReveal({
           className={primary}
           disabled={flow.answer === null}
           onClick={() => onFlow(reveal(flow))}
-          data-testid="lab-reveal"
+          data-testid={`${testId}-reveal`}
         >
           {m.lab_reveal({}, o)}
         </button>
@@ -94,7 +97,7 @@ export default function PredictReveal({
         <p
           className="mt-3"
           role="status"
-          data-testid="lab-verdict"
+          data-testid={`${testId}-verdict`}
           data-correct={verdict === true}
         >
           <strong>{verdict ? m.lab_correct({}, o) : m.lab_wrong({}, o)}</strong>{" "}
@@ -106,7 +109,7 @@ export default function PredictReveal({
           type="button"
           className={primary}
           onClick={() => onFlow(explore(flow))}
-          data-testid="lab-explore"
+          data-testid={`${testId}-explore`}
         >
           {m.lab_explore({}, o)}
         </button>

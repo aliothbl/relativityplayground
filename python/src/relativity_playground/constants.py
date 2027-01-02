@@ -46,6 +46,9 @@ EARTH_MASS: Final[float] = EARTH_GM / GRAVITATIONAL_CONSTANT
 EARTH_RADIUS: Final[float] = 6.378_1e6
 """Nominal equatorial Earth radius (sea level), m (IAU 2015 B3)."""
 
+STANDARD_GRAVITY: Final[float] = 9.806_65
+"""Standard acceleration of gravity g, m/s^2 (exact, CGPM 1901)."""
+
 
 def light_years_to_meters(light_years: float) -> float:
     """Convert a distance in light-years to metres."""

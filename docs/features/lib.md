@@ -1,7 +1,7 @@
 # Feature: lib
 
 **Keywords:** python, relativity-playground, special-relativity, lorentz-factor, trip-time, twin-paradox, test-vectors, constants, pypi, gravity, orbit, weak-field, gps, length-contraction, doppler, aberration, kinematics, velocity-addition, light-clock, lorentz-transform, simultaneity, causality, beaming
-**Arquivos principais:** python/src/relativity_playground/constants.py, python/src/relativity_playground/special.py, python/src/relativity_playground/curvature.py, python/src/relativity_playground/gravity.py, python/CHANGELOG.md, python/docs/**, python/src/relativity_playground/vectors.py, python/test-vectors.json, python/tests/**, .github/workflows/python.yml, python/src/relativity_playground/kinematics.py
+**Arquivos principais:** python/src/relativity_playground/constants.py, python/src/relativity_playground/special.py, python/src/relativity_playground/curvature.py, python/src/relativity_playground/gravity.py, python/CHANGELOG.md, python/docs/**, python/src/relativity_playground/vectors.py, python/test-vectors.json, python/tests/**, .github/workflows/python.yml, python/src/relativity_playground/kinematics.py, web/src/pages/[...locale]/lab/general-relativity/index.astro
 **Resumo:** Pure-Python reference physics engine (`relativity-playground`, 3.11+, zero runtime deps) whose output, frozen in `python/test-vectors.json`, is the single source of truth the website's TypeScript mirror must match to 1e-9.
 
 ## Regras vigentes
@@ -12,12 +12,14 @@
 - **curvature-mass-radius-schwarzschild-radius** — `curvature` — one non-rotating spherical body (Schwarzschild), SI, keyword-only `mass=`/`radius=`: `schwarzschild_radius`, `buchdahl_radius` (9/8 r_s), `flamm_height` (Flamm paraboloid outside, spherical cap inside, joined with equal height and slope), `flamm_slope` (∞ at r_s), `clock_rate` (exterior/interior Schwarzschild), `seconds_lost_per_year`, `escape_speed`, `light_bending` (2 r_s/b, weak field). `radius=None` = black hole (r ≥ r_s required); a radius ≤ 9/8 r_s raises ValueError (Buchdahl). Cancellation-free forms: inside height as z(R) − (R²−r²)/(√(a²−R²)+√(a²−r²)); deficit 1−√(1−x) as x/(1+√(1−x)).
 - **gravity-mass-orbit-clock-rate** — `gravity` (SPEC-20261212-1819-lib-gravity-v02) — SI, keyword-only `mass=`: `orbit_clock_rate` √(1 − 3r_s/(2r)) on a circular Schwarzschild orbit (ValueError at r ≤ 1.5 r_s, the photon sphere), `circular_orbit_speed` √(GM/r), `weak_field_terms(r, v)` → `WeakField(gravity −r_s/(2r), speed −v²/(2c²), total)` (shifts, negative = slower), `drift_per_day(rate_a, rate_b)` = (a − b)·86400 s (exact subtraction by Sterbenz when the rates are within a factor 2), `gps_drift()` → `GpsDrift(gravity, speed, net` in µs/day`, position_error` m/day): +45.65 / −7.21 / +38.44 µs/day and 11.52 km/day (`GPS_ORBIT_RADIUS` 26,560 km, ground at EARTH_RADIUS equatorial, no rotation; textbook 45.7/38.5 uses the mean radius, under 1 µs/day apart).
 - **vectors-python-m-relativity-playground** — `vectors` — `python -m relativity_playground.vectors [--check] [--out]` writes/validates `test-vectors.json` (schema `relativity-playground/test-vectors@1`, 514 cases: lorentz_factor, trip_times, twin_ages, dilated_time + curvature (schwarzschild_radius, buchdahl_radius, flamm_height, flamm_slope, clock_rate, seconds_lost_per_year, escape_speed, light_bending over earth, sun, neutron-star, near-buchdahl and a 10-sun black hole; inputs carry a `body` label); inputs as decimal literals; floats via repr; embeds `library_version`).
+- **elevator-light-drop** — `elevator_light_drop(width, acceleration)` gives how far the floor of a cabin with that constant acceleration rises, in m, while light crosses `width`: a t²/(1+√(1+(at/c)²)) with t = width/c, the exact motion of constant proper acceleration, without cancellation and equal to ½at² in everyday cases; width and acceleration must be finite and ≥ 0; `STANDARD_GRAVITY` = 9.80665 m/s² (exact); both under "Unreleased" in the changelog, version unchanged (SPEC-20270102-1708)
 
 ## Decisões arquiteturais ativas
 
 - **gap-api** — speeds accepted as `beta` or `gap = 1 − β`; 1 − β² computed as gap·(2 − gap). Trade-off: two ways to pass a speed, but full precision down to gap 1e-12. (SPEC-20261211-0903)
 - **julian-year** — all "years" are Julian (365.25 d), light-year = c × Julian year (IAU), so ly ↔ year conversions are exact. (SPEC-20261211-0903)
 - **vectors-are-output** — vectors are generated from the public API and pinned by reference tests; any expected-value change shows up as a diff in `test-vectors.json`. (SPEC-20261211-0903)
+- **elevator-exact-hyperbola** — the drop is the exact constant-proper-acceleration motion, not ½at², so P-1 holds; the page's math step shows ½at², equal to it to about 30 digits at 20 m/s² (SPEC-20270102-1708)
 
 ## Gotchas
 
@@ -29,6 +31,7 @@
 - **ruff-format-also-formats-python** — ruff format also formats Python code blocks in docs/.md: no hand-aligned trailing comments in examples; run `uv run ruff format .` before pushing. (SPEC-20261212-1819-lib-gravity-v02)
 - **adding-vector-function-breaks-web** — Adding a vector function breaks the web `vectors.test.ts` until its TS mirror exists (2026-12-12 18:29) — list it in `PENDING_MIRROR` (explicit, temporary); the mirror SPEC empties it. (SPEC-20261212-1819-lib-gravity-v02)
 - **just-published-version-can-missing** — A just-published version can be missing from the PyPI simple index for a minute: `uv pip install --refresh` retry; the JSON API shows it first. (SPEC-20261212-1819-lib-gravity-v02)
+- **unreleased-functions** — a new function goes under "Unreleased" with the version unchanged; publishing on PyPI is a separate step that needs the owner's ok (SPEC-20270102-1708)
 
 ## Alternativas consideradas e rejeitadas
 

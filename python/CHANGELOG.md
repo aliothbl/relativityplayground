@@ -2,6 +2,11 @@
 
 All notable changes to `relativity-playground`. Versions follow [SemVer](https://semver.org/).
 
+## Unreleased
+
+### Added
+- `kinematics.elevator_light_drop`: how far light drops while crossing an accelerating cabin (Einstein's elevator), and the constant `STANDARD_GRAVITY`; test vectors included.
+
 ## 0.4.0 — 2026-12-14
 
 ### Added

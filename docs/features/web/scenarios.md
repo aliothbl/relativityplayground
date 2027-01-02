@@ -38,6 +38,11 @@
 - **starflight-renderer** — WebGL (react-three-fiber, one shader for the three effects, its own chunk) with Canvas 2D from the same formulas when WebGL is missing, fails or motion is reduced; while playing under 50 fps the star count falls by a quarter at a time, faintest first, never under 1,500, and readings keep using the whole catalogue (SPEC-20270102-1641)
 - **starflight-access** — module 6 keeps its whole state in the URL, describes the picture in text, jumps to the last still on play with reduced motion, has Why? in three depths, no serious axe violation and no horizontal scroll at 360 px in en/pt/es (SPEC-20270102-1641)
 - **starflight-hidden** — module 6 is noindex and off the trail until lab-3c-launch, like modules 3 to 5 were until 3B (SPEC-20270102-1641)
+- **general-relativity-elevator** — /lab/general-relativity/ asks what a level light beam does inside a closed cabin at rest on Earth (answer: it bends down) and then shows two cabins side by side, at rest on a planet and accelerating in space, with the same beam; controls: both, planet only or space only, acceleration 1 to 20 m/s² with Moon, Mars and Earth stops, and the frames "from inside" (bent beam, still cabin) and "floating outside" (straight beam, rising cabin) (SPEC-20270102-1708)
+- **general-relativity-enlarged** — the cabin is 3 m wide and the drop is drawn 10¹⁵ times larger, as the page says next to the real value (0.49 × 10⁻¹⁵ m on Earth) (SPEC-20270102-1708)
+- **general-relativity-stations** — after the reveal come two more questions, each with its own prediction, verdict and links: how much light bends at the Sun's edge compared with the elevator alone (twice: 1.75″), opening the Spacetime Fabric with the Sun's curved grid, that light ray and an orbit; and how far off GPS would be per day without relativity (10 m, 1 km or 10 km; the real value is 11.5 km), opening the GPS story with the correction off (SPEC-20270102-1708)
+- **general-relativity-access** — module 7 keeps its whole state in the URL, the two extra questions included, describes the picture in text, jumps to the last still on play with reduced motion, has Why? in three depths, holds 55+ fps on the throttled phone profile, has no serious axe violation and no horizontal scroll at 360 px in en/pt/es (SPEC-20270102-1708)
+- **general-relativity-hidden** — module 7 is noindex and off the trail until lab-3c-launch (SPEC-20270102-1708)
 
 ## Decisões arquiteturais ativas
 
@@ -53,6 +58,9 @@
 - **starflight-blackbody** — star colors and visible share come from a blackbody table (light.ts) used only to paint, never as a number on the page; it keeps stars white, blue or orange at rest, unlike the single-wavelength tint of the Space Trip views (SPEC-20270102-1641)
 - **starflight-clock-is-flight** — the clock flies the ship at constant speed instead of speeding it up, so a link at t = 0 already shows the chosen speed; acceleration is left out (SPEC-20270102-1641)
 - **starflight-brightness-reading** — the brightness row multiplies D² (beaming on) by D² (aberration on), so one effect alone reads 19× at 90% of c and both read 361×; it counts all light, visible or not, which is why Doppler does not change it (SPEC-20270102-1641)
+- **general-relativity-one-model** — both cabins draw the same scene() because the equivalence principle says they are the same picture; only the surroundings and labels differ (SPEC-20270102-1708)
+- **general-relativity-sun-half** — the elevator's share at the Sun is lightBending / 2; the other half comes from curved space, which is why the elevator alone is not the whole story (SPEC-20270102-1708)
+- **general-relativity-stations-in-params** — the two extra questions live in the module params (sa, ss, ga, gs) as answer + shown, so the lab URL codec did not change (SPEC-20270102-1708)
 
 ## Gotchas
 
@@ -85,6 +93,7 @@
 - **starflight-2d-canvas-size** — a 2D canvas drawn at a fixed size and scaled by the page came out 25% dimmer than WebGL; draw at clientWidth × device pixel ratio (SPEC-20270102-1641)
 - **three-shared-chunk** — with two lazy scenes the bundler moves three.js to a shared react-three-fiber chunk; the gzip budget test adds the scene and the shared chunk (SPEC-20270102-1641)
 - **starflight-catalogue-licence** — src/lab/starflight/stars.json is CC BY-SA 4.0, not MIT like the rest; its source, licence and changes travel inside the file (SPEC-20270102-1641)
+- **predict-reveal-test-ids** — PredictReveal takes a testId prefix (default "lab"); a second question on the same page needs its own, or its test ids collide (SPEC-20270102-1708)
 
 ## Alternativas consideradas e rejeitadas
 

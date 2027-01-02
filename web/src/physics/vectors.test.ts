@@ -16,6 +16,7 @@ import {
 import {
   addVelocities,
   beaming,
+  elevatorLightDrop,
   lightClock,
   lorentzEvent,
   newtonShortfall,
@@ -164,6 +165,10 @@ const RUNNERS: Record<string, (i: Input) => Record<string, number>> = {
     dt: simultaneityOffset(i["proper_length"] as number, speedOf(i)),
   }),
   beaming: (i) => ({ boost: beaming(i["theta"] as number, speedOf(i)) }),
+  // web/physics/elevator-mirror
+  elevator_light_drop: (i) => ({
+    drop: elevatorLightDrop(i["width"] as number, i["acceleration"] as number),
+  }),
   spacetime_interval: (i) => ({
     interval: spacetimeInterval(i["dx"] as number, i["dt"] as number),
   }),

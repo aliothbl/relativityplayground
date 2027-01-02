@@ -14127,6 +14127,248 @@
    "expected": {
     "interval": 2.6950207149472704e+17
    }
+  },
+  {
+   "id": 1054,
+   "fn": "elevator_light_drop",
+   "input": {
+    "width": 0.0,
+    "acceleration": 0.0
+   },
+   "expected": {
+    "drop": 0.0
+   }
+  },
+  {
+   "id": 1055,
+   "fn": "elevator_light_drop",
+   "input": {
+    "width": 0.0,
+    "acceleration": 1.62
+   },
+   "expected": {
+    "drop": 0.0
+   }
+  },
+  {
+   "id": 1056,
+   "fn": "elevator_light_drop",
+   "input": {
+    "width": 0.0,
+    "acceleration": 9.80665
+   },
+   "expected": {
+    "drop": 0.0
+   }
+  },
+  {
+   "id": 1057,
+   "fn": "elevator_light_drop",
+   "input": {
+    "width": 0.0,
+    "acceleration": 1000000000000.0
+   },
+   "expected": {
+    "drop": 0.0
+   }
+  },
+  {
+   "id": 1058,
+   "fn": "elevator_light_drop",
+   "input": {
+    "width": 0.0,
+    "acceleration": 1e+18
+   },
+   "expected": {
+    "drop": 0.0
+   }
+  },
+  {
+   "id": 1059,
+   "fn": "elevator_light_drop",
+   "input": {
+    "width": 3.0,
+    "acceleration": 0.0
+   },
+   "expected": {
+    "drop": 0.0
+   }
+  },
+  {
+   "id": 1060,
+   "fn": "elevator_light_drop",
+   "input": {
+    "width": 3.0,
+    "acceleration": 1.62
+   },
+   "expected": {
+    "drop": 8.111218908630878e-17
+   }
+  },
+  {
+   "id": 1061,
+   "fn": "elevator_light_drop",
+   "input": {
+    "width": 3.0,
+    "acceleration": 9.80665
+   },
+   "expected": {
+    "drop": 4.910116352489197e-16
+   }
+  },
+  {
+   "id": 1062,
+   "fn": "elevator_light_drop",
+   "input": {
+    "width": 3.0,
+    "acceleration": 1000000000000.0
+   },
+   "expected": {
+    "drop": 5.0069252508466154e-05
+   }
+  },
+  {
+   "id": 1063,
+   "fn": "elevator_light_drop",
+   "input": {
+    "width": 3.0,
+    "acceleration": 1e+18
+   },
+   "expected": {
+    "drop": 2.9114704483076688
+   }
+  },
+  {
+   "id": 1064,
+   "fn": "elevator_light_drop",
+   "input": {
+    "width": 1000.0,
+    "acceleration": 0.0
+   },
+   "expected": {
+    "drop": 0.0
+   }
+  },
+  {
+   "id": 1065,
+   "fn": "elevator_light_drop",
+   "input": {
+    "width": 1000.0,
+    "acceleration": 1.62
+   },
+   "expected": {
+    "drop": 9.012465454034311e-12
+   }
+  },
+  {
+   "id": 1066,
+   "fn": "elevator_light_drop",
+   "input": {
+    "width": 1000.0,
+    "acceleration": 9.80665
+   },
+   "expected": {
+    "drop": 5.455684836099108e-11
+   }
+  },
+  {
+   "id": 1067,
+   "fn": "elevator_light_drop",
+   "input": {
+    "width": 1000.0,
+    "acceleration": 1000000000000.0
+   },
+   "expected": {
+    "drop": 5.563078109699361
+   }
+  },
+  {
+   "id": 1068,
+   "fn": "elevator_light_drop",
+   "input": {
+    "width": 1000.0,
+    "acceleration": 1e+18
+   },
+   "expected": {
+    "drop": 999.9101285209307
+   }
+  },
+  {
+   "id": 1069,
+   "fn": "elevator_light_drop",
+   "input": {
+    "width": 9460730472580800.0,
+    "acceleration": 0.0
+   },
+   "expected": {
+    "drop": 0.0
+   }
+  },
+  {
+   "id": 1070,
+   "fn": "elevator_light_drop",
+   "input": {
+    "width": 9460730472580800.0,
+    "acceleration": 1.62
+   },
+   "expected": {
+    "drop": 800883786305896.5
+   }
+  },
+  {
+   "id": 1071,
+   "fn": "elevator_light_drop",
+   "input": {
+    "width": 9460730472580800.0,
+    "acceleration": 9.80665
+   },
+   "expected": {
+    "drop": 4007115677439648.0
+   }
+  },
+  {
+   "id": 1072,
+   "fn": "elevator_light_drop",
+   "input": {
+    "width": 9460730472580800.0,
+    "acceleration": 1000000000000.0
+   },
+   "expected": {
+    "drop": 9460730472490924.0
+   }
+  },
+  {
+   "id": 1073,
+   "fn": "elevator_light_drop",
+   "input": {
+    "width": 9460730472580800.0,
+    "acceleration": 1e+18
+   },
+   "expected": {
+    "drop": 9460730472580800.0
+   }
+  },
+  {
+   "id": 1074,
+   "fn": "elevator_light_drop",
+   "input": {
+    "width": 1e+160,
+    "acceleration": 10000000000.0
+   },
+   "expected": {
+    "drop": 1e+160
+   }
+  },
+  {
+   "id": 1075,
+   "fn": "elevator_light_drop",
+   "input": {
+    "width": 1e+200,
+    "acceleration": 1e+200
+   },
+   "expected": {
+    "drop": 1e+200
+   }
   }
  ]
 }

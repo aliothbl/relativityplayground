@@ -29,6 +29,8 @@ export const EARTH_GM = 3.986004e14;
 export const EARTH_MASS = EARTH_GM / GRAVITATIONAL_CONSTANT;
 /** Nominal equatorial Earth radius (sea level), m (IAU 2015 B3). */
 export const EARTH_RADIUS = 6.3781e6;
+/** Standard acceleration of gravity g, m/s² (exact, CGPM 1901). */
+export const STANDARD_GRAVITY = 9.80665;
 
 export const lightYearsToMeters = (lightYears: number): number => lightYears * LIGHT_YEAR;
 export const kilometersToMeters = (kilometers: number): number => kilometers * KILOMETER;

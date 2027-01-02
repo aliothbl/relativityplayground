@@ -1,5 +1,6 @@
 """Kinematics behind the Didactic Lab: velocity addition, the light clock, Lorentz
-transformation of events, simultaneity, causal order and relativistic beaming.
+transformation of events, simultaneity, causal order, relativistic beaming
+and light crossing an accelerating elevator.
 
 Speeds are fractions of light speed. Velocities that can point either way (``u``, ``v`` in
 :func:`add_velocities`) are signed betas; a frame's speed elsewhere is given keyword-only as
@@ -18,6 +19,7 @@ __all__ = [
     "LightClock",
     "add_velocities",
     "beaming",
+    "elevator_light_drop",
     "interval_class",
     "light_clock",
     "lorentz_event",
@@ -171,3 +173,23 @@ def beaming(theta: float = 0.0, *, beta: float | None = None, gap: float | None 
     Ahead it is above 1 (the "headlight"); behind it falls toward 0.
     """
     return doppler_factor(theta, beta=beta, gap=gap) ** 4
+
+
+def elevator_light_drop(width: float, acceleration: float) -> float:
+    """How far a level light beam drops, m, crossing a cabin ``width`` metres wide that has a
+    constant ``acceleration`` (m/s^2): Einstein's elevator.
+
+    Seen from outside, the light goes straight and the floor rises by
+    (c^2/a) (sqrt(1 + (a t/c)^2) - 1) in t = width / c, the exact motion of constant proper
+    acceleration. Written as a t^2 / (1 + sqrt(1 + (a t/c)^2)) it loses no digits and is
+    a t^2 / 2 in everyday cases. By the equivalence principle the same drop is seen in a cabin
+    at rest where gravity is ``acceleration``. Example: 3 m at 1 g drops 4.9e-16 m.
+    """
+    if not (math.isfinite(width) and width >= 0.0):
+        raise ValueError(f"width must be finite and >= 0, got {width!r}")
+    if not (math.isfinite(acceleration) and acceleration >= 0.0):
+        raise ValueError(f"acceleration must be finite and >= 0, got {acceleration!r}")
+    # x = a t/c, and a t^2 = x * width: no square to overflow. Past any float, the floor keeps
+    # up with the light and the drop is the whole width.
+    x = (acceleration / SPEED_OF_LIGHT) * (width / SPEED_OF_LIGHT)
+    return width if math.isinf(x) else width * (x / (1.0 + math.hypot(1.0, x)))

@@ -11,6 +11,7 @@ from relativity_playground import (
     add_velocities,
     beaming,
     doppler_factor,
+    elevator_light_drop,
     interval_class,
     light_clock,
     lorentz_event,
@@ -20,7 +21,7 @@ from relativity_playground import (
     simultaneity_offset,
     spacetime_interval,
 )
-from relativity_playground.constants import SPEED_OF_LIGHT
+from relativity_playground.constants import SPEED_OF_LIGHT, STANDARD_GRAVITY
 
 C = SPEED_OF_LIGHT  # m/s, exact
 KMH = 1000.0 / 3600.0
@@ -184,3 +185,38 @@ def test_lorentz_round_trips(x: float, t: float, beta: float) -> None:
     tol = 1e-9 * gamma**2
     assert xb == pytest.approx(x, rel=tol, abs=tol * (abs(x) + C * abs(t)) + 1e-6)
     assert tb == pytest.approx(t, rel=tol, abs=tol * (abs(t) + abs(x) / C) + 1e-15)
+
+
+# lib/elevator-light-drop
+def test_elevator_light_drop_everyday_is_half_a_t_squared() -> None:
+    assert STANDARD_GRAVITY == 9.80665
+    drop = elevator_light_drop(3.0, STANDARD_GRAVITY)
+    assert drop == pytest.approx(0.5 * STANDARD_GRAVITY * (3.0 / C) ** 2, rel=1e-14)
+    assert drop == pytest.approx(4.91e-16, rel=1e-3)
+
+
+@given(
+    width=st.floats(min_value=1e-3, max_value=1e17),
+    acceleration=st.floats(min_value=1e-3, max_value=1e18),
+)
+def test_elevator_light_drop_follows_the_hyperbola(width: float, acceleration: float) -> None:
+    """lib/elevator-light-drop: (1 + ad/c^2)^2 - (at/c)^2 = 1, slower than light."""
+    drop = elevator_light_drop(width, acceleration)
+    k = acceleration / C**2
+    # Expanded so the 1s cancel exactly: 2 k d + (k d)^2 = (k width)^2.
+    assert 2 * k * drop + (k * drop) ** 2 == pytest.approx((k * width) ** 2, rel=1e-12)
+    assert 0.0 < drop <= width * (1 + 1e-15)
+
+
+def test_elevator_light_drop_limits() -> None:
+    """lib/elevator-light-drop: no width or no acceleration, no drop; bad input is refused."""
+    assert elevator_light_drop(0.0, 9.8) == 0.0
+    assert elevator_light_drop(3.0, 0.0) == 0.0
+    # Huge but finite input: the floor nearly keeps up with the light, never nan or inf.
+    assert elevator_light_drop(1e160, 1e10) == pytest.approx(1e160)
+    assert elevator_light_drop(1e200, 1e200) == 1e200
+    for bad in (-1.0, math.inf, math.nan):
+        with pytest.raises(ValueError, match="width"):
+            elevator_light_drop(bad, 9.8)
+        with pytest.raises(ValueError, match="acceleration"):
+            elevator_light_drop(3.0, bad)
