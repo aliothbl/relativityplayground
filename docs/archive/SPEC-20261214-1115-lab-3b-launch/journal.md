@@ -2,9 +2,9 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2027-01-02 11:36
-**Where I am:** owner signed off everything; 5/5 criteria [x]. Paused only to merge to production.
-**Next step:** after the merge and deploy: rerun criterion 5 and check trail + noindex on production, resume on close/lab-3b-launch, feature docs (web/scenarios, web/i18n), close
+**Last updated:** 2027-01-02 13:02
+**Where I am:** DONE — 5/5 criteria [x]; delivery 3B (modules 3–5) is public on production. Closing on close/lab-3b-launch.
+**Next step:** next program nodes lab-starflight and lab-general-relativity (delivery 3C); the repo's migration to the SDD kit v5 comes first.
 **Last decision:** owner 2027-01-02 "aprovo a física, os textos e a usabilidade"; pause → merge → production check → resume → close (R.2)
 **Current blocker:** none
 **On resume, read:** this SPEC's main.md; docs/archive/SPEC-20261214-1115-lab-3a-launch/ (evidence/review-kit.md format; LOG 17:41 = pause → merge → verify on production → resume on a close/ branch)
@@ -12,7 +12,10 @@
 ### Phases
 | # | Description | Status | Updated |
 |---|---|---|---|
-| 1 | <phase> | pending | 2026-12-15 19:51 |
+| 1 | 3B tests, strings sheet, publication prepared | done | 2027-01-01 19:25 |
+| 2 | test race fix, review kit | done | 2027-01-02 08:17 |
+| 3 | owner review, wording fixes, sign-off | done | 2027-01-02 11:36 |
+| 4 | merge #57, production check, close | done | 2027-01-02 13:02 |
 
 ### Confirmed facts / Likely inferences / Open questions
 <!-- anti-hallucination by structure: separate what is KNOWN (verified in code/tests) from what is a GUESS (inferred) from what is OPEN. Never treat an inference as a fact. -->
@@ -20,10 +23,10 @@
 - fact: fps e2e fails at 30 fps when the machine is busy, also on main; run it with the machine quiet.
 - fact: for the review: at 95% of c in the ship frames, module 4's two lines nearly overlap; pt/es texts of modules 3-5 are Claude drafts.
 - fact: production numbers, module 3 (front strike earlier by): 50% 400 m 0.667 µs; 80% 400 m 1.07; 80% 200 m 0.534; 50% 100 m 0.167; 10% 400 m 0.133. Modules 4 and 5 read too and match hand calculations (tmp/ is gitignored: if gone, rerun the reading).
-- inference:
-- question:
+- question: none.
 
 ### Key user answers
+- 2027-01-02 "pode fazer o merge e fechar a SPEC".
 - 2027-01-02 "aprovo a física, os textos e a usabilidade" (criteria 3 and 4).
 - 2027-01-02 "ok nos textos, pode aplicar os ajustes" = the three wording suggestions (points 2-4 of the kit); not the sign-off of criterion 3. Point 1: "aceito o módulo 4 assim" (95% of c stays).
 
@@ -86,3 +89,11 @@ Criterion 5 passed against production before the merge (the modules were already
 ⎿ commit 2644e4d+dirty · 2 files changed, 17 insertions(+), 6 deletions(-)
 
 ## 2027-01-02 11:36 — [note] Paused: merge to production; resume on close/lab-3b-launch
+
+## 2027-01-02 13:01 — [unblock] Resumed (resume)
+
+## 2027-01-02 13:02 — [completion] Delivery 3B public: modules 3-5 live and verified on production
+
+PR #57 merged (04d1d4a) and deployed: modules 3-5 are on the /lab/ trail and indexed in en/pt/es. Right after the deploy the CDN served old and new pages mixed; 12 pages were then consistent in 3 rounds in a row.
+Criterion 5 rerun against the new production build: shared links, 3A-public and 3B-public pass. Owner: "pode fazer o merge e fechar a SPEC". Feature docs updated (web/scenarios, web/i18n).
+⎿ commit 04d1d4a+dirty · 7 files changed, 6 insertions(+), 394 deletions(-)
