@@ -1,15 +1,11 @@
-# INDEX
+# Áreas do projeto
 
-> GENERATED — specctl index — DO NOT EDIT
+> Gerado pelo specctl a partir de `docs/features/`. Não edite.
 
-## general
-
-- **infra** — cloudflare, workers, wrangler, workers-builds, preview, ci
-- **lib** — python, relativity-playground, special-relativity, lorentz-factor, trip-time, twin-paradox
-
-## web
-
-- **web/i18n** — paraglide, unprefixed, prefixDefaultLocale, redirect-301, inlang, messages
-- **web/physics** — typescript, physics, constants, lorentz-factor, trip-times, twin-ages
-- **web/scenarios** — see-it, spacetime-diagram, minkowski, worldline, light-cone, proper-time
-- **web/shell** — astro, layout, theme, dark-mode, tailwind, radix
+- [infra](features/infra.md): CI on GitHub Actions (python, web, docs-gate) and hosting on Cloudflare Workers static assets via Workers Builds, with a preview URL per PR. · cloudflare, workers, wrangler, workers-builds, preview, ci, github-actions, dns
+- [lib](features/lib.md): Pure-Python reference physics engine (`relativity-playground`, 3.11+, zero runtime deps) whose output, frozen in `python/test-vectors.json`, is the single source of truth the website's TypeScript mirror must match to 1e-9. · python, relativity-playground, special-relativity, lorentz-factor, trip-time, twin-paradox, test-vectors, constants
+- [projeto](features/projeto.md): O que vale no projeto inteiro. · projeto, princípio, regra geral
+- [web/i18n](features/web/i18n.md): Paraglide JS messages per locale (`en`, `pt` = pt-BR, `es`), all three public, `/<locale>/` routes, a public/non-public locale split (non-public = noindex, hidden, reviewable by URL), language switcher, root language detection, key/placeholder parity guard, Intl number helpers and a lint rule that rejects hard-coded user text (P-3). · paraglide, unprefixed, prefixDefaultLocale, redirect-301, inlang, messages, en.json, pt.json
+- [web/physics](features/web/physics.md): Dependency-free TypeScript mirror of the Python library (constants, special relativity incl. visual effects, curvature, gravity) that the website computes with, proven identical by running every case of `python/test-vectors.json` at 1e-9 relative. · typescript, physics, constants, lorentz-factor, trip-times, twin-ages, dilated-time, test-vectors
+- [web/scenarios](features/web/scenarios.md): Interactive scenarios. Phase 1 ships Space Trip at `/<locale>/space-trip/`: pick a destination and a speed (up to 99.9999% of c), see Earth vs traveler time, γ, a relatable comparison and, on round trips, both twins' ages with aged avatars; Launch animates two clocks. Phase 2 adds Spacetime Fabric at `/<locale>/spacetime-fabric/` (linked from home): the real Schwarzschild shape of space around a chosen object, compressible into a black hole, with a probe that reads clock rate, time lost per year, escape speed and distance to the horizon; an Analogy view draws the labelled rubber sheet with up to 3 draggable objects to compare; a "Light and orbits" panel launches a light ray (bending angle, 1.75″ at the Sun) or a marble (orbit, escape, hit, fall in). · see-it, spacetime-diagram, minkowski, worldline, light-cone, proper-time, d3-scale, aberration
+- [web/shell](features/web/shell.md): Static Astro 7 site shell in `web/`: base layout (skip link, canonical, header, footer slot), persisted light/dark theme, Tailwind 4 + Radix, and the Playwright smoke suite at 360×740. · astro, layout, theme, dark-mode, tailwind, radix, react-islands, playwright

@@ -1,17 +1,30 @@
 {
-  "schema": "sdd-4.0",
-  "template_revision": "4.2.0",
-  "installed_at": "2026-12-11 08:56",
-  "policy": "standard",
-  "interop": "inline",
-  "team": "solo",
-  "product": null,
-  "commands": {
-    "test": "cd python && uv run pytest -q && cd ../web && npm test",
-    "typecheck": "cd python && uv run mypy src tests && cd ../web && npm run check",
-    "lint": "cd python && uv run ruff check . && uv run ruff format --check . && cd ../web && npm run lint",
-    "dev": "cd web && npm run dev",
-    "e2e": "cd web && npm run e2e"
+  "schema": "sdd-5",
+  "comandos": {
+    "suite": "cd python && uv run pytest -q && cd ../web && npm test",
+    "rapida": "",
+    "arquivo": "node scripts/test-files.mjs {arquivos}",
+    "tipos": "cd python && uv run mypy src tests && cd ../web && npm run check",
+    "lint": "cd python && uv run ruff check . && uv run ruff format --check . && cd ../web && npm run lint"
   },
-  "lang": "en"
+  "migrado_de": "45060f18c34568ba24d99a351b94c46af90920a4",
+  "versao": "5.0.0",
+  "projeto": "relativityplayground",
+  "provas": [
+    "python/tests/**",
+    "web/src/**/*.test.ts",
+    "web/tests/**"
+  ],
+  "provas_lentas": [
+    "web/tests/**"
+  ],
+  "ramos_protegidos": [
+    "main"
+  ],
+  "areas_sensiveis": [],
+  "aprovacao": "autonoma",
+  "commit": "automatico",
+  "commit_rodape": [],
+  "segredos_ignorar": [],
+  "tempo_limite_min": 20
 }

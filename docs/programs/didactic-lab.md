@@ -1,19 +1,18 @@
-# Program: didactic-lab
+# Programa: didactic-lab
 
 **Owner:** @aliothbl
 
 Didactic Lab, from `docs/didactic-lab-spec.md` (owner's "Fase 3 — Laboratório didático", 2026-12-13; deliveries confirmed 2026-12-14). Physics first (library v0.4 → TypeScript mirror), then the shared lab engine, then three deliveries, each closed by its launch SPEC: 3A modules 1–2, 3B modules 3–5, 3C modules 6–7.
 
-- SPEC-20261214-1115-lib-kinematics-v04 | depends on: —
-- SPEC-20261214-1115-web-kinematics-mirror | depends on: SPEC-20261214-1115-lib-kinematics-v04
-- SPEC-20261214-1115-lab-engine | depends on: SPEC-20261214-1115-web-kinematics-mirror
-- SPEC-20261214-1115-lab-train-light | depends on: SPEC-20261214-1115-lab-engine
-- SPEC-20261214-1115-lab-light-clock | depends on: SPEC-20261214-1115-lab-train-light
-- SPEC-20261214-1115-lab-3a-launch | depends on: SPEC-20261214-1115-lab-train-light, SPEC-20261214-1115-lab-light-clock
-- SPEC-20261214-1115-lab-simultaneity | depends on: SPEC-20261214-1115-lab-3a-launch
-- SPEC-20261214-1115-lab-twins-live | depends on: SPEC-20261214-1115-lab-3a-launch
-- SPEC-20261214-1115-lab-minkowski | depends on: SPEC-20261214-1115-lab-simultaneity, SPEC-20261214-1115-lab-twins-live
-- SPEC-20261214-1115-lab-3b-launch | depends on: SPEC-20261214-1115-lab-simultaneity, SPEC-20261214-1115-lab-twins-live, SPEC-20261214-1115-lab-minkowski
-- SPEC-20261214-1115-lab-starflight | depends on: SPEC-20261214-1115-lab-3b-launch
-- SPEC-20261214-1115-lab-general-relativity | depends on: SPEC-20261214-1115-lab-3b-launch
-- SPEC-20261214-1115-lab-3c-launch | depends on: SPEC-20261214-1115-lab-starflight, SPEC-20261214-1115-lab-general-relativity
+<!-- sdd:programa: lista refeita pelo specctl; escreva fora das marcas -->
+
+- [ ] lab-starflight
+  lab starflight: Lab module 6, What the universe looks like near c: a first-person flight through a real star …
+- [ ] lab-general-relativity
+  lab general relativity: Lab module 7, General relativity: Einstein's elevator: a person in a closed elevator …
+- [ ] lab-3c-launch · depois de lab-starflight, lab-general-relativity
+  lab 3c launch: Ship delivery 3C of the Didactic Lab (modules 6 Flight near c and 7 General relativity): owner…
+
+Fechadas na versão antiga (10): lab-3a-launch, lab-3b-launch, lab-engine, lab-light-clock, lab-minkowski, lab-simultaneity, lab-train-light, lab-twins-live, lib-kinematics-v04, web-kinematics-mirror
+
+<!-- /sdd:programa -->
