@@ -100,8 +100,17 @@ export default function LightClock({ locale }: { locale: Locale }) {
   const o = { locale };
   const [k, setK] = useState(1);
   const c = useSimClock(DURATION);
-  const { flow, setFlow, params, setParams, frame, setFrame, from, setFrom } =
-    useLabUrl<Params>(SPECS, FRAMES, c);
+  const {
+    flow,
+    setFlow,
+    params,
+    setParams,
+    frame,
+    setFrame,
+    from,
+    setFrom,
+    ready,
+  } = useLabUrl<Params>(SPECS, FRAMES, c);
   const unlocked = exploreUnlocked(flow);
   // Until the reveal the scene is the question's: the train at 60%.
   const p: Params = unlocked ? params : { ...params, tv: PREDICTION.trainBeta };
@@ -197,7 +206,12 @@ export default function LightClock({ locale }: { locale: Locale }) {
   const metres = "\\text{ m}";
 
   return (
-    <div data-testid="light-clock" data-frame={frame} data-step={flow.step}>
+    <div
+      data-testid="light-clock"
+      data-loaded={ready}
+      data-frame={frame}
+      data-step={flow.step}
+    >
       <PredictReveal
         flow={flow}
         onFlow={onFlow}

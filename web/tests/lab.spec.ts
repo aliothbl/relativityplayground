@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
+import { recordAttribute } from "./fps";
 
 const LOCALES = [
   ["", "Didactic Lab"],
@@ -10,6 +11,9 @@ const LOCALES = [
 async function open(page: Page, path: string) {
   await page.goto(path);
   await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
+  // A shared link's state is applied just after hydration and moves the controls: a click before
+  // that misses them on a busy machine.
+  await expect(page.locator('[data-loaded="false"]')).toHaveCount(0);
 }
 
 const num = async (page: Page, testId: string, attr: string) =>
@@ -709,16 +713,7 @@ test.describe("lab module 3: simultaneity", () => {
     page,
   }) => {
     test.setTimeout(60_000);
-    // Hidden until delivery 3B: noindex and not on the public trail.
-    await open(page, "/lab/");
-    await expect(
-      page.getByTestId("lab-trail").locator('a[href$="/lab/simultaneity/"]'),
-    ).toHaveCount(0);
     await open(page, "/lab/simultaneity/");
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-      "content",
-      "noindex",
-    );
     await expect(page.getByTestId("sim-tv")).toBeDisabled();
     await expect(page.getByTestId("sim-timeline")).toHaveCount(0);
     await page.getByTestId("lab-predict").click();
@@ -928,16 +923,7 @@ test.describe("lab module 4: twins live", () => {
     page,
   }) => {
     test.setTimeout(90_000);
-    // Hidden until delivery 3B: noindex and not on the public trail.
-    await open(page, "/lab/");
-    await expect(
-      page.getByTestId("lab-trail").locator('a[href$="/lab/twins-live/"]'),
-    ).toHaveCount(0);
     await open(page, "/lab/twins-live/");
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-      "content",
-      "noindex",
-    );
     // Nothing gives the answer away before the prediction.
     await expect(page.getByTestId("tw-sv")).toBeDisabled();
     await expect(page.getByTestId("tw-counts")).toHaveCount(0);
@@ -1158,16 +1144,7 @@ test.describe("lab module 5: minkowski", () => {
     page,
   }) => {
     test.setTimeout(90_000);
-    // Hidden until delivery 3B: noindex and not on the public trail.
-    await open(page, "/lab/");
-    await expect(
-      page.getByTestId("lab-trail").locator('a[href$="/lab/minkowski/"]'),
-    ).toHaveCount(0);
     await open(page, "/lab/minkowski/");
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-      "content",
-      "noindex",
-    );
     // Nothing gives the answer away before the prediction.
     await expect(page.getByTestId("mk-ob")).toBeDisabled();
     for (const id of ["mk-order-other", "mk-axes-other", "mk-future"])
@@ -1449,5 +1426,93 @@ test.describe("lab module 5: minkowski", () => {
     );
     for (const id of ["you-1", "you-2", "other-1", "other-2"])
       await expect(page.getByTestId(`mk-done-${id}`)).toHaveCount(1);
+  });
+});
+
+test.describe("lab delivery 3B: reduced motion", () => {
+  test("3B reduced-motion: the three modules show the last key frame on play instead of animating", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const [url, id, attr] of [
+      ["/lab/simultaneity/?v=1&s=explore&a=0", "lab-person-train", "data-x"],
+      ["/lab/twins-live/?v=1&s=explore&a=1", "tw-now", "data-year"],
+      ["/lab/minkowski/?v=1&s=explore&a=0", "mk-now-you", "data-now"],
+    ] as const) {
+      await open(page, url);
+      await expect(page.getByTestId(id)).toHaveCount(1);
+      const seen = await recordAttribute(page, id, attr, () =>
+        page.getByTestId("lab-play").click(),
+      );
+      // One jump from the first picture to the last: no in-between frames.
+      expect(seen, url).toHaveLength(2);
+      await expect(page.getByTestId("lab-play")).toHaveAttribute(
+        "data-playing",
+        "false",
+      );
+    }
+    // The frame switch jumps too (no blend frames).
+    await open(page, "/lab/twins-live/?v=1&s=explore&a=1&t=3");
+    const ship = await recordAttribute(page, "tw-ship", "data-x", () =>
+      page.getByTestId("lab-frame-1").click(),
+    );
+    expect(ship).toHaveLength(2);
+  });
+});
+
+test.describe("lab delivery 3B: public", () => {
+  test("3B-public: the trail lists modules 1 to 5 in order in en/pt/es and the new ones are indexable with hreflang", async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    for (const [prefix] of LOCALES) {
+      await open(page, `${prefix}/lab/`);
+      expect(
+        await page
+          .getByTestId("lab-trail")
+          .locator("a")
+          .evaluateAll((els) => els.map((e) => e.getAttribute("href"))),
+      ).toEqual(
+        [
+          "train-light",
+          "light-clock",
+          "simultaneity",
+          "twins-live",
+          "minkowski",
+        ].map((mod) => `${prefix}/lab/${mod}/`),
+      );
+      for (const mod of ["simultaneity", "twins-live", "minkowski"]) {
+        await open(page, `${prefix}/lab/`);
+        await page.getByTestId(`lab-trail-${mod}`).click();
+        await expect(page).toHaveURL(new RegExp(`${prefix}/lab/${mod}/$`));
+        await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+        await expect(
+          page.locator('link[rel="alternate"][hreflang="es"]'),
+        ).toHaveAttribute("href", new RegExp(`/es/lab/${mod}/$`));
+      }
+    }
+  });
+
+  test("3B-url-hydration: shared links open each module's scene without a hydration error", async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await open(page, "/lab/simultaneity/?v=1&s=explore&a=0&f=1&t=1.5&len=200");
+    await expect(page.getByTestId("sim-len-value")).toHaveText("200 m");
+    await expect(page.getByTestId("simultaneity")).toHaveAttribute(
+      "data-frame",
+      "1",
+    );
+    await open(page, "/lab/twins-live/?v=1&s=explore&a=1&f=2&d=6&sv=0.5");
+    await expect(page.getByTestId("tw-d-value")).toHaveText("6 light-years");
+    await expect(page.getByTestId("twins-live")).toHaveAttribute(
+      "data-frame",
+      "2",
+    );
+    await open(page, "/lab/minkowski/?v=1&s=explore&a=0&ob=0.3&hy=1&x2=2");
+    await expect(page.getByTestId("mk-x-2")).toHaveValue("2");
+    await expect(page.getByTestId("mk-hy")).toBeChecked();
+    expect(errors).toEqual([]);
   });
 });

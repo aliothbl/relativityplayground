@@ -26,8 +26,9 @@ export interface LabModule {
 const SHIPPED: ReadonlySet<LabModuleId> = new Set<LabModuleId>([
   "train-light",
   "light-clock",
-  // "simultaneity", "twins-live" and "minkowski" are built but join the public trail with
-  // delivery 3B (SPEC lab-3b-launch).
+  "simultaneity",
+  "twins-live",
+  "minkowski",
 ]);
 
 export const LAB_MODULES: readonly LabModule[] = LAB_MODULE_IDS.map(

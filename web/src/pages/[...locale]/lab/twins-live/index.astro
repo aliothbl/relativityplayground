@@ -8,7 +8,7 @@ export const getStaticPaths = localeStaticPaths;
 
 const { locale } = Astro.props as { locale: Locale };
 const opts = { locale };
-// noindex and off the trail until delivery 3B ships (SPEC lab-3b-launch).
+// Public since delivery 3B (SPEC lab-3b-launch): indexed and on the trail.
 ---
 
 <Base
@@ -16,7 +16,6 @@ const opts = { locale };
   page="lab-twins-live"
   title={`${m.lab_module_twins_live({}, opts)} · ${m.lab_title({}, opts)}`}
   description={m.lab_tw_description({}, opts)}
-  noindex
 >
   <p class="text-sm"><a href={localeHref(locale, "/lab/")} class="underline" data-testid="lab-back">{m.lab_title({}, opts)}</a> · {m.lab_module_number({ n: 4 }, opts)}</p>
   <h1 class="mt-1 text-2xl font-bold text-balance">{m.lab_module_twins_live({}, opts)}</h1>
