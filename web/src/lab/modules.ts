@@ -29,6 +29,8 @@ const SHIPPED: ReadonlySet<LabModuleId> = new Set<LabModuleId>([
   "simultaneity",
   "twins-live",
   "minkowski",
+  "starflight",
+  "general-relativity",
 ]);
 
 export const LAB_MODULES: readonly LabModule[] = LAB_MODULE_IDS.map(

@@ -20,13 +20,8 @@ test.describe("lab module 7: general relativity", () => {
   test("general-relativity-scene: the beam bends in both cabins, straight from outside, acceleration and cabins", async ({
     page,
   }) => {
-    // web/scenarios/general-relativity-elevator, web/scenarios/general-relativity-enlarged,
-    // web/scenarios/general-relativity-hidden
+    // web/scenarios/general-relativity-elevator, web/scenarios/general-relativity-enlarged
     await open(page, PAGE);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-      "content",
-      "noindex",
-    );
     // The question shows one cabin and gives nothing away.
     await expect(page.getByTestId("gr-planet")).toHaveCount(1);
     await expect(page.getByTestId("gr-space")).toHaveCount(0);
@@ -199,7 +194,7 @@ test.describe("lab module 7: general relativity", () => {
   test("general-relativity-a11y: Why? three depths, text description, reduce-motion, axe and 360 px in en/pt/es", async ({
     page,
   }) => {
-    // web/scenarios/general-relativity-access, web/scenarios/general-relativity-hidden
+    // web/scenarios/general-relativity-access
     test.setTimeout(90_000);
     const bad = async (selector: string) =>
       (await new AxeBuilder({ page }).include(selector).analyze()).violations
@@ -244,13 +239,6 @@ test.describe("lab module 7: general relativity", () => {
       }
       await expect(page.locator(".katex-error")).toHaveCount(0);
       expect(await bad('[data-testid="why-drawer"]')).toEqual([]);
-
-      // Hidden until delivery 3C: not on the trail.
-      await page.goto(`${prefix}/lab/`);
-      await expect(page.getByTestId("lab-trail-minkowski")).toHaveCount(1);
-      await expect(
-        page.getByTestId("lab-trail-general-relativity"),
-      ).toHaveCount(0);
     }
 
     // Reduce motion: play jumps to the last still.

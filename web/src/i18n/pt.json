@@ -695,7 +695,7 @@
   "lab_sf_effects": "Efeitos, um por um",
   "lab_sf_effect_ab": "Posição (aberração)",
   "lab_sf_effect_dp": "Cor (Doppler)",
-  "lab_sf_effect_bm": "Brilho (beaming)",
+  "lab_sf_effect_bm": "Brilho (efeito farol)",
   "lab_sf_look": "Direção do olhar",
   "lab_sf_look_ahead": "À frente",
   "lab_sf_look_side": "{angle}° à direita",
