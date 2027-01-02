@@ -695,7 +695,7 @@
   "lab_sf_effects": "Efectos, uno por uno",
   "lab_sf_effect_ab": "Posición (aberración)",
   "lab_sf_effect_dp": "Color (Doppler)",
-  "lab_sf_effect_bm": "Brillo (beaming)",
+  "lab_sf_effect_bm": "Brillo (efecto faro)",
   "lab_sf_look": "Dirección de la mirada",
   "lab_sf_look_ahead": "Adelante",
   "lab_sf_look_side": "{angle}° a la derecha",

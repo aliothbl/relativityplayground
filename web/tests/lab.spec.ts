@@ -1461,10 +1461,11 @@ test.describe("lab delivery 3B: reduced motion", () => {
 });
 
 test.describe("lab delivery 3B: public", () => {
-  test("3B-public: the trail lists modules 1 to 5 in order in en/pt/es and the new ones are indexable with hreflang", async ({
+  test("3B-public, 3C-public: the trail lists the seven modules in order in en/pt/es and modules 3 to 7 are indexable with hreflang", async ({
     page,
   }) => {
-    test.setTimeout(60_000);
+    // web/scenarios/lab-3c-public
+    test.setTimeout(90_000);
     for (const [prefix] of LOCALES) {
       await open(page, `${prefix}/lab/`);
       expect(
@@ -1479,9 +1480,17 @@ test.describe("lab delivery 3B: public", () => {
           "simultaneity",
           "twins-live",
           "minkowski",
+          "starflight",
+          "general-relativity",
         ].map((mod) => `${prefix}/lab/${mod}/`),
       );
-      for (const mod of ["simultaneity", "twins-live", "minkowski"]) {
+      for (const mod of [
+        "simultaneity",
+        "twins-live",
+        "minkowski",
+        "starflight",
+        "general-relativity",
+      ]) {
         await open(page, `${prefix}/lab/`);
         await page.getByTestId(`lab-trail-${mod}`).click();
         await expect(page).toHaveURL(new RegExp(`${prefix}/lab/${mod}/$`));

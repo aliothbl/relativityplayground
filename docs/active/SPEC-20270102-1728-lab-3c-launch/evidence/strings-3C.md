@@ -20,7 +20,7 @@ Generated 2027-01-02 from web/src/i18n/*.json (main, 1f91d71). pt and es are Cla
 | `lab_sf_effects` | Effects, one by one | Efeitos, um por um | Efectos, uno por uno |
 | `lab_sf_effect_ab` | Position (aberration) | Posição (aberração) | Posición (aberración) |
 | `lab_sf_effect_dp` | Color (Doppler) | Cor (Doppler) | Color (Doppler) |
-| `lab_sf_effect_bm` | Brightness (beaming) | Brilho (beaming) | Brillo (beaming) |
+| `lab_sf_effect_bm` | Brightness (beaming) | Brilho (efeito farol) | Brillo (efecto faro) |
 | `lab_sf_look` | View direction | Direção do olhar | Dirección de la mirada |
 | `lab_sf_look_ahead` | Ahead | À frente | Adelante |
 | `lab_sf_look_side` | {angle}° to the right | {angle}° à direita | {angle}° a la derecha |

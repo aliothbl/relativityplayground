@@ -65,9 +65,9 @@ Id na versão antiga: SPEC-20261214-1115-lab-3c-launch
 
 ## Contrato
 
-- [ ] nova web/scenarios/lab-3c-public: /lab/starflight/ and /lab/general-relativity/ (+/pt/, /es/) are in `SHIPPED`, so the trail lists the seven modules in order, and both are indexable with hreflang
-- [ ] remove web/scenarios/starflight-hidden: delivery 3C makes module 6 public
-- [ ] remove web/scenarios/general-relativity-hidden: delivery 3C makes module 7 public
+- [x] nova web/scenarios/lab-3c-public: /lab/starflight/ and /lab/general-relativity/ (+/pt/, /es/) are in `SHIPPED`, so the trail lists the seven modules in order, and both are indexable with hreflang
+- [x] remove web/scenarios/starflight-hidden: delivery 3C makes module 6 public
+- [x] remove web/scenarios/general-relativity-hidden: delivery 3C makes module 7 public
 - [ ] entrega revisao-do-dono: physics, texts in en/pt/es and usability of modules 6 and 7 signed off by the owner before anything becomes public | manual: the owner answers the review kit in evidence/review-kit.md and the sign-off is quoted there
 - [ ] entrega producao-3c: every 3C scene opens from a shared link on production after the merge | manual: BASE_URL=https://relativityplayground.com npx playwright test starflight general-relativity --grep url
 

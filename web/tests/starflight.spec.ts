@@ -55,13 +55,9 @@ test.describe("lab module 6: starflight", () => {
   test("starflight-scene: prediction at 90%, stars bunch ahead, each effect alone, view direction, Orion, both frames", async ({
     page,
   }) => {
-    // web/scenarios/starflight-scene, web/scenarios/starflight-hidden
+    // web/scenarios/starflight-scene
     test.setTimeout(60_000);
     await open(page, PAGE);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-      "content",
-      "noindex",
-    );
     const root = page.getByTestId("starflight");
     await expect(cell(page, "speed")).toBeDisabled();
     await expect(root).toHaveAttribute("data-frame", "0");
@@ -288,7 +284,7 @@ test.describe("lab module 6: starflight", () => {
   test("starflight-a11y: Why? three depths, text description, reduce-motion, axe and 360 px in en/pt/es, licence on the About page", async ({
     page,
   }) => {
-    // web/scenarios/starflight-access, web/scenarios/starflight-catalogue, web/scenarios/starflight-hidden
+    // web/scenarios/starflight-access, web/scenarios/starflight-catalogue
     test.setTimeout(90_000);
     const bad = async (selector: string) =>
       (await new AxeBuilder({ page }).include(selector).analyze()).violations
@@ -326,11 +322,6 @@ test.describe("lab module 6: starflight", () => {
       }
       await expect(page.locator(".katex-error")).toHaveCount(0);
       expect(await bad('[data-testid="why-drawer"]')).toEqual([]);
-
-      // Hidden until delivery 3C: not on the trail.
-      await page.goto(`${prefix}/lab/`);
-      await expect(page.getByTestId("lab-trail-minkowski")).toHaveCount(1);
-      await expect(page.getByTestId("lab-trail-starflight")).toHaveCount(0);
 
       await page.goto(`${prefix}/about/`);
       await expect(page.getByTestId("about-stars")).toHaveAttribute(

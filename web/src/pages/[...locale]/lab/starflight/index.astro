@@ -8,13 +8,12 @@ export const getStaticPaths = localeStaticPaths;
 
 const { locale } = Astro.props as { locale: Locale };
 const opts = { locale };
-// Hidden until delivery 3C (lab-3c-launch): noindex and off the trail.
+// Public since delivery 3C (SPEC lab-3c-launch): indexed and on the trail.
 ---
 
 <Base
   locale={locale}
   page="lab-starflight"
-  noindex
   title={`${m.lab_module_starflight({}, opts)} · ${m.lab_title({}, opts)}`}
   description={m.lab_sf_description({}, opts)}
 >

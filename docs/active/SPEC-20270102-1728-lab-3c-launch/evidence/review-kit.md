@@ -66,11 +66,13 @@ Already measured: both animations run at 60 fps in the throttled phone profile (
 
 ## Points that need your decision
 
-1. **M6, brightness D⁴.** The lab spec says brightness grows as D⁴. That is true for a patch of sky, and the table shows it. One single star grows as D² (the other D² comes from the stars crowding together), so that is how each star is drawn. Proposal: keep.
-2. **M6, "beaming" in pt and es.** The button says "Brilho (beaming)" and "Brillo (beaming)", in English. Proposal: "Brilho (efeito farol)" and "Brillo (efecto faro)".
-3. **M6, pace of the flight.** One second of animation is 5 years for the stars, so the nearest ones drift past while Orion barely changes. Proposal: keep.
-4. **M7, drawn size of the bend.** The real drop is smaller than a proton, so it is drawn a million billion times larger, and the page says so. Proposal: keep.
-5. **M7, "elevator" and "cabin".** The intro says elevator (elevador, ascensor) and the scene says cabin (cabine, cabina), because one of them is a rocket. Proposal: keep both words.
+Decided by the owner on 2027-01-02: "ok nos 5, pode aplicar os ajustes". Point 2 is applied on the branch; production shows the old word until the merge. This covers the five points, not the checklists.
+
+1. **M6, brightness D⁴.** The lab spec says brightness grows as D⁴. That is true for a patch of sky, and the table shows it. One single star grows as D² (the other D² comes from the stars crowding together), so that is how each star is drawn. → kept.
+2. **M6, "beaming" in pt and es.** The button says "Brilho (beaming)" and "Brillo (beaming)", in English. → applied: "Brilho (efeito farol)" and "Brillo (efecto faro)".
+3. **M6, pace of the flight.** One second of animation is 5 years for the stars, so the nearest ones drift past while Orion barely changes. → kept.
+4. **M7, drawn size of the bend.** The real drop is smaller than a proton, so it is drawn a million billion times larger, and the page says so. → kept.
+5. **M7, "elevator" and "cabin".** The intro says elevator (elevador, ascensor) and the scene says cabin (cabine, cabina), because one of them is a rocket. → both words kept.
 
 ## Usability (in place of 5 external testers)
 - [ ] I completed module 6 and can explain why the stars bunch up ahead
