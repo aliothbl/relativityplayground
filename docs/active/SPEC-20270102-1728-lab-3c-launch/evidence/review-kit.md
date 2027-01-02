@@ -78,3 +78,7 @@ Decided by the owner on 2027-01-02: "ok nos 5, pode aplicar os ajustes". Point 2
 - [ ] I completed module 6 and can explain why the stars bunch up ahead
 - [ ] I completed module 7 and can explain why light bends in a cabin at rest on Earth
 - [ ] Notes / changes I want:
+
+## Sign-off
+
+Owner, 2027-01-02: "revisei e aprovo os dois módulos, pode publicar". It answers the request to approve the physics, the texts and the phone use of modules 6 and 7, and sends no corrections. The approval covers the whole kit; the boxes above were not ticked one by one.
