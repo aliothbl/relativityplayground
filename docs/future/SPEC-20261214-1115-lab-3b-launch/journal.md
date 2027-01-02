@@ -2,11 +2,11 @@
 
 ## SNAPSHOT (overwrite — MUST fit in the first 60 lines of the file)
 
-**Last updated:** 2027-01-02 09:58
-**Where I am:** 3B tests pass, the 3A reduced-motion failure is explained and fixed (test race), review kit written. Publication prepared on this branch only (do NOT merge before the owner signs off). No criterion marked yet.
-**Next step:** owner reviews evidence/review-kit.md (physics, texts, usability; the 4 points are decided); then fixes in a batch, mark criteria 1-4, pause → merge → verify on production → resume on a close/ branch
-**Last decision:** —
-**Current blocker:** owner review
+**Last updated:** 2027-01-02 11:36
+**Where I am:** owner signed off everything; 5/5 criteria [x]. Paused only to merge to production.
+**Next step:** after the merge and deploy: rerun criterion 5 and check trail + noindex on production, resume on close/lab-3b-launch, feature docs (web/scenarios, web/i18n), close
+**Last decision:** owner 2027-01-02 "aprovo a física, os textos e a usabilidade"; pause → merge → production check → resume → close (R.2)
+**Current blocker:** none
 **On resume, read:** this SPEC's main.md; docs/archive/SPEC-20261214-1115-lab-3a-launch/ (evidence/review-kit.md format; LOG 17:41 = pause → merge → verify on production → resume on a close/ branch)
 
 ### Phases
@@ -24,6 +24,7 @@
 - question:
 
 ### Key user answers
+- 2027-01-02 "aprovo a física, os textos e a usabilidade" (criteria 3 and 4).
 - 2027-01-02 "ok nos textos, pode aplicar os ajustes" = the three wording suggestions (points 2-4 of the kit); not the sign-off of criterion 3. Point 1: "aceito o módulo 4 assim" (95% of c stays).
 
 ### Failed attempts
@@ -67,3 +68,21 @@ vitest 1449 passed, eslint clean, astro check 0 errors, e2e lab + i18n 32 passed
 
 Owner: "aceito o módulo 4 assim". The lines nearly overlap at 95% of c in the ship frames; the physics is right, no change. All 4 points of the kit are decided. Still open: the owner review on the phone (criteria 3 and 4).
 ⎿ commit 234ac18+dirty · 6 files changed, 45 insertions(+), 38 deletions(-)
+
+## 2027-01-02 11:36 — [decision] Owner signed off physics, texts and usability (criteria 3 and 4)
+
+Owner, 2027-01-02: "aprovo a física, os textos e a usabilidade". Criteria 3 and 4 signed off (modules 3-5, en/pt/es, with the wording fixes of 2644e4d).
+⎿ commit 2644e4d
+
+## 2027-01-02 11:36 — [note] verify: 3/3 criteria passed (commit `2644e4d`)
+
+- PASS: Every reference case of the delivery passes in Python and T…
+- PASS: 60 fps on the mid-range Android profile and reduce-motion w…
+- PASS: Every scene of the delivery opens correctly from a shared l…
+
+## 2027-01-02 11:36 — [note] 5/5 criteria; production check repeats after the merge
+
+Criterion 5 passed against production before the merge (the modules were already there by direct link). To be rerun after the deploy, before the close.
+⎿ commit 2644e4d+dirty · 2 files changed, 17 insertions(+), 6 deletions(-)
+
+## 2027-01-02 11:36 — [note] Paused: merge to production; resume on close/lab-3b-launch

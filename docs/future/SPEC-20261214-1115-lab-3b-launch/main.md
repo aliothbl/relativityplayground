@@ -1,12 +1,12 @@
 # SPEC-20261214-1115: lab 3b launch
 
-**Status:** active
+**Status:** paused
 **Size:** M
 **Owner:** @aliothbl
 **Created:** 2026-12-14 11:15
 **Activated:** 2026-12-15 19:51
 **Completed:** —
-**Paused at:** —
+**Paused at:** 2027-01-02 11:36 — merge to production; resume on close/lab-3b-launch
 **Final commit:** —
 **Keywords:** lab, delivery-3B, launch, review, fps, usability
 **Features:** web/scenarios, web/i18n
@@ -57,8 +57,8 @@ Same mechanics as i18n-pt-review / i18n-es: review kit in evidence/, owner sign-
 
 ## Acceptance criteria
 
-- [ ] Every reference case of the delivery passes in Python and TypeScript | verify: `cd python && uv run pytest -q tests/test_kinematics.py && cd ../web && npx vitest run src/physics/kinematics.test.ts`
-- [ ] 60 fps on the mid-range Android profile and reduce-motion works on every module of the delivery | verify: `cd web && npx playwright test fps lab --grep "3B-fps|reduced-motion"`
-- [ ] The owner signed off physics and texts in en, pt and es for every screen of the delivery | evidence: manual @aliothbl
-- [ ] The owner approved usability (completes each module and can explain the result) | evidence: manual @aliothbl
-- [ ] Every scene of the delivery opens correctly from a shared link on production | verify: `cd web && BASE_URL=https://relativityplayground.com npx playwright test lab --grep url`
+- [x] Every reference case of the delivery passes in Python and TypeScript (2027-01-02 11:36, commit `2644e4d`, verify: exit 0) | verify: `cd python && uv run pytest -q tests/test_kinematics.py && cd ../web && npx vitest run src/physics/kinematics.test.ts`
+- [x] 60 fps on the mid-range Android profile and reduce-motion works on every module of the delivery (2027-01-02 11:36, commit `2644e4d`, verify: exit 0) | verify: `cd web && npx playwright test fps lab --grep "3B-fps|reduced-motion"`
+- [x] The owner signed off physics and texts in en, pt and es for every screen of the delivery | evidence: manual @aliothbl (2027-01-02 11:36, commit `2644e4d`, evidence: owner 2027-01-02: "aprovo a física, os textos e a usabilidade")
+- [x] The owner approved usability (completes each module and can explain the result) | evidence: manual @aliothbl (2027-01-02 11:36, commit `2644e4d`, evidence: owner 2027-01-02: "aprovo a física, os textos e a usabilidade")
+- [x] Every scene of the delivery opens correctly from a shared link on production (2027-01-02 11:36, commit `2644e4d`, verify: exit 0) | verify: `cd web && BASE_URL=https://relativityplayground.com npx playwright test lab --grep url`
